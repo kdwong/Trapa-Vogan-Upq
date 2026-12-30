@@ -1,0 +1,271 @@
+axiom Upq.External.standardPair : ∀ (p n : ℕ), Nonempty (Upq.UnitaryPair p n)
+axiom Upq.Angular.Space.External.simple : ∀ {n : ℕ} {δ : Upq.Angular.Weight n}, Antitone δ → ∃ L, L.Simple δ
+axiom Upq.Angular.Space.External.highestLine : ∀ {n : ℕ} {L : Upq.Angular.Space n} {γ : Upq.Angular.Weight n},
+  L.Simple γ → Module.finrank ℂ ↥(L.weight γ) = 1
+axiom Upq.Angular.Space.External.highestCopy : ∀ {n : ℕ} {L N : Upq.Angular.Space n} {δ : Upq.Angular.Weight n},
+  L.Simple δ →
+    N.Rational → ∀ {y : N.V}, y ∈ N.weight δ → y ≠ 0 → (∀ (i j : Fin n), i < j → (N.E i j) y = 0) → ∃ e x, e.f x = y
+axiom Upq.Angular.Space.External.complete : ∀ {n : ℕ} {M : Upq.Angular.Space n}, M.Rational → Nonempty M.Decomposition
+axiom Upq.Angular.Space.External.dominance : ∀ {n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n},
+  L.Simple δ →
+    ∀ {γ : Upq.Angular.Weight n} {v : L.V}, v ∈ L.weight γ → v ≠ 0 → ∀ (k : Fin n), ∑ i ≤ k, γ i ≤ ∑ i ≤ k, δ i
+axiom Upq.Angular.Space.External.pieri : ∀ {n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n},
+  L.Simple δ → (∃ D, D.Types (Upq.Angular.AddBox δ)) ∧ ∃ D, D.Types (Upq.Angular.Subtract δ)
+axiom Upq.Angular.Space.External.permutation : ∀ {n : ℕ} {L : Upq.Angular.Space n},
+  L.Rational →
+    ∀ (π : Equiv.Perm (Fin n)),
+      ∃ f,
+        (∀ (x y : L.V), inner ℂ (f x) (f y) = inner ℂ x y) ∧
+          ∀ (i j : Fin n) (x : L.V), (L.E (π i) (π j)) (f x) = f ((L.E i j) x)
+axiom Upq.External.hcDifferential : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (T : ClassicalFPP.Representations G.pair),
+  T.IsHarishChandra →
+    Upq.Compact.Rational (G.units T) ∧
+      ∀ (μ : Upq.Dominant p q),
+        G.space T μ = Upq.Compact.isotype (G.units T) μ ∧ G.multiplicity T μ = Module.finrank ℂ ↥(G.hw T μ)
+axiom Upq.External.compactResolution : ∀ {p q : ℕ} {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {E : Upq.Compact.Action p q V}, Upq.Compact.Rational E → Nonempty (Upq.Compact.Resolution E)
+axiom Upq.External.compactPieri : ∀ {p q : ℕ} {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {E : Upq.Compact.Action p q V},
+  Upq.Compact.Rational E →
+    Upq.Compact.Pieri E (Upq.TensorPair.dual E) (-1) ∧ Upq.Compact.Pieri E (Upq.TensorPair.defining E) 1
+axiom Upq.External.highestHom : ∀ {p q : ℕ} {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {E : Upq.Compact.Action p q V},
+  Upq.Compact.Rational E →
+    ∀ {μ : Upq.Dominant p q} {v w : V},
+      v ∈ Upq.Compact.highest E μ → v ≠ 0 → w ∈ Upq.Compact.highest E μ → ∃ T, Upq.Compact.Intertwines E E T ∧ T v = w
+axiom Upq.External.lowerCopy : ∀ {p n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n} {V : Type}
+  [inst : AddCommGroup V] [inst_1 : Module ℂ V] {E : Upq.Compact.Action p n V},
+  Upq.Compact.Rational E →
+    ∀ (hl : L.Simple δ) (S : Submodule ℂ V),
+      Upq.Compact.Stable E S →
+        ∀ {x : V},
+          x ∈ S →
+            x ∈ Upq.Compact.highest E (Upq.Angular.dominantLower p ⋯) →
+              x ≠ 0 → ∃ T, Upq.LowerMap L E T ∧ Function.Injective ⇑T ∧ ∀ (v : L.V), T v ∈ S
+axiom Upq.External.cartanProduct : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (α β : Upq.Dominant p q),
+  {γ | 0 < G.tensorMultiplicity α β γ}.Finite ∧
+    ∀ (γ : Upq.Dominant p q),
+      (∀ (i : Upq.Index p q), Upq.entry (↑γ) i = Upq.entry (↑α) i + Upq.entry (↑β) i) → G.tensorMultiplicity α β γ = 1
+axiom Upq.External.tensorWeyl : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (α β γ : Upq.Dominant p q),
+  0 < G.tensorMultiplicity α β γ →
+    ∀ (i : Upq.Index p q) (x y : ℝ),
+      ((∀ (j : Upq.Index p q), Upq.sign i = Upq.sign j → Upq.entry (↑β) j ≤ x) →
+          Upq.entry (↑γ) i ≤ Upq.entry (↑α) i + x) ∧
+        ((∀ (j : Upq.Index p q), Upq.sign i = Upq.sign j → y ≤ Upq.entry (↑α) j) →
+          y + Upq.entry (↑β) i ≤ Upq.entry (↑γ) i)
+axiom Upq.External.integrateLower : ∀ {p n : ℕ} {L : Upq.Angular.Space n} (G : Upq.UnitaryPair p n)
+  (T : ClassicalFPP.Representations G.pair),
+  T.IsHarishChandra →
+    L.Rational →
+      ∀ (k : G.K),
+        ∃ U,
+          ∀ (S : L.V →ₗ[ℂ] ↑(Langlands.HarishChandra.GK.V T)),
+            Upq.LowerMap L (G.units T) S →
+              ∀ (v : L.V), (ClassicalFPP.RationalComodule.atPoint (G.points k).ofConv T.coaction) (S v) = S (U v)
+axiom Upq.External.traceGenerators : ∀ {p q n : ℕ} (L : Upq.Kernel.Polynomial p q),
+  (∀ (i j l k : Upq.Index p q), Upq.Kernel.Homogeneous n fun X => L X i j l k) →
+    Upq.Kernel.Simultaneous (Upq.Kernel.marked L) →
+      Upq.Kernel.marked L ∈ Submodule.span ℂ {F | ∃ r s u, Upq.Kernel.Traces r s u F}
+axiom Upq.External.contractionGenerators : ∀ {p n r : ℕ} {f : Upq.Kernel.Mat p n → ℂ},
+  Upq.Kernel.Homogeneous r f →
+    (∀ (X : Upq.Kernel.Mat p n), f (Upq.Kernel.eraseUpper X) = f X) →
+      (∀ (a b : Fin p) (X : Upq.Kernel.Mat p n),
+          HasDerivAt (fun t => f (X + t • Upq.Kernel.direction (Sum.inl a) (Sum.inl b) X)) 0 0) →
+        f ∈ Submodule.span ℂ {g | ∃ d, Upq.Kernel.Contracted d g}
+axiom Upq.External.ordinaryFock : ∀ (D : Upq.Datum) (a b : ℤ),
+  0 < D.p →
+    0 < D.q →
+      ∃ μ,
+        MeasureTheory.IsLocallyFiniteMeasure μ ∧
+          μ.IsOpenPosMeasure ∧
+            ∃ N M,
+              ∀ (r s : ℕ) (hr : D.p + D.q ≤ r) (hs : D.p + D.q ≤ s) (hd : ↑r - ↑s = a - b),
+                let F := M r s hr hs hd;
+                F.SchurDecomposition ∧
+                  F.SeeSaw ∧
+                    F.Duality ∧ (N ≤ r + s → F.TensorPairing μ) ∧ ∃ j, F.AddedColumns (M (r + 1) (s + 1) ⋯ ⋯ ⋯) j
+axiom Upq.External.flag : ∀ {p n : ℕ} (G : Upq.UnitaryPair p n),
+  n ≤ p → ∀ (γ : Upq.Angular.Weight n) (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)), ∃ T, Nonempty (G.Flag T γ ν σ)
+axiom Upq.External.realParabolicSupport : ∀ (D : Upq.Datum),
+  ∃ d,
+    ∃ (hd : d.IsValid),
+      D.G.Occurs D.X (Upq.Blocks.base d hd) ∧
+        ∀ (μ : D.Weight),
+          D.G.Occurs D.X μ →
+            ∃ ω ν,
+              Upq.RootOrder Upq.Precedes (Upq.entry ↑μ) ω ∧
+                Upq.Blocks.BlattnerTerm d ν ∧ Upq.Blocks.CircleRestriction d ω ν
+axiom Upq.External.temperedBlocks : ∀ {p n d : ℕ} (G : Upq.UnitaryPair p n) {γ : Upq.Angular.Weight n}
+  {δ : Upq.Angular.Weight d} (B : Upq.Angular.UpperBlocks p γ δ),
+  B.residual = 0 →
+    ∀ (τ : Upq.Dominant p n),
+      (↑τ).top = B.top →
+        (↑τ).bottom = B.bottom →
+          ∀ (T : ClassicalFPP.Representations G.pair) (σ : Equiv.Perm (Fin n)) (h : G.Flag T γ 0 σ),
+            T.IsIrreducible ∧ G.Lowest T τ
+axiom Upq.External.upperParameters : ∀ {d : ℕ} (D : Upq.Datum) {γ : Upq.Angular.Weight D.q} {δ : Upq.Angular.Weight d}
+  (B : Upq.Angular.UpperBlocks D.p γ δ),
+  B.residual = 0 → (↑D.τ).top = B.top → (↑D.τ).bottom = B.bottom → ∃ ν, D.Parameters γ ν
+axiom Upq.External.blockLowestInQuotient : ∀ {p n d : ℕ} (G : Upq.UnitaryPair p n) {γ : Upq.Angular.Weight n}
+  {ν : Fin n → ℝ} {σ : Equiv.Perm (Fin n)},
+  (∀ (i : Fin n), 0 ≤ ν i) →
+    Antitone (ν ∘ ⇑σ) →
+      ∀ (T₀ T : ClassicalFPP.Representations G.pair) (h₀ : G.Flag T₀ γ 0 σ) (ht : G.Flag T γ ν σ),
+        T₀.IsIrreducible →
+          ∀ (τ : Upq.Dominant p n),
+            G.Lowest T₀ τ →
+              ∀ {δ : Upq.Angular.Weight d} (B : Upq.Angular.UpperBlocks p γ δ),
+                B.residual = 0 → (↑τ).top = B.top → (↑τ).bottom = B.bottom → ∀ (Z : G.SimpleQuotient T), G.Occurs Z.Y τ
+axiom Upq.External.compactModel : ∀ {p n : ℕ} {G : Upq.UnitaryPair p n} {T : ClassicalFPP.Representations G.pair}
+  {γ : Upq.Angular.Weight n} {A : Upq.Angular.Order n} (F : G.Flag T γ A.ν A.σ),
+  ∃ C, C.ev = F.ev ∧ C.Averaged ∧ ∃ π, C.CompactModel A π
+axiom Upq.Aq.External.weaklyFair : ∀ {p q : ℕ} {J : Upq.Aq.Columns} {G : Upq.UnitaryPair p q} (P : Upq.Aq.Parabolic G J)
+  (Z : ClassicalFPP.Representations P.pair),
+  P.ThetaStable →
+    P.character Z →
+      Z.IsUnitarizable P.conjugation →
+        P.WeaklyFair → ((P.N.rightInductionFunctor ⋯ P.N.degree).obj Z).IsUnitarizable G.context.conjugation
+axiom Upq.Aq.External.trapa : ∀ {p q : ℕ} {I : Upq.Aq.Columns} {G : Upq.UnitaryPair p q} (P : Upq.Aq.Parabolic G I)
+  (Z : ClassicalFPP.Representations P.pair),
+  Upq.Aq.Signature I p q →
+    Upq.Aq.Mediocre I →
+      P.character Z →
+        Upq.Aq.Concentrated P Z ∧
+          ∀ {X : ClassicalFPP.Representations G.pair},
+            Nonempty (X ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z) →
+              Nontrivial ↑(Langlands.HarishChandra.GK.V X) → X.IsHarishChandra ∧ X.IsIrreducible
+axiom Upq.Aq.External.good_range : ∀ {p q : ℕ} {G : Upq.UnitaryPair p q} {X : ClassicalFPP.Representations G.pair}
+  {J : Upq.Aq.Columns} (P : Upq.Aq.Parabolic G J) (Z : ClassicalFPP.Representations P.pair),
+  P.ThetaStable →
+    Z.IsHarishChandra →
+      Z.IsIrreducible →
+        P.GoodRange Z →
+          Nonempty (X ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z) →
+            Upq.Aq.Concentrated P Z ∧
+              X.IsHarishChandra ∧
+                X.IsIrreducible ∧
+                  (Z.IsUnitarizable P.conjugation →
+                    ((P.N.rightInductionFunctor ⋯ P.N.degree).obj Z).IsUnitarizable G.context.conjugation)
+axiom Upq.Aq.External.inductionInStages : ∀ {p q r s : ℕ} {A B I : Upq.Aq.Columns} {G : Upq.UnitaryPair p q}
+  {H : Upq.UnitaryPair r s} {P : Upq.Aq.Parabolic H A} {Q : Upq.Aq.Parabolic H B} {R : Upq.Aq.Parabolic G I}
+  {k : Fin (List.length B)} {u : Upq.Aq.Nest.Within Q.layout k p q},
+  Upq.Aq.Nest.Compatible P Q R u →
+    ∀ {Z : ClassicalFPP.Representations P.pair} {W : ClassicalFPP.Representations R.pair}
+      {X : ClassicalFPP.Representations G.pair} {V : ClassicalFPP.Representations Q.pair},
+      P.character Z →
+        R.character W →
+          Upq.Aq.Concentrated R W →
+            Nonempty (X ≅ (R.N.rightInductionFunctor ⋯ R.N.degree).obj W) →
+              Upq.Aq.Nest.Within.Product G Q u X V →
+                Nonempty
+                  ((P.N.rightInductionFunctor ⋯ P.N.degree).obj Z ≅ (Q.N.rightInductionFunctor ⋯ Q.N.degree).obj V)
+axiom Upq.Aq.External.classification : ∀ {p q : ℕ} {G : Upq.UnitaryPair p q} {X : ClassicalFPP.Representations G.pair},
+  X.IsHarishChandra →
+    X.IsIrreducible →
+      (∃ Λ, G.coords.HasMatrixInfinitesimalCharacter X Λ) →
+        ∃ d,
+          ∃ (hd : d.IsValid),
+            G.Lowest X ⟨d.lowestWeight, ⋯⟩ ∧
+              (∃ Λ, (List.ofFn Λ).Perm d.signedCoordinateList ∧ G.coords.HasMatrixInfinitesimalCharacter X Λ) ∧
+                G.coords.InInducedSeries d X
+axiom Upq.Aq.External.methodII : ∀ {p q h : ℕ} {G : Upq.UnitaryPair p q} {X : ClassicalFPP.Representations G.pair}
+  {D : Upq.Aq.Blocks},
+  X.IsHarishChandra →
+    X.IsIrreducible →
+      D.Labels G X →
+        p = q + h →
+          D.singles = Upq.Aq.Blocks.steps h →
+            D.negatives = 0 →
+              (∀ b ∈ D, ¬b.IsParallelogram) →
+                ∀ {γ : Upq.Angular.Weight q} {ν : Fin q → ℝ} {σ : Equiv.Perm (Fin q)},
+                  Upq.Angular.characters γ ν = D.paired →
+                    Antitone γ →
+                      (∀ (i : Fin q), 0 ≤ ν i) →
+                        Antitone (ν ∘ ⇑σ) →
+                          ∀ {M : ClassicalFPP.Representations G.pair} (F : G.Flag M γ ν σ), X.IsSubquotient M
+axiom Upq.Aq.External.langlands : ∀ {p q : ℕ} {G : Upq.UnitaryPair p q} {X V : ClassicalFPP.Representations G.pair}
+  {D E : Upq.Aq.Blocks},
+  X.IsHarishChandra →
+    X.IsIrreducible →
+      V.IsHarishChandra →
+        V.IsIrreducible →
+          D.Labels G X → E.Labels G V → (Nonempty (X ≅ V) ↔ D.positive = E.positive ∧ D.tempered = E.tempered)
+axiom Upq.Aq.External.separatedPartition : ∀ {p q m : ℕ} {G : Upq.UnitaryPair p q} {H : Upq.UnitaryPair p (q + 2 * m)}
+  {X : ClassicalFPP.Representations G.pair} {Y : ClassicalFPP.Representations H.pair} {M : ℤ} {L : Multiset ℤ}
+  {D : Upq.Aq.Blocks} {K : Upq.UnitaryPair 0 m} {A B U W : Upq.Aq.Blocks},
+  X.IsHarishChandra →
+    X.IsIrreducible →
+      A.Labels K (Upq.Aq.DetPower.line K M) →
+        D.Labels G X →
+          B.Labels K (Upq.Aq.DetPower.line K (-M)) →
+            A.restore ↑(p + q + m) = U →
+              B.restore (-↑(p + q + m)) = W →
+                U.earlier D →
+                  D.earlier W →
+                    U.earlier W →
+                      (U + D + W).Valid p (q + 2 * m) →
+                        ∀ {hn : 0 < p + q} {hm : 0 < 0 + m},
+                          Upq.Aq.ExtendsBy M hn hm G H X Y →
+                            D.Coordinates (p + q) L →
+                              Upq.Aq.Gaps (p + q) M L →
+                                Y.IsIrreducible →
+                                  ∃ T, T.IsHarishChandra ∧ T.IsIrreducible ∧ (U + D + W).Labels H T ∧ T.IsSubquotient Y
+axiom Upq.Aq.External.blattnerCauchy : ∀ {p q a b : ℕ} {J : Upq.Aq.Columns} {G : Upq.UnitaryPair p q}
+  {Y : ClassicalFPP.Representations G.pair} {P : Upq.Aq.Parabolic G J} {Z : ClassicalFPP.Representations P.pair}
+  {ι : Type} [inst : Fintype ι] (A : ι → Upq.Aq.Rectangles.Space J) (D : Upq.Aq.Rectangles.Input J),
+  Upq.Aq.Rectangles.Input.realizes P Z D →
+    ∀ (ha : Upq.Aq.Rectangles.Covering A D) (l : List ι),
+      l.Nodup →
+        (∀ (j : ι), j ∈ l) →
+          l ≠ [] →
+            Upq.Aq.Concentrated P Z →
+              Y.IsHarishChandra →
+                Nonempty (Y ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z) →
+                  ∀ {B : Upq.Aq.Blattner.Groups a b},
+                    Upq.Aq.Rectangles.Split J B →
+                      ∀ (μ : Upq.Dominant p q) {x : Fin a → ℤ} {y : Fin b → ℤ},
+                        Upq.Aq.Row.Label (List.ofFn x) (↑μ).top →
+                          Upq.Aq.Row.Label (List.ofFn y) (↑μ).bottom →
+                            Upq.Aq.Blattner.EulerPairing B (x, y) (Upq.Aq.Rectangles.finiteExpansion ha l)
+                              ↑(G.multiplicity Y μ)
+axiom Upq.Aq.Pf.External.cohomologicalEuler : {p q : ℕ} →
+  (G : Upq.UnitaryPair p q) → Upq.Aq.Pf.WeylTensor.EulerOperation G
+axiom Upq.Aq.Pf.External.compactCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q),
+  Upq.Aq.Pf.Refine.SeriesFormula G (Upq.Aq.Pf.External.leviCharacters G).V
+axiom Upq.Aq.Pf.External.principalCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (T : Upq.Aq.Pf.Exterior G),
+  Nonempty (Upq.Aq.Pf.Isotropic.PrincipalOperation G T)
+'Upq.External.traceTheorem' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.traceGenerators]
+'Upq.External.vectorCovectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.contractionGenerators]
+'Upq.External.inducedMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.lowerCopy]
+'Upq.External.oscillator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.ordinaryFock]
+'Upq.External.flagIntertwiners' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
+'Upq.External.adjacentFlags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactModel,
+ Upq.External.flag]
+'Upq.Aq.External.compact_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.Aq.External.blattnerCauchy]
+'Upq.Aq.Pf.External.inductionFormulas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.trapa,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.cohomologicalEuler,
+ Upq.Aq.Pf.External.compactCharacter,
+ Upq.Aq.Pf.External.principalCharacter]

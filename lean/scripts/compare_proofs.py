@@ -139,14 +139,62 @@ def external_statements(files):
     return result
 
 
+# Only the following replacements are admitted by this comparison.
+# The two block assertions are restricted to their actual hypotheses.
+# The other replacements are used in proofs of the former formulations.
+# The map records permissible dependencies, not logical equivalences.
+REVIEW = {
+    "Upq.External.inducedMultiplicity": {
+        "Upq.External.hcDifferential", "Upq.External.lowerCopy", "Upq.External.highestHom"},
+    "Upq.External.traceTheorem": {"Upq.External.traceGenerators"},
+    "Upq.External.vectorCovectors": {"Upq.External.contractionGenerators"},
+    "Upq.External.lowestInQuotient": {"Upq.External.blockLowestInQuotient"},
+    "Upq.Aq.External.partition": {"Upq.Aq.External.separatedPartition"},
+    "Upq.External.oscillator": {"Upq.External.ordinaryFock"},
+    "Upq.External.flagIntertwiners": {"Upq.External.compactModel"},
+    "Upq.External.adjacentFlags": {"Upq.External.compactModel", "Upq.External.flag"},
+    "Upq.Aq.External.compact_euler": {"Upq.Aq.External.blattnerCauchy"},
+    "Upq.Aq.Pf.External.eulerInduction": {"Upq.Aq.Pf.External.cohomologicalEuler"},
+    "Upq.Aq.Pf.External.inductionFormulas": {
+        "Upq.Aq.Pf.External.compactCharacter", "Upq.Aq.Pf.External.principalCharacter",
+        "Upq.Aq.Pf.External.cohomologicalEuler"},
+}
+REVIEW_STATEMENTS = {
+    "traceGenerators": "5b634d7784b24b1724006622bc28f681310473865797a86a626df29f76a7edca",
+    "External.contractionGenerators": "e313a5ec9ca20ca137b79b2ea4629ad8af39a7ae41421905bf59bbe7a5934980",
+    "blockLowestInQuotient": "8b05fe35ad8fdc7ae4bbe1f69aed707e03f54ef131f5a4ca789ca4ee56605ac6",
+    "External.separatedPartition": "b95c32a62057c9d7ea51c7ae9931dc0e8252983ac1f66335b0c865aa0d7b4d69",
+    "External.blattnerCauchy": "5f599d1f4ae30630620e2647220f9037c415f5442fa6d431964eaec80c1fb887",
+    "External.cohomologicalEuler": "5594e9100f6fd472bd879afae932c6b2f4c2ec5fcb67aae2a2db8b4f46fb4427",
+    "External.compactCharacter": "92d2bb91a2e8783c5be9bc0d89cdec86a8bec79ba0f1115478936015dea5e145",
+    "External.compactModel": "210fd7df4762d712037f61e07dac0c733867eb07e69a81260ed463284c7a8c9f",
+    "External.ordinaryFock": "3cf49cec51f18cda62355d64860aa1c1e151a345bdadfb54c157b2cc8f2505eb",
+    "External.principalCharacter": "b1d18d644534c47936788168cf7e17342dfd7810e5b90160d1d7ab7d3b271481",
+}
+
+
+def reviewed_inputs(removed):
+    if not {"--review-references", "--review-six"}.intersection(sys.argv):
+        return set()
+    return {new for name in removed for new in REVIEW.get(name, ())}
+
+
 def check_statements(old, current):
     previous, present = external_statements(old), external_statements(current)
     removed = {"compactSpectral", "reynolds", "adjointRational", "External.pbw"}
-    assert previous.keys() - present.keys() == removed and not present.keys() - previous.keys()
+    revised = bool({"--review-references", "--review-six"}.intersection(sys.argv))
+    if revised:
+        for name in REVIEW:
+            label = name[name.index("External."):]
+            removed.add(label if label in previous else name.split(".")[-1])
+    assert previous.keys() - present.keys() == removed
+    assert present.keys() - previous.keys() == (set(REVIEW_STATEMENTS) if revised else set())
     renamed = "External.classification"
-    assert previous.keys() >= {renamed} and len(present) == 38
+    assert previous.keys() >= {renamed} and len(present) == (37 if revised else 38)
     for key, statement in present.items():
-        if key == renamed:
+        if revised and key in REVIEW_STATEMENTS:
+            assert hashlib.sha256(statement.encode()).hexdigest() == REVIEW_STATEMENTS[key], key
+        elif key == renamed:
             # Lean checks that FPP's predicate is precisely this existential in Audit.lean.
             old_parts = previous[key].split("∃ (B E : Type) (hB : CommRing B)")
             assert len(old_parts) == 2
@@ -154,7 +202,9 @@ def check_statements(old, current):
             assert previous[key][len(old_parts[0]):] in " ".join(Path("Audit.lean").read_text("utf-8-sig").split())
         elif statement != previous[key]:
             raise ValueError("Review the statement of " + key)
-    print("The 38 retained explicit axiom statements agree up to notation and InInducedSeries.")
+    print("Retained axiom statements agree up to notation and InInducedSeries:", len(present.keys() & previous.keys()))
+    if revised:
+        print("Separately checked the ten revised declarations against their recorded texts.")
 
 
 def main():
@@ -364,7 +414,7 @@ def dependencies(now):
         removed, added = old[m] - deps, deps - old[m]
         status = "changed" if removed or added else "same"
         differences[status] += 1
-        additions.update(added)
+        additions.update(added - reviewed_inputs(removed))
         rows.append([m, n, status, len(old[m]), len(deps), ", ".join(sorted(removed)),
                      ", ".join(sorted(added)), ", ".join(sorted(deps))])
     with (OUT / "assumptions.tsv").open("w", encoding="utf-8", newline="\n") as f:
@@ -372,7 +422,7 @@ def dependencies(now):
               "added", "current_assumptions", sep="\t", file=f)
         for row in rows:
             print(*row, sep="\t", file=f)
-    print("Audited", len(new), "matched", len(old), dict(differences), "added assumptions", additions)
+    print("Audited", len(new), "matched", len(old), dict(differences), "unreviewed additions", additions)
     for label, table in (("December 26", old), ("current", new)):
         a, b, c = (table["Upq." + x] for x in ["theorem11", "theorem13", "corollary14"])
         print(label, "Theorem 1.1", len(a), "Theorem 1.3", len(b),
@@ -412,10 +462,13 @@ def theorem_dependencies(older, present, old_files, new_files, supplement):
             if a == b:
                 status["same"] += 1
                 continue
-            if b - a:
-                assert b - a == {"Upq.External.compactResolution"}, name
+            extra = (b - a) - reviewed_inputs(a - b)
+            if extra:
+                assert extra == {"Upq.External.compactResolution"}, (name, extra)
                 assert routes[name] == "via Compact.reynolds", name
                 status["via Compact.reynolds"] += 1
+            elif b - a:
+                status["revised external inputs"] += 1
             else:
                 status["reduced"] += 1
             out.writerow([name, len(a), len(b), ", ".join(sorted(a - b)),

@@ -16,7 +16,19 @@ $$
 
 Here $`Z`$ is inflated from the Levi and $`\det\mathfrak u`$ denotes the top exterior power. [Audit.lean](../Audit.lean) checks the category, the Harish–Chandra predicate and the assertion of isomorphism to this induced object by definitional equality.
 
-## Comparison with 26 December
+## Comparison after review of the external assumptions
+
+The [current measurements](reduction.tsv) include the additional proofs of consequences of the external inputs. The section headed **Historical comparison** and the following discussion of the change of foundations describe [revision 674055e](https://github.com/kdwong/Trapa-Vogan-Upq/tree/674055ee8a15c07fab65c13f99e7730791abafcc). The verification section below refers to the present revision.
+
+| Sources | Project modules | Project lines | Theorem and lemma proof lines | Lines on the fixed paths | Proof lines on the fixed paths |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 26 December | 1,140 | 96,782 | 44,553 | 29,155 | 12,296 |
+| After the change of foundations, before the reference reviews | 1,143 | 86,716 | 40,395 | 22,442 | 9,472 |
+| After the reference reviews | 1,144 | 88,540 | 41,399 | 23,476 | 9,980 |
+
+The reviews added a net 1,824 lines, including 1,004 lines of theorem and lemma proofs. Relative to 26 December the net reduction is 8,242 lines, including 3,154 lines of proofs. The same search on the present sources returns 186 files, 23,780 lines and 10,156 lines of proofs.
+
+## Historical comparison with 26 December
 
 The [selection of 187 paths](selection.txt) remains fixed for the comparison. An absent file contributes zero lines. The two sets of three columns below refer respectively to the entire project and to those 187 paths.
 
@@ -183,39 +195,25 @@ The first argument added 61 lines, of which 36 are proof lines. The second added
 
 ## Verification
 
-The [project check](../../docs/publishing.md) passed for [all 1,143 project modules](verified.json) and [Audit.lean](../Audit.lean). The [dependency report](dependencies.txt) records 27 external declarations for [Theorem 1.1](../../docs/knowledge/paper/Assumptions.md) and 31 for each of the eight forms of [Theorem 1.3](../../docs/knowledge/paper/CharacterInduction.md). The two proofs have 20 in common. Corollary 1.4 uses their union of 38 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
+The [project check](../../docs/publishing.md) passed for [all 1,144 project modules](verified.json) and [Audit.lean](../Audit.lean). The [dependency report](dependencies.txt) records 25 external declarations for [Theorem 1.1](../../docs/knowledge/paper/Assumptions.md) and 31 for each of the eight forms of [Theorem 1.3](../../docs/knowledge/paper/CharacterInduction.md). The two proofs have 19 in common. Corollary 1.4 uses their union of 37 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
 
-The [kernel replay](../scripts/Replay.lean) checked 15,846 project declarations and all 8,531 library declarations in their transitive dependency closure among the ABPTV, FPP, TauCeti and supporting modules. The [report](replay.txt) records the 2,020 foundation modules and 88 supporting modules inspected. It lists 31 unsafe or partial declarations. No checked declaration refers to them. The external assertions remain hypotheses. Replay checks their types and the proofs that use them.
+The [kernel replay](../scripts/Replay.lean) checked 16,211 project declarations and all 8,554 library declarations in their transitive dependency closure among the ABPTV, FPP, TauCeti and supporting modules. The [report](replay.txt) records the 2,020 foundation modules and 88 supporting modules inspected. It lists 32 unsafe or partial declarations. No checked declaration refers to them. The external assertions remain hypotheses. Replay checks their types and the proofs that use them.
 
 A replay that included unused library declarations rejected a cached ABPTV result on smooth coinduction. Fresh compilation of the same source succeeded and gave a different declaration type. The theorem lies outside the transitive dependency closure of Upq. The [diagnostic](replay-library-diagnostic.txt) records the precise declaration and the comparison.
 
-The [comparison of hypotheses](assumptions.tsv) covers 239 earlier declarations and 42 additional checks. Three earlier presentations are now taken from FPP's data. For these the table compares the proofs of the presentations, and the verification also covers the three projections. The earlier Cartan projection lemma is compared with the FPP theorem used in its place. None of these 239 comparisons shows any additional external hypothesis.
+The [external dependency comparison](assumptions.tsv) covers the 239 earlier declarations and 42 additional checks. Changes in external inputs are recorded by name. The [comparison of statements](../scripts/compare_proofs.py) distinguishes 27 retained declarations, including the definitional identification of the classification predicate in [Audit.lean](../Audit.lean), from ten revised declarations. It checks the revised statements against their recorded texts. It also checks that every added dependency on an earlier proof is among the named replacements. These checks do not assert that two sets of external hypotheses are equivalent.
 
-The [comparison of statements](../scripts/compare_proofs.py) also examines the 38 remaining external declarations. In 37 cases the explicit statements agree with those of 26 December after renaming the category. For the classification of the representations, [Audit.lean](../Audit.lean) checks by definitional equality that the existential condition on inducing coordinates is FPP’s predicate `InInducedSeries`. This textual comparison concerns the explicit statements only. The comparison of hypotheses above uses Lean’s report for the proofs themselves.
+| Result | 26 December | Current |
+| --- | ---: | ---: |
+| Theorem 1.1 | 31 | 25 |
+| Theorem 1.3 | 34 | 31 |
+| Corollary 1.4 | 42 | 37 |
 
-| Result | 26 December | Revised | Earlier hypotheses removed |
-| --- | ---: | ---: | --- |
-| Theorem 1.1 | 31 | 27 | `adjointRational`, `compactSpectral`, `pbw`, `reynolds` |
-| Theorem 1.3 | 34 | 31 | `adjointRational`, `pbw`, `reynolds` |
-| Corollary 1.4 | 42 | 38 | `adjointRational`, `compactSpectral`, `pbw`, `reynolds` |
-
+The [proof of compact reciprocity](../Upq/CompactReciprocity.lean#L63) replaces an independent assumption with three inputs already present in the project. In particular, Theorem 1.3 now uses highest weight interpolation through this proof. The [reference catalogue](../../docs/knowledge/paper/admissions.md) distinguishes the supporting theorems from the identifications still assumed.
 
 ### External hypotheses of the intermediate theorems
 
-An independent [enumeration of dependencies](../scripts/ProjectAxioms.lean) compares the [26 December proofs](theorems26.tsv) with the [revised proofs](theorems.tsv). It follows all references in types and values, including references through private lemmas. It lists named theorem declarations other than private and internal declarations. This includes projections whose values are proofs. Of 6,938 earlier and 6,736 current names, 6,592 occur in both lists. Equality of names need not imply equality of statements or explicit hypotheses. On the 232 earlier and 261 current declarations also examined by `#print axioms`, the two methods give identical sets of project axioms.
-
-| Relation between the two sets of project axioms | Common names |
-| --- | ---: |
-| Unchanged | 6,241 |
-| Strictly smaller | 337 |
-| Now uses complete reducibility of the compact action | 14 |
-
-In the [last group](theorem-changes.tsv), the only additional dependence is on `compactResolution`. Every path to this assertion in the fourteen revised proofs passes through the [lifting of compact invariants](../Upq/CompactInvariants.lean). This proof and its uses in [Symbols](../Upq/Symbols.lean) and [Density](../Upq/Density.lean) agree with the separately counted supplement, with the intertwining equation in Density written using its revised notation. The supplement contains selected proofs only. A full comparison of hypotheses at that intermediate date is unavailable.
-
-* Eight proofs previously invoked the Reynolds assertion, sometimes together with one or both of the old assertions on symbols and the adjoint action. They concern [invariant lifts](../Upq/UpperReynolds.lean), [nondegeneracy](../Upq/FixedNondegenerate.lean), [regularity](../Upq/GlobalRegularity.lean), [averaging](../Upq/UpperAverage.lean), [fixed vectors](../Upq/UpperSymbol.lean) and [density](../Upq/Density.lean).
-* In the remaining six cases the earlier proof was a projection of, or used, an explicitly supplied principal-symbol construction. The revised proof of [invariant symmetrization](../Upq/Symbols.lean) and the deductions for [products](../Upq/MarkedLift.lean), [linear combinations](../Upq/SpanLift.lean) and [invariant symbols](../Upq/DoubleTransfer.lean) use the concrete construction.
-
-The three concluding arguments already used `compactResolution` on 26 December. The upper adjoint action in [Lemma 6.2](../Upq/UpperIrreducible.lean) admits a direct FPP complement argument. That proof of lifting uses no external hypothesis.
+The [enumeration](../scripts/ProjectAxioms.lean) follows types and values through private and auxiliary declarations. It compares 6,938 [earlier names](theorems26.tsv) and 6,839 [current names](theorems.tsv). Of the 6,592 names in common, 5,960 have unchanged sets of project axioms, and 132 have strictly smaller sets. The [remaining changes](theorem-changes.tsv) include revised external inputs and dependencies on complete reducibility through the lifting of compact invariants. A common name alone does not guarantee an unchanged statement.
 
 ### Sources of the imported results
 

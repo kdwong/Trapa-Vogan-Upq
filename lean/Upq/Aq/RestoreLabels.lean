@@ -63,7 +63,7 @@ end Blocks
 
 /-- Langlands uniqueness, using the real positive characters of the
 complex one-dimensional factors and the tempered parameter of the
-residual unitary group (Wong–Zhang, Theorem 2.3 and `2.2, Method II). -/
+residual unitary group (Wong–Zhang, Theorem 2.3 and §2.2, Method II). -/
 axiom External.langlands (hc : X.IsHarishChandra) (hi : X.IsIrreducible)
     (hc' : V.IsHarishChandra) (hi' : V.IsIrreducible)
     (hd : D.Labels G X) (he : E.Labels G V) :

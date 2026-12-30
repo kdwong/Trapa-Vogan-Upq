@@ -1,3 +1,4 @@
+import Mathlib.Topology.Category.LightProfinite.Sequence
 import Upq.Aq.RadialTrace
 
 /-! # The dual compact Weyl denominator and the longest permutation -/
@@ -304,6 +305,368 @@ theorem TraceFormula.euler {V : EulerMap G} (h : TraceFormula G V) : CompactEule
   obtain ⟨π,W,hw,ht⟩ := h.compact hs R v hu hd ha hn e he
   refine ⟨e,π,W,he,hw,fun u hm E hE ↦ ?_⟩
   rw [evaluation R v e hw ha (h.dual e u hm),← compact_eq,ht u hm E hE,mul_assoc]
+
+
+open MeasureTheory
+
+/-- The character of det times the symmetric algebra of a root line.
+The series begins with the first power of the root. -/
+def detSym (z : ℂ) : ℂ := ∑' n : ℕ, z^(n+1)
+
+def mixedSeries (a b : ℤ) (z u : ℂ) : ℂ :=
+  if a < b then detSym (z/u) else if b < a then detSym (u/z) else 1
+
+theorem detSym_eq {z : ℂ} (hz : ‖z‖ < 1) :
+    detSym z = z * (1-z)⁻¹ := by
+  simp only [detSym,pow_succ',tsum_mul_left,tsum_geometric_of_norm_lt_one hz]
+
+theorem mixedSeries_eq {a b : ℤ} {z u : ℂ} (h : if b < a then ‖u‖ < ‖z‖ else ‖z‖ < ‖u‖) :
+    mixedSeries a b z u = Annulus.kernel a b z u := by
+  unfold mixedSeries Annulus.kernel
+  split
+  · next hab =>
+    rw [if_neg hab.not_gt] at h
+    rw [detSym_eq (by rw [norm_div]; exact (div_lt_one ((norm_nonneg _).trans_lt h)).mpr h)]
+  split
+  · next hba =>
+    rw [if_pos hba] at h
+    rw [detSym_eq (by rw [norm_div]; exact (div_lt_one ((norm_nonneg _).trans_lt h)).mpr h)]
+  · rfl
+
+open Filter Topology OnePoint
+
+/-- The first N homogeneous pieces of det times the symmetric algebra.
+The value at infinity is the full convergent character on the open disk. -/
+def partialSym (N : OnePoint ℕ) (z : ℂ) : ℂ :=
+  N.elim (detSym z) fun n ↦ ∑ k ∈ range n, z^(k+1)
+
+def tailPower (N : OnePoint ℕ) (z : ℂ) : ℂ :=
+  N.elim 0 (fun n ↦ z^n)
+
+theorem partialSym_eq (N : OnePoint ℕ) {z : ℂ} (hz : ‖z‖ < 1) :
+    partialSym N z = z * (1-z)⁻¹ * (1-tailPower N z) := by
+  cases N with
+  | infty => simp [partialSym,tailPower,detSym_eq hz]
+  | coe n =>
+    change ∑ k ∈ range n, z^(k+1) = z * (1-z)⁻¹ * (1-z^n)
+    have hn : 1-z ≠ 0 := sub_ne_zero.mpr fun h ↦ by simp [← h] at hz
+    simp only [pow_succ',← mul_sum]
+    have he := geom_sum_mul z n
+    field_simp
+    linear_combination -z * he
+
+/-- On a circle of radius strictly below one the tail power converges
+uniformly to zero, also when the argument varies. -/
+theorem continuous_partialSym {X : Type} [TopologicalSpace X]
+    {N : X → OnePoint ℕ} {z : X → ℂ} {r : ℝ} (hN : Continuous N)
+    (hz : Continuous z) (he : ∀ x, ‖z x‖ = r) (hr : r < 1) :
+    Continuous fun x ↦ partialSym (N x) (z x) := by
+  have hlt (x : X) : ‖z x‖ < 1 := (he x).trans_lt hr
+  have hn (x) : 1-z x ≠ 0 := sub_ne_zero.mpr fun h ↦ by simpa [← h] using hlt x
+  simp only [partialSym_eq _ (hlt _)]
+  apply (hz.mul ((continuous_const.sub hz).inv₀ hn)).mul
+  apply continuous_const.sub
+  rw [continuous_iff_continuousAt]
+  intro x
+  change Tendsto _ _ (𝓝 (tailPower (N x) (z x)))
+  cases h : N x with
+  | infty =>
+    change Tendsto _ _ (𝓝 (0 : ℂ))
+    let f (k : OnePoint ℕ) : ℝ := k.elim 0 (fun n ↦ r^n)
+    have hf : Continuous f := (OnePoint.continuous_iff_from_nat _).mpr
+      (tendsto_pow_atTop_nhds_zero_of_lt_one (by rw [← he x]; positivity) hr)
+    have heq : (fun y ↦ ‖tailPower (N y) (z y)‖) = f ∘ N := by
+      funext y
+      simp only [Function.comp_apply]
+      cases N y with
+      | infty => exact norm_zero
+      | coe n => exact (norm_pow _ _).trans (by rw [he]; rfl)
+    rw [tendsto_zero_iff_norm_tendsto_zero,heq]
+    have ht := (hf.comp hN).tendsto x
+    rw [Function.comp_apply,h] at ht
+    exact ht
+  | coe n =>
+    have ho : IsOpen ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) := by
+      simpa using OnePoint.isOpenMap_coe ({n} : Set ℕ) (isOpen_discrete _)
+    apply ((hz.pow n).tendsto x).congr'
+    filter_upwards [(hN.tendsto x).eventually (ho.mem_nhds h)] with y hy
+    rw [show N y = (n : OnePoint ℕ) from hy]
+    rfl
+
+def mixedPartial (N : OnePoint ℕ) (a b : ℤ) (z u : ℂ) : ℂ :=
+  if a < b then partialSym N (z/u) else if b < a then partialSym N (u/z) else 1
+
+/-- A truncated root line contributes degrees 1 through n. There is no
+root between two coordinates of the same block. -/
+def indicesAt (n : ℕ) (a b : ℤ) : Finset ℕ := if a = b then {0} else range n
+
+def rootExponent (a b : ℤ) (k : ℕ) : ℤ :=
+  if a < b then ((k+1 : ℕ) : ℤ) else if b < a then -((k+1 : ℕ) : ℤ) else 0
+
+theorem mixedPartial_finite (n : ℕ) (a b : ℤ) (z y : ℂ) :
+    mixedPartial n a b z y =
+      ∑ k ∈ indicesAt n a b, z ^ rootExponent a b k / y ^ rootExponent a b k := by
+  rcases lt_trichotomy a b with h|rfl|h
+  · simp only [mixedPartial,partialSym,indicesAt,rootExponent,if_pos h,if_neg h.ne,zpow_natCast,
+      ← div_pow]
+    rfl
+  · simp [mixedPartial,indicesAt,rootExponent]
+  · simp only [mixedPartial,partialSym,indicesAt,rootExponent,if_neg h.not_gt,if_pos h,
+      if_neg h.ne',zpow_neg,zpow_natCast,inv_div_inv,← div_pow]
+    rfl
+
+/-- Coefficient of the zero upper weight in a single row, retaining
+the full character in the lower variables. -/
+def finiteRow (a : ℤ) (B : Fin q → ℤ) (n : ℕ) (m : ℤ) (Y : Torus q) : ℂ :=
+  ∑ s ∈ Fintype.piFinset (fun j ↦ indicesAt n a (B j)),
+    let d := fun j ↦ rootExponent a (B j) (s j)
+    if m + ∑ j, d j = 0 then (torusPower Y d)⁻¹ else 0
+
+open Real in
+theorem finiteRow_eq (a : ℤ) (B : Fin q → ℤ) (n : ℕ) (m : ℤ) (Y : Torus q)
+    {r : ℝ} (hr : 0 < r) :
+    finiteRow a B n m Y = circleAverage (fun z : ℂ ↦ z^m *
+      ∏ j, mixedPartial n a (B j) z (Y.y j)) 0 r := by
+  let S := Fintype.piFinset fun j ↦ indicesAt n a (B j)
+  let d (s : Fin q → ℕ) := fun j ↦ rootExponent a (B j) (s j)
+  let u (s) := m + ∑ j, d s j
+  let F (s) := fun z : ℂ ↦ (torusPower Y (d s))⁻¹ • z ^ u s
+  have hc (s) (_ : s ∈ S) : CircleIntegrable (F s) 0 r :=
+    (ContinuousOn.circleIntegrable hr.le
+      (continuousOn_id.zpow₀ (u s) (fun z hz ↦ .inl (Annulus.on_nonzero hr hz)))).const_smul
+  have he : finiteRow a B n m Y = ∑ s ∈ S, circleAverage (F s) 0 r := by
+    refine sum_congr rfl fun s _ ↦ ?_
+    unfold F
+    rw [circleAverage_fun_smul,Annulus.mono]
+    change (if u s = 0 then (torusPower Y (d s))⁻¹ else 0) = _
+    split <;> simp
+  rw [he,← circleAverage_fun_sum hc]
+  apply circleAverage_congr_sphere
+  intro z hz
+  rw [abs_of_pos hr] at hz
+  have hn := Annulus.on_nonzero hr hz
+  simp only [mixedPartial_finite,Finset.prod_univ_sum,mul_sum]
+  refine sum_congr rfl fun s _ ↦ ?_
+  change (torusPower Y (d s))⁻¹ • z ^ (m + ∑ j, d s j) =
+    z^m * ∏ j, z ^ d s j / (Y.y j) ^ d s j
+  rw [smul_eq_mul,zpow_add₀ hn,prod_div_distrib,power_sum hn]
+  unfold torusPower
+  ring
+
+section
+attribute [local instance] Contours.measurableDomain Contours.borelDomain
+variable {α : Type} [Fintype α] [DecidableEq α]
+    (C : α → ℤ) (B : Fin q → ℤ) (Y : Torus q) (ρ : α → ℝ)
+
+def Separates : Prop :=
+  ∀ i, 0 < ρ i ∧ ∀ g : Contours.Domain q, ∀ j : Fin q,
+    if B j < C i then ‖(Contours.point g).y j‖ < ρ i else ρ i < ‖(Contours.point g).y j‖
+
+def seriesMean (N : OnePoint ℕ) (w : Weight α q) : ℂ :=
+  (∏ i, Real.circleAverage (fun z : ℂ ↦ z^(w.1 i) *
+    ∏ j, mixedPartial N (C i) (B j) z (Y.y j)) 0 (ρ i)) * torusPower Y w.2
+
+def seriesIntegral (N : OnePoint ℕ) : Formal α q →+ ℂ :=
+  AddMonoidAlgebra.liftNC (AddMonoidHom.id ℂ) (fun w ↦ seriesMean C B Y ρ N w.toAdd)
+
+def radii (i : α) := Annulus.radius (C i) B
+
+omit [Fintype α] [DecidableEq α] in
+theorem radii_separate (hB : Monotone B) : Separates C B (radii C B) :=
+  fun i ↦ ⟨Annulus.positive (C i) B,Annulus.radii (C i) B hB⟩
+
+omit [DecidableEq α] in
+theorem seriesIntegral_eq (hB : Monotone B) (g : Contours.Domain q) (F : Formal α q) :
+    seriesIntegral C B (Contours.point g) (radii C B) ∞ F = integrate C B (Contours.point g) F := by
+  induction F using AddMonoidAlgebra.induction_linear with
+  | zero => simp
+  | add x y hx hy => rw [map_add,hx,hy,map_add]
+  | single w k =>
+    rw [seriesIntegral,integrate,AddMonoidAlgebra.liftNC_single,AddMonoidAlgebra.liftNC_single]
+    change k * seriesMean C B (Contours.point g) (radii C B) ∞ w =
+      k * upperMean C B (Contours.point g) w
+    unfold seriesMean upperMean radii
+    congr 2
+    refine prod_congr rfl fun i _ ↦ ?_
+    apply Real.circleAverage_congr_sphere
+    intro z hz
+    have hp := Annulus.positive (C i) B
+    rw [abs_of_pos hp] at hz
+    have he : ‖z‖ = Annulus.radius (C i) B := Annulus.norm_on hz
+    dsimp only
+    apply congrArg (_ * ·)
+    refine prod_congr rfl fun j _ ↦ mixedSeries_eq ?_
+    rw [he]
+    exact Annulus.radii _ _ hB g j
+
+/-- Apply the compact Levi pairing to the actual symmetric algebra
+characters on arbitrary circles in the chamber of convergence. -/
+def seriesPairing (N : OnePoint ℕ) (e : α ≃ Fin p) (u : α → ℤ) (E : Multiset ℤ) (F : Formal α q) :=
+  ∫ g : Contours.Domain q,
+    let Y := Contours.point g
+    seriesIntegral C B Y ρ N (F * compact C B e * upperPart C e q true *
+      (dualUpper e q (enum u) * upperPart C e q false)) *
+      (lowerPart B Y true * (Contours.dualCharacter E Y * lowerPart B Y false)) ∂Contours.μ q
+
+omit [DecidableEq α] in
+theorem continuous_seriesMean (h : Separates C B ρ) (w : Weight α q) :
+    Continuous fun a : OnePoint ℕ × Contours.Domain q ↦
+      seriesMean C B (Contours.point a.2) ρ a.1 w := by
+  unfold seriesMean
+  refine Continuous.mul (continuous_finsetProd univ fun i _ ↦ ?_)
+    ((Contours.monomial w.2).comp continuous_snd)
+  simp only [Real.circleAverage_def]
+  apply Continuous.const_smul
+  apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+  let X := (OnePoint ℕ × Contours.Domain q) × ℝ
+  let z (a : X) := circleMap 0 (ρ i) a.2
+  have hz : Continuous z := (continuous_circleMap 0 _).comp continuous_snd
+  have he (a : X) : ‖z a‖ = ρ i := (norm_circleMap_zero _ _).trans (abs_of_pos (h i).1)
+  have hn (a : X) : z a ≠ 0 := norm_pos_iff.mp ((he a).symm ▸ (h i).1)
+  refine Continuous.mul (hz.zpow₀ _ (fun a ↦ .inl (hn a))) ?_
+  refine continuous_finsetProd univ fun j _ ↦ ?_
+  let y (a : X) := (Contours.point a.1.2).y j
+  have hy : Continuous y := (Contours.coordinate j).comp (continuous_snd.comp continuous_fst)
+  have hny (a : X) : y a ≠ 0 := (Contours.point a.1.2).nz j
+  let r : ℝ := (j.val+1 : ℕ)
+  have hy' (a : X) : ‖y a‖ = r := by
+    simp only [y,r,Contours.point,norm_mul,Complex.norm_natCast,Circle.norm_coe,mul_one]
+  have h' := (h i).2 1 j
+  have he' : ‖(Contours.point (1 : Contours.Domain q)).y j‖ = r := by
+    simp only [Contours.point,r,norm_mul,Complex.norm_natCast,Circle.norm_coe,mul_one]
+  rw [he'] at h'
+  simp only [mixedPartial]
+  by_cases hab : C i < B j
+  · simp only [if_pos hab]
+    rw [if_neg hab.not_gt] at h'
+    exact continuous_partialSym (continuous_fst.comp continuous_fst) (hz.div hy hny)
+      (fun a ↦ by rw [norm_div,he,hy']) ((div_lt_one ((h i).1.trans h')).mpr h')
+  simp only [if_neg hab]
+  by_cases hba : B j < C i
+  · simp only [if_pos hba]
+    rw [if_pos hba] at h'
+    exact continuous_partialSym (continuous_fst.comp continuous_fst) (hy.div hz hn)
+      (fun a ↦ by rw [norm_div,he,hy']) ((div_lt_one (h i).1).mpr h')
+  simp only [if_neg hba]
+  exact continuous_const
+
+omit [DecidableEq α] in
+theorem continuous_seriesIntegral (h : Separates C B ρ) (F : Formal α q) :
+    Continuous fun a : OnePoint ℕ × Contours.Domain q ↦
+      seriesIntegral C B (Contours.point a.2) ρ a.1 F := by
+  induction F using AddMonoidAlgebra.induction_linear with
+  | zero => simp only [map_zero]; exact continuous_const
+  | add x y hx hy => simp only [map_add]; exact hx.add hy
+  | single w k =>
+    simp only [seriesIntegral,AddMonoidAlgebra.liftNC_single]
+    exact continuous_const.mul (continuous_seriesMean C B ρ h w)
+
+omit [Fintype α] [DecidableEq α] in
+theorem continuous_lowerPart (l : Bool) :
+    Continuous (fun g : Contours.Domain q ↦ lowerPart B (Contours.point g) l) := by
+  unfold lowerPart
+  refine continuous_finsetProd _ fun i _ ↦ continuous_finsetProd _ fun j _ ↦ ?_
+  exact continuous_const.sub ((Contours.coordinate i).div (Contours.coordinate j)
+    fun g ↦ (Contours.point g).nz j)
+
+/-- Passing from finite characters to the symmetric algebra under all
+the compact integrals, with one common truncation for the root lines. -/
+theorem seriesPairing_limit (h : Separates C B ρ) (e : α ≃ Fin p) (u : α → ℤ)
+    (E : Multiset ℤ) (F : Formal α q) :
+    Tendsto (fun n : ℕ ↦ seriesPairing C B ρ n e u E F) atTop
+      (𝓝 (seriesPairing C B ρ ∞ e u E F)) := by
+  apply (OnePoint.continuous_iff_from_nat (fun N ↦ seriesPairing C B ρ N e u E F)).mp
+  unfold seriesPairing
+  rw [← Measure.restrict_univ (μ := Contours.μ q)]
+  apply continuous_parametric_integral_of_continuous _ isCompact_univ
+  exact (continuous_seriesIntegral C B ρ h _).mul
+    (((continuous_lowerPart B true).mul ((Contours.continuous_character E).mul
+      (continuous_lowerPart B false))).comp continuous_snd)
+
+/-- Formal coefficient extraction on the lower torus is characterized
+on Laurent monomials. Only finite linear combinations occur below. -/
+def Extracts (L : (Torus q → ℂ) →ₗ[ℂ] ℂ) : Prop :=
+  ∀ b, L (fun Y ↦ torusPower Y b) = if b = 0 then 1 else 0
+
+theorem extracts_ct (q : ℕ) : Extracts (Contours.ct q) := by
+  intro b
+  split
+  · subst b
+    exact Contours.ct_zero
+  exact Contours.ct_nonzero ‹_›
+
+def finiteUpper (n : ℕ) : Formal α q →+ ℂ :=
+  AddMonoidAlgebra.liftNC (AddMonoidHom.id ℂ) (fun w ↦
+    (∏ i, finiteRow (C i) B n (w.toAdd.1 i) Y) * torusPower Y w.toAdd.2)
+
+omit [DecidableEq α] in
+theorem finiteUpper_eq (n : ℕ) (F : Formal α q) (h : ∀ i, 0 < ρ i) :
+    finiteUpper C B Y n F = seriesIntegral C B Y ρ n F := by
+  induction F using AddMonoidAlgebra.induction_linear with
+  | zero => simp
+  | add x y hx hy => rw [map_add,map_add,hx,hy]
+  | single w k =>
+    rw [finiteUpper,seriesIntegral,AddMonoidAlgebra.liftNC_single,AddMonoidAlgebra.liftNC_single]
+    unfold seriesMean
+    congr 2
+    exact prod_congr rfl fun i _ ↦ finiteRow_eq _ _ _ _ _ (h i)
+
+def finitePairing (L : (Torus q → ℂ) →ₗ[ℂ] ℂ) (n : ℕ) (e : α ≃ Fin p)
+    (u : α → ℤ) (E : Multiset ℤ) (F : Formal α q) :=
+  L fun Y ↦ finiteUpper C B Y n (F * compact C B e * upperPart C e q true *
+      (dualUpper e q (enum u) * upperPart C e q false)) *
+      (lowerPart B Y true * (Contours.dualCharacter E Y * lowerPart B Y false))
+
+theorem finitePairing_eq (h : Separates C B ρ) (n : ℕ) (e : α ≃ Fin p)
+    (u : α → ℤ) (E : Multiset ℤ) (F : Formal α q) :
+    finitePairing C B (Contours.ct q) n e u E F = seriesPairing C B ρ n e u E F := by
+  unfold finitePairing seriesPairing
+  simp only [finiteUpper_eq _ _ _ ρ n _ (fun i ↦ (h i).1)]
+  apply Contours.ct_apply
+  exact ((continuous_seriesIntegral C B ρ h _).comp
+    (continuous_const.prodMk continuous_id)).mul
+    ((continuous_lowerPart B true).mul ((Contours.continuous_character E).mul
+      (continuous_lowerPart B false)))
+
+theorem seriesPairing_eq (hB : Monotone B) (e : α ≃ Fin p) (u : α → ℤ)
+    (E : Multiset ℤ) (F : Formal α q) :
+    seriesPairing C B (radii C B) ∞ e u E F = compactIntegral C B e u E F := by
+  unfold seriesPairing compactIntegral
+  apply integral_congr_ae
+  filter_upwards with g
+  simp only [seriesIntegral_eq C B hB g]
+end
+
+/-- Finite compact Euler character formula. For each test the multiplicity
+stabilizes once the cutoff in each root line is sufficiently large. -/
+structure SeriesFormula (G : UnitaryPair p q) (V : EulerMap G) : Prop where
+  dual : ∀ {α : Type} [Fintype α] [DecidableEq α]
+    (e : α ≃ Fin p) (u : α → ℤ), decreasing e u → DualWeyl e q u
+  compact : ∀ {J : Columns}, Signature J p q →
+    ∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+      (R : α ⊕ Fin q ≃ β) (v : β → Cell),
+      enum (aboveSlots R v) = opens 0 J → enum (belowSlots R v) = closes 0 J →
+      Monotone (belowSlots R v) → (enum v).Nodup →
+      ∀ (e : α ≃ Fin p), (∀ i j, e i ≤ e j → aboveSlots R v i ≤ aboveSlots R v j) →
+      ∃ (π : Perm β) (W : Multiset (Weight α q)),
+        Weyl R v e π W ∧
+        ∀ L : (Torus q → ℂ) →ₗ[ℂ] ℂ, Extracts L →
+        ∀ u : α → ℤ, decreasing e u → ∀ E : Multiset ℤ, E.card = q →
+          ∀ᶠ n : ℕ in atTop, finitePairing (aboveSlots R v) (belowSlots R v) L n e u E (character W) =
+          (sizeWeyl J : ℂ) *
+            (mult G (enum u) E (V (opens 0 J) (closes 0 J) (enum v)) : ℂ)
+
+theorem SeriesFormula.trace {V : EulerMap G} (h : SeriesFormula G V) : TraceFormula G V := by
+  refine ⟨h.dual,?_⟩
+  intro J hs α β _ _ _ _ R v hu hd ha hn e he
+  obtain ⟨π,W,hw,ht⟩ := h.compact hs R v hu hd ha hn e he
+  refine ⟨π,W,hw,?_⟩
+  intro u hm E hE
+  rw [← seriesPairing_eq _ _ ha]
+  exact tendsto_nhds_unique (seriesPairing_limit _ _ _ (radii_separate _ _ ha) e u E (character W))
+    (tendsto_const_nhds.congr' (by
+      filter_upwards [ht _ (extracts_ct q) u hm E hE] with n hn
+      exact hn.symm.trans (finitePairing_eq _ _ _ (radii_separate _ _ ha) n e u E _)))
 
 end Refine
 end Upq.Aq.Pf

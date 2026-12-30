@@ -9,16 +9,16 @@ are distinct from the manuscript.
 
 **Conclusion.** Neither principal theorem is used to prove the other.
 Both use the independently proved list assertion of Theorem 18.1.
-No circular use of a principal conclusion was found in the 38 assumptions.
+No circular use of a principal conclusion was found in the 37 assumptions.
 The results remain conditional on those assumptions, including the
 specializations distinguished in the catalogue.
 
 | Result | Earlier results used | Project axioms, counted transitively |
 | --- | --- | ---: |
 | [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9) | [Compact criterion](../../../lean/Upq/ConcreteCriterion.lean#L22) and [deletion](../../../lean/Upq/ExtremeTests.lean#L76) | 18 |
-| [Theorem 1.1](../../../lean/Upq/Main.lean#L19) | Theorem 18.1 and the reduction to upper invariants | 27 |
+| [Theorem 1.1](../../../lean/Upq/Main.lean#L19) | Theorem 18.1 and the reduction to upper invariants | 25 |
 | [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) | Theorem 18.1 in the separation argument, character induction and the rank reduction | 31 |
-| [Corollary 1.4](../../../lean/Upq.lean#L24) | Theorems 1.1 and 1.3 | 38 |
+| [Corollary 1.4](../../../lean/Upq.lean#L24) | Theorems 1.1 and 1.3 | 37 |
 
 The counts include declarations used in types, definitions and proofs.
 The [axiom report](../../../lean/verification/dependencies.txt) and
@@ -40,7 +40,7 @@ Using that implication to supply (26) in §20 would be circular.
 The actual [proof of (26)](../../../lean/Upq/ConcreteCriterion.lean#L22)
 uses the argument by least length and [deletion of an extreme row](../../../lean/Upq/ExtremeTests.lean#L76).
 It uses neither principal theorem. Its project axioms are precisely
-entries 1–10, 16, 18, 20–21, 23 and 25–27.
+entries 1–10, 12–13, 16, 18, 20, 23 and 25–26. The [proof of entry 21](../../../lean/Upq/CompactReciprocity.lean#L63) uses entries 9, 12 and 13.
 
 For Theorem 1.1, the [reduction](../../../lean/Upq/Reduction.lean#L13)
 transports a negative square together with the first tests. In compact
@@ -92,7 +92,7 @@ The conjecture is not assumed. Three distinctions matter.
 3. The [restricted assertion for nonzero upper invariants](../../../lean/Upq/Aq/Reduction.lean#L14)
    is a premise of a reduction. It is [deduced from the list construction](../../../lean/Upq/Aq/ScalarPlan.lean#L91).
    The proof then uses [enlargement and retraction](../../../lean/Upq/Aq/Reduction.lean#L24)
-   and [cancellation of common exterior parameters](../../../lean/Upq/Aq/Recovery.lean#L50).
+   and [cancellation of common exterior parameters](../../../lean/Upq/Aq/Recovery.lean#L52).
    The compact case has its [own construction](../../../lean/Upq/Aq/CompactBorel.lean).
 
 ## Assumptions requiring particular care
@@ -102,8 +102,10 @@ allows an irreducible genuine module on the smaller side. The subsequent
 unitarity argument in §2.2 assumes a unitarizable source and cannot be used
 to prove the assertion for an arbitrary Hermitian source. Entry 19 assumes
 the [harmonic evaluation map](../../../lean/Upq/SeeSaw.lean#L25),
-[convergent pairing and column identity](../../../lean/Upq/Oscillator.lean#L62)
-in compatible realizations. Lean deduces [convergence of the rescaled forms](../../../lean/Upq/OscillatorLimit.lean#L57)
+the integral on algebraic tensors and the orthogonal sum rule in compatible
+realizations. Lean [descends the pairing](../../../lean/Upq/OscillatorResults.lean#L170)
+and [constructs a common finite measure](../../../lean/Upq/OscillatorResults.lean#L14).
+It deduces [convergence of the rescaled forms](../../../lean/Upq/OscillatorLimit.lean#L57)
 and [the required signs](../../../lean/Upq/StableSigns.lean#L28).
 The full index equality of Proposition 3.1 is unnecessary for this deduction.
 
@@ -114,15 +116,17 @@ The flag assumptions supply the constituent and individual operators.
 concerns unnormalized intertwiners. Proposition 8.5(v) concerns normalized
 operators at imaginary parameters and cannot justify the real specialization.
 The [homogeneous coefficient identities](../../../lean/Upq/PlaneCoefficients.lean#L9)
-are part of the assumptions. The [normalization](../../../lean/Upq/PlaneCoefficients.lean#L24)
+follow from [regular radial integrals and a common limiting scalar](../../../lean/Upq/FlagIntertwiners.lean#L70).
+[Adjacent flags](../../../lean/Upq/AdjacentFlags.lean#L77) are handled in that
+same compact picture. The [normalization](../../../lean/Upq/PlaneCoefficients.lean#L24)
 and [comparison of forms on the quotient](../../../lean/Upq/OppositionForm.lean)
 are proved separately.
 
 **Entry 36.** [Wong–Zhang, equation (24)](https://arxiv.org/html/2401.15660v2)
-concerns a character and concentration in one degree. The
-[two-rectangle pairing](../../../lean/Upq/Aq/CompactEuler.lean#L178)
-also permits a Harish–Chandra module on a distinguished factor.
-This extension is assumed. The [alternation (115)](../../../lean/Upq/Aq/Blattner.lean#L179)
+concerns a character and concentration in one degree.
+[Vogan, Theorem 6.3.12, pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190)
+gives an equality for a finite-length inducing module. The [general compact Cauchy expansion](../../../lean/Upq/Aq/CompactEuler.lean#L437)
+remains an input. The [finiteness of its coefficient sum](../../../lean/Upq/Aq/CompactEuler.lean#L340) is proved, as is its [two-rectangle specialization](../../../lean/Upq/Aq/CompactEuler.lean#L450). The [alternation (115)](../../../lean/Upq/Aq/Blattner.lean#L179)
 and [the resulting multiplicities](../../../lean/Upq/Aq/StableMultiplicity.lean#L141)
 are deductions.
 
@@ -155,7 +159,7 @@ and with sign $`-1`$ for every earlier coordinate outside its group.
 Consequently $`2\rho(\mathfrak u')`$ has the stated values.
 This is the [root count](../../../lean/Upq/Aq/WeaklyFair.lean#L42)
 for the [three groups](../../../lean/Upq/Aq/Extension.lean#L15)
-used in [entry 35](../../../lean/Upq/Aq/Recovery.lean#L24). $`\square`$
+used in [entry 35](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
 
 **Remark.** The sentence after (7) in [Wong–Zhang, §2.3](https://arxiv.org/pdf/2401.15660v3#page=8)
 uses $`\rho(\mathfrak u)-\rho(\mathfrak u')`$. By (2.3f) of
@@ -177,17 +181,18 @@ the left induction by its lowest compact types. Entry 35 also identifies
 its full parameter in the right induction used here. This includes the
 continuous parameters and the orientations of the residual tempered
 blocks. That identification remains an assumption. Its only direct
-application is [extension of the labels](../../../lean/Upq/Aq/Recovery.lean#L35)
+application is [extension of the labels](../../../lean/Upq/Aq/Recovery.lean#L37)
 in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 35.
 
 ## The two induction formulas
 
-Entries 37 and 38 are joint assumptions. [Entry 37](../../../lean/Upq/Aq/LeviTensor.lean#L112)
-specifies a virtual cohomological Euler class and an exterior tensor operation.
-[Entry 38](../../../lean/Upq/Aq/CompactTests.lean#L120) imposes a compact trace
-formula on that class and a real induction formula for the same tensor
-operation. Thus the choice in entry 37 precedes entry 38. Neither entry
-asserts the signed matching formula or the existence of a character presentation.
+[Entry 37](../../../lean/Upq/Aq/LeviTensor.lean#L478) supplies the
+cohomological Euler operation and the exterior tensor action on composition
+series. [Entry 38](../../../lean/Upq/Aq/CompactTests.lean#L118) uses that Euler
+operation in the compact character formula. Its real induction assumption is
+quantified over the exterior action. Lean specializes it to the action chosen
+in entry 37. Neither statement uses the signed matching formula or the
+existence of a character presentation.
 
 The following elementary argument explains the tensor step of §22.2.
 It concerns only one ingredient of these assumptions.
@@ -226,13 +231,21 @@ because it has an exact left adjoint, tensoring with the dual. Applying the
 lemma to an injective resolution and taking cohomology therefore gives the
 same identity in each degree.
 
-The [specific Euler family](../../../lean/Upq/Aq/LeviTensor.lean#L56)
-also requires the passage to the Levi filtration, the support of the
-infinitesimal character and the comparison with the actual induction of a
-line. The lemma alone does not supply these facts or the
-[ordered torus integral](../../../lean/Upq/Aq/EulerTrace.lean#L285).
-The [unprojected real tensor rule](../../../lean/Upq/Aq/RealEuler.lean#L18)
-is a further input. Lean then proves [central selection](../../../lean/Upq/Aq/LeviTensor.lean#L81),
-[translation](../../../lean/Upq/Aq/Translation.lean#L239),
+The [derived Zuckerman projection theorem](../../../lean/vendor/FPP/ClassicalFPP/ZuckermanTensorProjection.lean#L93)
+is applied [in each degree](../../../lean/Upq/Aq/LeviTensor.lean#L229).
+The remaining [filtration assertion](../../../lean/Upq/Aq/LeviTensor.lean#L352)
+concerns the normalized coinduced module tensored with the finite coefficient
+restricted to the smaller compact group. [Alternation](../../../lean/Upq/Aq/LeviTensor.lean#L43)
+gives the exterior expansion and [a transposition](../../../lean/Upq/Aq/LeviTensor.lean#L70)
+cancels every repeated entry in a single block. The very same calculation
+applies to the [residual compact coordinates of real induction](../../../lean/Upq/Aq/RealEuler.lean#L72).
+
+The [stabilized finite coefficient formula](../../../lean/Upq/Aq/EulerTrace.lean#L642)
+assumes a finite character identity for all sufficiently large cutoffs.
+[Finite coefficient extraction](../../../lean/Upq/Aq/EulerTrace.lean#L620),
+[passage to the limit](../../../lean/Upq/Aq/EulerTrace.lean#L574) and
+[summation](../../../lean/Upq/Aq/EulerTrace.lean#L631) give the prescribed
+integrand. [Translation](../../../lean/Upq/Aq/Translation.lean#L239),
 [the signed matching identity up to a common nonzero factor](../../../lean/Upq/Aq/CompactFormula.lean#L180)
-and the [criterion for the designated constituent](../../../lean/Upq/Aq/CharacterCriterion.lean#L241).
+and the [criterion for the designated constituent](../../../lean/Upq/Aq/CharacterCriterion.lean#L241)
+are deductions.

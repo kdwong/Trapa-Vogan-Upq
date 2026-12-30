@@ -21,9 +21,11 @@ theorem UnitaryPair.Flag.lowest_quotients {d : ℕ} {γ : Weight n} {ν : Fin n 
     ∀ Z : G.SimpleQuotient T, G.Occurs Z.Y (dominantLower p ha) := by
   obtain ⟨B⟩ := UpperBlocks.exists_of_bound hp ha hb
   obtain ⟨T₀,⟨F₀⟩⟩ := Upq.External.flag G (by omega) γ 0 σ
-  obtain ⟨hi,hl⟩ := Upq.External.temperedBlocks G B (funext B.residual_eq) (dominantLower p ha)
-    (funext fun i ↦ (B.top_eq hb i).symm) (funext fun i ↦ (B.bottom_eq hb i).symm) T₀ σ F₀
-  exact Upq.External.lowestInQuotient G hν hs T₀ T F₀ F hi _ hl
+  have hr := funext B.residual_eq
+  have htop : (dominantLower p ha).val.top = B.top := funext fun i ↦ (B.top_eq hb i).symm
+  have hbot : (dominantLower p ha).val.bottom = B.bottom := funext fun i ↦ (B.bottom_eq hb i).symm
+  obtain ⟨hi,hl⟩ := Upq.External.temperedBlocks G B hr (dominantLower p ha) htop hbot T₀ σ F₀
+  exact Upq.External.blockLowestInQuotient G hν hs T₀ T F₀ F hi _ hl B hr htop hbot
 
 /-- Replacing the target of a simple quotient by an isomorphic module. -/
 def UnitaryPair.SimpleQuotient.replace (Z : G.SimpleQuotient T) (e : Z.Y ≅ X)

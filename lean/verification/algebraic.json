@@ -2022,5 +2022,5 @@
   "toolchain": "leanprover/lean4:v4.33.0",
   "manifest": "cea0474fd296d818434ab47a006d1815bc592a9559aac839281e5a6c0119bde2",
   "audit": "e245f73c6d45920f9c703f8809686b8604297fd178d4dab86a0d93bbbd3913de",
-  "root": "da48710cf90e1d44829ec757964760d5fb5d16a90a6bc7f14524bbcd6aa27ba2"
+  "root": "25b0757fbee5bc87120b98ce667dfce8f0de90410e70b49f23786b8bfe6ca3b9"
 }

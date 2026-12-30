@@ -98,7 +98,7 @@ theorem mediocre {X : Representations.{0} G.pair} (h : Signature J p q) (ha : Ad
   obtain ⟨P,Z,hz,he⟩ := hi
   exact (trapa P Z h (admissible_iff_mediocre.mp ha) hz).2 he hn
 
-/-- Knapp–Vogan, normalized induction in stages. Concentration leaves
+/-- Vogan, Proposition 6.3.6, pp. 351–353, right induction in stages. Concentration leaves
 one row of the spectral sequence. There is no range condition on the
 outer induction. -/
 axiom inductionInStages {P : Parabolic H A} {Q : Parabolic H B}

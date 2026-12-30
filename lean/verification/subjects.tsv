@@ -2,15 +2,15 @@ area	fixed_paths	remaining_paths	lines_dec26	lines_extra_delta	lines_now	proofs_
 Central characters	6	5	983	0	601	461	0	249	212	44	26
 Cochains and concentration	16	15	3632	0	2172	1153	0	747	406	98	86
 Compact bounds	7	7	1732	0	1094	780	0	492	288	46	57
-Compact characters	24	24	5539	0	4680	2550	0	2271	279	16	15
+Compact characters	24	24	5539	0	5411	2550	0	2591	-41	16	23
 Endpoints	7	7	478	0	474	71	0	71	0	1	1
-Enlargement and recovery	13	13	1782	0	1495	840	0	726	114	9	15
+Enlargement and recovery	13	13	1782	0	1497	840	0	726	114	9	15
 Induction in stages	15	15	3100	0	2710	1488	0	1380	108	16	25
 Levi products	7	7	1409	0	1047	601	0	395	206	22	24
 Multiplicity and quotients	10	10	1805	-1	944	854	-1	419	434	58	69
 Pairings and signatures	11	11	626	27	658	293	15	289	19	17	25
 Parabolics and lines	15	15	2959	0	1943	985	0	611	374	95	74
-Real induction	25	25	1289	-1	1315	442	-1	430	11	1	10
+Real induction	25	25	1289	-1	1616	442	-1	618	-177	1	10
 Recognition and positivity	15	15	2318	-1	2035	1117	-1	995	121	26	25
 Restricted modules	12	12	1203	-18	994	581	-8	329	244	59	69
 Theta lifting	4	4	300	0	280	80	0	68	12	1	1

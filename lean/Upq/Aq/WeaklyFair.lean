@@ -120,7 +120,7 @@ variable {X : Representations.{0} G.pair}
 
 namespace External
 
-/-- Knapp–Vogan, Ch. XI, weakly fair unitarity for one-dimensional
+/-- Knapp–Vogan, Definition 0.52 and Theorems 0.53(b), 0.54, weakly fair unitarity for one-dimensional
 coefficients. The normalized right functor includes the determinant
 of the nilradical. -/
 axiom weaklyFair (P : Parabolic G J) (Z : Representations.{0} P.pair)

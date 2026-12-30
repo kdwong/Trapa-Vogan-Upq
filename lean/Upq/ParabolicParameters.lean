@@ -58,15 +58,17 @@ axiom upperParameters (D : Datum) {γ : Angular.Weight D.q} {δ : Angular.Weight
     (hu : D.τ.val.top = B.top) (hl : D.τ.val.bottom = B.bottom) :
     ∃ ν, D.Parameters γ ν
 
-/-- Langlands classification and Adams–van Leeuwen–Trapa–Vogan,
-Proposition 6.6(1)–(4). Irreducibility at zero puts the discrete
-parameter in the final case. Every continuous parameter in the closed
-positive chamber then gives a standard module whose lowest types
-occur in its unique irreducible quotient. -/
-axiom lowestInQuotient (G : UnitaryPair p n) {γ : Angular.Weight n} {ν : Fin n → ℝ}
+/-- Lowest-type survival for the zero-residual block data of §2 of
+Wong–Zhang. Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1 and Proposition
+6.6, concern standard modules with the required parameters. Identifying
+the ordered abstract flag with the appropriate standard module, also on
+the walls of the chamber, is part of the assumption. -/
+axiom blockLowestInQuotient (G : UnitaryPair p n) {γ : Angular.Weight n} {ν : Fin n → ℝ}
     {σ : Equiv.Perm (Fin n)} (hν : ∀ i, 0 ≤ ν i) (ha : Antitone (ν ∘ σ))
     (T₀ T : Representations.{0} G.pair) (h₀ : G.Flag T₀ γ 0 σ) (ht : G.Flag T γ ν σ)
-    (hi : T₀.IsIrreducible) (τ : Dominant p n) (hl : G.Lowest T₀ τ) :
+    (hi : T₀.IsIrreducible) (τ : Dominant p n) (hl : G.Lowest T₀ τ)
+    {δ : Angular.Weight d} (B : UpperBlocks p γ δ) (hr : B.residual = 0)
+    (hu : τ.val.top = B.top) (hb : τ.val.bottom = B.bottom) :
     ∀ Z : G.SimpleQuotient T, G.Occurs Z.Y τ
 
 end External

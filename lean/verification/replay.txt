@@ -1,9 +1,9 @@
-Selected 24377 declarations in the dependency closure of the project.
-39536 other declarations in the library modules are outside this closure.
-Checking 15846 declarations in 1143 project modules.
-Checking 8531 declarations in 2020 ABPTV, TauCeti and FPP modules.
+Selected 24765 declarations in the dependency closure of the project.
+39513 other declarations in the library modules are outside this closure.
+Checking 16211 declarations in 1144 project modules.
+Checking 8554 declarations in 2020 ABPTV, TauCeti and FPP modules.
 Included 88 supporting modules in the library declaration count.
-Omitted 31 unsafe or partial declarations.
+Omitted 32 unsafe or partial declarations.
   Upq.Angular.Space.LayerMap.expand._unsafe_rec
   ClassicalFPP.ProperThetaStableParabolic.radicalEnvelopingPositive._unsafe_rec
   Upq.Angular.portion._unsafe_rec
@@ -26,6 +26,7 @@ Omitted 31 unsafe or partial declarations.
   Upq.Angular.Space.entry._unsafe_rec
   Upq.Angular.Space.elementary._unsafe_rec
   Upq.ThetaFamily.transported._unsafe_rec
+  Upq.Aq.Rectangles.schur._unsafe_rec
   Upq.Angular.Space.powerMap._unsafe_rec
   Upq.Aq.inducing._unsafe_rec
   Upq.Aq.entries._unsafe_rec
@@ -36,43 +37,42 @@ Omitted 31 unsafe or partial declarations.
   Upq.Angular.Order.operator._unsafe_rec
   Upq.Aq.charge._unsafe_rec
 No checked declaration refers to an omitted declaration.
-The project declares 38 axioms.
+The project declares 37 axioms.
 Upq.External.flag
 Upq.External.compactResolution
 Upq.External.highestHom
 Upq.External.temperedBlocks
+Upq.Aq.External.blattnerCauchy
 Upq.Aq.External.weaklyFair
 Upq.External.tensorWeyl
 Upq.External.lowerCopy
-Upq.External.adjacentFlags
 Upq.Aq.External.classification
 Upq.Aq.External.methodII
 Upq.Angular.Space.External.complete
-Upq.External.inducedMultiplicity
 Upq.External.cartanProduct
 Upq.Aq.External.inductionInStages
 Upq.External.standardPair
 Upq.Angular.Space.External.simple
 Upq.Angular.Space.External.highestCopy
-Upq.External.flagIntertwiners
+Upq.External.traceGenerators
+Upq.External.contractionGenerators
 Upq.Aq.External.langlands
 Upq.Angular.Space.External.highestLine
 Upq.Aq.External.good_range
 Upq.Aq.External.trapa
+Upq.External.compactModel
 Upq.External.upperParameters
-Upq.Aq.External.partition
-Upq.External.oscillator
-Upq.Aq.Pf.External.inductionFormulas
-Upq.External.vectorCovectors
 Upq.External.integrateLower
+Upq.Aq.External.separatedPartition
 Upq.External.compactPieri
-Upq.External.lowestInQuotient
+Upq.External.ordinaryFock
 Upq.External.realParabolicSupport
-Upq.External.traceTheorem
+Upq.Aq.Pf.External.cohomologicalEuler
 Upq.External.hcDifferential
-Upq.Aq.Pf.External.eulerInduction
-Upq.Aq.External.compact_euler
+Upq.External.blockLowestInQuotient
+Upq.Aq.Pf.External.principalCharacter
 Upq.Angular.Space.External.pieri
+Upq.Aq.Pf.External.compactCharacter
 Upq.Angular.Space.External.permutation
 Upq.Angular.Space.External.dominance
 Kernel replay completed.

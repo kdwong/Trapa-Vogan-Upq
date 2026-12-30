@@ -113,13 +113,21 @@ structure Formulas (G : UnitaryPair p q) where
   coho : CohomologicalFormulas G P H π C
   real : PrincipalFormulas G H π R
 
-/-- Knapp–Vogan (5.108a) with compact Weyl integration, the tensor
-identity for normalized real induction and Frobenius reciprocity.
-The two induction formulas refer to the same exterior powers and
-central projections. -/
-axiom External.inductionFormulas (G : UnitaryPair p q) :
+/-- The compact Euler and Weyl character formulas for the same
+Euler operation as in the cohomological tensor identity. -/
+axiom External.compactCharacter (G : UnitaryPair p q) :
+    Refine.SeriesFormula G (External.leviCharacters G).V
+
+/-- Normalized real induction and its tensor identity on the inducing
+torus. The exterior action is the one on actual composition factors. -/
+axiom External.principalCharacter (G : UnitaryPair p q) (T : Exterior G) :
+    Nonempty (Isotropic.PrincipalOperation G T)
+
+theorem External.inductionFormulas (G : UnitaryPair p q) :
     Refine.TraceFormula G (External.leviCharacters G).V ∧
-      Nonempty (Isotropic.RealInduction G (External.eulerInduction G).T)
+      Nonempty (Isotropic.RealInduction G (External.eulerInduction G).T) := by
+  obtain ⟨M⟩ := External.principalCharacter G (External.eulerInduction G).T
+  exact ⟨(External.compactCharacter G).trace,⟨M.induction⟩⟩
 
 theorem formulas (G : UnitaryPair p q) : Nonempty (Formulas G) := by
   let M := External.leviCharacters G

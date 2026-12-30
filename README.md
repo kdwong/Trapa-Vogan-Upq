@@ -30,12 +30,17 @@ library modules used in verification.
 
 | Result | Lean declaration | Project axioms |
 | --- | --- | ---: |
-| Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 27 |
+| Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 25 |
 | Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 31 |
-| Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 38 |
+| Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 37 |
 
 The [catalogue of assumptions](docs/knowledge/paper/admissions.md) distinguishes
 published results from the additional identifications assumed in Lean.
+The [statements printed by Lean](lean/verification/axiom-statements.txt)
+include the implicit hypotheses. The original numbering is retained.
+The [compact multiplicity formula](lean/Upq/CompactReciprocity.lean#L63)
+and [adjacent flag exchange](lean/Upq/AdjacentFlags.lean#L77) are proved.
+The two character formulas in entry 38 remain separate assumptions.
 References to the manuscript locate arguments within the text being
 formalized. The [logical dependencies](docs/knowledge/paper/dependence.md)
 explain how both proofs use Theorem 18.1 and which direction of Theorem 1.3
