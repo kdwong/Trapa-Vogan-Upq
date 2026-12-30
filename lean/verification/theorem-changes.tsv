@@ -1,0 +1,352 @@
+theorem	before	after	removed	added	compact_resolution
+Upq.Angular.Chain.reverse_sign	20	17	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Chain.signs	20	17	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.across	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.all_smaller	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.boundary_regular	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.criterion	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.delete_above	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.delete_at	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.delete_extreme	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.delete_positive	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.direct_contradiction	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.direct_mixed	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.drop_list	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.extreme_iff	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.full_from_first	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.high_falling	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.insert_necessary	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.insert_of_sufficiency	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.last_row	20	17	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.lemma_7_2	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.lower_counts	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.lower_point	20	17	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.move	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.outside	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.poles	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.raise_extreme	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.reaches_top	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.reflected_regular	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.regular_block_iff	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.regular_cut_iff	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.regular_from_auxiliary	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.reinsert	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.reverse_across	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.step_both	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.straddling	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.undo_extreme	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.uniform_step	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.uniform_tail	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.upper_bound	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.upper_point	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Opposition.upper_regular	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.CoversHighest.regular	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.DetOrder.mixed_sign	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.Drop.nonnegative_after	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.Q_generated_sign	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.Realization.regular_of_covered	5	3	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds	Upq.External.compactResolution	via Compact.reynolds
+Upq.Angular.Order.Realization.regular_of_full	2	2	Upq.External.reynolds	Upq.External.compactResolution	via Compact.reynolds
+Upq.Angular.Order.Shift.above	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.Shift.dual_sign	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.Shift.last_sign	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.Shift.signs	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.Shift.vanishing	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.SignedMap.radical	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.StableFamily.radical	15	12	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.StableFamily.trivial	5	2	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		
+Upq.Angular.Order.alternating_lift	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.dualLift_radical	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.endpoint_simple	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.everywhere_iff	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.generated_comparison	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.generated_image	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.induced_radical	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.last_cover	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.last_degree_zero	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.last_reflected	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.last_simple	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.mixed_comparison	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.nonnegative_of_generated	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.poly_of_generated	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.poly_of_induced	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.Order.singular_radical	17	14	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Angular.list_criterion	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Before.all	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Before.extension	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Before.forward	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Before.restore	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Before.shortened	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Before.translate	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Blocks.determinant_labels	3	2	Upq.External.standardPair		
+Upq.Aq.BottomOrder.place	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.BottomOrder.sort	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Cauchy.Labels.exact_multiplicity	3	1	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Cauchy.euler	3	1	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Cauchy.identity_term	3	1	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Cauchy.multiplicity_pos	3	1	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Cauchy.supported	3	1	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Cauchy.value_pos	3	1	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Cauchy.wide_value	4	2	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Cauchy.window_multiplicity	3	1	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.CompactFlag.induced	2	1	Upq.External.standardPair		
+Upq.Aq.Cut.back	28	25	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Cut.lift	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Cut.link	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Cut.restore	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.DetPower.compact_iso	2	1	Upq.External.standardPair		
+Upq.Aq.DetPower.compact_line	2	1	Upq.External.standardPair		
+Upq.Aq.DetSpace.correspondence	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.DetSpace.models.add	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.DetSpace.models.poly	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.DetSpace.nontrivial	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.DetSpace.realize	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Earlier.after	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Encoded.back	30	27	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Encoded.far	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Encoded.more	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Encoded.sorted	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Exchange.base	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Exchange.move	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Exchange.normalized	22	19	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Exchange.reorder	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Exchange.same	22	19	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Exchange.upper	22	19	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Extreme.adjoin	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Forward.across	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Fusion.move	22	19	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Fusion.normalized	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Fusion.same	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Gives.sort	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Induces.support	1	0	Upq.External.standardPair		
+Upq.Aq.Inside.allowed	9	8	Upq.External.compactResolution		
+Upq.Aq.Inside.big_first	9	8	Upq.External.compactResolution		
+Upq.Aq.Inside.big_last	9	8	Upq.External.compactResolution		
+Upq.Aq.Inside.swap	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Joined.persist	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.LargeFlag.correspondence	12	9	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Low.pair_iff	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Nest.Segment.Agrees.characters	1	0	Upq.External.standardPair		
+Upq.Aq.Nest.Segment.Agrees.compatible	1	0	Upq.External.standardPair		
+Upq.Aq.Nest.Segment.stages	3	2	Upq.External.standardPair		
+Upq.Aq.Nest.character_product	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.admissible	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.character_exists	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.character_of_traces	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.cochain	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.compact_inequality	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.compact_iso	2	1	Upq.External.standardPair		
+Upq.Aq.Parabolic.in_one_degree	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.occurs_compact	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.raised	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.unitary_line	1	0	Upq.External.standardPair		
+Upq.Aq.Parabolic.weakly_fair_unitary	2	1	Upq.External.standardPair		
+Upq.Aq.Pf.CohomologicalFormulas.euler	1	0	Upq.External.hcDifferential		
+Upq.Aq.Pf.CohomologicalFormulas.simple	1	0	Upq.External.hcDifferential		
+Upq.Aq.Pf.CohomologicalFormulas.tensor	1	0	Upq.External.hcDifferential		
+Upq.Aq.Pf.CohomologicalFormulas.zero	1	0	Upq.External.hcDifferential		
+Upq.Aq.Pf.Contours.torus_formula	5	4	Upq.External.hcDifferential		
+Upq.Aq.Pf.Criterion.theorem13	33	30	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Pf.Formulas.coho	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.coho_simple	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.detects	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.initial	3	1	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.mk.inj	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.mk.injEq	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.mk.sizeOf_spec	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.positive	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.principalClass	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.principal_mult	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.real	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.same_labels	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Formulas.translated	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.frobenius	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.mk.inj	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.mk.injEq	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.mk.sizeOf_spec	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.principal	5	4	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.quotient	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.reindex	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.tensor	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.Induction.tensor_law	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.RealInduction.frobenius	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.RealInduction.mk.inj	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.RealInduction.mk.injEq	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.RealInduction.mk.sizeOf_spec	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.RealInduction.series	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.RealInduction.spectrum	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Isotropic.RealInduction.tensor	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.PrincipalFormulas.quotient	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.PrincipalFormulas.restriction	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.PrincipalFormulas.tensor	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Refine.TraceFormula.compact	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Refine.TraceFormula.dual	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Refine.TraceFormula.euler	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.Refine.euler	2	1	Upq.External.hcDifferential		
+Upq.Aq.Pf.TestFormula.criterion	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Pf.TestFormula.identify	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Pf.TorusFormula.character	1	0	Upq.External.hcDifferential		
+Upq.Aq.Pf.TorusFormula.matchings	1	0	Upq.External.hcDifferential		
+Upq.Aq.Pf.criterion	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Pf.flag_exists	10	9	Upq.External.compactResolution		
+Upq.Aq.Pf.formulas	8	7	Upq.External.hcDifferential		
+Upq.Aq.Pf.mult_mono	1	0	Upq.External.hcDifferential		
+Upq.Aq.Pf.mult_nonzero	2	0	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Pf.mult_single	1	0	Upq.External.hcDifferential		
+Upq.Aq.Pf.prescribed	16	13	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Pf.principal_lower	4	3	Upq.External.hcDifferential		
+Upq.Aq.Pf.real_label	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Pf.testFormula	9	7	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Pf.tests	5	3	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.PolynomialResults.encode	30	27	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Produces.back	28	25	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Produces.presentation	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Realized.connected	1	0	Upq.External.standardPair		
+Upq.Aq.Realized.reductive	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.ProductCoordinates.admissible	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.ProductCoordinates.outside	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.Sorting.all_tests	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.Sorting.cochain_action	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.Sorting.criterion	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.Sorting.fixed_grading	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.Sorting.realize	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.Sorting.top_mat	1	0	Upq.External.standardPair		
+Upq.Aq.Relative.upperCohomology	1	0	Upq.External.standardPair		
+Upq.Aq.Represents.backward	19	16	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Represents.unique	5	2	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		
+Upq.Aq.Reverse.across	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Reverse.join	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.RowProjection.levi	1	0	Upq.External.standardPair		
+Upq.Aq.Travel.cross	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Travel.left	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Travel.pass	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Travel.right	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Two.identify	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Two.signed	2	0	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.Two.signed_euler	4	3	Upq.External.compactResolution		
+Upq.Aq.TwoCuts.inner	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.TwoCuts.link	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.TwoCuts.outer	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.TwoCuts.realize	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.UpperExtension.admissible	1	0	Upq.External.standardPair		
+Upq.Aq.UpperExtension.coefficients	1	0	Upq.External.standardPair		
+Upq.Aq.UpperFixed.nontrivial	4	3	Upq.External.compactResolution		
+Upq.Aq.Wings.enter	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Wings.exit	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Wings.extend_iff	3	2	Upq.External.standardPair		
+Upq.Aq.Wings.left_end	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.Wings.result	3	2	Upq.External.standardPair		
+Upq.Aq.Wings.right_end	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.at_rank	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.borelWeil	4	1	Upq.External.compactResolution, Upq.External.hcDifferential, Upq.External.standardPair		
+Upq.Aq.bottom_placement	29	26	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.by_columns	32	29	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.by_polynomials	33	30	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.compact	4	1	Upq.External.compactResolution, Upq.External.hcDifferential, Upq.External.standardPair		
+Upq.Aq.compact_iff	5	2	Upq.External.compactResolution, Upq.External.hcDifferential, Upq.External.standardPair		
+Upq.Aq.consecutive	3	2	Upq.External.standardPair		
+Upq.Aq.containsLower_iff	4	3	Upq.External.compactResolution		
+Upq.Aq.earlier_delete	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.enlarged_list	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.exterior_signs	20	17	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.factor	13	12	Upq.External.compactResolution		
+Upq.Aq.fair_order	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.from_lists	32	29	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.gap_forward	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.gap_reverse	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.greatest_pair	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.intervals	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.large_flag	12	11	Upq.External.compactResolution		
+Upq.Aq.lemma301	6	4	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.lowest_surj	2	1	Upq.External.compactResolution		
+Upq.Aq.occurs_at	2	0	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.of_upper	11	9	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.place	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.positive_list	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.positive_multiplicity	2	0	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.presentation	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.presentation_iff_characters	1	0	Upq.External.standardPair		
+Upq.Aq.quotient_of_generating_type	2	1	Upq.External.compactResolution		
+Upq.Aq.rank_signs	20	17	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.recognize	4	1	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		
+Upq.Aq.reduction	12	10	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.restore_point	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.scalar	24	21	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.simple	4	1	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		
+Upq.Aq.simultaneous	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.slide_left	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.slide_right	23	20	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.some_type	2	0	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.Aq.surround_iff	3	2	Upq.External.standardPair		
+Upq.Aq.toFlag	11	10	Upq.External.compactResolution		
+Upq.Aq.two_bands	21	18	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.two_rectangles	7	6	Upq.External.compactResolution		
+Upq.Aq.two_values	18	15	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.unitary_induction	24	21	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Aq.upper_factor	18	14	Upq.External.adjointRational, Upq.External.compactResolution, Upq.External.pbw, Upq.External.reynolds		
+Upq.Aq.upper_list	18	14	Upq.External.adjointRational, Upq.External.compactResolution, Upq.External.pbw, Upq.External.reynolds		
+Upq.Aq.upper_outside	1	0	Upq.External.standardPair		
+Upq.Aux.fixed_nondegenerate	1	1	Upq.External.reynolds	Upq.External.compactResolution	via Compact.reynolds
+Upq.Aux.full_image	4	1	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		
+Upq.Aux.total_injective	1	1	Upq.External.reynolds	Upq.External.compactResolution	via Compact.reynolds
+Upq.Compact.upper_reynolds	1	1	Upq.External.reynolds	Upq.External.compactResolution	via Compact.reynolds
+Upq.Datum.compact_positive	13	12	Upq.External.compactSpectral		other path
+Upq.Datum.compact_realization	13	12	Upq.External.compactSpectral		other path
+Upq.Datum.contribution_positive	9	5	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Datum.cyclicity	8	5	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Datum.detected_in_tensor	4	3	Upq.External.compactSpectral		other path
+Upq.Datum.double_positive	9	5	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Datum.double_transfer	9	5	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Datum.double_transfer_of_cyclicity	4	3	Upq.External.compactSpectral		other path
+Upq.Datum.invariant_density	4	3	Upq.External.adjointRational, Upq.External.reynolds	Upq.External.compactResolution	via Compact.reynolds
+Upq.Datum.invariant_in_span	2	3		Upq.External.compactResolution	via Compact.reynolds
+Upq.Datum.lift_negative	12	8	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Datum.match_symbol	2	3		Upq.External.compactResolution	via Compact.reynolds
+Upq.Datum.negative_subspace	2	1	Upq.External.compactSpectral		
+Upq.Datum.neighbor_positive	11	7	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Datum.principal_series	13	12	Upq.External.compactSpectral		other path
+Upq.Datum.realize_normal	1	2		Upq.External.compactResolution	via Compact.reynolds
+Upq.Datum.realize_product	1	2		Upq.External.compactResolution	via Compact.reynolds
+Upq.Datum.realize_span	1	2		Upq.External.compactResolution	via Compact.reynolds
+Upq.Datum.reduce	13	9	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Datum.shape_first_positive	10	6	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Datum.source_negative	4	3	Upq.External.compactSpectral		other path
+Upq.Datum.upper_fixed_positive	24	20	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.Fock.SeeSaw.stable	2	1	Upq.External.compactResolution		
+Upq.Kernel.PBW.average	2	1	Upq.External.adjointRational, Upq.External.reynolds	Upq.External.compactResolution	via Compact.reynolds
+Upq.Kernel.PBW.fixed_mem	3	2	Upq.External.adjointRational, Upq.External.reynolds	Upq.External.compactResolution	via Compact.reynolds
+Upq.Kernel.PBW.symmetrize	0	1		Upq.External.compactResolution	via Compact.reynolds
+Upq.Picture.Family.comparison	6	5	Upq.External.compactSpectral		other path
+Upq.Picture.Family.comparison_eq	6	5	Upq.External.compactSpectral		other path
+Upq.Picture.Family.proportional	6	5	Upq.External.compactSpectral		other path
+Upq.Picture.occurs	4	3	Upq.External.compactResolution		
+Upq.ThetaFamily.eventually_signs	11	7	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.ThetaFamily.exists_of_oscillator	4	3	Upq.External.compactResolution		
+Upq.ThetaFamily.transport	11	7	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.ThetaStage.lifted_line	4	3	Upq.External.compactResolution		
+Upq.ThetaStage.lowest	3	2	Upq.External.compactResolution		
+Upq.ThetaStage.nonnegative	3	2	Upq.External.compactSpectral		other path
+Upq.ThetaStage.positive	3	2	Upq.External.compactSpectral		other path
+Upq.ThetaStage.transport	5	4	Upq.External.compactSpectral		other path
+Upq.ThetaStage.type_support	2	1	Upq.External.compactResolution		
+Upq.UnitaryPair.SimpleQuotient.hw_equiv	2	1	Upq.External.compactResolution		
+Upq.UnitaryPair.SimpleQuotient.occurs	2	0	Upq.External.compactResolution, Upq.External.hcDifferential		
+Upq.UnitaryPair.SimpleQuotient.positive_scalar	4	3	Upq.External.compactSpectral		other path
+Upq.UnitaryPair.SimpleQuotient.quotient_line	2	1	Upq.External.compactResolution		
+Upq.UnitaryPair.SimpleQuotient.survives	2	1	Upq.External.compactResolution		
+Upq.UnitaryPair.generated_by_line	2	1	Upq.External.compactResolution		
+Upq.UnitaryPair.nonnegative_of_highest	3	2	Upq.External.compactSpectral		other path
+Upq.UnitaryPair.occurs_iff_highest	2	1	Upq.External.compactResolution		
+Upq.UnitaryPair.trace_iff	4	3	Upq.External.compactSpectral		other path
+Upq.UnitaryPair.upper_irreducible	4	1	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		
+Upq.corollary14	42	38	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.first_signatures	31	27	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.of_list_criterion	23	19	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.theorem11	31	27	Upq.External.adjointRational, Upq.External.compactSpectral, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.theorem13	34	31	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.theorem13_characters	34	31	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.theorem13_degree	34	31	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.theorem13_explicit	34	31	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.theorem13_image	34	31	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.theorem13_roots	34	31	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.theorem13_spectrum	34	31	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path
+Upq.weakly_fair_characters	34	31	Upq.External.adjointRational, Upq.External.pbw, Upq.External.reynolds		other path

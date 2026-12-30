@@ -1,0 +1,13 @@
+.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+node_modules/
+__pycache__/
+*.py[cod]
+/tmp/
+/lean/checkpoints/
+.env
+.env.*

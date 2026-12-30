@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# The verification receipts refer to the exact bytes of these Lean inputs.
+lean/**/*.lean -text
+lean/lean-toolchain -text
+*.zip binary
+lean/**/lean-toolchain -text
+lean/vendor/**/lake-manifest.json -text
+lean/vendor/** linguist-vendored

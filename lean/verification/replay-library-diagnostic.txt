@@ -1,0 +1,34 @@
+Independent replay of all imported library declarations
+
+The rejected declaration is
+Langlands.RealCoveringGroups.smoothLocallyFinitePart_coind_eq_smoothFiniteCoinduced
+from LanglandsLean/RepresentationTheory/HarishChandra/Induction/CompactCoinductionExactness.lean.
+
+The Lean kernel rejected an application of smoothFiniteCoinducedSubrepresentation
+to a Module.Finite argument. The version of smoothFiniteCoinducedSubrepresentation
+in the replay environment has no such argument at that position.
+
+Compiling the pinned source of CompactCoinductionExactness.lean with the current
+imports and Lean 4.33.0 at trust level zero succeeded. Comparing the cached and
+fresh declarations gave these results.
+
+  Cached and fresh types coincide: false
+  Cached and fresh proof expressions coincide: true
+  Cached coinduction theorem in the transitive dependency closure of Upq: false
+
+A separate replay of the Upq declarations with the imported library environment
+passed. The replay reported in replay.txt selects the transitive dependency
+closure of the Upq declarations within the libraries under examination.
+
+From the replay of all imported library declarations
+
+uncaught exception: while replaying declaration 'Langlands.RealCoveringGroups.smoothLocallyFinitePart_coind_eq_smoothFiniteCoinduced':
+(kernel) application type mismatch
+  @Langlands.RealCoveringGroups.smoothFiniteCoinducedSubrepresentation E H K K C V inst✝¹² inst✝¹¹ inst✝¹⁰ I inst✝⁸
+    inst✝⁷ inst✝⁶ inst✝⁵ inst✝⁸.toMonoid inst✝⁹.toMonoid inst✝⁴ inst✝³ inst✝² ⋯ inst✝
+argument has type
+  Module.Finite Complex V
+but function has type
+  (i : MonoidHom K K) →
+    (φ : MonoidHom C K) →
+      (σ : Representation Complex C V) → Subrepresentation (MonoidHom.comp (Representation.coind φ σ) i)

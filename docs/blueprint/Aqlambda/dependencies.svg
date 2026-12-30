@@ -1,0 +1,420 @@
+<svg width="488pt" height="601pt"
+ viewBox="0.00 0.00 487.60 600.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 589.8)">
+<title>Upq</title>
+<!-- A&#45;&gt;N -->
+<g id="edge&#45;A&#45;N" class="edge">
+<title>A&#45;&gt;N</title>
+<path fill="none" stroke="#8398a4" d="M273.48,-551.54C270.2,-547.29 266.5,-542.5 263.01,-537.98"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="264.66,-536.68 259.33,-533.22 261.34,-539.25 264.66,-536.68"/>
+</g>
+<!-- A&#45;&gt;X -->
+<g id="edge&#45;A&#45;X" class="edge">
+<title>A&#45;&gt;X</title>
+<path fill="none" stroke="#8398a4" d="M293.93,-551.99C306.95,-536.36 329.3,-509.53 343.99,-491.91"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="345.69,-493.15 347.92,-487.2 342.46,-490.46 345.69,-493.15"/>
+</g>
+<!-- N&#45;&gt;U -->
+<g id="edge&#45;N&#45;U" class="edge">
+<title>N&#45;&gt;U</title>
+<path fill="none" stroke="#8398a4" d="M237.72,-505.54C233.77,-501.2 229.32,-496.3 225.13,-491.69"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="226.65,-490.25 221.06,-487.22 223.55,-493.07 226.65,-490.25"/>
+</g>
+<!-- U&#45;&gt;V -->
+<g id="edge&#45;U&#45;V" class="edge">
+<title>U&#45;&gt;V</title>
+<path fill="none" stroke="#8398a4" d="M167.95,-459.89C150.51,-454.6 130.12,-448.41 112.08,-442.94"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="112.41,-440.84 106.06,-441.11 111.19,-444.86 112.41,-440.84"/>
+</g>
+<!-- U&#45;&gt;M -->
+<g id="edge&#45;U&#45;M" class="edge">
+<title>U&#45;&gt;M</title>
+<path fill="none" stroke="#8398a4" d="M209.5,-459.54C209.5,-455.74 209.5,-451.52 209.5,-447.43"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="211.6,-447.22 209.5,-441.22 207.4,-447.22 211.6,-447.22"/>
+</g>
+<!-- V&#45;&gt;O -->
+<g id="edge&#45;V&#45;O" class="edge">
+<title>V&#45;&gt;O</title>
+<path fill="none" stroke="#8398a4" d="M129.01,-414.98C132.43,-414.37 134.5,-414 134.5,-414 134.5,-414 287.5,-395 287.5,-395 287.5,-395 287.65,-394.97 287.95,-394.92"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="288.41,-396.97 293.92,-393.8 287.64,-392.84 288.41,-396.97"/>
+</g>
+<!-- V&#45;&gt;E -->
+<g id="edge&#45;V&#45;E" class="edge">
+<title>V&#45;&gt;E</title>
+<path fill="none" stroke="#8398a4" d="M80.49,-413.99C100.8,-398.09 135.91,-370.61 158.4,-353.01"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="159.84,-354.55 163.27,-349.2 157.26,-351.24 159.84,-354.55"/>
+</g>
+<!-- X&#45;&gt;O -->
+<g id="edge&#45;X&#45;O" class="edge">
+<title>X&#45;&gt;O</title>
+<path fill="none" stroke="#8398a4" d="M388.17,-459.87C408.76,-451.11 432.5,-441 432.5,-441 432.5,-441 432.5,-414 432.5,-414 432.5,-414 411.59,-405.56 391.43,-397.41"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="392.13,-395.43 385.78,-395.13 390.55,-399.32 392.13,-395.43"/>
+</g>
+<!-- X&#45;&gt;F -->
+<g id="edge&#45;X&#45;F" class="edge">
+<title>X&#45;&gt;F</title>
+<path fill="none" stroke="#8398a4" d="M358.5,-459.54C358.5,-455.74 358.5,-451.52 358.5,-447.43"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="360.6,-447.22 358.5,-441.22 356.4,-447.22 360.6,-447.22"/>
+</g>
+<!-- M&#45;&gt;O -->
+<g id="edge&#45;M&#45;O" class="edge">
+<title>M&#45;&gt;O</title>
+<path fill="none" stroke="#8398a4" d="M251.05,-413.89C268.49,-408.6 288.88,-402.41 306.92,-396.94"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="307.81,-398.86 312.94,-395.11 306.59,-394.84 307.81,-398.86"/>
+</g>
+<!-- M&#45;&gt;E -->
+<g id="edge&#45;M&#45;E" class="edge">
+<title>M&#45;&gt;E</title>
+<path fill="none" stroke="#8398a4" d="M202.59,-413.69C197.88,-404.97 192.5,-395 192.5,-395 192.5,-395 187.46,-372.31 183.65,-355.2"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="185.67,-354.6 182.32,-349.19 181.57,-355.51 185.67,-354.6"/>
+</g>
+<!-- O&#45;&gt;Y -->
+<g id="edge&#45;O&#45;Y" class="edge">
+<title>O&#45;&gt;Y</title>
+<path fill="none" stroke="#8398a4" d="M340.62,-367.77C335.7,-363.27 330.09,-358.12 324.85,-353.32"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="326.03,-351.55 320.19,-349.05 323.19,-354.65 326.03,-351.55"/>
+</g>
+<!-- O&#45;&gt;J -->
+<g id="edge&#45;O&#45;J" class="edge">
+<title>O&#45;&gt;J</title>
+<path fill="none" stroke="#8398a4" d="M359.38,-367.69C362.7,-358.97 366.5,-349 366.5,-349 366.5,-349 380.5,-290.5 380.5,-290.5 380.5,-290.5 380.5,-290.5 380.5,-196.5 380.5,-196.5 380.5,-151.66 380.5,-125.28"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="382.6,-125.01 380.5,-119.01 378.4,-125.01 382.6,-125.01"/>
+</g>
+<!-- F&#45;&gt;I -->
+<g id="edge&#45;F&#45;I" class="edge">
+<title>F&#45;&gt;I</title>
+<path fill="none" stroke="#8398a4" d="M324.69,-413.89C310.74,-408.69 294.48,-402.63 279.99,-397.22"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="280.67,-395.24 274.32,-395.11 279.21,-399.17 280.67,-395.24"/>
+</g>
+<!-- I&#45;&gt;E -->
+<g id="edge&#45;I&#45;E" class="edge">
+<title>I&#45;&gt;E</title>
+<path fill="none" stroke="#8398a4" d="M222.86,-367.77C216.35,-363.08 208.89,-357.7 202.01,-352.74"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="202.99,-350.85 196.89,-349.05 200.53,-354.26 202.99,-350.85"/>
+</g>
+<!-- E&#45;&gt;C -->
+<g id="edge&#45;E&#45;C" class="edge">
+<title>E&#45;&gt;C</title>
+<path fill="none" stroke="#8398a4" d="M183.62,-321.54C184.86,-317.65 186.24,-313.32 187.57,-309.14"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="189.63,-309.57 189.45,-303.22 185.63,-308.3 189.63,-309.57"/>
+</g>
+<!-- E&#45;&gt;W -->
+<g id="edge&#45;E&#45;W" class="edge">
+<title>E&#45;&gt;W</title>
+<path fill="none" stroke="#8398a4" d="M215.61,-321.89C230.5,-316.69 247.86,-310.63 263.34,-305.22"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="264.42,-307.07 269.39,-303.11 263.03,-303.11 264.42,-307.07"/>
+</g>
+<!-- E&#45;&gt;G -->
+<g id="edge&#45;E&#45;G" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#8398a4" d="M152.56,-321.89C141.75,-316.83 129.19,-310.95 117.88,-305.66"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="118.77,-303.75 112.44,-303.11 116.98,-307.56 118.77,-303.75"/>
+</g>
+<!-- Y&#45;&gt;C -->
+<g id="edge&#45;Y&#45;C" class="edge">
+<title>Y&#45;&gt;C</title>
+<path fill="none" stroke="#8398a4" d="M274.12,-321.89C260.88,-316.74 245.47,-310.73 231.68,-305.37"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="232.24,-303.33 225.89,-303.11 230.72,-307.24 232.24,-303.33"/>
+</g>
+<!-- Y&#45;&gt;W -->
+<g id="edge&#45;Y&#45;W" class="edge">
+<title>Y&#45;&gt;W</title>
+<path fill="none" stroke="#8398a4" d="M306.21,-321.54C306.12,-317.74 306.02,-313.52 305.93,-309.43"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="308.02,-309.17 305.79,-303.22 303.83,-309.27 308.02,-309.17"/>
+</g>
+<!-- C&#45;&gt;P -->
+<g id="edge&#45;C&#45;P" class="edge">
+<title>C&#45;&gt;P</title>
+<path fill="none" stroke="#8398a4" d="M200.87,-275.54C203.17,-271.47 205.77,-266.91 208.24,-262.56"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="210.13,-263.47 211.27,-257.22 206.48,-261.4 210.13,-263.47"/>
+</g>
+<!-- W&#45;&gt;P -->
+<g id="edge&#45;W&#45;P" class="edge">
+<title>W&#45;&gt;P</title>
+<path fill="none" stroke="#8398a4" d="M280.34,-275.77C270.51,-270.81 259.16,-265.06 248.89,-259.87"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="249.61,-257.88 243.31,-257.05 247.71,-261.63 249.61,-257.88"/>
+</g>
+<!-- P&#45;&gt;B -->
+<g id="edge&#45;P&#45;B" class="edge">
+<title>P&#45;&gt;B</title>
+<path fill="none" stroke="#8398a4" d="M218.5,-229.54C218.5,-225.74 218.5,-221.52 218.5,-217.43"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="220.6,-217.22 218.5,-211.22 216.4,-217.22 220.6,-217.22"/>
+</g>
+<!-- G&#45;&gt;D -->
+<g id="edge&#45;G&#45;D" class="edge">
+<title>G&#45;&gt;D</title>
+<path fill="none" stroke="#8398a4" d="M85.5,-275.99C85.5,-260.76 85.5,-234.9 85.5,-217.28"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="87.6,-217.2 85.5,-211.2 83.4,-217.2 87.6,-217.2"/>
+</g>
+<!-- D&#45;&gt;R -->
+<g id="edge&#45;D&#45;R" class="edge">
+<title>D&#45;&gt;R</title>
+<path fill="none" stroke="#8398a4" d="M111.53,-183.77C121.79,-178.76 133.65,-172.96 144.36,-167.72"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="145.37,-169.57 149.84,-165.05 143.52,-165.79 145.37,-169.57"/>
+</g>
+<!-- B&#45;&gt;R -->
+<g id="edge&#45;B&#45;R" class="edge">
+<title>B&#45;&gt;R</title>
+<path fill="none" stroke="#8398a4" d="M205.83,-183.54C201.59,-179.2 196.81,-174.3 192.3,-169.69"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="193.63,-168.04 187.93,-165.22 190.62,-170.98 193.63,-168.04"/>
+</g>
+<!-- R&#45;&gt;H -->
+<g id="edge&#45;R&#45;H" class="edge">
+<title>R&#45;&gt;H</title>
+<path fill="none" stroke="#8398a4" d="M175.5,-137.54C175.5,-133.74 175.5,-129.52 175.5,-125.43"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="177.6,-125.22 175.5,-119.22 173.4,-125.22 177.6,-125.22"/>
+</g>
+<!-- H&#45;&gt;L -->
+<g id="edge&#45;H&#45;L" class="edge">
+<title>H&#45;&gt;L</title>
+<path fill="none" stroke="#8398a4" d="M175.5,-91.54C175.5,-87.74 175.5,-83.52 175.5,-79.43"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="177.6,-79.22 175.5,-73.22 173.4,-79.22 177.6,-79.22"/>
+</g>
+<!-- L&#45;&gt;T -->
+<g id="edge&#45;L&#45;T" class="edge">
+<title>L&#45;&gt;T</title>
+<path fill="none" stroke="#8398a4" d="M213.61,-45.89C229.47,-40.64 247.99,-34.52 264.43,-29.08"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="265.35,-30.99 270.38,-27.11 264.03,-27 265.35,-30.99"/>
+</g>
+<!-- J&#45;&gt;S -->
+<g id="edge&#45;J&#45;S" class="edge">
+<title>J&#45;&gt;S</title>
+<path fill="none" stroke="#8398a4" d="M359.67,-91.77C351.85,-86.99 342.85,-81.49 334.6,-76.45"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="335.24,-74.38 329.03,-73.05 333.05,-77.97 335.24,-74.38"/>
+</g>
+<!-- J&#45;&gt;K -->
+<g id="edge&#45;J&#45;K" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#8398a4" d="M393.17,-91.54C397.41,-87.2 402.19,-82.3 406.7,-77.69"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="408.38,-78.98 411.07,-73.22 405.37,-76.04 408.38,-78.98"/>
+</g>
+<!-- S&#45;&gt;T -->
+<g id="edge&#45;S&#45;T" class="edge">
+<title>S&#45;&gt;T</title>
+<path fill="none" stroke="#8398a4" d="M308.5,-45.54C308.5,-41.74 308.5,-37.52 308.5,-33.43"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="310.6,-33.22 308.5,-27.22 306.4,-33.22 310.6,-33.22"/>
+</g>
+<!-- K&#45;&gt;T -->
+<g id="edge&#45;K&#45;T" class="edge">
+<title>K&#45;&gt;T</title>
+<path fill="none" stroke="#8398a4" d="M390.55,-45.89C377.07,-40.74 361.39,-34.73 347.36,-29.37"/>
+<polygon fill="#8398a4" stroke="#8398a4" points="347.81,-27.29 341.46,-27.11 346.31,-31.22 347.81,-27.29"/>
+</g>
+<!-- A -->
+<g id="node&#45;A" class="node">
+<title>A</title>
+<g id="a_node&#45;A"><a xlink:href="index.html#A" xlink:title="Algebraic modules and character presentations">
+<path fill="#d6e9f8" stroke="#a3b2bb" stroke-width="0.75" d="M324.5,-579C324.5,-579 242.5,-579 242.5,-579 238,-579 233.5,-574.5 233.5,-570 233.5,-570 233.5,-561 233.5,-561 233.5,-556.5 238,-552 242.5,-552 242.5,-552 324.5,-552 324.5,-552 329,-552 333.5,-556.5 333.5,-561 333.5,-561 333.5,-570 333.5,-570 333.5,-574.5 329,-579 324.5,-579"/>
+<text text-anchor="middle" x="283.5" y="-562.5" font-family="Arial" font-size="12.50" fill="#132f41">Character data</text>
+</a>
+</g>
+</g>
+<!-- N -->
+<g id="node&#45;N" class="node">
+<title>N</title>
+<g id="a_node&#45;N"><a xlink:href="index.html#N" xlink:title="Normalized cohomological induction">
+<path fill="#d6e9f8" stroke="#a3b2bb" stroke-width="0.75" d="M290.5,-533C290.5,-533 208.5,-533 208.5,-533 204,-533 199.5,-528.5 199.5,-524 199.5,-524 199.5,-515 199.5,-515 199.5,-510.5 204,-506 208.5,-506 208.5,-506 290.5,-506 290.5,-506 295,-506 299.5,-510.5 299.5,-515 299.5,-515 299.5,-524 299.5,-524 299.5,-528.5 295,-533 290.5,-533"/>
+<text text-anchor="middle" x="249.5" y="-516.5" font-family="Arial" font-size="12.50" fill="#132f41">Right induction</text>
+</a>
+</g>
+</g>
+<!-- U -->
+<g id="node&#45;U" class="node">
+<title>U</title>
+<g id="a_node&#45;U"><a xlink:href="index.html#U" xlink:title="The parabolic, its compact degree and the central character">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M262.5,-487C262.5,-487 156.5,-487 156.5,-487 152,-487 147.5,-482.5 147.5,-478 147.5,-478 147.5,-469 147.5,-469 147.5,-464.5 152,-460 156.5,-460 156.5,-460 262.5,-460 262.5,-460 267,-460 271.5,-464.5 271.5,-469 271.5,-469 271.5,-478 271.5,-478 271.5,-482.5 267,-487 262.5,-487"/>
+<text text-anchor="middle" x="209.5" y="-470.5" font-family="Arial" font-size="12.50" fill="#132f41">Ordered parabolics</text>
+</a>
+</g>
+</g>
+<!-- V -->
+<g id="node&#45;V" class="node">
+<title>V</title>
+<g id="a_node&#45;V"><a xlink:href="index.html#V" xlink:title="Determinant lines and weak fairness">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M120,-441C120,-441 9,-441 9,-441 4.5,-441 0,-436.5 0,-432 0,-432 0,-423 0,-423 0,-418.5 4.5,-414 9,-414 9,-414 120,-414 120,-414 124.5,-414 129,-418.5 129,-423 129,-423 129,-432 129,-432 129,-436.5 124.5,-441 120,-441"/>
+<text text-anchor="middle" x="64.5" y="-424.5" font-family="Arial" font-size="12.50" fill="#132f41">Arbitrary characters</text>
+</a>
+</g>
+</g>
+<!-- X -->
+<g id="node&#45;X" class="node">
+<title>X</title>
+<g id="a_node&#45;X"><a xlink:href="index.html#X" xlink:title="Classical representation theory">
+<path fill="#e9e6f6" stroke="#a3b2bb" stroke-width="0.75" d="M398.5,-487C398.5,-487 318.5,-487 318.5,-487 314,-487 309.5,-482.5 309.5,-478 309.5,-478 309.5,-469 309.5,-469 309.5,-464.5 314,-460 318.5,-460 318.5,-460 398.5,-460 398.5,-460 403,-460 407.5,-464.5 407.5,-469 407.5,-469 407.5,-478 407.5,-478 407.5,-482.5 403,-487 398.5,-487"/>
+<text text-anchor="middle" x="358.5" y="-470.5" font-family="Arial" font-size="12.50" fill="#132f41">External inputs</text>
+</a>
+</g>
+</g>
+<!-- M -->
+<g id="node&#45;M" class="node">
+<title>M</title>
+<g id="a_node&#45;M"><a xlink:href="index.html#M" xlink:title="Compact cohomology and inequalities for occurring types">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M269,-441C269,-441 150,-441 150,-441 145.5,-441 141,-436.5 141,-432 141,-432 141,-423 141,-423 141,-418.5 145.5,-414 150,-414 150,-414 269,-414 269,-414 273.5,-414 278,-418.5 278,-423 278,-423 278,-432 278,-432 278,-436.5 273.5,-441 269,-441"/>
+<text text-anchor="middle" x="209.5" y="-424.5" font-family="Arial" font-size="12.50" fill="#132f41">Compact cohomology</text>
+</a>
+</g>
+</g>
+<!-- O -->
+<g id="node&#45;O" class="node">
+<title>O</title>
+<g id="a_node&#45;O"><a xlink:href="index.html#O" xlink:title="Refining a block and recovering compact inductions">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M406,-395C406,-395 303,-395 303,-395 298.5,-395 294,-390.5 294,-386 294,-386 294,-377 294,-377 294,-372.5 298.5,-368 303,-368 303,-368 406,-368 406,-368 410.5,-368 415,-372.5 415,-377 415,-377 415,-386 415,-386 415,-390.5 410.5,-395 406,-395"/>
+<text text-anchor="middle" x="354.5" y="-378.5" font-family="Arial" font-size="12.50" fill="#132f41">Induction in stages</text>
+</a>
+</g>
+</g>
+<!-- F -->
+<g id="node&#45;F" class="node">
+<title>F</title>
+<g id="a_node&#45;F"><a xlink:href="index.html#F" xlink:title="Results shared with the first part">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M417.5,-441C417.5,-441 299.5,-441 299.5,-441 295,-441 290.5,-436.5 290.5,-432 290.5,-432 290.5,-423 290.5,-423 290.5,-418.5 295,-414 299.5,-414 299.5,-414 417.5,-414 417.5,-414 422,-414 426.5,-418.5 426.5,-423 426.5,-423 426.5,-432 426.5,-432 426.5,-436.5 422,-441 417.5,-441"/>
+<text text-anchor="middle" x="358.5" y="-424.5" font-family="Arial" font-size="12.50" fill="#132f41">First signature results</text>
+</a>
+</g>
+</g>
+<!-- I -->
+<g id="node&#45;I" class="node">
+<title>I</title>
+<g id="a_node&#45;I"><a xlink:href="index.html#I" xlink:title="Recognition by the polynomial on invariants">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M273,-395C273,-395 208,-395 208,-395 203.5,-395 199,-390.5 199,-386 199,-386 199,-377 199,-377 199,-372.5 203.5,-368 208,-368 208,-368 273,-368 273,-368 277.5,-368 282,-372.5 282,-377 282,-377 282,-386 282,-386 282,-390.5 277.5,-395 273,-395"/>
+<text text-anchor="middle" x="240.5" y="-378.5" font-family="Arial" font-size="12.50" fill="#132f41">Recognition</text>
+</a>
+</g>
+</g>
+<!-- E -->
+<g id="node&#45;E" class="node">
+<title>E</title>
+<g id="a_node&#45;E"><a xlink:href="index.html#E" xlink:title="Upper enlargement and the positive list">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M231.5,-349C231.5,-349 127.5,-349 127.5,-349 123,-349 118.5,-344.5 118.5,-340 118.5,-340 118.5,-331 118.5,-331 118.5,-326.5 123,-322 127.5,-322 127.5,-322 231.5,-322 231.5,-322 236,-322 240.5,-326.5 240.5,-331 240.5,-331 240.5,-340 240.5,-340 240.5,-344.5 236,-349 231.5,-349"/>
+<text text-anchor="middle" x="179.5" y="-332.5" font-family="Arial" font-size="12.50" fill="#132f41">Upper enlargement</text>
+</a>
+</g>
+</g>
+<!-- Y -->
+<g id="node&#45;Y" class="node">
+<title>Y</title>
+<g id="a_node&#45;Y"><a xlink:href="index.html#Y" xlink:title="Exterior tensor products and central projection">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M351.5,-349C351.5,-349 261.5,-349 261.5,-349 257,-349 252.5,-344.5 252.5,-340 252.5,-340 252.5,-331 252.5,-331 252.5,-326.5 257,-322 261.5,-322 261.5,-322 351.5,-322 351.5,-322 356,-322 360.5,-326.5 360.5,-331 360.5,-331 360.5,-340 360.5,-340 360.5,-344.5 356,-349 351.5,-349"/>
+<text text-anchor="middle" x="306.5" y="-332.5" font-family="Arial" font-size="12.50" fill="#132f41">Tensor identities</text>
+</a>
+</g>
+</g>
+<!-- C -->
+<g id="node&#45;C" class="node">
+<title>C</title>
+<g id="a_node&#45;C"><a xlink:href="index.html#C" xlink:title="Interchanging and merging columns">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M229,-303C229,-303 158,-303 158,-303 153.5,-303 149,-298.5 149,-294 149,-294 149,-285 149,-285 149,-280.5 153.5,-276 158,-276 158,-276 229,-276 229,-276 233.5,-276 238,-280.5 238,-285 238,-285 238,-294 238,-294 238,-298.5 233.5,-303 229,-303"/>
+<text text-anchor="middle" x="193.5" y="-286.5" font-family="Arial" font-size="12.50" fill="#132f41">Two columns</text>
+</a>
+</g>
+</g>
+<!-- W -->
+<g id="node&#45;W" class="node">
+<title>W</title>
+<g id="a_node&#45;W"><a xlink:href="index.html#W" xlink:title="The compact character and signed matchings">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M352,-303C352,-303 259,-303 259,-303 254.5,-303 250,-298.5 250,-294 250,-294 250,-285 250,-285 250,-280.5 254.5,-276 259,-276 259,-276 352,-276 352,-276 356.5,-276 361,-280.5 361,-285 361,-285 361,-294 361,-294 361,-298.5 356.5,-303 352,-303"/>
+<text text-anchor="middle" x="305.5" y="-286.5" font-family="Arial" font-size="12.50" fill="#132f41">Compact integral</text>
+</a>
+</g>
+</g>
+<!-- P -->
+<g id="node&#45;P" class="node">
+<title>P</title>
+<g id="a_node&#45;P"><a xlink:href="index.html#P" xlink:title="Identification by the least supported list">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M260,-257C260,-257 177,-257 177,-257 172.5,-257 168,-252.5 168,-248 168,-248 168,-239 168,-239 168,-234.5 172.5,-230 177,-230 177,-230 260,-230 260,-230 264.5,-230 269,-234.5 269,-239 269,-239 269,-248 269,-248 269,-252.5 264.5,-257 260,-257"/>
+<text text-anchor="middle" x="218.5" y="-240.5" font-family="Arial" font-size="12.50" fill="#132f41">Least matching</text>
+</a>
+</g>
+</g>
+<!-- G -->
+<g id="node&#45;G" class="node">
+<title>G</title>
+<g id="a_node&#45;G"><a xlink:href="index.html#G" xlink:title="Exterior powers and the rank inequalities">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M128,-303C128,-303 43,-303 43,-303 38.5,-303 34,-298.5 34,-294 34,-294 34,-285 34,-285 34,-280.5 38.5,-276 43,-276 43,-276 128,-276 128,-276 132.5,-276 137,-280.5 137,-285 137,-285 137,-294 137,-294 137,-298.5 132.5,-303 128,-303"/>
+<text text-anchor="middle" x="85.5" y="-286.5" font-family="Arial" font-size="12.50" fill="#132f41">Exterior powers</text>
+</a>
+</g>
+</g>
+<!-- D -->
+<g id="node&#45;D" class="node">
+<title>D</title>
+<g id="a_node&#45;D"><a xlink:href="index.html#D" xlink:title="Returning a shifted list by a determinant twist">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M132,-211C132,-211 39,-211 39,-211 34.5,-211 30,-206.5 30,-202 30,-202 30,-193 30,-193 30,-188.5 34.5,-184 39,-184 39,-184 132,-184 132,-184 136.5,-184 141,-188.5 141,-193 141,-193 141,-202 141,-202 141,-206.5 136.5,-211 132,-211"/>
+<text text-anchor="middle" x="85.5" y="-194.5" font-family="Arial" font-size="12.50" fill="#132f41">Determinant shift</text>
+</a>
+</g>
+</g>
+<!-- B -->
+<g id="node&#45;B" class="node">
+<title>B</title>
+<g id="a_node&#45;B"><a xlink:href="index.html#B" xlink:title="Consecutive labels and the balance at a column">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M275,-211C275,-211 162,-211 162,-211 157.5,-211 153,-206.5 153,-202 153,-202 153,-193 153,-193 153,-188.5 157.5,-184 162,-184 162,-184 275,-184 275,-184 279.5,-184 284,-188.5 284,-193 284,-193 284,-202 284,-202 284,-206.5 279.5,-211 275,-211"/>
+<text text-anchor="middle" x="218.5" y="-194.5" font-family="Arial" font-size="12.50" fill="#132f41">Separating a column</text>
+</a>
+</g>
+</g>
+<!-- R -->
+<g id="node&#45;R" class="node">
+<title>R</title>
+<g id="a_node&#45;R"><a xlink:href="index.html#R" xlink:title="Reversing a shift and returning a column">
+<path fill="#c5eadb" stroke="#165454" stroke-width="1.8" d="M231.5,-165C231.5,-165 119.5,-165 119.5,-165 115,-165 110.5,-160.5 110.5,-156 110.5,-156 110.5,-147 110.5,-147 110.5,-142.5 115,-138 119.5,-138 119.5,-138 231.5,-138 231.5,-138 236,-138 240.5,-142.5 240.5,-147 240.5,-147 240.5,-156 240.5,-156 240.5,-160.5 236,-165 231.5,-165"/>
+<text text-anchor="middle" x="175.5" y="-148.5" font-family="Arial Bold" font-size="12.50" fill="#132f41">Returning columns</text>
+</a>
+</g>
+</g>
+<!-- H -->
+<g id="node&#45;H" class="node">
+<title>H</title>
+<g id="a_node&#45;H"><a xlink:href="index.html#H" xlink:title="Simultaneous prescription of reverse intervals">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M230,-119C230,-119 121,-119 121,-119 116.5,-119 112,-114.5 112,-110 112,-110 112,-101 112,-101 112,-96.5 116.5,-92 121,-92 121,-92 230,-92 230,-92 234.5,-92 239,-96.5 239,-101 239,-101 239,-110 239,-110 239,-114.5 234.5,-119 230,-119"/>
+<text text-anchor="middle" x="175.5" y="-102.5" font-family="Arial" font-size="12.50" fill="#132f41">Prescribed intervals</text>
+</a>
+</g>
+</g>
+<!-- L -->
+<g id="node&#45;L" class="node">
+<title>L</title>
+<g id="a_node&#45;L"><a xlink:href="index.html#L" xlink:title="The scalar&#45;row case used in the proof">
+<path fill="#c5eadb" stroke="#165454" stroke-width="1.8" d="M227,-73C227,-73 124,-73 124,-73 119.5,-73 115,-68.5 115,-64 115,-64 115,-55 115,-55 115,-50.5 119.5,-46 124,-46 124,-46 227,-46 227,-46 231.5,-46 236,-50.5 236,-55 236,-55 236,-64 236,-64 236,-68.5 231.5,-73 227,-73"/>
+<text text-anchor="middle" x="175.5" y="-56.5" font-family="Arial Bold" font-size="12.50" fill="#132f41">Trivial upper type</text>
+</a>
+</g>
+</g>
+<!-- J -->
+<g id="node&#45;J" class="node">
+<title>J</title>
+<g id="a_node&#45;J"><a xlink:href="index.html#J" xlink:title="The two exterior lower factors">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M414.5,-119C414.5,-119 346.5,-119 346.5,-119 342,-119 337.5,-114.5 337.5,-110 337.5,-110 337.5,-101 337.5,-101 337.5,-96.5 342,-92 346.5,-92 346.5,-92 414.5,-92 414.5,-92 419,-92 423.5,-96.5 423.5,-101 423.5,-101 423.5,-110 423.5,-110 423.5,-114.5 419,-119 414.5,-119"/>
+<text text-anchor="middle" x="380.5" y="-102.5" font-family="Arial" font-size="12.50" fill="#132f41">Lemma 30.1</text>
+</a>
+</g>
+</g>
+<!-- S -->
+<g id="node&#45;S" class="node">
+<title>S</title>
+<g id="a_node&#45;S"><a xlink:href="index.html#S" xlink:title="Removing the two exterior strings">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M360,-73C360,-73 257,-73 257,-73 252.5,-73 248,-68.5 248,-64 248,-64 248,-55 248,-55 248,-50.5 252.5,-46 257,-46 257,-46 360,-46 360,-46 364.5,-46 369,-50.5 369,-55 369,-55 369,-64 369,-64 369,-68.5 364.5,-73 360,-73"/>
+<text text-anchor="middle" x="308.5" y="-56.5" font-family="Arial" font-size="12.50" fill="#132f41">Exterior signatures</text>
+</a>
+</g>
+</g>
+<!-- K -->
+<g id="node&#45;K" class="node">
+<title>K</title>
+<g id="a_node&#45;K"><a xlink:href="index.html#K" xlink:title="Recovering the original module">
+<path fill="#c5eadb" stroke="#a3b2bb" stroke-width="0.75" d="M457,-73C457,-73 390,-73 390,-73 385.5,-73 381,-68.5 381,-64 381,-64 381,-55 381,-55 381,-50.5 385.5,-46 390,-46 390,-46 457,-46 457,-46 461.5,-46 466,-50.5 466,-55 466,-55 466,-64 466,-64 466,-68.5 461.5,-73 457,-73"/>
+<text text-anchor="middle" x="423.5" y="-56.5" font-family="Arial" font-size="12.50" fill="#132f41">Cancellation</text>
+</a>
+</g>
+</g>
+<!-- T -->
+<g id="node&#45;T" class="node">
+<title>T</title>
+<g id="a_node&#45;T"><a xlink:href="index.html#T" xlink:title="Theorem 1.3 and Corollary 1.4">
+<path fill="#c5eadb" stroke="#165454" stroke-width="1.8" d="M345,-27C345,-27 272,-27 272,-27 267.5,-27 263,-22.5 263,-18 263,-18 263,-9 263,-9 263,-4.5 267.5,0 272,0 272,0 345,0 345,0 349.5,0 354,-4.5 354,-9 354,-9 354,-18 354,-18 354,-22.5 349.5,-27 345,-27"/>
+<text text-anchor="middle" x="308.5" y="-10.5" font-family="Arial Bold" font-size="12.50" fill="#132f41">Theorem 1.3</text>
+</a>
+</g>
+</g>
+</g>
+</svg>

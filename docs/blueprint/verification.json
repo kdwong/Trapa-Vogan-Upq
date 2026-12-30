@@ -1,0 +1,1152 @@
+{
+  "A": {
+    "state": "definitions",
+    "details": "The algebraic pair and the compatibility and finiteness conditions are those of ABPTV. FPP supplies the rational compact action and matrix coordinates. The real compact points separate regular functions. The module is independent of the block parametrization.",
+    "links": [
+      [
+        "../../lean/Upq/Statement.lean",
+        "Algebraic pair and statement"
+      ],
+      [
+        "../../lean/Audit.lean",
+        "The two ABPTV conditions"
+      ],
+      [
+        "../../lean/Upq/Datum.lean",
+        "Normalized modules"
+      ],
+      [
+        "../knowledge/paper/Assumptions.md",
+        "External hypotheses of Theorem 1.1"
+      ],
+      [
+        "../../lean/verification/reduction.md",
+        "Use of the ABPTV and FPP results"
+      ]
+    ]
+  },
+  "T": {
+    "state": "checked",
+    "details": "The two implications of Theorem 1.1 hold for arbitrary nonnegative ranks and the specified lowest type. The proof applies to singular parameters and tests the full isotypic components. The external hypotheses are listed separately.",
+    "links": [
+      [
+        "../../lean/Upq/Main.lean",
+        "Theorem 1.1"
+      ],
+      [
+        "../../lean/Upq/Statement.lean",
+        "Weights, multiplicities and forms"
+      ],
+      [
+        "../../lean/Upq/ListCriterion.lean",
+        "Theorem 18.1"
+      ],
+      [
+        "../../lean/Upq/FromLists.lean",
+        "Deduction of Theorem 1.1"
+      ],
+      [
+        "../../lean/Upq/Forms.lean",
+        "Necessity and the last inference"
+      ],
+      [
+        "../../lean/Upq/Tangent.lean",
+        "Compact ranks"
+      ],
+      [
+        "../../lean/Upq/FiniteFamily.lean",
+        "The finite family"
+      ],
+      [
+        "../../lean/Upq/Reduction.lean",
+        "Reduction of a negative square"
+      ],
+      [
+        "../knowledge/paper/Assumptions.md",
+        "External hypotheses"
+      ],
+      [
+        "../../lean/verification/dependencies.txt",
+        "Statements and axiom report"
+      ]
+    ]
+  },
+  "N": {
+    "state": "partial",
+    "details": "Compact splitting, existence of simple quotients and density follow from reductivity, finite generation and connectedness. Nondegeneracy, positivity after normalization, and passage from nonnegativity on each full isotypic component to unitarity are proved for the algebraic pair. The proof uses a vector of negative square directly. A general calculation of both indices is unnecessary.",
+    "links": [
+      [
+        "../../lean/Upq/Forms.lean",
+        "Invariant forms"
+      ],
+      [
+        "../../lean/Upq/GeneralCompact.lean",
+        "Compact splitting"
+      ],
+      [
+        "../../lean/Upq/Connected.lean",
+        "Connectedness of the compact complexification"
+      ],
+      [
+        "../../lean/Upq/SimpleQuotient.lean",
+        "Simple quotients"
+      ],
+      [
+        "../../lean/Upq/EnvelopingDensity.lean",
+        "Density on finite-dimensional subspaces"
+      ]
+    ]
+  },
+  "B": {
+    "state": "checked",
+    "details": "The scalar matrix acts through the total compact weight. Comparing this scalar across all occurring types gives the distance-one characterization with no extra hypothesis.",
+    "links": [
+      [
+        "../../lean/Upq/RootNorm.lean",
+        "Shifted norms"
+      ],
+      [
+        "../../lean/Upq/Distance.lean",
+        "Changes by one root"
+      ],
+      [
+        "../../lean/Upq/Central.lean",
+        "Central action and the equivalence"
+      ]
+    ]
+  },
+  "R": {
+    "state": "checked",
+    "details": "The implication used for Theorem 1.1 is proved. Any negative square with all first tests nonnegative gives a negative square in the upper fixed subspace of a new module, with the desired rank bound and all lower compact tests nonnegative. The proof only transports one chosen negative square.",
+    "links": [
+      [
+        "../../lean/Upq/Reduction.lean",
+        "Corollary 4.3 for a negative square"
+      ],
+      [
+        "../../lean/Upq/Parabolic.lean",
+        "Reduction using Lemma 2.2"
+      ],
+      [
+        "../../lean/Upq/ReductionSteps.lean",
+        "Descent and reduction"
+      ],
+      [
+        "../../lean/Upq/FiniteFamily.lean",
+        "The prescribed finite family"
+      ]
+    ]
+  },
+  "C": {
+    "state": "checked",
+    "details": "Lemma 2.2 is proved from the external support formulas for real parabolic induction. The proof includes removal of the paired coordinates, the comparison of both lowest types and inequality (6). FPP’s description of equality in the compact norm determines the entries of each block up to the two possible orientations.",
+    "links": [
+      [
+        "../../lean/Upq/Parabolic.lean",
+        "Lemma 2.2 and the external statement"
+      ],
+      [
+        "../../lean/Upq/Unpaired.lean",
+        "Removing pairs"
+      ],
+      [
+        "../../lean/Upq/RootOrder.lean",
+        "Two dominance comparisons"
+      ],
+      [
+        "../../lean/Upq/PartialSums.lean",
+        "Summation by parts"
+      ],
+      [
+        "../../lean/Upq/BlockCenter.lean",
+        "Shifted coordinates"
+      ],
+      [
+        "../../lean/Upq/BlockEquality.lean",
+        "Equality of the block sums and the two possible orientations"
+      ],
+      [
+        "../../lean/Upq/SegmentChoice.lean",
+        "Choice of the intervals"
+      ]
+    ]
+  },
+  "D": {
+    "state": "checked",
+    "details": "Lemma 2.1 is proved on the full isotypic components. For (4), interpolation and averaging give an invariant operator. Its principal symbol is paired with two independent matrices. The trace theorem gives products of traces, and the two positions of the marked matrices yield the two chains or a term containing the contraction. The difference has smaller degree. The product formula (3) and the resulting orthogonality prove nonnegativity, which gives strict positivity by nondegeneracy.",
+    "links": [
+      [
+        "../../lean/Upq/FirstContribution.lean",
+        "Positive formulation"
+      ],
+      [
+        "../../lean/Upq/DoubleTransfer.lean",
+        "Equation (4)"
+      ],
+      [
+        "../../lean/Upq/EnvelopingDensity.lean",
+        "Action of the enveloping algebra"
+      ],
+      [
+        "../../lean/Upq/Density.lean",
+        "Invariant interpolation"
+      ],
+      [
+        "../../lean/Upq/CompactInvariants.lean",
+        "Exactness on compact invariants"
+      ],
+      [
+        "../../lean/Upq/Symbols.lean",
+        "Lifting invariant symbols"
+      ],
+      [
+        "../../lean/Upq/TraceTheorem.lean",
+        "External trace theorem"
+      ],
+      [
+        "../../lean/Upq/TraceCases.lean",
+        "Separation of traces"
+      ],
+      [
+        "../../lean/Upq/MarkedLift.lean",
+        "Lifting both cases"
+      ],
+      [
+        "../../lean/Upq/OrbitSupport.lean",
+        "Compact support"
+      ],
+      [
+        "../../lean/Upq/DoubleOrbit.lean",
+        "Positive span"
+      ],
+      [
+        "../../lean/Upq/CompactTheory.lean",
+        "Compact results"
+      ]
+    ]
+  },
+  "E": {
+    "state": "partial",
+    "details": "The proof uses external stable range reciprocity to deduce (15) and the ordinary correspondence on simple quotients to compute the lattice there. Minimality in degree, multiplicity one, (17) and minimality for the shifted norm are proved. No assertion on the center of the entire possibly reducible lift is needed.",
+    "links": [
+      [
+        "../../lean/Upq/Degree.lean",
+        "Least degree"
+      ],
+      [
+        "../../lean/Upq/Phi.lean",
+        "The change of weights"
+      ],
+      [
+        "../../lean/Upq/PhiNorm.lean",
+        "Identity (17)"
+      ],
+      [
+        "../../lean/Upq/Minimum.lean",
+        "Uniform norm bound"
+      ],
+      [
+        "../../lean/Upq/LiftCharacter.lean",
+        "The lattice in (18)"
+      ],
+      [
+        "../../lean/Upq/SeeSaw.lean",
+        "Surjection on harmonics"
+      ],
+      [
+        "../../lean/Upq/ThetaLowest.lean",
+        "Lowest type"
+      ],
+      [
+        "../../lean/Upq/OscillatorResults.lean",
+        "External results"
+      ],
+      [
+        "../knowledge/paper/Oscillator.md",
+        "Oscillator hypotheses"
+      ]
+    ]
+  },
+  "G": {
+    "state": "partial",
+    "details": "The part of Proposition 3.1 used here is proved. There is a simple quotient with shifted integral character and the specified multiplicity-one lowest type. All the first tests and a chosen negative square pass to this quotient. The full index formula (10) is not asserted.",
+    "links": [
+      [
+        "../../lean/Upq/Phi.lean",
+        "Isometry"
+      ],
+      [
+        "../../lean/Upq/Containment.lean",
+        "Partition bounds"
+      ],
+      [
+        "../../lean/Upq/Median.lean",
+        "Diagram intersection"
+      ],
+      [
+        "../../lean/Upq/Contributions.lean",
+        "First-type contributions"
+      ],
+      [
+        "../../lean/Upq/FirstContribution.lean",
+        "Positivity"
+      ],
+      [
+        "../../lean/Upq/Radical.lean",
+        "Kernel of a simple quotient"
+      ],
+      [
+        "../../lean/Upq/ThetaQuotient.lean",
+        "Descent of the two signs"
+      ],
+      [
+        "../../lean/Upq/Reduction.lean",
+        "The required transfer"
+      ]
+    ]
+  },
+  "I": {
+    "state": "checked",
+    "details": "The strict decrease is proved for any consecutive choices satisfying the coordinate conditions in Lemma 2.2. The constant case ends the descent. Existence of the choices is a separate prerequisite.",
+    "links": [
+      [
+        "../../lean/Upq/Descent.lean",
+        "Strict decrease"
+      ]
+    ]
+  },
+  "J": {
+    "state": "partial",
+    "details": "The variant used for Theorem 1.1 is proved using three lifts. These preserve one negative square together with all first tests. The exact identity (24) is not required.",
+    "links": [
+      [
+        "../../lean/Upq/InvariantRows.lean",
+        "Three successive lifts"
+      ],
+      [
+        "../../lean/Upq/ReductionSteps.lean",
+        "Application to the two chosen types"
+      ]
+    ]
+  },
+  "F": {
+    "state": "partial",
+    "details": "For the invariant pairing in the convergent range, the inclusion by constants preserves the necessary highest spaces. The normalized form converges to the orthogonal sum of the multiplicity forms. Strict positivity and a chosen negative square persist. This suffices without computing both indices in general.",
+    "links": [
+      [
+        "../../lean/Upq/FockColumns.lean",
+        "Insertion"
+      ],
+      [
+        "../../lean/Upq/Vacuum.lean",
+        "Cartan integral"
+      ],
+      [
+        "../../lean/Upq/OscillatorLimit.lean",
+        "Limit of the forms"
+      ],
+      [
+        "../../lean/Upq/FormLimit.lean",
+        "Stability of signs"
+      ],
+      [
+        "../../lean/Upq/StableSigns.lean",
+        "Simultaneous signs"
+      ]
+    ]
+  },
+  "K": {
+    "state": "partial",
+    "details": "The part of Section 5 used in the reduction is proved. The calculation of the prescribed blocks, the elementary factors, their normalization, the signed orders and the passage to the simple quotient yield the compact comparison. The correspondence identifies the radical and is onto in both directions. Only survival and multiplicity one of the prescribed lowest type are used.",
+    "links": [
+      [
+        "../../lean/Upq/CompactRealization.lean",
+        "Bounded lowest types"
+      ],
+      [
+        "../../lean/Upq/PrincipalSeries.lean",
+        "Realizing the parameter"
+      ],
+      [
+        "../../lean/Upq/UpperTrapezoids.lean",
+        "Blocks of the prescribed type"
+      ],
+      [
+        "../../lean/Upq/InducingList.lean",
+        "Parameters on a common lattice"
+      ],
+      [
+        "../../lean/Upq/ExchangeIntegral.lean",
+        "Equation (28)"
+      ],
+      [
+        "../../lean/Upq/HarmonicTransition.lean",
+        "Harmonic recurrences"
+      ],
+      [
+        "../../lean/Upq/WeightSpectrum.lean",
+        "Equation (29)"
+      ],
+      [
+        "../../lean/Upq/OppositePath.lean",
+        "Signed path"
+      ],
+      [
+        "../../lean/Upq/OppositionForm.lean",
+        "Comparison of forms"
+      ],
+      [
+        "../../lean/Upq/RestrictFaces.lean",
+        "Angular blocks"
+      ],
+      [
+        "../../lean/Upq/DualSigns.lean",
+        "Duality"
+      ],
+      [
+        "../../lean/Upq/Correspondence.lean",
+        "Compact multiplicities"
+      ],
+      [
+        "../../lean/Upq/RealizationKernel.lean",
+        "The radical"
+      ],
+      [
+        "../knowledge/paper/PrincipalSeries.md",
+        "Principal series hypotheses"
+      ]
+    ]
+  },
+  "M": {
+    "state": "checked",
+    "details": "Both assertions of Lemma 6.3 are proved for all finite-dimensional complex inner product spaces. Factoring the first form through its Gram quotient allows a singular first factor. The second assertion uses sections over the intersection of the two images.",
+    "links": [
+      [
+        "../../lean/Upq/GramQuotient.lean",
+        "Gram realization"
+      ],
+      [
+        "../../lean/Upq/PositiveSpectrum.lean",
+        "Spectrum and quotients"
+      ],
+      [
+        "../../lean/Upq/HermitianProduct.lean",
+        "Product of three operators"
+      ],
+      [
+        "../../lean/Upq/ProductIntersection.lean",
+        "Equation (35)"
+      ]
+    ]
+  },
+  "V": {
+    "state": "checked",
+    "details": "The single endpoint shift used in (49) is proved, including repeated endpoints and angular ties. The general chain assertion of Section 15 is unnecessary for this proof.",
+    "links": [
+      [
+        "../../lean/Upq/DropList.lean",
+        "Single endpoint"
+      ],
+      [
+        "../../lean/Upq/VolumeProduct.lean",
+        "Determinant identity"
+      ],
+      [
+        "../../lean/Upq/ComplementaryAdjugate.lean",
+        "Exterior product"
+      ],
+      [
+        "../../lean/Upq/AdjugatePositive.lean",
+        "Sign"
+      ],
+      [
+        "../../lean/Upq/MinorPositive.lean",
+        "Strict scalar"
+      ],
+      [
+        "../../lean/Upq/DropPositive.lean",
+        "Comparison of forms"
+      ],
+      [
+        "../../lean/Upq/ExtremeDrop.lean",
+        "Both directions of (49)"
+      ]
+    ]
+  },
+  "H": {
+    "state": "checked",
+    "details": "The proof by least length uses the deletion and insertion implications proved for the opposition form. The lower-endpoint comparison supplies two distinct extremal rows even for a single block. Only the necessary inequalities of Lemma 9.4 enter the proof.",
+    "links": [
+      [
+        "../../lean/Upq/Adjoining.lean",
+        "Lemma 13.1"
+      ],
+      [
+        "../../lean/Upq/LeadingDeletion.lean",
+        "Lemma 13.2"
+      ],
+      [
+        "../../lean/Upq/CounterTop.lean",
+        "Extremal rows"
+      ],
+      [
+        "../../lean/Upq/CounterRadius.lean",
+        "Lower bound on the radius"
+      ],
+      [
+        "../../lean/Upq/TwoEnds.lean",
+        "Orientation"
+      ],
+      [
+        "../../lean/Upq/MoveEnds.lean",
+        "Variation of the endpoints"
+      ],
+      [
+        "../../lean/Upq/ConcreteCriterion.lean",
+        "Specialization to compact forms"
+      ]
+    ]
+  },
+  "L": {
+    "state": "checked",
+    "details": "The first tests imply nonnegativity of the opposition form on the entire angular weight space of every rational compact module. The radical quotient is therefore positive definite. For a normalized irreducible module in the range of Section 5 this yields strict positivity on each isotypic component fixed by the upper factor.",
+    "links": [
+      [
+        "../../lean/Upq/ListCriterion.lean",
+        "Theorem 18.1 for lists"
+      ],
+      [
+        "../../lean/Upq/Main.lean",
+        "Positivity on upper invariants"
+      ],
+      [
+        "../../lean/Upq/ExtremeTests.lean",
+        "Deletion in Proposition 10.2"
+      ],
+      [
+        "../../lean/Upq/ConcreteCriterion.lean",
+        "Proof by least length for the opposition form"
+      ],
+      [
+        "../../lean/Upq/CompactSigns.lean",
+        "The compact predicates"
+      ],
+      [
+        "../../lean/Upq/LeastLength.lean",
+        "Proof with explicit premises"
+      ],
+      [
+        "../../lean/Upq/Radii.lean",
+        "Equation (107)"
+      ],
+      [
+        "../../lean/Upq/SelectPortion.lean",
+        "Equation (108)"
+      ],
+      [
+        "../../lean/Upq/DeletionTests.lean",
+        "Tests after deletion"
+      ],
+      [
+        "../../lean/Upq/AfterDeletion.lean",
+        "The two signs"
+      ],
+      [
+        "../../lean/Upq/MixedStep.lean",
+        "The strict bound on h"
+      ],
+      [
+        "../../lean/Upq/DirectMixed.lean",
+        "The last contradiction"
+      ],
+      [
+        "../../lean/Upq/LastRow.lean",
+        "Section 14"
+      ]
+    ]
+  },
+  "P": {
+    "state": "checked",
+    "details": "Proposition 6.1, equations (33) and (34), and Lemma 6.2 are proved. Irreducibility on the upper invariants uses the Poincaré–Birkhoff–Witt filtration and the first fundamental theorem for vectors and covectors.",
+    "links": [
+      [
+        "../../lean/Upq/MultiplicityPolynomial.lean",
+        "Proposition 6.1"
+      ],
+      [
+        "../../lean/Upq/Contraction.lean",
+        "Evaluating the contraction"
+      ],
+      [
+        "../../lean/Upq/PolynomialDescent.lean",
+        "The compact quotient"
+      ],
+      [
+        "../../lean/Upq/ExchangeIdentity.lean",
+        "Equation (34)"
+      ],
+      [
+        "../../lean/Upq/OppositionAdjoint.lean",
+        "Adjoint identities"
+      ],
+      [
+        "../../lean/Upq/OffEndpoints.lean",
+        "Regularity off the endpoints"
+      ],
+      [
+        "../../lean/Upq/Triangles.lean",
+        "The two triangles"
+      ],
+      [
+        "../../lean/Upq/TriangleWeights.lean",
+        "Weight spaces"
+      ],
+      [
+        "../../lean/Upq/CasimirCoefficient.lean",
+        "Equation (33)"
+      ],
+      [
+        "../../lean/Upq/FacePolynomial.lean",
+        "Restricting the polynomial"
+      ],
+      [
+        "../../lean/Upq/UpperIrreducible.lean",
+        "Lemma 6.2"
+      ],
+      [
+        "../../lean/Upq/UpperSymbol.lean",
+        "Invariant symbols"
+      ],
+      [
+        "../../lean/Upq/VectorCovectors.lean",
+        "External invariant theory"
+      ],
+      [
+        "../../lean/Upq/LiftContractions.lean",
+        "Lifting the contractions"
+      ]
+    ]
+  },
+  "S": {
+    "state": "checked",
+    "details": "Lemmas 7.1 and 7.2 and Corollary 7.3 are proved. The diagonal coefficient is independent of the inducing order by adjacent intertwiners. Its leading term on a sequence approaching the lattice point detects exactly whether the highest weight vector lies in the image modulo the radical.",
+    "links": [
+      [
+        "../../lean/Upq/FirstEquivalence.lean",
+        "First auxiliary tests"
+      ],
+      [
+        "../../lean/Upq/TensorCasimir.lean",
+        "Casimir eigenvalues"
+      ],
+      [
+        "../../lean/Upq/OffEndpoints.lean",
+        "Off the lattice"
+      ],
+      [
+        "../../lean/Upq/RegularImage.lean",
+        "Lemma 7.1"
+      ],
+      [
+        "../../lean/Upq/PropagateRegularity.lean",
+        "Propagation"
+      ],
+      [
+        "../../lean/Upq/UpperBound.lean",
+        "Strict increase"
+      ],
+      [
+        "../../lean/Upq/BoundaryPoint.lean",
+        "The boundary summands"
+      ],
+      [
+        "../../lean/Upq/MonicPositive.lean",
+        "Continuity"
+      ],
+      [
+        "../../lean/Upq/UpperPoint.lean",
+        "Corollary 7.3"
+      ],
+      [
+        "../../lean/Upq/FirstResidue.lean",
+        "The scalar residue"
+      ],
+      [
+        "../../lean/Upq/ResidueVector.lean",
+        "The limiting vector"
+      ],
+      [
+        "../../lean/Upq/ScalarOrder.lean",
+        "Equation (36)"
+      ],
+      [
+        "../../lean/Upq/PlanePolynomial.lean",
+        "Adjacent exchanges"
+      ],
+      [
+        "../../lean/Upq/BlockTerms.lean",
+        "Telescoping"
+      ],
+      [
+        "../../lean/Upq/RatioLimit.lean",
+        "Orders of the products"
+      ],
+      [
+        "../../lean/Upq/DiagonalResidue.lean",
+        "Leading coefficient"
+      ],
+      [
+        "../../lean/Upq/Lemma72.lean",
+        "Lemma 7.2"
+      ],
+      [
+        "../../lean/Upq/Poles.lean",
+        "Criterion above the lattice point"
+      ]
+    ]
+  },
+  "U": {
+    "state": "partial",
+    "details": "Lemma 9.1, both assertions of Proposition 9.2, Lemma 9.3 and the necessary inequalities (51) are proved. The argument of least length uses only the necessary part of Lemma 9.4.",
+    "links": [
+      [
+        "../../lean/Upq/ExtremeMove.lean",
+        "Lemma 9.1"
+      ],
+      [
+        "../../lean/Upq/StrictInsertion.lean",
+        "Strict insertion"
+      ],
+      [
+        "../../lean/Upq/FirstInsert.lean",
+        "First tests under insertion"
+      ],
+      [
+        "../../lean/Upq/FirstAdjoining.lean",
+        "The degree-one form"
+      ],
+      [
+        "../../lean/Upq/InsertedSquare.lean",
+        "Two identities for the square"
+      ],
+      [
+        "../../lean/Upq/Outside.lean",
+        "Lemma 9.3"
+      ],
+      [
+        "../../lean/Upq/StableRadical.lean",
+        "The radical of the form"
+      ],
+      [
+        "../../lean/Upq/DeleteExtreme.lean",
+        "Deletion"
+      ],
+      [
+        "../../lean/Upq/InsertNecessary.lean",
+        "Necessity"
+      ],
+      [
+        "../../lean/Upq/EqualCounts.lean",
+        "The inequalities (51)"
+      ],
+      [
+        "../../lean/Upq/UniformResidue.lean",
+        "The endpoint residue"
+      ],
+      [
+        "../../lean/Upq/UniformDiagonal.lean",
+        "The diagonal coefficient"
+      ]
+    ]
+  },
+  "W": {
+    "state": "checked",
+    "details": "Lemma 11.1 holds on the full weight space. The endpoint implication of Lemma 11.2 follows from (68). Compression of the inverse in (69) and its residues gives Lemma 11.3. Lemma 12.1 and the parity assertion in (77) are proved. Proposition 12.2 follows from the splitting in Lemma 12.3 and the radical implication of Proposition 8.4.",
+    "links": [
+      [
+        "../../lean/Upq/CyclicWeight.lean",
+        "Lemma 11.1"
+      ],
+      [
+        "../../lean/Upq/HeadPair.lean",
+        "The two summands"
+      ],
+      [
+        "../../lean/Upq/OrientedSwap.lean",
+        "Signed parameters"
+      ],
+      [
+        "../../lean/Upq/HeadMoments.lean",
+        "Interchanges and sign changes"
+      ],
+      [
+        "../../lean/Upq/HeadTriangles.lean",
+        "The triangular actions"
+      ],
+      [
+        "../../lean/Upq/EndpointMoments.lean",
+        "Equation (68)"
+      ],
+      [
+        "../../lean/Upq/EndpointTransfer.lean",
+        "Transfer of the form"
+      ],
+      [
+        "../../lean/Upq/RemovePortion.lean",
+        "Removing consecutive endpoints"
+      ],
+      [
+        "../../lean/Upq/LowerCounts.lean",
+        "Lemma 12.4"
+      ],
+      [
+        "../../lean/Upq/ReflectedParity.lean",
+        "The parity condition"
+      ],
+      [
+        "../../lean/Upq/CompressedInverse.lean",
+        "The compressed inverse"
+      ],
+      [
+        "../../lean/Upq/CompressedBlock.lean",
+        "The residue on a block"
+      ],
+      [
+        "../../lean/Upq/DerivativeSign.lean",
+        "Sign of the derivative"
+      ],
+      [
+        "../../lean/Upq/RecoveredForm.lean",
+        "Positivity at the endpoint"
+      ],
+      [
+        "../../lean/Upq/RestoreTests.lean",
+        "Lemma 11.3"
+      ],
+      [
+        "../../lean/Upq/BelowPoint.lean",
+        "Lemma 12.1"
+      ],
+      [
+        "../../lean/Upq/ExtraExchange.lean",
+        "Equation (75)"
+      ],
+      [
+        "../../lean/Upq/ExtraSolve.lean",
+        "The positive auxiliary form"
+      ],
+      [
+        "../../lean/Upq/EndpointBlocks.lean",
+        "Equation (73)"
+      ],
+      [
+        "../../lean/Upq/LiftSum.lean",
+        "The two lowerings"
+      ],
+      [
+        "../../lean/Upq/EndpointRadical.lean",
+        "Passage through both radicals"
+      ],
+      [
+        "../../lean/Upq/EndpointSimple.lean",
+        "Simple compact types"
+      ],
+      [
+        "../../lean/Upq/LowerPoint.lean",
+        "Proposition 12.2"
+      ]
+    ]
+  },
+  "Y": {
+    "state": "checked",
+    "details": "Lemma 7.4 is proved on the full weight space with the prescribed symmetry, before passage to the quotient. The proof includes invariance under the products, self-adjointness and nonnegativity for both signs. The argument at an eigenvalue crossing uses compactness of the unit sphere and Parseval’s identity.",
+    "links": [
+      [
+        "../../lean/Upq/Lemma74.lean",
+        "Lemma 7.4"
+      ],
+      [
+        "../../lean/Upq/FusedSymmetry.lean",
+        "Preservation of the symmetry"
+      ],
+      [
+        "../../lean/Upq/PositionExchange.lean",
+        "Equation (34) in all positions"
+      ],
+      [
+        "../../lean/Upq/FusionPositive.lean",
+        "Induction on the number of factors"
+      ],
+      [
+        "../../lean/Upq/TwoPositive.lean",
+        "The two-factor argument"
+      ],
+      [
+        "../../lean/Upq/PencilBoundary.lean",
+        "Compression by the positive form"
+      ],
+      [
+        "../../lean/Upq/CrossingKernel.lean",
+        "The spectral comparison"
+      ],
+      [
+        "../../lean/Upq/EarlierNegative.lean",
+        "Approach from the left"
+      ],
+      [
+        "../../lean/Upq/RightNegative.lean",
+        "Approach from the right"
+      ]
+    ]
+  },
+  "O": {
+    "state": "partial",
+    "details": "The first-position formula (47) and the radical implication after (45) are proved. The latter allows an arbitrary radial position and ties when the old form and polynomial at the lower endpoint plus one are nonnegative. The general determinant and negative-index statements are not required for these implications.",
+    "links": [
+      [
+        "../../lean/Upq/SymmetricImage.lean",
+        "Symmetric preimages"
+      ],
+      [
+        "../../lean/Upq/ProjectedRising.lean",
+        "The two projected products"
+      ],
+      [
+        "../../lean/Upq/LinearExchange.lean",
+        "Linear interchange"
+      ],
+      [
+        "../../lean/Upq/RisingCommute.lean",
+        "Commutation on symmetric tensors"
+      ],
+      [
+        "../../lean/Upq/DoublePassage.lean",
+        "Equation (46)"
+      ],
+      [
+        "../../lean/Upq/InsertedForm.lean",
+        "The first-row identity (47)"
+      ],
+      [
+        "../../lean/Upq/PositiveSection.lean",
+        "Inversion on the image"
+      ],
+      [
+        "../../lean/Upq/InsertedPositive.lean",
+        "Nonnegativity on the image"
+      ],
+      [
+        "../../lean/Upq/InsertedSpace.lean",
+        "Nonnegativity on each type"
+      ],
+      [
+        "../../lean/Upq/Separate.lean",
+        "Specialization in two variables"
+      ],
+      [
+        "../../lean/Upq/SingularCut.lean",
+        "The two passage identities at a cut"
+      ],
+      [
+        "../../lean/Upq/FusedReverse.lean",
+        "Adjoints on symmetric tensors"
+      ],
+      [
+        "../../lean/Upq/SingularPassage.lean",
+        "Vanishing before the quotient"
+      ],
+      [
+        "../../lean/Upq/MarkedReturn.lean",
+        "Polynomial action at the cut"
+      ],
+      [
+        "../../lean/Upq/SingularRadical.lean",
+        "Radical implication of (45)"
+      ]
+    ]
+  },
+  "B3": {
+    "state": "partial",
+    "details": "Lemma 17.1 follows by signed induction, the determinant identities and elimination at a negative spectral value. The general partial trace argument in the paper is unnecessary for the comparison in degree one and is outside the formal proof.",
+    "links": [
+      [
+        "../../lean/Upq/Reinsert.lean",
+        "Lemma 17.1"
+      ],
+      [
+        "../../lean/Upq/DetOrder.lean",
+        "Signed rows"
+      ],
+      [
+        "../../lean/Upq/GeneratedHighest.lean",
+        "Highest weight equations"
+      ],
+      [
+        "../../lean/Upq/DetMatrix.lean",
+        "The two blocks"
+      ],
+      [
+        "../../lean/Upq/DetKernel.lean",
+        "Descent"
+      ],
+      [
+        "../../lean/Upq/DetShift.lean",
+        "The nonnegative spectrum"
+      ]
+    ]
+  },
+  "B2": {
+    "state": "checked",
+    "details": "Equations (80) and (81), the symmetric-power estimate and the last-row implication for positive h are proved. Elimination uses the contracted polynomial directly. The strict bound on h comes from the selection argument in Section 18.",
+    "links": [
+      [
+        "../../lean/Upq/BendIdentity.lean",
+        "Equation (80)"
+      ],
+      [
+        "../../lean/Upq/ReflectedPolynomial.lean",
+        "Reflected list"
+      ],
+      [
+        "../../lean/Upq/MixedExchange.lean",
+        "Equation (81)"
+      ],
+      [
+        "../../lean/Upq/MixedMetric.lean",
+        "Hermitian symmetry"
+      ],
+      [
+        "../../lean/Upq/ContractInequality.lean",
+        "Contraction factors"
+      ],
+      [
+        "../../lean/Upq/MixedPower.lean",
+        "Symmetric-power estimate"
+      ],
+      [
+        "../../lean/Upq/LastContraction.lean",
+        "Contraction identity"
+      ],
+      [
+        "../../lean/Upq/ContractedSign.lean",
+        "Lower symmetric power"
+      ],
+      [
+        "../../lean/Upq/LastSolve.lean",
+        "Elimination"
+      ],
+      [
+        "../../lean/Upq/LastPreimage.lean",
+        "Surjectivity"
+      ],
+      [
+        "../../lean/Upq/LastIntertwining.lean",
+        "Intertwining"
+      ],
+      [
+        "../../lean/Upq/DualLiftRadical.lean",
+        "Radical inclusion"
+      ],
+      [
+        "../../lean/Upq/LastRow.lean",
+        "Last-row implication"
+      ]
+    ]
+  },
+  "B4": {
+    "state": "checked",
+    "details": "The mixed sign follows directly from the sign of the dual polynomial on the remaining list and the original sign at the chain endpoint. This argument replaces the use of higher exterior powers in the final contradiction.",
+    "links": [
+      [
+        "../../lean/Upq/DirectMixed.lean",
+        "Direct comparison"
+      ],
+      [
+        "../../lean/Upq/DetImage.lean",
+        "Excluded coordinates"
+      ],
+      [
+        "../../lean/Upq/ReducedRectangle.lean",
+        "Cancellation"
+      ],
+      [
+        "../../lean/Upq/SubCouplingBound.lean",
+        "Bound for the contraction"
+      ],
+      [
+        "../../lean/Upq/ReducedPositive.lean",
+        "Rectangular contribution"
+      ],
+      [
+        "../../lean/Upq/CoupledShift.lean",
+        "Elimination"
+      ],
+      [
+        "../../lean/Upq/DetComparison.lean",
+        "Signed comparison"
+      ],
+      [
+        "../../lean/Upq/MixedComparison.lean",
+        "Passage to the form"
+      ]
+    ]
+  },
+  "Z": {
+    "state": "checked",
+    "details": "Lemma 10.1 and both choices of endpoint in Proposition 10.2 are proved. A common highest vector and the sum of the left diagonal weights identify the required weight space inside the image of the direct lowering map. The comparison of two columns permits singular forms. The argument avoids the separate inertia calculation of Lemma 10.5.",
+    "links": [
+      [
+        "../../lean/Upq/DeleteFirst.lean",
+        "Lemma 10.1"
+      ],
+      [
+        "../../lean/Upq/DeletionReduction.lean",
+        "Reduction to a crossing"
+      ],
+      [
+        "../../lean/Upq/MiddleOpposition.lean",
+        "Opposition at the marked row"
+      ],
+      [
+        "../../lean/Upq/PassageSign.lean",
+        "Lemma 10.3"
+      ],
+      [
+        "../../lean/Upq/InterlacedMoment.lean",
+        "Equation (60)"
+      ],
+      [
+        "../../lean/Upq/RadialRegularity.lean",
+        "Exclusion of joint covectors"
+      ],
+      [
+        "../../lean/Upq/ColumnSign.lean",
+        "Sign on the direct column"
+      ],
+      [
+        "../../lean/Upq/TwoColumnSign.lean",
+        "Two-column comparison"
+      ],
+      [
+        "../../lean/Upq/SecondOpposition.lean",
+        "Opposition on the second column"
+      ],
+      [
+        "../../lean/Upq/CrossWords.lean",
+        "Generation by lowerings"
+      ],
+      [
+        "../../lean/Upq/DirectImage.lean",
+        "Weight of the direct image"
+      ],
+      [
+        "../../lean/Upq/ExtremeTests.lean",
+        "The common highest vector"
+      ],
+      [
+        "../../lean/Upq/EndpointTests.lean",
+        "Proposition 10.2"
+      ]
+    ]
+  }
+}

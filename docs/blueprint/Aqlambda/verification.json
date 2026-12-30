@@ -1,0 +1,670 @@
+{
+  "A": {
+    "label": "Character data",
+    "state": "definitions",
+    "details": "The module satisfies ABPTV’s compatibility and Harish–Chandra conditions. Isomorphisms intertwine both actions in FPP’s category. No lowest type is prescribed.",
+    "links": [
+      [
+        "../../../lean/Upq/Statement.lean",
+        "Ambient pair"
+      ],
+      [
+        "../../../lean/Audit.lean",
+        "The two ABPTV conditions"
+      ],
+      [
+        "../../../lean/Upq/Aq/Column.lean#L14",
+        "Columns and exponents"
+      ],
+      [
+        "../../../lean/Upq/Aq/Induction.lean#L95",
+        "Presentation"
+      ],
+      [
+        "../../../lean/Upq/Aq/Statement.lean#L12",
+        "Statement of Theorem 1.3"
+      ],
+      [
+        "../../../lean/verification/reduction.md",
+        "Use of the ABPTV and FPP results"
+      ]
+    ]
+  },
+  "N": {
+    "label": "Right induction",
+    "state": "definitions",
+    "details": "FPP’s normalized right induction functor twists the inflation of $Z$ once by the determinant of the nilradical, applies rational coinduction and then takes the right derived Zuckerman functor. Its degree is the dimension of the compact part of the nilradical.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Induction.lean#L56",
+        "Levi pair"
+      ],
+      [
+        "../../../lean/Upq/Aq/Induction.lean#L91",
+        "FPP induction of the character"
+      ],
+      [
+        "../../../lean/Upq/Aq/RootCount.lean#L133",
+        "Middle degree"
+      ],
+      [
+        "../../../lean/Upq/Aq/Parabolic.lean#L31",
+        "Algebraic Levi and parabolic pairs"
+      ]
+    ]
+  },
+  "U": {
+    "label": "Ordered parabolics",
+    "state": "checked",
+    "details": "The block counts also cover empty compact rows and a Levi with a single factor.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Parabolic.lean",
+        "Block projection"
+      ],
+      [
+        "../../../lean/Upq/Aq/RootCount.lean#L133",
+        "Degree formula"
+      ],
+      [
+        "../../../lean/Upq/Aq/WeaklyFair.lean",
+        "Real structure"
+      ],
+      [
+        "../../../lean/Upq/Aq/LineEntries.lean#L163",
+        "Infinitesimal character"
+      ],
+      [
+        "../../../lean/Upq/Aq/SpectrumUnique.lean",
+        "Uniqueness"
+      ]
+    ]
+  },
+  "V": {
+    "label": "Arbitrary characters",
+    "state": "checked",
+    "details": "The ordered blocks can be retained while the integer endpoints are reassigned to the given line. This identifies the determinant statement with the statement for an arbitrary unitary character.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/InducingLine.lean",
+        "Construction"
+      ],
+      [
+        "../../../lean/Upq/Aq/IntegralTangent.lean",
+        "Integral exponents"
+      ],
+      [
+        "../../../lean/Upq/Aq/RecognizeLine.lean",
+        "From traces to characters"
+      ],
+      [
+        "../../../lean/Upq/Aq/UnitaryLine.lean",
+        "Invariant Hermitian form"
+      ],
+      [
+        "../../../lean/Upq/Aq/ArbitraryCharacter.lean#L148",
+        "Arbitrary lines"
+      ]
+    ]
+  },
+  "X": {
+    "label": "External inputs",
+    "state": "external",
+    "details": "The linked account specifies the new declarations, the normalizations and the separate deductions from each input. The two principal equivalences and the column construction are proved in the project.",
+    "links": [
+      [
+        "../../knowledge/paper/CharacterInduction.md",
+        "Hypotheses for Theorem 1.3"
+      ],
+      [
+        "../../knowledge/paper/Assumptions.md",
+        "Shared inputs"
+      ],
+      [
+        "../../../lean/verification/dependencies.txt",
+        "Lean dependencies"
+      ]
+    ]
+  },
+  "M": {
+    "label": "Compact cohomology",
+    "state": "checked",
+    "details": "For the upper invariant space the comparison also intertwines the actions needed below. The construction uses restriction of injective resolutions and the exterior resolution of the trivial compact type.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/CompactCochain.lean",
+        "Relative cochain"
+      ],
+      [
+        "../../../lean/Upq/Aq/Support.lean#L121",
+        "Compact inequality"
+      ],
+      [
+        "../../../lean/Upq/Aq/Support.lean#L162",
+        "Support of a character induction"
+      ],
+      [
+        "../../../lean/Upq/Aq/Bottom.lean",
+        "Comparison of resolutions"
+      ],
+      [
+        "../../../lean/Upq/Aq/Cochains.lean#L53",
+        "Upper invariants"
+      ]
+    ]
+  },
+  "O": {
+    "label": "Induction in stages",
+    "state": "checked",
+    "details": "The proof of the compact case also includes rank zero. The transitivity hypothesis concerns compatible parabolics with concentrated inner induction. Its application to consecutive strings is a separate theorem.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Transitivity.lean#L66",
+        "Admissible and mediocre"
+      ],
+      [
+        "../../../lean/Upq/Aq/NestedDeterminant.lean",
+        "Determinant of the radical"
+      ],
+      [
+        "../../../lean/Upq/Aq/ConsecutiveStage.lean#L49",
+        "Induction on a segment"
+      ],
+      [
+        "../../../lean/Upq/Aq/CompactBorel.lean#L184",
+        "Compact case"
+      ],
+      [
+        "../../../lean/Upq/Aq/CompactMerge.lean#L65",
+        "Merging compact factors"
+      ]
+    ]
+  },
+  "F": {
+    "label": "First signature results",
+    "state": "checked",
+    "details": "The first signature equivalence for arbitrary modules enters only in Corollary 1.4. In particular, the proof of Theorem 1.3 does not assume positivity of first types as an extra hypothesis.",
+    "links": [
+      [
+        "../index.html#L",
+        "Positivity criterion"
+      ],
+      [
+        "../../../lean/Upq/ListCriterion.lean",
+        "List criterion"
+      ],
+      [
+        "../../../lean/Upq/ExtremeDrop.lean",
+        "Extremal rows"
+      ],
+      [
+        "../../../lean/Upq/EndpointTests.lean",
+        "Deletion tests"
+      ],
+      [
+        "../../../lean/Upq/Realization.lean",
+        "Principal series"
+      ]
+    ]
+  },
+  "I": {
+    "label": "Recognition",
+    "state": "checked",
+    "details": "Both statements apply before a Hermitian form is chosen.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Coefficients.lean#L93",
+        "Polynomial on invariants"
+      ],
+      [
+        "../../../lean/Upq/Aq/Simple.lean#L67",
+        "Simplicity"
+      ],
+      [
+        "../../../lean/Upq/Aq/Recognize.lean#L69",
+        "Recognition"
+      ]
+    ]
+  },
+  "E": {
+    "label": "Upper enlargement",
+    "state": "checked",
+    "details": "Only the simple factor retaining the invariant space is used. The computation of the upper cohomology itself requires no good range condition.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Minimum.lean",
+        "Minimum grade"
+      ],
+      [
+        "../../../lean/Upq/Aq/EvaluationIso.lean",
+        "Evaluation isomorphism"
+      ],
+      [
+        "../../../lean/Upq/Aq/UpperEnlargement.lean#L94",
+        "Polynomial comparison"
+      ],
+      [
+        "../../../lean/Upq/Aq/CyclicFactor.lean",
+        "Cyclic factor"
+      ],
+      [
+        "../../../lean/Upq/Aq/LargeFlag.lean",
+        "Principal series quotient"
+      ],
+      [
+        "../../../lean/Upq/Aq/ListAction.lean#L132",
+        "Positive list"
+      ]
+    ]
+  },
+  "Y": {
+    "label": "Tensor identities",
+    "state": "checked",
+    "details": "The unprojected tensor identities are external. Central selection, positivity, the treatment of repeated labels and the comparison with the induced principal series are proved.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/CenteredClass.lean",
+        "Composition series and Euler classes"
+      ],
+      [
+        "../../../lean/Upq/Aq/ExteriorTensor.lean",
+        "Exterior tensor products"
+      ],
+      [
+        "../../../lean/Upq/Aq/LeviTensor.lean",
+        "Cohomological induction"
+      ],
+      [
+        "../../../lean/Upq/Aq/RealEuler.lean",
+        "Principal series"
+      ],
+      [
+        "../../../lean/Upq/Aq/Translation.lean",
+        "Translation of the labels"
+      ],
+      [
+        "../../../lean/Upq/Aq/CompactTests.lean#L191",
+        "Comparison after translation"
+      ]
+    ]
+  },
+  "C": {
+    "label": "Two columns",
+    "state": "checked",
+    "details": "The reordering argument applies these local identities to obtain weak decrease of the centers, retaining the module in the original pair.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Blattner.lean#L179",
+        "Compact Euler formula"
+      ],
+      [
+        "../../../lean/Upq/Aq/CompactEuler.lean#L178",
+        "Classical pairing"
+      ],
+      [
+        "../../../lean/Upq/Aq/SignedEuler.lean#L377",
+        "Two-column specialization"
+      ],
+      [
+        "../../../lean/Upq/Aq/SignedEuler.lean#L363",
+        "Rectangular terms"
+      ],
+      [
+        "../../../lean/Upq/Aq/TwoValues.lean#L138",
+        "Two-value comparison"
+      ],
+      [
+        "../../../lean/Upq/Aq/LocalExchange.lean#L236",
+        "Interchange"
+      ],
+      [
+        "../../../lean/Upq/Aq/Fusion.lean#L197",
+        "Union and intersection"
+      ],
+      [
+        "../../../lean/Upq/Aq/LocalMoves.lean",
+        "In an exterior sequence"
+      ]
+    ]
+  },
+  "W": {
+    "label": "Compact integral",
+    "state": "checked",
+    "details": "The factor may depend on the ordering and the translation. Its independence from the tested lower weight suffices for the nonvanishing argument.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/EulerTrace.lean#L285",
+        "Ordinary integral"
+      ],
+      [
+        "../../../lean/Upq/Aq/RadialTrace.lean",
+        "Circle coefficients"
+      ],
+      [
+        "../../../lean/Upq/Aq/WeylRefinement.lean",
+        "Weyl numerator"
+      ],
+      [
+        "../../../lean/Upq/Aq/CompactIntegration.lean",
+        "Weight extraction"
+      ],
+      [
+        "../../../lean/Upq/Aq/FinalBlock.lean",
+        "Appended column"
+      ],
+      [
+        "../../../lean/Upq/Aq/CompactFormula.lean#L180",
+        "Signed formula"
+      ]
+    ]
+  },
+  "P": {
+    "label": "Least matching",
+    "state": "checked",
+    "details": "The formal criterion uses support and the rectangular counts directly. It does not require a choice of sign for the Pfaffian or a normalization of its leading coefficient.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Least.lean#L254",
+        "Support and least list"
+      ],
+      [
+        "../../../lean/Upq/Aq/WeightMultiplicity.lean",
+        "Compact weight triangularity"
+      ],
+      [
+        "../../../lean/Upq/Aq/TorusRestriction.lean",
+        "Weight restriction"
+      ],
+      [
+        "../../../lean/Upq/Aq/CharacterCriterion.lean",
+        "Separation by translations"
+      ],
+      [
+        "../../../lean/Upq/Aq/CompactTests.lean#L252",
+        "Criterion"
+      ]
+    ]
+  },
+  "G": {
+    "label": "Exterior powers",
+    "state": "checked",
+    "details": "These estimates are used at the original rank even though the principal series comparison was obtained at larger rank.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/ActionMinor.lean",
+        "Alternating tensors"
+      ],
+      [
+        "../../../lean/Upq/Aq/RankBound.lean",
+        "Exterior Gram formula"
+      ],
+      [
+        "../../../lean/Upq/Aq/ExteriorSigns.lean",
+        "Signs after a shift"
+      ],
+      [
+        "../../../lean/Upq/Aq/MixedSign.lean",
+        "Mixed form"
+      ],
+      [
+        "../../../lean/Upq/Aq/RankSigns.lean",
+        "Rank inequalities"
+      ]
+    ]
+  },
+  "D": {
+    "label": "Determinant shift",
+    "state": "checked",
+    "details": "The passage back is proved as an identity of the coefficient representations. This supplies the isomorphism needed for recognition.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/DeterminantPolynomial.lean",
+        "Polynomial identity"
+      ],
+      [
+        "../../../lean/Upq/Aq/DeterminantPush.lean",
+        "Determinant map"
+      ],
+      [
+        "../../../lean/Upq/Aq/DeterminantCorrespondence.lean",
+        "Exterior quotient"
+      ],
+      [
+        "../../../lean/Upq/Aq/DeterminantReturn.lean#L126",
+        "Inverse shift"
+      ],
+      [
+        "../../../lean/Upq/Aq/DetShift.lean",
+        "Twisting induction"
+      ]
+    ]
+  },
+  "B": {
+    "label": "Separating a column",
+    "state": "checked",
+    "details": "The proof uses finite descent and the Laplace relations directly.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Laplace.lean",
+        "Laplace expansion"
+      ],
+      [
+        "../../../lean/Upq/Aq/Functional.lean",
+        "Separation of a least term"
+      ],
+      [
+        "../../../lean/Upq/Aq/ColumnRuns.lean#L220",
+        "Divisibility"
+      ],
+      [
+        "../../../lean/Upq/Aq/Weave.lean",
+        "Marked permutations"
+      ],
+      [
+        "../../../lean/Upq/Aq/Balance.lean",
+        "Balance"
+      ],
+      [
+        "../../../lean/Upq/Aq/FarColumn.lean#L71",
+        "Separation"
+      ]
+    ]
+  },
+  "R": {
+    "label": "Returning columns",
+    "state": "checked",
+    "details": "The argument retains the actual representation of the coefficient algebra and permits ties at the greatest endpoint.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Separation.lean",
+        "Absence of crossings"
+      ],
+      [
+        "../../../lean/Upq/Aq/ReverseChain.lean",
+        "Reversing the chain"
+      ],
+      [
+        "../../../lean/Upq/Aq/ReturnColumn.lean",
+        "Removal and return"
+      ],
+      [
+        "../../../lean/Upq/Aq/Corner.lean",
+        "Greatest partner"
+      ],
+      [
+        "../../../lean/Upq/Aq/Attach.lean",
+        "Restoring a pair"
+      ]
+    ]
+  },
+  "H": {
+    "label": "Prescribed intervals",
+    "state": "checked",
+    "details": "The induction first records the permitted operations. The proof of realization interprets each operation using the least-list criterion, separation and the determinant identities.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Preserve.lean",
+        "Earlier intervals"
+      ],
+      [
+        "../../../lean/Upq/Aq/Shorten.lean",
+        "Reduction in size"
+      ],
+      [
+        "../../../lean/Upq/Aq/FarColumn.lean",
+        "Separated distant column"
+      ],
+      [
+        "../../../lean/Upq/Aq/Prescription.lean#L297",
+        "Simultaneous prescription"
+      ],
+      [
+        "../../../lean/Upq/Aq/ByPolynomials.lean",
+        "Realization of the construction"
+      ]
+    ]
+  },
+  "L": {
+    "label": "Trivial upper type",
+    "state": "checked",
+    "details": "This is the part of Theorem 21.1 required after the lower enlargement. The proof of Theorem 1.3 covers all nonnegative ranks.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/ScalarPlan.lean#L51",
+        "One or two intervals"
+      ],
+      [
+        "../../../lean/Upq/Aq/OriginalRank.lean#L220",
+        "Return to the original rank"
+      ],
+      [
+        "../../../lean/Upq/Aq/ScalarPlan.lean#L91",
+        "Scalar-row reduction"
+      ],
+      [
+        "../../../lean/Upq/Aq/ColumnRuns.lean#L238",
+        "Deduction from the least list"
+      ]
+    ]
+  },
+  "J": {
+    "label": "Lemma 30.1",
+    "state": "checked",
+    "details": "Irreducibility on the middle block proves cyclicity of the inducing module. Restriction to its compact group gives finite multiplicities. The threshold in the equality may depend on the chosen compact type. The lemma allows multiplicity zero. An intermediate result computes the multiplicity with arbitrary exterior partitions when the middle weight is between the bounds.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/MiddleCharacter.lean",
+        "Middle module and exterior lines"
+      ],
+      [
+        "../../../lean/Upq/Aq/MiddleGood.lean",
+        "Good range"
+      ],
+      [
+        "../../../lean/Upq/Aq/RangeTheorems.lean",
+        "Good range application"
+      ],
+      [
+        "../../../lean/Upq/Aq/FramePairing.lean",
+        "Exterior determinants and Schur factors"
+      ],
+      [
+        "../../../lean/Upq/Aq/MatrixEuler.lean",
+        "Cauchy coefficients"
+      ],
+      [
+        "../../../lean/Upq/Aq/StableMultiplicity.lean#L90",
+        "General partitions"
+      ],
+      [
+        "../../../lean/Upq/Aq/StableMultiplicity.lean#L141",
+        "Equality (138)"
+      ]
+    ]
+  },
+  "S": {
+    "label": "Exterior signatures",
+    "state": "checked",
+    "details": "The inequalities are proved directly from relative cochains for a character in any derived degree. The separation estimate is applied only after fixing one occurring type.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Separate.lean",
+        "Separated strings"
+      ],
+      [
+        "../../../lean/Upq/Aq/OuterSupport.lean",
+        "Outer weight estimates"
+      ],
+      [
+        "../../../lean/Upq/Aq/LowerEnlargement.lean",
+        "Decomposition by signatures"
+      ],
+      [
+        "../../../lean/Upq/Aq/Retraction.lean#L56",
+        "Middle presentation"
+      ]
+    ]
+  },
+  "K": {
+    "label": "Cancellation",
+    "state": "checked",
+    "details": "This argument replaces the unbounded-subsequence argument of Lemma 30.2 for the case needed here. It uses the designated constituents. Equality of compact multiplicities alone is insufficient.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Parameters.lean",
+        "Block labels"
+      ],
+      [
+        "../../../lean/Upq/Aq/BlockWitness.lean",
+        "Coordinates and infinitesimal character"
+      ],
+      [
+        "../../../lean/Upq/Aq/RestoreLabels.lean",
+        "Langlands data and cancellation"
+      ],
+      [
+        "../../../lean/Upq/Aq/Recovery.lean#L50",
+        "Recovery at one value"
+      ]
+    ]
+  },
+  "T": {
+    "label": "Theorem 1.3",
+    "state": "checked",
+    "details": "The public statements include the character formulation, the ordered determinant lines, the compact degree, the root inequalities, the prescribed spectrum with multiplicities and the characterization of the nonzero image.",
+    "links": [
+      [
+        "../../../lean/Upq/Aq/Reduction.lean#L24",
+        "General reduction"
+      ],
+      [
+        "../../../lean/Upq/Aq/Main.lean#L54",
+        "Theorem 1.3"
+      ],
+      [
+        "../../../lean/Upq/Aq/Main.lean#L103",
+        "Arbitrary inducing character"
+      ],
+      [
+        "../../../lean/Upq/Aq/Main.lean#L114",
+        "Prescribed spectrum"
+      ],
+      [
+        "../../../lean/Upq/Aq/Main.lean#L128",
+        "The nonzero image"
+      ],
+      [
+        "../../../lean/Upq.lean",
+        "Corollary 1.4"
+      ],
+      [
+        "../../knowledge/paper/CharacterInduction.md",
+        "External inputs"
+      ],
+      [
+        "../../../lean/verification/dependencies.txt",
+        "Dependencies"
+      ]
+    ]
+  }
+}

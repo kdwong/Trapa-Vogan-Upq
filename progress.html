@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trapa–Vogan Upq · Progress</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #142b3b; background: #f6f8fa; }
+    body { margin: 0; }
+    header, main { padding: 1.3rem clamp(1rem, 5vw, 3rem); }
+    header { background: #14324a; color: #fff; }
+    header h1 { margin: 0 0 .5rem; }
+    header a { color: #dfefff; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+    main { max-width: 63rem; margin: auto; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { text-align: left; padding: .8rem; border-bottom: 1px solid #dce4eb; vertical-align: top; }
+    caption { text-align: left; font-weight: 600; font-size: 1.25rem; margin-bottom: .6rem; }
+    a { color: #17537d; }
+    @media (max-width: 38rem) { th, td { padding: .5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Trapa–Vogan Upq</h1>
+    <nav aria-label="Project documents">
+      <a href="Trapa-Vogan-Upq.md">Paper blueprint</a>
+      <a href="docs/knowledge/paper/admissions.md">External assumptions</a>
+      <a href="MAIN_THEOREM_PRESERVATION.md">Statement catalogue</a>
+      <a href="lean/verification/README.md">Verification</a>
+    </nav>
+  </header>
+  <main>
+    <table>
+      <caption>Principal results</caption>
+      <thead><tr><th>Result</th><th>Scope</th><th>External assumptions</th><th>Lean source</th></tr></thead>
+      <tbody>
+        <tr><td><a href="docs/blueprint/index.html#T">Theorem 1.1</a></td><td>First-signature criterion</td><td>27</td><td><a href="lean/Upq/Main.lean">Proof</a></td></tr>
+        <tr><td><a href="docs/blueprint/Aqlambda/index.html#T">Theorem 1.3</a></td><td>Weakly fair character presentation</td><td>31</td><td><a href="lean/Upq/Aq/Main.lean">Proof</a></td></tr>
+        <tr><td>Corollary 1.4</td><td>Consequence of Theorems 1.1 and 1.3</td><td>38</td><td><a href="lean/Upq.lean">Proof</a></td></tr>
+      </tbody>
+    </table>
+    <h2>Verification</h2>
+    <p>Lean 4.33.0 checked 1,143 project modules. A separate kernel check covered
+      the project declarations and the library declarations in their transitive
+      dependency closure.</p>
+    <p><a href="lean/verification/reduction.md">Proof comparison</a> ·
+      <a href="docs/progress.md">Detailed progress</a> ·
+      <a href="docs/publishing.md">Build and local reading instructions</a></p>
+  </main>
+</body>
+</html>

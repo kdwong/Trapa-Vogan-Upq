@@ -1,0 +1,78 @@
+Selected 24377 declarations in the dependency closure of the project.
+39536 other declarations in the library modules are outside this closure.
+Checking 15846 declarations in 1143 project modules.
+Checking 8531 declarations in 2020 ABPTV, TauCeti and FPP modules.
+Included 88 supporting modules in the library declaration count.
+Omitted 31 unsafe or partial declarations.
+  Upq.Angular.Space.LayerMap.expand._unsafe_rec
+  ClassicalFPP.ProperThetaStableParabolic.radicalEnvelopingPositive._unsafe_rec
+  Upq.Angular.portion._unsafe_rec
+  Upq.Aq.Pf.opens._unsafe_rec
+  Upq.Angular.Order.eliminateList._unsafe_rec
+  Langlands.RealCoveringGroups.WeylWordRegular._unsafe_rec
+  Langlands.RealCoveringGroups.weylWordOperator._unsafe_rec
+  Upq.Aq.Minor.act._unsafe_rec
+  Upq.Aq.BlockValues.dot._unsafe_rec
+  Upq.Angular.Space.product._unsafe_rec
+  Upq.Aq.Pf.cells._unsafe_rec
+  Upq.Aq.Minor.omitAt._unsafe_rec
+  Upq.Angular.Space.fill._unsafe_rec
+  Upq.Aq.totals._unsafe_rec
+  Upq.Angular.Order.radialProduct._unsafe_rec
+  Upq.Aq.evaluate._unsafe_rec
+  Upq.Aq.degree._unsafe_rec
+  Upq.Aq.BlockValues.expand._unsafe_rec
+  Upq.Angular.Space.travel._unsafe_rec
+  Upq.Angular.Space.entry._unsafe_rec
+  Upq.Angular.Space.elementary._unsafe_rec
+  Upq.ThetaFamily.transported._unsafe_rec
+  Upq.Angular.Space.powerMap._unsafe_rec
+  Upq.Aq.inducing._unsafe_rec
+  Upq.Aq.entries._unsafe_rec
+  Upq.Angular.Space.LayerMap.φ._unsafe_rec
+  Upq.Angular.Space.power._unsafe_rec
+  Upq.Aq.Pf.sizeWeyl._unsafe_rec
+  Upq.Aq.Pf.closes._unsafe_rec
+  Upq.Angular.Order.operator._unsafe_rec
+  Upq.Aq.charge._unsafe_rec
+No checked declaration refers to an omitted declaration.
+The project declares 38 axioms.
+Upq.External.flag
+Upq.External.compactResolution
+Upq.External.highestHom
+Upq.External.temperedBlocks
+Upq.Aq.External.weaklyFair
+Upq.External.tensorWeyl
+Upq.External.lowerCopy
+Upq.External.adjacentFlags
+Upq.Aq.External.classification
+Upq.Aq.External.methodII
+Upq.Angular.Space.External.complete
+Upq.External.inducedMultiplicity
+Upq.External.cartanProduct
+Upq.Aq.External.inductionInStages
+Upq.External.standardPair
+Upq.Angular.Space.External.simple
+Upq.Angular.Space.External.highestCopy
+Upq.External.flagIntertwiners
+Upq.Aq.External.langlands
+Upq.Angular.Space.External.highestLine
+Upq.Aq.External.good_range
+Upq.Aq.External.trapa
+Upq.External.upperParameters
+Upq.Aq.External.partition
+Upq.External.oscillator
+Upq.Aq.Pf.External.inductionFormulas
+Upq.External.vectorCovectors
+Upq.External.integrateLower
+Upq.External.compactPieri
+Upq.External.lowestInQuotient
+Upq.External.realParabolicSupport
+Upq.External.traceTheorem
+Upq.External.hcDifferential
+Upq.Aq.Pf.External.eulerInduction
+Upq.Aq.External.compact_euler
+Upq.Angular.Space.External.pieri
+Upq.Angular.Space.External.permutation
+Upq.Angular.Space.External.dominance
+Kernel replay completed.

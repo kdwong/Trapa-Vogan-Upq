@@ -1,0 +1,2428 @@
+def Langlands.RealCoveringGroups.IsGKModule.{u_1, u_2, u_3} : {K : Type u_1} →
+  {g : Type u_2} →
+    {V : Type u_3} →
+      [inst : Group K] →
+        [inst_1 : LieRing g] →
+          [inst_2 : LieAlgebra ℂ g] →
+            [inst_3 : AddCommGroup V] →
+              [inst_4 : Module ℂ V] →
+                Langlands.RealCoveringGroups.HarishChandraPair K g →
+                  Representation ℂ K V → (g →ₗ⁅ℂ⁆ Module.End ℂ V) → Prop :=
+fun {K} {g} {V} [Group K] [LieRing g] [LieAlgebra ℂ g] [AddCommGroup V] [Module ℂ V] P ρ σ =>
+  P.group.IsRational ρ ∧
+    (∀ (k : K) (X : g) (v : V), (ρ k) ((σ X) v) = (σ ((P.adjoint k) X)) ((ρ k) v)) ∧
+      ∀ (Y : ↥P.group.Lie), P.group.HasDifferential ρ Y (σ (P.embedding Y))
+def Langlands.RealCoveringGroups.IsHarishChandraModule.{u_1, u_2, u_3} : {K : Type u_1} →
+  {g : Type u_2} →
+    {V : Type u_3} →
+      [inst : Group K] →
+        [inst_1 : LieRing g] →
+          [inst_2 : LieAlgebra ℂ g] →
+            [inst_3 : AddCommGroup V] →
+              [inst_4 : Module ℂ V] →
+                Langlands.RealCoveringGroups.HarishChandraPair K g →
+                  Representation ℂ K V → (g →ₗ⁅ℂ⁆ Module.End ℂ V) → Prop :=
+fun {K} {g} {V} [Group K] [LieRing g] [LieAlgebra ℂ g] [AddCommGroup V] [Module ℂ V] P ρ σ =>
+  Langlands.RealCoveringGroups.IsGKModule P ρ σ ∧
+    P.group.FiniteMultiplicities ρ ∧ Langlands.RealCoveringGroups.IsFinitelyGeneratedLieAction σ
+@[reducible] def ClassicalFPP.Representations.{u, u_1, u_2} : {A : Type u_1} →
+  {g : Type u_2} →
+    [inst : CommRing A] →
+      [inst_1 : Bialgebra ℂ A] →
+        [inst_2 : LieRing g] →
+          [inst_3 : LieAlgebra ℂ g] →
+            (P : ClassicalFPP.GKCoordinates A g) → [R : P.Presentation] → Type (max (u + 1) u_2) :=
+fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] P [R : P.Presentation] =>
+  Langlands.HarishChandra.GK (ClassicalFPP.GKCoordinates.Presentation.pair R)
+@[reducible] def Langlands.HarishChandra.GK.{u, u_1, u_2} : {K : Type u_1} →
+  {g : Type u_2} →
+    [inst : Group K] →
+      [inst_1 : LieRing g] →
+        [inst_2 : LieAlgebra ℂ g] →
+          Langlands.RealCoveringGroups.HarishChandraPair K g → Type (max (max (u + 1) u_1) u_2) :=
+fun {K} {g} [Group K] [LieRing g] [LieAlgebra ℂ g] P => (Langlands.HarishChandra.algebraic P).FullSubcategory
+def ClassicalFPP.JointlySimple.{u_1, u_2, u_3} : {A : Type u_1} →
+  {g : Type u_2} →
+    {V : Type u_3} →
+      [inst : CommRing A] →
+        [inst_1 : Bialgebra ℂ A] →
+          [inst_2 : LieRing g] →
+            [inst_3 : LieAlgebra ℂ g] →
+              [inst_4 : AddCommGroup V] →
+                [inst_5 : Module ℂ V] → TauCeti.Comodule ℂ A V → (g →ₗ⁅ℂ⁆ Module.End ℂ V) → Prop :=
+fun {A} {g} {V} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] [AddCommGroup V] [Module ℂ V] c σ =>
+  Nontrivial V ∧ ∀ (S : TauCeti.Subcomodule ℂ A V), (∀ (Y : g), ∀ v ∈ S, (σ Y) v ∈ S) → S = ⊥ ∨ S = ⊤
+@[reducible] def Upq.UnitaryPair.pair : {p q : ℕ} →
+  (self : Upq.UnitaryPair p q) → ClassicalFPP.GKCoordinates (TensorProduct ℝ ℂ self.A₀) self.g :=
+fun p q self => self.7
+fun {p q} G =>
+  rfl : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q), ClassicalFPP.Representations G.pair = ClassicalFPP.Representations G.pair
+@[reducible] def ClassicalFPP.GKCoordinates.Compatible.{u_1, u_2, u_3} : {A : Type u_1} →
+  {g : Type u_2} →
+    {V : Type u_3} →
+      [inst : CommRing A] →
+        [inst_1 : Bialgebra ℂ A] →
+          [inst_2 : LieRing g] →
+            [inst_3 : LieAlgebra ℂ g] →
+              [inst_4 : AddCommGroup V] →
+                [inst_5 : Module ℂ V] →
+                  (P : ClassicalFPP.GKCoordinates A g) →
+                    [R : P.Presentation] → TauCeti.Comodule ℂ A V → (g →ₗ⁅ℂ⁆ Module.End ℂ V) → Prop :=
+fun {A} {g} {V} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] [AddCommGroup V] [Module ℂ V] P
+    [R : P.Presentation] c σ =>
+  Langlands.RealCoveringGroups.IsGKModule (ClassicalFPP.GKCoordinates.Presentation.pair R) (R.action c) σ
+@[reducible] def ClassicalFPP.GKCoordinates.HarishChandra.{u_1, u_2, u_3} : {A : Type u_1} →
+  {g : Type u_2} →
+    {V : Type u_3} →
+      [inst : CommRing A] →
+        [inst_1 : Bialgebra ℂ A] →
+          [inst_2 : LieRing g] →
+            [inst_3 : LieAlgebra ℂ g] →
+              [inst_4 : AddCommGroup V] →
+                [inst_5 : Module ℂ V] →
+                  (P : ClassicalFPP.GKCoordinates A g) →
+                    [R : P.Presentation] → TauCeti.Comodule ℂ A V → (g →ₗ⁅ℂ⁆ Module.End ℂ V) → Prop :=
+fun {A} {g} {V} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] [AddCommGroup V] [Module ℂ V] P
+    [R : P.Presentation] c σ =>
+  Langlands.RealCoveringGroups.IsHarishChandraModule (ClassicalFPP.GKCoordinates.Presentation.pair R) (R.action c) σ
+fun {p q} G X =>
+  Langlands.HarishChandra.GK.isGK
+    X : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair),
+  Langlands.RealCoveringGroups.IsGKModule (ClassicalFPP.GKCoordinates.Presentation.pair G.algebraic)
+    (Langlands.HarishChandra.GK.compactAction X) (Langlands.HarishChandra.GK.lieAction X)
+fun {p q} G X =>
+  rfl : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair),
+  X.IsHarishChandra = X.IsHarishChandra
+'Langlands.HarishChandra.joint_noetherian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.IsIrreducible.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.compactSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.simpleQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.finite_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Compact.negative_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Compact.reynolds' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.Kernel.adjointRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Kernel.PBW.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Kernel.PBW.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Kernel.PBW.symmetrize' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.UnitaryPair.envelopingDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.CompactProduct.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.firstTests_of_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.theorem11_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.unitary_of_no_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Datum.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Datum.double_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.traceTheorem]
+'Upq.Datum.segment_choice' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.realParabolicSupport]
+'Upq.Datum.contribution_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.traceTheorem]
+'Upq.Datum.lifted_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.liftCharacter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Fock.SeeSaw.stable' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.hcDifferential]
+'Upq.ThetaFamily.convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.hcDifferential]
+'Upq.ThetaFamily.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.tensorWeyl,
+ Upq.External.traceTheorem]
+'Upq.Datum.lift_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.oscillator,
+ Upq.External.tensorWeyl,
+ Upq.External.traceTheorem]
+'Upq.Datum.reduce' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.oscillator,
+ Upq.External.realParabolicSupport,
+ Upq.External.tensorWeyl,
+ Upq.External.traceTheorem]
+Upq.Datum.reduce (D : Upq.Datum) (μ : D.Weight) (bad : D.Bad μ) : Upq.Datum.Reduced
+def Upq.Datum.Reduced : Prop :=
+∃ Z, Z.InRange ∧ ∃ ν, Z.UpperFixed ν ∧ Z.CompactTests ∧ Z.G.NegativeAt Z.X Z.H ν
+'Upq.Angular.SignPredicates.criterion_of_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upq.Angular.SignPredicates.criterion_of_sections {S : Upq.Angular.SignPredicates} (zero : S.Vacuous)
+  (tests : S.PositiveTests) (restrictP : S.RestrictP) (faces : S.Faces) (af : S.AuxiliaryFace) (dualP : S.DualPositive)
+  (dualT : S.DualTests) (poles : S.Poles) (bound : S.UpperBound) (upper : S.UpperPoint) (move : S.Move)
+  (del : S.DeleteExtreme) (ins : S.Insert) (first : S.FirstInsert) (outside : S.Outside) (equal : S.EqualCounts)
+  (delete : S.DeleteTests) (remove : S.RemovePortion) (restore : S.RestoreTests) (below : S.BelowPoint)
+  (low : S.LowerPoint) (lower : S.LowerCounts) (last : S.LastRow) (shift : S.ShiftPositive) (exhausted : S.Exhausted)
+  (change : S.ShiftDual) (ext : S.ExteriorBound) (trace : S.PartialTrace) (reinsert : S.Reinsert) : S.Criterion
+'Upq.Hermitian.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Hermitian.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upq.Hermitian.intersection {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+  {U R W : Module.End ℂ V} (hu : LinearMap.IsPositive U) (hw : LinearMap.IsPositive W) (hr : LinearMap.IsSymmetric R)
+  (hj : LinearMap.IsSymmetric (U * R * W)) :
+  LinearMap.IsPositive (U * R * W) ↔ ∀ x ∈ LinearMap.range U ⊓ LinearMap.range W, 0 ≤ (inner ℂ (R x) x).re
+'Upq.Datum.compact_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.temperedBlocks,
+ Upq.External.upperParameters,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Datum.compact_realization (D : Upq.Datum) (hz : D.InRange) :
+  ∃ L,
+    (D.CompactTests → Upq.Angular.Opposition.tests L) ∧
+      (Upq.Angular.Opposition.positive L → ∀ (ν : D.Weight), D.UpperFixed ν → D.G.NonnegativeAt D.X D.H ν)
+'Upq.Angular.Opposition.criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.criterion (delete : Upq.Angular.Opposition.oneSigns.DeleteTests) (D : Upq.Angular.Rows) :
+  Upq.Angular.Opposition.tests D → Upq.Angular.Opposition.positive D
+'Upq.of_list_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.oscillator,
+ Upq.External.realParabolicSupport,
+ Upq.External.temperedBlocks,
+ Upq.External.tensorWeyl,
+ Upq.External.traceTheorem,
+ Upq.External.upperParameters,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.of_list_criterion
+  (lists : ∀ (R : Upq.Angular.Rows), Upq.Angular.Opposition.tests R → Upq.Angular.Opposition.positive R) {p q : ℕ}
+  (G : Upq.UnitaryPair p q) : G.Theorem11
+'Upq.Picture.OnWeights.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upq.Picture.OnWeights.polynomial {p n : ℕ} {G : Upq.UnitaryPair p n} {T : ClassicalFPP.Representations G.pair}
+  {A : Upq.Angular.Order n} {C : Upq.Picture G T A.γ} {L : Upq.Angular.Space n}
+  {S R : L.Bundle →ₗ[ℂ] ↑(Langlands.HarishChandra.GK.V T)} {x y : L.Bundle} {a : Upq.Axes p n}
+  (f : a.Differential (G.units T) A.γ A.ν A.σ C.ev) (hl : L.Rational)
+  {J : Module.End ℂ ↑(Langlands.HarishChandra.GK.V T)} (h : C.OnWeights J A.word) (hc : C.Reciprocity)
+  (hs : C.Represents S x) (hr : C.Represents R y) (z : ℝ) :
+  ((Upq.tracePair L.defining (C.Pair J)) S) (L.auxiliary (G.units T) z R) = inner ℂ ((A.H L.defining) ((A.P L z) y)) x
+'Upq.auxiliary_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upq.auxiliary_exchange {p n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {E : Upq.Compact.Action p n V}
+  (h : Upq.TensorPair.MatrixUnits E) {v : V} (hv : Upq.FixedUpper E v) (z w : ℝ) (i j k l : Fin n) :
+  have P := fun x => Upq.quad E (Upq.offset p n - x);
+  (↑z - ↑w) • (P z i j) ((P w k l) v) + (P z k j) ((P w i l) v) =
+    (↑z - ↑w) • (P w k l) ((P z i j) v) + (P w k j) ((P z i l) v)
+'Upq.Angular.Order.hermitian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.polynomial_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.Realization.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Order.endpoint_of_singular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Order.endpoint_of_singular {n : ℕ} {A : Upq.Angular.Order n} {R : Upq.Angular.Rows}
+  {L : Upq.Angular.Space n} {z : ℝ} (ha : A.Presents R) (hl : L.Rational) (h : ¬A.Regular L z) :
+  ∃ r ∈ R, z = ↑r.u ∨ z = ↑r.v
+'ClassicalFPP.ABPTV.lie_stable_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.RowProjection.lie_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.liftUpperAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Compact.upper_reynolds' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.Kernel.PBW.fixed_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.vectorCovectors]
+'Upq.Kernel.PBW.fixed_mem_of_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.vectorCovectors]
+'Upq.UnitaryPair.upper_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.vectorCovectors]
+Upq.UnitaryPair.upper_irreducible {p n : ℕ} (G : Upq.UnitaryPair p n) (T : ClassicalFPP.Representations G.pair)
+  (hi : T.IsIrreducible) {S : Submodule ℂ ↑(Langlands.HarishChandra.GK.V T)} (hf : S ≤ G.upperInvariants T) (hn : S ≠ ⊥)
+  (hs : Upq.Kernel.CoefficientsStable (G.units T) S) : S = G.upperInvariants T
+'Upq.Angular.Space.Rational.subrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.Simple.stable_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.Simple.face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.highestCopy]
+'Upq.Angular.Space.Simple.headFace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.highestCopy]
+'Upq.Angular.JointFace.into' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Order.everywhere_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Order.everywhere_iff {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {t : ℝ} (ha : A.Presents D) :
+  A.Everywhere t ↔ A.CoversHighest t
+'Upq.Angular.Opposition.upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.upper_bound {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).UpperBound
+'Upq.Angular.Opposition.upper_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.upper_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).UpperPoint
+'Upq.Angular.Opposition.tests_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.tests_iff {D : Upq.Angular.Rows} :
+  Upq.Angular.Opposition.tests D ↔ Upq.Angular.Opposition.firstSpaces D
+'Upq.Angular.Opposition.first_residue_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.first_residue_nonnegative {n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n}
+  {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {b : ℤ} {t : ℝ} (ht : Upq.Angular.Opposition.tests D)
+  (ha : A.Presents D) (hb : Upq.Angular.AtMost b D) (hd : Upq.Angular.Subtract A.γ δ) (hl : L.Simple δ)
+  (hc : ↑b + 1 < 2 * t) {w : L.Bundle} (hw : w ∈ L.defining.weight A.γ)
+  (hk : ∀ (i j : Fin n), i < j → (L.defining.E i j) w = 0) {r : ℕ → ℝ} (hr : Filter.Tendsto r Filter.atTop (nhds 0))
+  (hn : ∀ (k : ℕ), r k ≠ 0) {y : ℕ → L.Bundle} (hy : ∀ (k : ℕ), y k ∈ L.defining.weight A.γ)
+  (he : ∀ (k : ℕ), (A.P L (t + r k)) (y k) = w) :
+  ∃ φ a,
+    StrictMono φ ∧
+      Filter.Tendsto (fun k => r (φ k) * (inner ℂ w (y (φ k))).re) Filter.atTop (nhds a) ∧
+        0 ≤ a ∧ (a = 0 ↔ ∃ x ∈ L.defining.weight A.γ, (A.H L.defining) ((A.P L t) x) = (A.H L.defining) w)
+'Upq.Angular.Order.scalar_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.flagIntertwiners,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.standardPair]
+Upq.Angular.Order.scalar_order {n : ℕ} {L : Upq.Angular.Space n} {A : Upq.Angular.Order n} {w : L.Bundle} {z : ℝ}
+  (ha : Antitone A.γ) (hl : L.Rational) (hw : w ∈ L.defining.weight A.γ)
+  (hk : ∀ (i j : Fin n), i < j → (L.defining.E i j) w = 0) (hz : A.Off z) {y : L.Bundle} (hy : (A.P L z) y = w) :
+  (inner ℂ w y).re = ∑ i, L.mass w i * (Upq.Angular.entry A.upperEnd z i * Upq.Angular.entry A.lowerEnd z i)
+'Upq.Angular.Opposition.lemma_7_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.lemma_7_2 {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {s b : ℤ}
+  (ht : Upq.Angular.Opposition.tests D) (ha : A.Presents D) (hb : Upq.Angular.AtMost b D) (hc : b + 1 < 2 * s) :
+  (∀ (j : Fin n),
+      Upq.Angular.BlockEnd A.γ j →
+        Upq.Angular.occurrences (A.initial j) s ≤ Upq.Angular.occurrences (A.initial j) (s - 1) + 1) ∧
+    (¬A.Everywhere ↑s ↔
+      ∃ j,
+        Upq.Angular.BlockEnd A.γ j ∧
+          Upq.Angular.occurrences (A.initial j) s = Upq.Angular.occurrences (A.initial j) (s - 1) + 1)
+'Upq.Angular.Opposition.poles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.poles {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} : (Upq.Angular.Opposition.signs mixed).Poles
+'Upq.Angular.Opposition.equal_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.equal_counts {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).EqualCounts
+'Upq.Angular.Opposition.lower_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.lower_counts {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).LowerCounts
+'Upq.Angular.Order.cyclic_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upq.Angular.Order.cyclic_weight {n : ℕ} {L : Upq.Angular.Space n} {A : Upq.Angular.Order n} {D : Upq.Angular.Rows}
+  {b : ℤ} (ha : A.Presents D) (hb : Upq.Angular.AtMost b D) (hl : L.Rational) (z : ℝ) :
+  Upq.Hermitian.Generates (L.defining.weight A.γ) (L.K b) (A.P L z)
+'Upq.Angular.Order.endpoint_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Order.endpoint_moments {n : ℕ} {L : Upq.Angular.Space n} {M : Upq.Angular.Space (n + 1)}
+  {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {x : Upq.Angular.Row} {k : Fin (n + 1)} {R : Upq.Angular.Rows}
+  (F : L.HeadFace M x.γ) (hl : L.Rational) (hm : M.Rational) {p q : L.Bundle} (hs : (A.prepend x k).Presents R)
+  (hb : ∀ (i : Fin n), A.γ i ≤ x.γ) (ha : A.Presents D) (hp : p ∈ L.defining.weight A.γ)
+  (hq : q ∈ L.defining.weight A.γ) {a : ℤ} (he : x.u = a ∧ x.v = x.γ - a ∨ x.u = x.γ - a ∧ x.v = a) (m : ℕ) :
+  inner ℂ (((A.prepend x k).H M.defining) (((A.prepend x k).P M ↑a ^ (m + 1)) (F.lift p))) (F.lift q) =
+    inner ℂ ((A.H L.defining) ((A.P L (↑a + 1)) ((A.increment L x.γ a ^ m) ((L.K x.γ) p)))) ((L.K x.γ) q)
+'Upq.Angular.Opposition.remove_portion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.remove_portion {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).RemovePortion
+'Upq.Angular.Opposition.below_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.below_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).BelowPoint
+'Upq.Angular.Order.compressed_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.flagIntertwiners,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.standardPair]
+Upq.Angular.Order.compressed_inverse {n : ℕ} {L : Upq.Angular.Space n} {M : Upq.Angular.Space (n + 1)}
+  {A : Upq.Angular.Order n} {x : Upq.Angular.Row} {k : Fin (n + 1)} {R : Upq.Angular.Rows} (F : L.HeadFace M x.γ)
+  (hl : L.Rational) (hm : M.Rational) {p q : L.Bundle} (hs : (A.prepend x k).Presents R)
+  (hb : ∀ (i : Fin n), A.γ i ≤ x.γ) (hp : p ∈ L.defining.weight A.γ) (hq : q ∈ L.defining.weight A.γ) {z : ℝ}
+  (hz : Upq.Angular.OffLattice z) {w : M.Bundle} {y : L.Bundle} (hw : ((A.prepend x k).P M z) w = F.lift p)
+  (hy : (A.P L z) y = (L.K x.γ) p) :
+  inner ℂ (((A.prepend x k).H M.defining) (F.lift q)) w =
+    ↑(Upq.Angular.Order.firstTerm x z) * inner ℂ ((A.H L.defining) ((L.K x.γ) q)) p +
+      ↑(Upq.Angular.Order.inverseFactor x z) * inner ℂ ((A.H L.defining) ((L.K x.γ) q)) y
+'Upq.Angular.Opposition.restore_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.restore_tests {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).RestoreTests
+'Upq.Angular.Opposition.outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.outside {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).Outside
+'Upq.Angular.Order.fused_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.adjugate_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.Drop.nonnegative_after' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Opposition.drop_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.drop_list {D : Upq.Angular.Rows} {r s : ℤ}
+  (hp : Upq.Angular.Opposition.positive (Upq.Angular.pair r s ::ₘ D))
+  (hb : Upq.Angular.Opposition.polynomial (Upq.Angular.dual (Upq.Angular.pair r s ::ₘ D)) (-s))
+  (h₁ : ∀ x ∈ D, r + s ≤ x.γ → s - 1 ≠ x.u ∧ s - 1 ≠ x.v) (h₂ : ∀ x ∈ D, x.γ < r + s → s ≠ x.u ∧ s ≠ x.v) :
+  Upq.Angular.Opposition.positive (Upq.Angular.pair r (s - 1) ::ₘ D)
+'Upq.Angular.Opposition.step_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.extreme_iff {D : Upq.Angular.Rows} {x y : Upq.Angular.Row} (he : Upq.Angular.Extreme x D)
+  (hv : y.v = x.v) (hu : x.u ≤ y.u) :
+  Upq.Angular.Opposition.positive (x ::ₘ D) ↔ Upq.Angular.Opposition.positive (y ::ₘ D)
+'Upq.Angular.Opposition.extreme_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Opposition.delete_extreme' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.delete_extreme {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).DeleteExtreme
+'Upq.Angular.Order.first_adjoining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Opposition.first_insert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.first_insert {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).FirstInsert
+'Upq.Angular.Opposition.insert_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.insert_necessary {D : Upq.Angular.Rows} {x : Upq.Angular.Row} (he : Upq.Angular.Extreme x D)
+  (hp : Upq.Angular.Opposition.positive D) (hq : Upq.Angular.Opposition.positive (x ::ₘ D)) :
+  Upq.Angular.Opposition.polynomial D (x.v + 1)
+'Upq.Hermitian.Crossing.on_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Hermitian.Fusion.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Order.position_exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.lemma74' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Order.lemma74 {n d : ℕ} {A : Upq.Angular.Order n} {L : Upq.Angular.Space n} {D : Upq.Angular.Rows} {a : ℤ}
+  {ε : ℝ} (ha : A.Presents D) (hl : L.Rational) (hp : Upq.Angular.Opposition.positive D)
+  (hb : Upq.Angular.Opposition.polynomial D a) (he : ε = 1 ∨ ε = -1) {x : (L.power d).V}
+  (hx : x ∈ (L.power d).weight A.γ) (hs : L.Signed ε x) :
+  0 ≤ (inner ℂ ((A.H (L.power d)) ((A.fused L (↑a) ε d) x)) x).re
+'Upq.Angular.Order.fused_symmetry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Space.HeadFace.sym_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Order.double_passage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Order.double_passage {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L : Upq.Angular.Space n} {a c b : ℤ}
+  {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} (ha : A.Presents D) (hb : ∀ (i : Fin n), A.γ i ≤ a + c)
+  (hu : ∀ (i : Fin n), A.upperEnd i ≤ a) (hl : L.Rational) (hm : M.Rational) (F : L.HeadMap M b) (hf : b = a + (c + ↑d))
+  {x : (L.power d).V} (hx : x ∈ L.symWeight d A.γ) :
+  ∃ y ∈ L.symWeight d A.γ,
+    (A.fused L (↑a + 1) 1 d) y = (A.fused L (↑c + 1) 1 d) x ∧
+      (A.excursion M a c) ((F.layer.φ hm d) x) = (F.layer.φ hm d) y
+'Upq.Angular.Order.inserted_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Opposition.strict_insertion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.strict_insertion : Upq.Angular.Opposition.StrictInsertion
+'Upq.Angular.Order.SplitAt.second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.flagIntertwiners,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.standardPair]
+'Upq.Angular.Order.singular_passage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.singular_radical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Order.singular_radical {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L : Upq.Angular.Space n} {b : ℤ}
+  {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {x : Upq.Angular.Row} {k : Fin (n + 1)} (ha : A.Presents D)
+  (hh : ∀ (i : Fin n), A.γ i ≤ x.γ) (hp : (A.prepend x k).Presents (x ::ₘ D)) (hl : L.Rational) (hm : M.Rational)
+  (F : L.HeadMap M b) (hf : b = x.γ + ↑d) (hD : Upq.Angular.Opposition.positive D)
+  (hP : Upq.Angular.Opposition.polynomial D (x.v + 1)) {y : (L.power d).V} (hy : y ∈ L.symWeight d A.γ)
+  (h₀ : (A.H (L.power d)) ((A.fused L (↑(x.v + 1)) 1 d) y) = 0) {v : M.V} (hv : v ∈ M.weight (A.prepend x k).γ)
+  (he : (A.approach x k M) v = (F.layer.φ hm d) y) : ((A.prepend x k).H M) v = 0
+'Upq.Hermitian.Fusion.extra_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Hermitian.Fusion.extra_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Order.endpoint_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Order.tail_radical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Opposition.lower_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.lower_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).LowerPoint
+'Upq.Angular.Opposition.reinsert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.reinsert {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
+  (Upq.Angular.Opposition.signs mixed).Reinsert
+'Upq.Angular.Order.co_as_bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Order.mixed_exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Opposition.direct_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.direct_mixed {D R : Upq.Angular.Rows} {g : ℕ} {a b w : ℤ}
+  (hd : D = Upq.Angular.portion b a g + R) (hw : w < a + ↑g) (ho : a + w - 1 ≤ b)
+  (hp : Upq.Angular.Opposition.polynomial D a) (hr : Upq.Angular.Opposition.positive R)
+  (hq : Upq.Angular.Opposition.polynomial (Upq.Angular.dual R) (1 - w)) : Upq.Angular.Opposition.mixedOne D a w
+Upq.Angular.SignPredicates.criterion_of_conflict {S : Upq.Angular.SignPredicates} (zero : S.Vacuous)
+  (tests : S.PositiveTests) (restrictP : S.RestrictP) (faces : S.Faces) (af : S.AuxiliaryFace) (dualP : S.DualPositive)
+  (dualT : S.DualTests) (poles : S.Poles) (bound : S.UpperBound) (upper : S.UpperPoint) (move : S.Move)
+  (del : S.DeleteExtreme) (ins : S.Insert) (first : S.FirstInsert) (outside : S.Outside) (equal : S.EqualCounts)
+  (delete : S.DeleteTests) (remove : S.RemovePortion) (restore : S.RestoreTests) (below : S.BelowPoint)
+  (low : S.LowerPoint) (lower : S.LowerCounts) (last : S.LastRow)
+  (conflict :
+    ∀ {m g : ℕ} {D R : Upq.Angular.Rows} {y : Upq.Angular.Row} {a b : ℤ},
+      S.Obstruction m D y a b → Upq.Angular.Selection D a b g R → S.Remaining R (a + ↑g) y.u → False) :
+  S.Criterion
+'Upq.Angular.Order.mixed_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.last_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Order.last_solve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.last_intertwining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.last_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Order.last_degree_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Angular.Opposition.last_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.last_row : Upq.Angular.Opposition.oneSigns.LastRow
+'Upq.Angular.Opposition.delete_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.JointFace.direct_preimage {n a b : ℕ} {S : Upq.Angular.Sides n a b} {L : Upq.Angular.Space a}
+  {N : Upq.Angular.Space b} {M : Upq.Angular.Space (n + 1)} {t : ℤ} {A : Upq.Angular.Order n} {x : Upq.Angular.Row}
+  {w : M.V} (F : Upq.Angular.JointFace S L N M x.γ) (hm : M.Rational) (ht : ∑ i, (S.L A).γ i = t + 1)
+  (hw : w ∈ (M.omitAt S.mark).weight A.γ) (hs : w ∈ F.words t) : ∃ z, (F.Φ A) (Upq.Interlacing.direct z) = w
+'Upq.Angular.JointFace.direct_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.JointFace.lower_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.crossing_test {n : ℕ} {A : Upq.Angular.Order n} {x : Upq.Angular.Row} {D R : Upq.Angular.Rows}
+  {U : Upq.Angular.Space n} (h : Upq.Angular.Opposition.LowerCut A x D R) {p q : Fin n} (hp : x.γ ≤ A.γ p)
+  (hq : A.γ q < x.γ) (hu : U.Simple (A.γ + Upq.Angular.box p - Upq.Angular.box q)) : A.Nonnegative U
+'Upq.Angular.Opposition.crossing_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.delete_tests : Upq.Angular.Opposition.oneSigns.DeleteTests
+'Upq.Angular.Opposition.delete_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.Opposition.delete_endpoint {D : Upq.Angular.Rows} {x : Upq.Angular.Row}
+  (he : ((∀ y ∈ D, y.u ≤ x.u) ∧ ∀ y ∈ D, y.u = x.u → y.γ ≤ x.γ) ∨ (∀ y ∈ D, x.v ≤ y.v) ∧ ∀ y ∈ D, y.v = x.v → x.γ ≤ y.γ)
+  (ht : Upq.Angular.Opposition.tests (x ::ₘ D)) : Upq.Angular.Opposition.tests D
+'Upq.Angular.Opposition.delete_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Angular.list_criterion (D : Upq.Angular.Rows) : Upq.Angular.Opposition.tests D → Upq.Angular.Opposition.positive D
+'Upq.Angular.list_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.Datum.upper_fixed_positive (D : Upq.Datum) (hz : D.InRange) (ht : D.CompactTests) (ν : D.Weight)
+  (hν : D.UpperFixed ν) : D.G.PositiveAt D.X D.H ν
+'Upq.Datum.upper_fixed_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.upperParameters,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+def Upq.UnitaryPair.Theorem11 : {p q : ℕ} → Upq.UnitaryPair p q → Prop :=
+fun {p q} G =>
+  ∀ (Y : ClassicalFPP.Representations G.pair),
+    Y.IsHarishChandra →
+      Y.IsIrreducible →
+        G.IntegralCharacter Y →
+          ∀ (H : G.Form Y) (τ : Upq.Dominant p q),
+            G.Lowest Y τ →
+              G.multiplicity Y τ = 1 →
+                G.PositiveAt Y H τ → (Y.IsUnitarizable G.context.conjugation ↔ G.FirstTests Y H τ)
+Upq.theorem11 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair) (hc : X.IsHarishChandra)
+  (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) (H : G.Form X) (τ : Upq.Dominant p q) (hlow : G.Lowest X τ)
+  (hmult : G.multiplicity X τ = 1) (hnorm : G.PositiveAt X H τ) :
+  X.IsUnitarizable G.context.conjugation ↔ G.FirstTests X H τ
+'Upq.theorem11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.oscillator,
+ Upq.External.realParabolicSupport,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.tensorWeyl,
+ Upq.External.traceTheorem,
+ Upq.External.upperParameters,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+Upq.first_signatures {p q : ℕ} (G : Upq.UnitaryPair p q) : G.Theorem11
+'Upq.first_signatures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.oscillator,
+ Upq.External.realParabolicSupport,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.tensorWeyl,
+ Upq.External.traceTheorem,
+ Upq.External.upperParameters,
+ Upq.External.vectorCovectors,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple]
+def Upq.Aq.Induces : {p q : ℕ} →
+  (G : Upq.UnitaryPair p q) → Upq.Aq.Columns → ClassicalFPP.Representations G.pair → Prop :=
+fun {p q} G J X => ∃ P Z, P.character Z ∧ Nonempty (X ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z)
+def Upq.Aq.Presentation : {p q : ℕ} → (G : Upq.UnitaryPair p q) → ClassicalFPP.Representations G.pair → Prop :=
+fun {p q} G X =>
+  Nontrivial ↑(Langlands.HarishChandra.GK.V X) ∧ ∃ J, Upq.Aq.Signature J p q ∧ Upq.Aq.Fair J ∧ Upq.Aq.Induces G J X
+def Upq.Aq.Fair : Upq.Aq.Columns → Prop :=
+fun J => List.Pairwise (fun i j => j.center ≤ i.center) J
+def Upq.Aq.Parabolic.character : {p q : ℕ} →
+  {G : Upq.UnitaryPair p q} →
+    {J : Upq.Aq.Columns} → (P : Upq.Aq.Parabolic G J) → ClassicalFPP.Representations P.pair → Prop :=
+fun {p q} {G} {J} P Z =>
+  Module.finrank ℂ ↑(Langlands.HarishChandra.GK.V Z) = 1 ∧
+    (∀ (x : ↥P.levi) (v : ↑(Langlands.HarishChandra.GK.V Z)), (Z.action x) v = P.layout.traces (G.coords.lie ↑x) • v) ∧
+      ∀ (k : P.B →ₐ[ℂ] ℂ) (v : ↑(Langlands.HarishChandra.GK.V Z)),
+        (ClassicalFPP.RationalComodule.atPoint k Z.coaction) v =
+          P.layout.determinants (G.coords.compactCoordinateMatrix.map fun z => k (P.N.compact.coordinate z)) • v
+def ClassicalFPP.SectionFour.RelativeNormalizedInductionData.degree.{u} : {A B g l : Type u} →
+  [inst : CommRing A] →
+    [inst_1 : HopfAlgebra ℂ A] →
+      [inst_2 : CommRing B] →
+        [inst_3 : HopfAlgebra ℂ B] →
+          [inst_4 : LieRing g] →
+            [inst_5 : LieAlgebra ℂ g] →
+              [inst_6 : LieRing l] →
+                [inst_7 : LieAlgebra ℂ l] →
+                  {P : ClassicalFPP.GKCoordinates A g} →
+                    [inst_8 : P.Presentation] →
+                      {L : ClassicalFPP.GKCoordinates B l} →
+                        [inst_9 : L.Presentation] → ClassicalFPP.SectionFour.RelativeNormalizedInductionData P L → ℕ :=
+fun {A B g l} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g] [LieRing l]
+    [LieAlgebra ℂ l] {P} [P.Presentation] {L} [L.Presentation] N =>
+  Module.finrank ℂ ↥(N.radicalEmbedding.range ⊓ (↑P.inclusion).range)
+def ClassicalFPP.SectionFour.RelativeNormalizedInductionData.determinant.{u} : {A B g l : Type u} →
+  [inst : CommRing A] →
+    [inst_1 : HopfAlgebra ℂ A] →
+      [inst_2 : CommRing B] →
+        [inst_3 : HopfAlgebra ℂ B] →
+          [inst_4 : LieRing g] →
+            [inst_5 : LieAlgebra ℂ g] →
+              [inst_6 : LieRing l] →
+                [inst_7 : LieAlgebra ℂ l] →
+                  {P : ClassicalFPP.GKCoordinates A g} →
+                    [inst_8 : P.Presentation] →
+                      {L : ClassicalFPP.GKCoordinates B l} →
+                        [inst_9 : L.Presentation] →
+                          (N : ClassicalFPP.SectionFour.RelativeNormalizedInductionData P L) →
+                            ClassicalFPP.PairCharacter N.parabolicPair :=
+fun {A B g l} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g] [LieRing l]
+    [LieAlgebra ℂ l] {P} [P.Presentation] {L} [L.Presentation] N =>
+  ClassicalFPP.pairDeterminantCharacter N.radical 1
+def ClassicalFPP.SectionFour.RelativeNormalizedInductionData.rightInductionFunctor.{u} : {A B g l : Type u} →
+  [inst : CommRing A] →
+    [inst_1 : HopfAlgebra ℂ A] →
+      [inst_2 : CommRing B] →
+        [inst_3 : HopfAlgebra ℂ B] →
+          [inst_4 : LieRing g] →
+            [inst_5 : LieAlgebra ℂ g] →
+              [inst_6 : LieRing l] →
+                [inst_7 : LieAlgebra ℂ l] →
+                  {P : ClassicalFPP.GKCoordinates A g} →
+                    [inst_8 : P.Presentation] →
+                      {L : ClassicalFPP.GKCoordinates B l} →
+                        [inst_9 : L.Presentation] →
+                          ClassicalFPP.SectionFour.RelativeNormalizedInductionData P L →
+                            ClassicalFPP.EnvelopingCoaction.PreservesBracket P.adjoint →
+                              ℕ →
+                                CategoryTheory.Functor (ClassicalFPP.Representations L)
+                                  (ClassicalFPP.Representations P) :=
+fun {A B g l} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g] [LieRing l]
+    [LieAlgebra ℂ l] {P} [P.Presentation] {L} [L.Presentation] N hP n =>
+  N.normalizedCoinductionFunctor.comp
+    (ClassicalFPP.Representations.zuckermanDerived hP ⋯ N.compact.coordinate.toLinearMap n)
+def ClassicalFPP.SectionFour.RelativeNormalizedInductionData.normalizedCoinductionFunctor.{u} : {A B g l : Type u} →
+  [inst : CommRing A] →
+    [inst_1 : HopfAlgebra ℂ A] →
+      [inst_2 : CommRing B] →
+        [inst_3 : HopfAlgebra ℂ B] →
+          [inst_4 : LieRing g] →
+            [inst_5 : LieAlgebra ℂ g] →
+              [inst_6 : LieRing l] →
+                [inst_7 : LieAlgebra ℂ l] →
+                  {P : ClassicalFPP.GKCoordinates A g} →
+                    [inst_8 : P.Presentation] →
+                      {L : ClassicalFPP.GKCoordinates B l} →
+                        [inst_9 : L.Presentation] →
+                          (N : ClassicalFPP.SectionFour.RelativeNormalizedInductionData P L) →
+                            CategoryTheory.Functor (ClassicalFPP.Representations L)
+                              (ClassicalFPP.Representations N.ambientPair) :=
+fun {A B g l} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g] [LieRing l]
+    [LieAlgebra ℂ l] {P} [P.Presentation] {L} [L.Presentation] N =>
+  N.normalizedInflationFunctor.comp
+    (ClassicalFPP.RationalCoinduction.lieCoinductionFunctor N.parabolic N.ambientPair N.parabolicPair ⋯ ⋯ ⋯)
+def ClassicalFPP.SectionFour.RelativeNormalizedInductionData.normalizedInflationFunctor.{u} : {A B g l : Type u} →
+  [inst : CommRing A] →
+    [inst_1 : HopfAlgebra ℂ A] →
+      [inst_2 : CommRing B] →
+        [inst_3 : HopfAlgebra ℂ B] →
+          [inst_4 : LieRing g] →
+            [inst_5 : LieAlgebra ℂ g] →
+              [inst_6 : LieRing l] →
+                [inst_7 : LieAlgebra ℂ l] →
+                  {P : ClassicalFPP.GKCoordinates A g} →
+                    [inst_8 : P.Presentation] →
+                      {L : ClassicalFPP.GKCoordinates B l} →
+                        [inst_9 : L.Presentation] →
+                          (N : ClassicalFPP.SectionFour.RelativeNormalizedInductionData P L) →
+                            CategoryTheory.Functor (ClassicalFPP.Representations L)
+                              (ClassicalFPP.Representations N.parabolicPair) :=
+fun {A B g l} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g] [LieRing l]
+    [LieAlgebra ℂ l] {P} [P.Presentation] {L} [L.Presentation] N =>
+  (ClassicalFPP.Representations.restrictLieFunctor N.projection ⋯ ⋯).comp
+    (ClassicalFPP.SectionFour.RelativeNormalizedInductionData.twistFunctor✝ N)
+fun {p q} G J X =>
+  rfl : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (J : Upq.Aq.Columns) (X : ClassicalFPP.Representations G.pair),
+  Upq.Aq.Induces G J X = Upq.Aq.Induces G J X
+fun {p q} {G} {J} P =>
+  P.leviPresentation : {p q : ℕ} →
+  {G : Upq.UnitaryPair p q} → {J : Upq.Aq.Columns} → (P : Upq.Aq.Parabolic G J) → P.pair.Presentation
+fun {p q} {G} {J} P =>
+  P.N.ambientPresentation : {p q : ℕ} →
+  {G : Upq.UnitaryPair p q} → {J : Upq.Aq.Columns} → (P : Upq.Aq.Parabolic G J) → P.N.ambientPair.Presentation
+fun {p q} {G} {J} P =>
+  P.N.parabolicPresentation : {p q : ℕ} →
+  {G : Upq.UnitaryPair p q} → {J : Upq.Aq.Columns} → (P : Upq.Aq.Parabolic G J) → P.N.parabolicPair.Presentation
+'Upq.Aq.Realized.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Realized.reductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Realized.ambientPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Realized.leviPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Realized.upperPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.induction_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.induction_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.LieCochain.relativePairCochainTensorHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.LieCochain.exists_zuckermanCompactTensorCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.GKCoordinates.finite_zuckermanDerived_compactHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.GKCoordinates.Presentation.conjugate_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.InductionStage.compact_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.InductionStage.isolated_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.in_one_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.extension_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.CompactProduct.simultaneous_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Upq.Compact.Intertwines.{u_1, u_2} : {p q : ℕ} →
+  {V : Type u_1} →
+    {W : Type u_2} →
+      [inst : AddCommGroup V] →
+        [inst_1 : Module ℂ V] →
+          [inst_2 : AddCommGroup W] →
+            [inst_3 : Module ℂ W] → Upq.Compact.Action p q V → Upq.Compact.Action p q W → (V →ₗ[ℂ] W) → Prop :=
+fun {p q} {V} {W} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] E F T =>
+  T ∈ ClassicalFPP.BalancedTensor.intertwiners (Upq.Compact.diagonalUnits E) (Upq.Compact.diagonalUnits F)
+def Upq.LowerMap : {p n : ℕ} →
+  {V : Type} →
+    [inst : AddCommGroup V] →
+      [inst_1 : Module ℂ V] → (L : Upq.Angular.Space n) → Upq.Compact.Action p n V → (L.V →ₗ[ℂ] V) → Prop :=
+fun {p n} {V} [AddCommGroup V] [Module ℂ V] L E T => Upq.Compact.Intertwines (L.inflate p) E T
+@[reducible] def Upq.Angular.Space.intertwiners : {a : ℕ} →
+  {U : Type} →
+    [inst : AddCommGroup U] →
+      [inst_1 : Module ℂ U] →
+        (L : Upq.Angular.Space a) → (Fin a → Fin a → Module.End ℂ U) → Submodule ℂ (L.V →ₗ[ℂ] U) :=
+fun {a} {U} [AddCommGroup U] [Module ℂ U] L E =>
+  ClassicalFPP.BalancedTensor.intertwiners (fun ij => L.E ij.1 ij.2) fun ij => E ij.1 ij.2
+'Upq.Angular.Space.simultaneous_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.Rational.riesz_intertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Picture.Represents.precomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.trace_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.LowerMap.isotype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Coeff.Change.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.simple' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.vectorCovectors]
+'Upq.Aq.recognize' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.vectorCovectors]
+'Upq.Aq.Presentation.unitary' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.weaklyFair]
+'Upq.Aq.Parabolic.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionFour.lowerCartanProjection_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Central.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Spectrum.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.derived_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Induces.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.ExtendsBy.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.lift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.negativeGrading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.upper_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upq.Aq.UpperExtension.coefficients {p q m : ℕ} {G : Upq.UnitaryPair p q} {H : Upq.UnitaryPair (p + 2 * m) q}
+  {X : ClassicalFPP.Representations G.pair} {Y : ClassicalFPP.Representations H.pair}
+  (he : Upq.Aq.UpperExtension G H X Y) : Nonempty ((Upq.Aq.W H Y).Change (Upq.Aq.W G X) 0)
+'Upq.Aq.UpperExtension.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.upper_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.methodII,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Exchange.same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.trapa,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction]
+'Upq.Aq.Fusion.same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.trapa,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Least.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.TensorLaw.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.Aq.Columns} {w : Upq.Aq.Column}
+  {s : Upq.Aq.Pf.Table q} {k : ℤ} {f : ℤ → ℤ} {P : Upq.Aq.Pf.Laurent q} {H : Upq.Aq.Pf.Weyl q}
+  {C : Upq.Aq.Columns → ℤ → (ℤ → ℤ) → Upq.Aq.Pf.Virtual G} (T : Upq.Aq.Pf.TorusFormula G P H C)
+  (hi : Upq.Aq.Signature I q q) (hw : Upq.Aq.Cover p q I w k) (hs : Upq.Aq.Pf.Ordered I s)
+  (hf : Upq.Aq.Pf.Inflation f) :
+  ∃ a,
+    a ≠ 0 ∧
+      ∀ (E : Multiset ℤ),
+        E.card = q →
+          ↑((Upq.Aq.Pf.mult G (Upq.Aq.Pf.tested w q f) E) (C (I ++ [w]) k f)) =
+            a * Upq.Aq.Pf.Character H.K (Upq.Aq.originAt p q k) f I s E
+'Upq.Aq.Pf.TorusFormula.matchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.testFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.trapa,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+'Upq.Aq.Pf.criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.trapa,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+'Upq.Aq.Pf.Criterion.theorem13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction]
+'Upq.Aq.recover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.standardPair,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa]
+'Upq.Aq.reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.standardPair,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair]
+'Upq.Aq.Parabolic.theta_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.opposite_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.shifted_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.dominance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.character_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.weakDominance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.unitary_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.presentation_iff_characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.cochain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.occurs_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.borelWeil' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.trapa]
+'Upq.Aq.merge_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.standardPair,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.trapa]
+'Upq.Aq.admissible_iff_mediocre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Nest.Segment.Agrees.characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Nest.Segment.Agrees.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Nest.Segment.stages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.trapa]
+'Upq.Aq.consecutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.trapa]
+'Upq.Aq.DetPower.derived_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.det_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.ChangeSign.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.UpperFactor.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.SplitPair.acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Invariant.cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.upperCohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Multiplicities.coinduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.UpperExtension.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.lowest_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Correspondence.normalized_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Multiplicities.cyclic_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.upper_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.methodII,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Relative.ProductCoordinates.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.harishChandra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.restrict_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.product_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Relative.ProductCoordinates.goodRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.LowerExtension.good_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range]
+'Upq.Aq.Parabolic.compact_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Induces.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+fun {p q} G X d =>
+  rfl : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
+  (d : ClassicalFPP.UnitaryBlockDatum p q), G.coords.InInducedSeries d X = G.coords.InInducedSeries d X
+'Upq.Aq.Blocks.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Labels.prescribed_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ClassicalFPP.Representations.IsSubquotient.{u, u_1, u_2} : {A : Type u_1} →
+  {g : Type u_2} →
+    [inst : CommRing A] →
+      [inst_1 : Bialgebra ℂ A] →
+        [inst_2 : LieRing g] →
+          [inst_3 : LieAlgebra ℂ g] →
+            {P : ClassicalFPP.GKCoordinates A g} →
+              [inst_4 : P.Presentation] → ClassicalFPP.Representations P → ClassicalFPP.Representations P → Prop :=
+fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P.Presentation] X Y =>
+  ∃ N i q,
+    Function.Injective ⇑(ClassicalFPP.Representations.linearMap i) ∧
+      Function.Surjective ⇑(ClassicalFPP.Representations.linearMap q)
+'Upq.Aq.quotient_of_generating_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.hcDifferential]
+'ClassicalFPP.SectionThree.nonempty_iso_of_irreducible_subquotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Upq.Aq.Blocks.determinant_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.trapa]
+'Upq.Aq.Blocks.partition_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.cancel_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.External.labels' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
+'Upq.Aq.Blocks.Labels.extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.standardPair,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa]
+'Upq.Aq.large_flag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowestInQuotient,
+ Upq.External.temperedBlocks,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.methodII,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Blattner.EulerPairing.blattner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Rectangles.Adjacent.fit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Rectangles.Adjacent.pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.Aq.External.compact_euler]
+'Upq.Aq.Rectangles.Frame.sole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Rectangles.Frame.shared' depends on axioms: [propext, Quot.sound]
+'Upq.Aq.Rectangles.Frame.global' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.cartanProduct]
+'Upq.Aq.Rectangles.Frame.pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.Aq.External.compact_euler]
+'Upq.Aq.Cauchy.euler' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.cartanProduct]
+'Upq.Aq.Two.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Two.sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.two_rectangles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.hcDifferential,
+ Upq.External.lowerCopy,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.trapa,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Series.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Series.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.EulerClass.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Supported.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Exterior.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Exterior.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.LeviInduction.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.LeviInduction.middle' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.trapa]
+'Upq.Aq.Pf.Family.tensor_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.ExteriorStep.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Exchange.step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.trapa,
+ Upq.Aq.Pf.External.eulerInduction]
+'Upq.Aq.Pf.Isotropic.RealInduction.selected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Isotropic.necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Isotropic.Induction.tensor_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Isotropic.Induction.principal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.CompactWeights.triangular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Laurent.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Contours.pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Contours.torus_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Refine.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.Formula.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.euler' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Annulus.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Annulus.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Annulus.radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.longest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.shifted_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.integrate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Refine.compact_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Pf.Refine.TraceFormula.euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Angular.Space.External.simple]
+'Upq.Aq.Cauchy.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Cauchy.unit_types' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.tensorWeyl]
+'Upq.Aq.Cauchy.window_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct]
+'Upq.Aq.Cauchy.Labels.exact_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct]
+Upq.Aq.lemma301 {p q : ℕ} {G : Upq.UnitaryPair p q} {X : ClassicalFPP.Representations G.pair} (hc : X.IsHarishChandra)
+  (hi : X.IsIrreducible) (hs : G.IntegralCharacter X) (ξ : Upq.Dominant p q) :
+  ∃ N,
+    ∀ M ≥ N,
+      ∀ (H : Upq.UnitaryPair p (q + 2 * p)) (Y : ClassicalFPP.Representations H.pair),
+        Upq.Aq.LowerExtension G H M X Y →
+          (∃ y ν,
+              y.Label (↑ξ).bottom ∧
+                (↑ν).top = (↑ξ).top ∧ (Upq.Aq.wide p M y).Label (↑ν).bottom ∧ H.multiplicity Y ν = G.multiplicity X ξ) ∧
+            Upq.Aq.UpperFixed H Y
+'Upq.Aq.lemma301' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.cartanProduct,
+ Upq.External.tensorWeyl,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range]
+'Upq.Aq.Parabolic.weakly_fair_unitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.weaklyFair]
+'Upq.Aq.Presentation.properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair]
+def Upq.UnitaryPair.Theorem13 : {p q : ℕ} → Upq.UnitaryPair p q → Prop :=
+fun {p q} G =>
+  ∀ (X : ClassicalFPP.Representations G.pair),
+    X.IsHarishChandra →
+      X.IsIrreducible → G.IntegralCharacter X → (X.IsUnitarizable G.context.conjugation ↔ Upq.Aq.Presentation G X)
+Upq.theorem13 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair) (hc : X.IsHarishChandra)
+  (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
+  X.IsUnitarizable G.context.conjugation ↔ Upq.Aq.Presentation G X
+'Upq.theorem13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+Upq.weakly_fair_characters {p q : ℕ} (G : Upq.UnitaryPair p q) : G.Theorem13
+'Upq.weakly_fair_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+Upq.theorem13_explicit {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
+  (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
+  X.IsUnitarizable G.context.conjugation ↔
+    ∃ J,
+      Upq.Aq.Signature J p q ∧
+        Upq.Aq.Fair J ∧ ∃ P Z, P.character Z ∧ Nonempty (X ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z)
+'Upq.theorem13_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+Upq.theorem13_degree {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
+  (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
+  X.IsUnitarizable G.context.conjugation ↔
+    ∃ J,
+      Upq.Aq.Signature J p q ∧
+        Upq.Aq.Fair J ∧ ∃ P Z, P.character Z ∧ Nonempty (X ≅ (P.N.rightInductionFunctor ⋯ (Upq.Aq.degree J)).obj Z)
+'Upq.theorem13_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+Upq.theorem13_roots {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
+  (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
+  X.IsUnitarizable G.context.conjugation ↔
+    ∃ J,
+      Upq.Aq.Signature J p q ∧
+        ∃ P Z,
+          P.ThetaStable ∧
+            P.character Z ∧
+              Z.IsUnitarizable P.conjugation ∧
+                P.WeaklyFair ∧ Nonempty (X ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z)
+'Upq.theorem13_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+Upq.theorem13_characters {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
+  (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
+  X.IsUnitarizable G.context.conjugation ↔
+    ∃ J P Z,
+      P.ThetaStable ∧
+        Module.finrank ℂ ↑(Langlands.HarishChandra.GK.V Z) = 1 ∧
+          Z.IsUnitarizable P.conjugation ∧
+            P.WeakDominance Z ∧ Nonempty (X ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z)
+'Upq.theorem13_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+Upq.theorem13_spectrum {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
+  (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) {L : Multiset ℤ} (hs : Upq.Aq.Spectrum G X L) :
+  X.IsUnitarizable G.context.conjugation ↔
+    ∃ J, Upq.Aq.Signature J p q ∧ Upq.Aq.entries J = L ∧ Upq.Aq.Fair J ∧ Upq.Aq.Induces G J X
+'Upq.theorem13_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+Upq.theorem13_image {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair) :
+  X.IsHarishChandra ∧ X.IsIrreducible ∧ G.IntegralCharacter X ∧ X.IsUnitarizable G.context.conjugation ↔
+    Upq.Aq.Presentation G X
+'Upq.theorem13_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]
+Upq.corollary14 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair) (hc : X.IsHarishChandra)
+  (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) (H : G.Form X) (τ : Upq.Dominant p q) (hlow : G.Lowest X τ)
+  (hmult : G.multiplicity X τ = 1) (hnorm : G.PositiveAt X H τ) :
+  [G.FirstTests X H τ, X.IsUnitarizable G.context.conjugation, Upq.Aq.Presentation G X].TFAE
+'Upq.corollary14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.adjacentFlags,
+ Upq.External.cartanProduct,
+ Upq.External.compactPieri,
+ Upq.External.compactResolution,
+ Upq.External.flag,
+ Upq.External.flagIntertwiners,
+ Upq.External.hcDifferential,
+ Upq.External.highestHom,
+ Upq.External.inducedMultiplicity,
+ Upq.External.integrateLower,
+ Upq.External.lowerCopy,
+ Upq.External.lowestInQuotient,
+ Upq.External.oscillator,
+ Upq.External.realParabolicSupport,
+ Upq.External.standardPair,
+ Upq.External.temperedBlocks,
+ Upq.External.tensorWeyl,
+ Upq.External.traceTheorem,
+ Upq.External.upperParameters,
+ Upq.External.vectorCovectors,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.compact_euler,
+ Upq.Aq.External.good_range,
+ Upq.Aq.External.inductionInStages,
+ Upq.Aq.External.langlands,
+ Upq.Aq.External.methodII,
+ Upq.Aq.External.partition,
+ Upq.Aq.External.trapa,
+ Upq.Aq.External.weaklyFair,
+ Upq.Angular.Space.External.complete,
+ Upq.Angular.Space.External.dominance,
+ Upq.Angular.Space.External.highestCopy,
+ Upq.Angular.Space.External.highestLine,
+ Upq.Angular.Space.External.permutation,
+ Upq.Angular.Space.External.pieri,
+ Upq.Angular.Space.External.simple,
+ Upq.Aq.Pf.External.eulerInduction,
+ Upq.Aq.Pf.External.inductionFormulas]

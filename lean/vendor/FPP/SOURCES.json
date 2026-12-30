@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/kdwong/FPP-Level-p",
+  "reference_revision": "44f13f4179a7653474ee3a2d1ecdc70c0cdd15e4",
+  "other_sources": "Whole-paper FPP sources recorded in the verification table",
+  "verified_module_record": "../../verification/foundations.tsv"
+}
