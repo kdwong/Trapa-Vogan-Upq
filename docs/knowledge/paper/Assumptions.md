@@ -1,12 +1,12 @@
-# External hypotheses of Theorem 1.1
+# Hypotheses of Theorem 1.1
 
-The [admitted results](admissions.md) give the precise references for all 38 project axioms used by the principal results, including every entry below.
+The [catalogue of assumptions](admissions.md) separates the cited results from the additional hypotheses in each application. See also the [logical dependence of the principal results](dependence.md).
 
 The proof of [Theorem 1.3](../../../lean/Upq/Aq/Main.lean) uses part of this list and the separate [hypotheses on character induction](CharacterInduction.md). The [dependency report](../../../lean/verification/dependencies.txt) distinguishes the inputs for each theorem.
 
 The theorem in [Main.lean](../../../lean/Upq/Main.lean) concerns the algebraic Harish–Chandra pair of $`U(p,q)`$. Its [statement](../../../lean/Upq/Statement.lean) quantifies over the module, its invariant Hermitian form and a single specified lowest type. The ambient category is [ABPTV’s category of algebraic modules](../../../lean/vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Modules/Category.lean#L40). Its Harish–Chandra objects satisfy finite generation and admissibility. Both identifications are checked in [Audit.lean](../../../lean/Audit.lean). The matrix coordinates, compact highest weights and central character use the conventions of FPP. The module is independent of any choice of induction parameters.
 
-The [axiom report](../../../lean/verification/dependencies.txt) for both `Upq.theorem11` and `Upq.first_signatures` lists `propext`, `Classical.choice` and `Quot.sound`, together with the following 27 external declarations. The links give the exact hypotheses, including the conditions on the maps. Several declarations collect more than one classical assertion. The report records dependence on these statements. Their derivation from the cited literature is outside the formal proof.
+The [axiom report](../../../lean/verification/dependencies.txt) for both `Upq.theorem11` and `Upq.first_signatures` lists `propext`, `Classical.choice` and `Quot.sound`, together with the following 27 project axioms. The links give the exact hypotheses, including the conditions on the maps. Several declarations collect more than one classical assertion. The report records dependence on these statements. Their derivation from the cited literature is outside the formal proof.
 
 The [finite dimension of the isotypic components](../../../lean/Upq/CompactTheory.lean) follows from admissibility. The proofs of [compact splitting](../../../lean/Upq/GeneralCompact.lean), [existence of simple quotients](../../../lean/Upq/SimpleQuotient.lean) and [density of the enveloping algebra on finite-dimensional subspaces](../../../lean/Upq/EnvelopingDensity.lean) use the algebraic pair, [connectedness](../../../lean/Upq/Connected.lean) and the Jacobson density theorem. These statements require no additional external hypotheses.
 

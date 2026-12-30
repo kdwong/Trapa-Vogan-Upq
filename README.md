@@ -13,8 +13,8 @@ cohomological induction for $`U(p,q)`$. The numbering follows the
 ## Milestones
 
 - [x] **M0** The algebraic pair for $`U(p,q)`$ and the compact multiplicity spaces.
-- [x] **M1** Theorem 1.1, the first-signature criterion, relative to its stated external inputs.
-- [x] **M2** Theorem 1.3, the weakly fair character presentation, relative to its stated external inputs.
+- [x] **M1** Theorem 1.1, the first-signature criterion, relative to the listed assumptions.
+- [x] **M2** Theorem 1.3, the weakly fair character presentation, relative to the listed assumptions.
 - [x] **M3** Corollary 1.4, obtained from the two preceding results.
 
 ## Algebraic foundations
@@ -28,13 +28,21 @@ library modules used in verification.
 
 ## Scope of the proofs
 
-| Result | Lean declaration | External assumptions |
+| Result | Lean declaration | Project axioms |
 | --- | --- | ---: |
 | Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 27 |
 | Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 31 |
 | Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 38 |
 
-The [admitted results](docs/knowledge/paper/admissions.md) give the exact assertion and literature reference for each of the 38 external assumptions. The [verification record](lean/verification/README.md) gives the scope of the Lean checks. The [source comparison](lean/verification/reduction.md)
+The [catalogue of assumptions](docs/knowledge/paper/admissions.md) distinguishes
+published results from the additional identifications assumed in Lean.
+References to the manuscript locate arguments within the text being
+formalized. The [logical dependencies](docs/knowledge/paper/dependence.md)
+explain how both proofs use Theorem 18.1 and which direction of Theorem 1.3
+comes from weakly fair unitarity.
+
+The [verification record](lean/verification/README.md) gives the scope of the
+Lean checks. The [source comparison](lean/verification/reduction.md)
 measures reductions since 26 December 2026 and accounts separately for the
 earlier arguments on compact forms and principal symbols.
 

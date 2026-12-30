@@ -1,0 +1,184 @@
+# Logical dependence of the principal results
+
+The manuscript *First Signatures and Unitarity for U(p,q)* (14 December 2026)
+is the text being formalized. The [catalogue](admissions.md) uses its section
+numbers to locate arguments. The external bibliography lists other works.
+In particular, [Trapa’s 2001 paper](https://www.math.utah.edu/~ptrapa/newestaql.pdf)
+and [Knapp–Vogan’s 1995 book](https://www.math.stonybrook.edu/~aknapp/books/kv.html)
+are distinct from the manuscript.
+
+**Conclusion.** Neither principal theorem is used to prove the other.
+Both use the independently proved list assertion of Theorem 18.1.
+No circular use of a principal conclusion was found in the 38 assumptions.
+The results remain conditional on those assumptions, including the
+specializations distinguished in the catalogue.
+
+| Result | Earlier results used | Project axioms, counted transitively |
+| --- | --- | ---: |
+| [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9) | [Compact criterion](../../../lean/Upq/ConcreteCriterion.lean#L22) and [deletion](../../../lean/Upq/ExtremeTests.lean#L76) | 18 |
+| [Theorem 1.1](../../../lean/Upq/Main.lean#L19) | Theorem 18.1 and the reduction to upper invariants | 27 |
+| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) | Theorem 18.1 in the separation argument, character induction and the rank reduction | 31 |
+| [Corollary 1.4](../../../lean/Upq.lean#L24) | Theorems 1.1 and 1.3 | 38 |
+
+The counts include declarations used in types, definitions and proofs.
+The [axiom report](../../../lean/verification/dependencies.txt) and
+[comparison by declaration](../../../lean/verification/assumptions.tsv)
+record the assumptions. The relations between the theorems were checked
+separately by following references in their types and proof terms, including
+auxiliary declarations. A reference to the **statement** of a theorem as
+the conclusion of a reduction must be distinguished from invoking its proof.
+
+## The converse in §19
+
+Write $`K=U(p)\times U(q)`$. For a list of inducing parameters, (26) is the
+implication from nonnegativity of the first compact tests to positivity on
+the $`U(p)`$-invariants of the irreducible quotient. Its form before passage
+to the radical quotient is [the list criterion](../../../lean/Upq/ListCriterion.lean#L9).
+
+Section 19 explains that Theorem 1.1 in all ranks would imply (26).
+Using that implication to supply (26) in §20 would be circular.
+The actual [proof of (26)](../../../lean/Upq/ConcreteCriterion.lean#L22)
+uses the argument by least length and [deletion of an extreme row](../../../lean/Upq/ExtremeTests.lean#L76).
+It uses neither principal theorem. Its project axioms are precisely
+entries 1–10, 16, 18, 20–21, 23 and 25–27.
+
+For Theorem 1.1, the [reduction](../../../lean/Upq/Reduction.lean#L13)
+transports a negative square together with the first tests. In compact
+ranks it uses the [separate compact proof](../../../lean/Upq/Tangent.lean#L57).
+The [compact realization](../../../lean/Upq/CompactTests.lean#L9) and (26)
+then exclude that negative square in the [proof of Theorem 1.1](../../../lean/Upq/FromLists.lean#L12).
+
+There is a difference from §§1.2 and 27 of the manuscript. The manuscript
+avoids Theorem 18.1 in its proof of Theorem 1.3. In Lean,
+[`all_smaller`](../../../lean/Upq/Aq/LeadingSign.lean#L15) applies the proved
+list criterion to shorter lists. This gives [positivity after deletion](../../../lean/Upq/Aq/LeadingSign.lean#L18),
+used in [Lemma 27.4](../../../lean/Upq/Aq/Separation.lean#L14) and the
+[placement of a column](../../../lean/Upq/Aq/ByPolynomials.lean#L39).
+Theorem 1.1 and the oscillator assumption are absent from this argument.
+
+## The two directions of Theorem 1.3
+
+Put $`N=p+q`$. Let $`\rho_N`$ denote the half-sum of the standard positive roots
+of $`\mathfrak{gl}_N`$. Let $`X`$ be an irreducible Harish–Chandra module for
+$`U(p,q)`$ with infinitesimal character in
+$`\rho_N+\mathbb Z^N`$ up to permutation. A
+[weakly fair character presentation](../../../lean/Upq/Aq/Induction.lean#L95)
+is an isomorphism of $`X`$ with a nonzero weakly fair middle-degree
+cohomological induction of a determinant character.
+
+**From a presentation to unitarity.** Entry 28 is the classical implication
+for a given unitary inducing line. [Knapp–Vogan, Theorems 0.53(b) and 0.54](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=33)
+identify the middle left and right inductions and give unitarity.
+[`Presentation.unitary`](../../../lean/Upq/Aq/WeaklyFair.lean#L134) uses
+entry 28 as its only project axiom.
+
+**From unitarity to a presentation.** This is Vogan’s conjecture, stated in
+[Trapa, Conjecture 1.1](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=1).
+The conjecture is not assumed. Three distinctions matter.
+
+1. [Trapa, Theorem 3.1(b)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5)
+   starts with a specified character in the mediocre range.
+   [Entry 29](../../../lean/Upq/Aq/Transitivity.lean#L89) gives concentration
+   and irreducibility when the induction is nonzero. Even when entry 28
+   occurs within the forward argument, [the module in question](../../../lean/Upq/Aq/ReturnColumn.lean#L227)
+   already comes with inducing data. The [reordering argument](../../../lean/Upq/Aq/Slide.lean#L161)
+   first gives a weakly fair presentation for that module.
+2. [Wong–Zhang, §§2.1–2.3](https://arxiv.org/html/2401.15660v2) concern
+   general $`U(p,q)`$. The [induced series in entry 32](../../../lean/vendor/FPP/AlgebraicFPP/Symplectic/UnitaryInducingOrientations.lean#L48)
+   requires a [subquotient of induction from a block principal series](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockInduction.lean#L235).
+   The conclusion of Theorem 1.3 requires an isomorphism with induction
+   from a one-dimensional character in the weakly fair range.
+   Wong–Zhang’s Theorem 5.2 concerns $`U(n,2)`$ and is not used.
+3. The [restricted assertion for nonzero upper invariants](../../../lean/Upq/Aq/Reduction.lean#L14)
+   is a premise of a reduction. It is [deduced from the list construction](../../../lean/Upq/Aq/ScalarPlan.lean#L91).
+   The proof then uses [enlargement and retraction](../../../lean/Upq/Aq/Reduction.lean#L24)
+   and [cancellation of common exterior parameters](../../../lean/Upq/Aq/Recovery.lean#L50).
+   The compact case has its [own construction](../../../lean/Upq/Aq/CompactBorel.lean).
+
+## Assumptions requiring particular care
+
+**Entry 19.** [Loke–Ma, Proposition 2.1](https://arxiv.org/pdf/1302.1031#page=7)
+allows an irreducible genuine module on the smaller side. The subsequent
+unitarity argument in §2.2 assumes a unitarizable source and cannot be used
+to prove the assertion for an arbitrary Hermitian source. Entry 19 assumes
+the [harmonic evaluation map](../../../lean/Upq/SeeSaw.lean#L25),
+[convergent pairing and column identity](../../../lean/Upq/Oscillator.lean#L62)
+in compatible realizations. Lean deduces [convergence of the rescaled forms](../../../lean/Upq/OscillatorLimit.lean#L57)
+and [the required signs](../../../lean/Upq/StableSigns.lean#L28).
+The full index equality of Proposition 3.1 is unnecessary for this deduction.
+
+**Entries 22 and 24–27.** The [support assumption](../../../lean/Upq/Parabolic.lean#L129)
+precedes the [partial-sum inequalities](../../../lean/Upq/Parabolic.lean#L143).
+The flag assumptions supply the constituent and individual operators.
+[Knapp–Stein, Proposition 7.1(i)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=30)
+concerns unnormalized intertwiners. Proposition 8.5(v) concerns normalized
+operators at imaginary parameters and cannot justify the real specialization.
+The [homogeneous coefficient identities](../../../lean/Upq/PlaneCoefficients.lean#L9)
+are part of the assumptions. The [normalization](../../../lean/Upq/PlaneCoefficients.lean#L24)
+and [comparison of forms on the quotient](../../../lean/Upq/OppositionForm.lean)
+are proved separately.
+
+**Entry 36.** [Wong–Zhang, equation (24)](https://arxiv.org/html/2401.15660v2)
+concerns a character and concentration in one degree. The
+[two-rectangle pairing](../../../lean/Upq/Aq/CompactEuler.lean#L178)
+also permits a Harish–Chandra module on a distinguished factor.
+This extension is assumed. The [alternation (115)](../../../lean/Upq/Aq/Blattner.lean#L179)
+and [the resulting multiplicities](../../../lean/Upq/Aq/StableMultiplicity.lean#L141)
+are deductions.
+
+## The two induction formulas
+
+Entries 37 and 38 are joint assumptions. [Entry 37](../../../lean/Upq/Aq/LeviTensor.lean#L112)
+specifies a virtual cohomological Euler class and an exterior tensor operation.
+[Entry 38](../../../lean/Upq/Aq/CompactTests.lean#L120) imposes a compact trace
+formula on that class and a real induction formula for the same tensor
+operation. Thus the choice in entry 37 precedes entry 38. Neither entry
+asserts the signed matching formula or the existence of a character presentation.
+
+The following elementary argument explains the tensor step of §22.2.
+It concerns only one ingredient of these assumptions.
+
+**Lemma.** Let $`R:\mathcal C\to\mathcal D`$ be a restriction functor with
+right adjoint $`I`$. Let $`F\in\mathcal C`$ be a finite-dimensional representation with
+dual $`F^*`$. Suppose that both categories of representations are closed under
+these tensor operations, that tensoring by the dual is left adjoint to
+tensoring by the representation, and that restriction commutes with both
+operations.
+Then for every $`B\in\mathcal D`$ there is a natural isomorphism
+
+$$
+I(B)\otimes F \simeq I(B\otimes R(F)).
+$$
+
+**Proof.** For every $`A\in\mathcal C`$, tensor duality and adjunction give
+
+$$
+\begin{aligned}
+\operatorname{Hom}_{\mathcal C}(A,I(B)\otimes F)
+&\simeq \operatorname{Hom}_{\mathcal C}(A\otimes F^*,I(B))\\
+&\simeq \operatorname{Hom}_{\mathcal D}(R(A)\otimes R(F)^*,B)\\
+&\simeq \operatorname{Hom}_{\mathcal D}(R(A),B\otimes R(F))\\
+&\simeq \operatorname{Hom}_{\mathcal C}(A,I(B\otimes R(F))).
+\end{aligned}
+$$
+
+The isomorphisms are natural in $`A`$ and $`B`$. The assertion follows
+from the Yoneda lemma. $`\square`$
+
+For the right derived version, assume in addition that the categories are
+abelian with enough injectives and that tensoring with the indicated
+representations and their duals is exact. Tensoring preserves injectives
+because it has an exact left adjoint, tensoring with the dual. Applying the
+lemma to an injective resolution and taking cohomology therefore gives the
+same identity in each degree.
+
+The [specific Euler family](../../../lean/Upq/Aq/LeviTensor.lean#L56)
+also requires the passage to the Levi filtration, the support of the
+infinitesimal character and the comparison with the actual induction of a
+line. The lemma alone does not supply these facts or the
+[ordered torus integral](../../../lean/Upq/Aq/EulerTrace.lean#L285).
+The [unprojected real tensor rule](../../../lean/Upq/Aq/RealEuler.lean#L18)
+is a further input. Lean then proves [central selection](../../../lean/Upq/Aq/LeviTensor.lean#L81),
+[translation](../../../lean/Upq/Aq/Translation.lean#L239),
+[the signed matching identity up to a common nonzero factor](../../../lean/Upq/Aq/CompactFormula.lean#L180)
+and the [criterion for the designated constituent](../../../lean/Upq/Aq/CharacterCriterion.lean#L241).

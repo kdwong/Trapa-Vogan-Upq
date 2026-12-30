@@ -1,6 +1,6 @@
 # First signatures and unitarity for $`U(p,q)`$
 
-The source is the reviewed manuscript of 14 December 2026. The blueprints for [Theorem 1.1](index.html#T) and [Theorem 1.3](Aqlambda/index.html#T) give the mathematical arguments and link to the proofs. See the [overview](../progress.md) for the scope of each result and the two lists of classical inputs for [first signatures](../knowledge/paper/Assumptions.md) and [character induction](../knowledge/paper/CharacterInduction.md).
+The source is the reviewed manuscript of 14 December 2026. The blueprints for [Theorem 1.1](index.html#T) and [Theorem 1.3](Aqlambda/index.html#T) give the mathematical arguments and link to the proofs. See the [overview](../progress.md) for the scope of each result and the two lists of assumptions for [first signatures](../knowledge/paper/Assumptions.md) and [character induction](../knowledge/paper/CharacterInduction.md).
 
 ## Main results
 
@@ -11,6 +11,8 @@ The source is the reviewed manuscript of 14 December 2026. The blueprints for [T
 - [Proposition 10.2](../../lean/Upq/EndpointTests.lean) is `Upq.Angular.Opposition.delete_endpoint`. Both choices are included, with the prescribed order in the case of ties.
 
 ## Theorem 1.3
+
+The [logical dependence of the two proofs](../knowledge/paper/dependence.md) differs from the manuscript in §27. The formal proof uses [Theorem 18.1 for lists](../../lean/Upq/ListCriterion.lean#L9) in [row deletion](../../lean/Upq/Aq/LeadingSign.lean#L15). Neither principal theorem depends on the other.
 
 The [general reduction](../../lean/Upq/Aq/Reduction.lean) treats the compact case separately. At positive ranks it suffices to prove the assertion when $`2p<q`$ and the space of $`U(p)`$-invariants is nonzero. In this range the [rank inequalities](../../lean/Upq/Aq/RankSigns.lean), [prescribed intervals](../../lean/Upq/Aq/Prescription.lean) and [identification by compact multiplicities](../../lean/Upq/Aq/CompactTests.lean) yield the [required presentation](../../lean/Upq/Aq/OriginalRank.lean).
 
@@ -24,9 +26,9 @@ This supplies the final hypothesis of [the compact criterion](../../lean/Upq/Con
 
 ## Verification
 
-The [project check](../publishing.md) passed for [all 1,143 project modules](../../lean/verification/verified.json) and [Audit.lean](../../lean/Audit.lean). The [dependency report](../../lean/verification/dependencies.txt) records 27 external declarations for [Theorem 1.1](../knowledge/paper/Assumptions.md) and 31 for each of the eight forms of [Theorem 1.3](../knowledge/paper/CharacterInduction.md). The two proofs have 20 in common. Corollary 1.4 uses their union of 38 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
+The [project check](../publishing.md) passed for [all 1,143 project modules](../../lean/verification/verified.json) and [Audit.lean](../../lean/Audit.lean). The [dependency report](../../lean/verification/dependencies.txt) records 27 project axioms for [Theorem 1.1](../knowledge/paper/Assumptions.md) and 31 for each of the eight forms of [Theorem 1.3](../knowledge/paper/CharacterInduction.md). The two proofs have 20 in common. Corollary 1.4 uses their union of 38 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
 
-The [kernel replay](../../lean/scripts/Replay.lean) checked 15,846 project declarations and all 8,531 library declarations in their transitive dependency closure among the ABPTV, FPP, TauCeti and supporting modules. The [report](../../lean/verification/replay.txt) records the 2,020 foundation modules and 88 supporting modules inspected. It lists 31 unsafe or partial declarations. No checked declaration refers to them. The external assertions remain hypotheses. Replay checks their types and the proofs that use them.
+The [kernel replay](../../lean/scripts/Replay.lean) checked 15,846 project declarations and all 8,531 library declarations in their transitive dependency closure among the ABPTV, FPP, TauCeti and supporting modules. The [report](../../lean/verification/replay.txt) records the 2,020 foundation modules and 88 supporting modules inspected. It lists 31 unsafe or partial declarations. No checked declaration refers to them. The project axioms remain hypotheses. Replay checks their types and the proofs that use them.
 
 A replay that included unused library declarations rejected a cached ABPTV result on smooth coinduction. Fresh compilation of the same source succeeded and gave a different declaration type. The theorem lies outside the transitive dependency closure of Upq. The [diagnostic](../../lean/verification/replay-library-diagnostic.txt) records the precise declaration and the comparison.
 

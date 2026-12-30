@@ -18,7 +18,7 @@ The [FPP category](../lean/vendor/FPP/SharedGK/Modules/Basic.lean#L84) is [ABPTV
 
 ## Theorem 1.3
 
-**Verified in Lean under the [listed external hypotheses](knowledge/paper/CharacterInduction.md).** Let $`X`$ be an irreducible Harish–Chandra module for $`U(p,q)`$ with infinitesimal character in $`\rho_{p+q}+\mathbb Z^{p+q}`$ up to permutation. Then $`X`$ is unitarizable if and only if it is isomorphic to a nonzero $`A_{\mathfrak q}(\lambda)`$ induced from a unitary character in the weakly fair range. Repeated entries are allowed. Neither a prescribed lowest compact type nor a Hermitian form on $`X`$ is required.
+**Verified in Lean under the [listed hypotheses](knowledge/paper/CharacterInduction.md).** Let $`X`$ be an irreducible Harish–Chandra module for $`U(p,q)`$ with infinitesimal character in $`\rho_{p+q}+\mathbb Z^{p+q}`$ up to permutation. Then $`X`$ is unitarizable if and only if it is isomorphic to a nonzero $`A_{\mathfrak q}(\lambda)`$ induced from a unitary character in the weakly fair range. Repeated entries are allowed. Neither a prescribed lowest compact type nor a Hermitian form on $`X`$ is required.
 
 The [statement](../lean/Upq/Aq/Statement.lean) quantifies over the original pair and module. The [induction data](../lean/Upq/Aq/Induction.lean) use the normalized right derived functor of Classical FPP. The [public theorems](../lean/Upq/Aq/Main.lean) have the following forms.
 
@@ -35,7 +35,7 @@ The [statement](../lean/Upq/Aq/Statement.lean) quantifies over the original pair
 
 ### Proof of Theorem 1.3
 
-The [interactive blueprint](blueprint/Aqlambda/index.html#T), [mathematical text](blueprint/Aqlambda/Blueprint.md) and [graph](blueprint/Aqlambda/dependencies.svg) record the proof and the [external inputs](knowledge/paper/CharacterInduction.md).
+The [interactive blueprint](blueprint/Aqlambda/index.html#T), [mathematical text](blueprint/Aqlambda/Blueprint.md) and [graph](blueprint/Aqlambda/dependencies.svg) record the proof and the [assumptions](knowledge/paper/CharacterInduction.md).
 
 1. The [parabolic](../lean/Upq/Aq/Parabolic.lean), [inducing line](../lean/Upq/Aq/InducingLine.lean), [compact degree](../lean/Upq/Aq/RootCount.lean), [shifted central character](../lean/Upq/Aq/LineEntries.lean) and [weakly fair inequalities](../lean/Upq/Aq/WeaklyFair.lean) are computed for ordered signatures. The [classification of one-dimensional Levi modules](../lean/Upq/Aq/ArbitraryCharacter.lean) permits an arbitrary inducing character. The reverse implication uses weakly fair unitarity.
 2. The [polynomial on upper invariants](../lean/Upq/Aq/Coefficients.lean) determines a simple module with nonzero invariants by [recognition](../lean/Upq/Aq/Recognize.lean). The [relative cochain calculation](../lean/Upq/Aq/UpperEnlargement.lean) identifies this polynomial after adjoining two upper compact factors. A [simple factor retaining the invariants](../lean/Upq/Aq/UpperSpectrum.lean) gives the [positive list](../lean/Upq/Aq/ListAction.lean).
@@ -45,7 +45,7 @@ The [interactive blueprint](blueprint/Aqlambda/index.html#T), [mathematical text
 
 ## Verification
 
-The [project check](publishing.md) passed for [all 1,143 project modules](../lean/verification/verified.json) and [Audit.lean](../lean/Audit.lean). The [dependency report](../lean/verification/dependencies.txt) records 27 external declarations for [Theorem 1.1](knowledge/paper/Assumptions.md) and 31 for each of the eight forms of [Theorem 1.3](knowledge/paper/CharacterInduction.md). The two proofs have 20 in common. Corollary 1.4 uses their union of 38 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
+The [project check](publishing.md) passed for [all 1,143 project modules](../lean/verification/verified.json) and [Audit.lean](../lean/Audit.lean). The [dependency report](../lean/verification/dependencies.txt) records 27 project axioms for [Theorem 1.1](knowledge/paper/Assumptions.md) and 31 for each of the eight forms of [Theorem 1.3](knowledge/paper/CharacterInduction.md). The two proofs have 20 in common. Corollary 1.4 uses their union of 38 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
 
 The [kernel replay](../lean/scripts/Replay.lean) checked 15,846 project declarations and all 8,531 library declarations in their transitive dependency closure among the ABPTV, FPP, TauCeti and supporting modules. The [report](../lean/verification/replay.txt) records the 2,020 foundation modules and 88 supporting modules inspected. It lists 31 unsafe or partial declarations. No checked declaration refers to them. The external assertions remain hypotheses. Replay checks their types and the proofs that use them.
 
