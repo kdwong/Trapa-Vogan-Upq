@@ -598,10 +598,12 @@ the compact middle degree. A nonzero middle degree is an irreducible Harish–Ch
 3.1(b)(i), (ii), (iv), Definition 3.4 and Lemma 3.5(c). Part (i) gives concentration and
 (iv) supplies the irreducible-or-zero conclusion for $`U(p,q)`$. Part (ii) gives unitarity
 in the source. The Lean declaration only asks for concentration and, in the nonzero case,
-the Harish–Chandra property and irreducibility.
+the Harish–Chandra property and irreducibility. For Hermitian duality between the left
+and right functors see [Knapp–Vogan, Proposition 0.43(b) and Theorem 0.44(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=25).
+The inducing determinant line is unitary, hence isomorphic to its Hermitian dual.
 
-**Additional assumption.** Transfer from Trapa’s left construction to the specified right
-construction, with the determinant twist and the Harish–Chandra property. [Conjecture 1.1 in
+**Additional assumption.** Identification with the specified normalized right functor,
+including the determinant twist and the Harish–Chandra property. [Conjecture 1.1 in
 Trapa](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=1) is not an input.
 
 **Manuscript location.** §§21.2 and 22.1, including the range inequalities (114).
@@ -727,14 +729,21 @@ the exterior factors.
 
 **Lean declaration.** [`Upq.Aq.External.partition`](../../../lean/Upq/Aq/Recovery.lean#L24).
 
-**Reference.** [Wong–Zhang](https://arxiv.org/html/2401.15660v2), §2.3, equations (6)–(7)
-and the subquotient assertion immediately following (7). The two equations specify the
-partition and its shifts. The assertion is in the following paragraph.
+**Reference.** [Salamanca-Riba–Vogan, (2.3a)–(2.3h) and Theorem 2.13(a)–(b)](https://math.mit.edu/~dav/unitAMrev.pdf#page=17)
+give the shifted lowest types and the distinguished irreducible subquotient for a
+singularization of the compact parameter. [Knapp–Vogan, Proposition 0.48](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31)
+gives the infinitesimal-character shift. For the block notation see
+[Wong–Zhang, §2.3, (6)–(7)](https://arxiv.org/pdf/2401.15660v2#page=8).
+The shift printed immediately after (7) differs from the one used here.
+See the [calculation for three parts](dependence.md#the-shift-in-entry-35).
 
-**Additional assumption.** Application to the prescribed determinant characters and the same
-designated middle constituent in the normalized right convention. [Restoration of the shifts
-and separation](../../../lean/Upq/Aq/RestoreLabels.lean) and [recovery from an irreducible
-enlargement](../../../lean/Upq/Aq/Recovery.lean#L50) are proved in Lean.
+**Additional assumption.** The subquotient in Theorem 2.13(b) is identified in the
+normalized right convention with the module carrying the restored block labels,
+including the prescribed continuous parameters, the two determinant characters and
+the specified middle constituent. The infinitesimal character alone cannot identify it.
+[Restoration and separation](../../../lean/Upq/Aq/RestoreLabels.lean#L131)
+and [recovery from an irreducible enlargement](../../../lean/Upq/Aq/Recovery.lean#L50)
+are proved in Lean.
 
 **Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 

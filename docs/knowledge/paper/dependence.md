@@ -126,6 +126,60 @@ This extension is assumed. The [alternation (115)](../../../lean/Upq/Aq/Blattner
 and [the resulting multiplicities](../../../lean/Upq/Aq/StableMultiplicity.lean#L141)
 are deductions.
 
+## The shift in entry 35
+
+Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be the parabolic for the individual
+blocks in decreasing order of content. Let
+$`\mathfrak q'=\mathfrak l'+\mathfrak u'`$ be the larger parabolic obtained by
+grouping consecutive blocks. For a nilradical $`\mathfrak v`$, write
+$`\rho(\mathfrak v)`$ for half the sum of its roots.
+The compact parameter $`\lambda_a`$ is constant on each individual block.
+Making it constant on each group of blocks while preserving the strict order
+between groups is a singularization in the sense of
+[Salamanca-Riba–Vogan, (2.3a)](https://math.mit.edu/~dav/unitAMrev.pdf#page=17).
+
+**Lemma.** The parameter on the grouped Levi in
+[Theorem 2.13(b)](https://math.mit.edu/~dav/unitAMrev.pdf#page=18) is
+$`\lambda_a-\rho(\mathfrak u')`$. For group sizes $`m,N,m`$ with
+$`N=p+q`$, the three constants to add to the doubled Levi contents
+to recover the ambient contents in doubled coordinates are
+
+$$
+N+m,\qquad 0,\qquad -(N+m).
+$$
+
+**Proof.** Theorem 2.13(b) uses the nilradical of the parabolic defined
+by the singularized parameter. This is $`\mathfrak u'`$. Each coordinate
+in a group contributes once for every later coordinate outside its group
+and with sign $`-1`$ for every earlier coordinate outside its group.
+Consequently $`2\rho(\mathfrak u')`$ has the stated values.
+This is the [root count](../../../lean/Upq/Aq/WeaklyFair.lean#L42)
+for the [three groups](../../../lean/Upq/Aq/Extension.lean#L15)
+used in [entry 35](../../../lean/Upq/Aq/Recovery.lean#L24). $`\square`$
+
+**Remark.** The sentence after (7) in [Wong–Zhang, §2.3](https://arxiv.org/pdf/2401.15660v3#page=8)
+uses $`\rho(\mathfrak u)-\rho(\mathfrak u')`$. By (2.3f) of
+Salamanca-Riba–Vogan this is $`\rho(\mathfrak u\cap\mathfrak l')`$,
+the shift for induction *within* the grouped Levi. For four singleton
+blocks grouped into sizes $`1,2,1`$ one obtains
+
+$$
+2\rho(\mathfrak u)=(3,1,-1,-3),\qquad
+2\rho(\mathfrak u')=(3,0,0,-3).
+$$
+
+Their difference is nonconstant on the middle group. The distinction
+affects the citation. The [restoration in Lean](../../../lean/Upq/Aq/RestoreLabels.lean#L131)
+uses the three constants of the lemma.
+
+**Scope.** Theorem 2.13(b) identifies a distinguished subquotient in
+the left induction by its lowest compact types. Entry 35 also identifies
+its full parameter in the right induction used here. This includes the
+continuous parameters and the orientations of the residual tempered
+blocks. That identification remains an assumption. Its only direct
+application is [extension of the labels](../../../lean/Upq/Aq/Recovery.lean#L35)
+in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 35.
+
 ## The two induction formulas
 
 Entries 37 and 38 are joint assumptions. [Entry 37](../../../lean/Upq/Aq/LeviTensor.lean#L112)
