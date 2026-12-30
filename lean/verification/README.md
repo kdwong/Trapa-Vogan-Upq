@@ -4,7 +4,7 @@ Lean 4.33.0 checked 1,143 Upq modules and [Audit.lean](../Audit.lean).
 Independent kernel replay checked 15,846 project declarations and 8,531
 library declarations in their transitive dependency closure. The record
 distinguishes the [Lean source digests](verified.json), [library sources](foundations.tsv),
-[external axioms](dependencies.txt), and [kernel check](replay.txt).
+[external axioms](dependencies.txt), and [kernel check](replay.txt). The [admitted results and references](../../docs/knowledge/paper/admissions.md) identify each project axiom and its role.
 
 | Record | Contents |
 | --- | --- |

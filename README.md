@@ -6,7 +6,7 @@ cohomological induction for $`U(p,q)`$. The numbering follows the
 1.3** and **Corollary 1.4**.
 
 [Paper blueprint](Trapa-Vogan-Upq.md) · [Progress](progress.html) ·
-[External assumptions](docs/knowledge/paper/admissions.md) ·
+[Admitted results and references](docs/knowledge/paper/admissions.md) ·
 [Statement catalogue](MAIN_THEOREM_PRESERVATION.md) ·
 [Local reading and build instructions](docs/publishing.md)
 
@@ -34,8 +34,7 @@ library modules used in verification.
 | Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 31 |
 | Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 38 |
 
-The [verification record](lean/verification/README.md) gives the scope of
-the Lean checks. The [source comparison](lean/verification/reduction.md)
+The [admitted results](docs/knowledge/paper/admissions.md) give the exact assertion and literature reference for each of the 38 external assumptions. The [verification record](lean/verification/README.md) gives the scope of the Lean checks. The [source comparison](lean/verification/reduction.md)
 measures reductions since 26 December 2026 and accounts separately for the
 earlier arguments on compact forms and principal symbols.
 

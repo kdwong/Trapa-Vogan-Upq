@@ -1,5 +1,7 @@
 # External hypotheses for Theorem 1.3
 
+The [admitted results](admissions.md) give the precise references for all 38 project axioms used by the principal results, including every entry below.
+
 [Theorem 1.3](../../../lean/Upq/Aq/Main.lean) concerns an arbitrary irreducible Harish–Chandra module $`X`$ of $`U(p,q)`$. Its only additional hypothesis is shifted integrality of the infinitesimal character. In particular, the statement imposes no positivity, regularity, preferred lowest type, or choice of induction parameters on $`X`$.
 
 The [Lean dependency report](../../../lean/verification/dependencies.txt) records the exact axioms used by each result. In addition to the [classical inputs shared with Theorem 1.1](Assumptions.md), the proof uses the declarations below. These declarations are hypotheses. The references identify the classical results and the identifications of conventions included in the hypotheses. Several declarations collect multiple inputs.
@@ -29,10 +31,10 @@ The names in this section belong to `Upq.Aq.External`.
 
 | Lean declaration | Assumed result and scope |
 | --- | --- |
-| [weaklyFair](../../../lean/Upq/Aq/WeaklyFair.lean#L126) | Knapp–Vogan, Chapter XI. For a $`\theta`$-stable parabolic and a unitary determinant line satisfying the weakly fair root inequalities, the normalized middle degree is unitarizable. Nonvanishing and irreducibility are not assumed. |
+| [weaklyFair](../../../lean/Upq/Aq/WeaklyFair.lean#L126) | Knapp–Vogan, Theorems 0.53(b) and 0.54. For a $`\theta`$-stable parabolic and a unitary determinant line satisfying the weakly fair root inequalities, the normalized middle degree is unitarizable. Nonvanishing and irreducibility are not assumed. |
 | [trapa](../../../lean/Upq/Aq/Transitivity.lean#L89) | Trapa, Definition 3.4, Lemma 3.5(c), Theorem 3.1(b)(i), (ii), (iv), in the right convention. In the mediocre range for a determinant line the other degrees vanish. A nonzero middle degree is an irreducible Harish–Chandra module. No implication from unitarity to the existence of a presentation is included. |
 | [good_range](../../../lean/Upq/Aq/RangeTheorems.lean#L21) | Knapp–Vogan, good range theorem, also Wong–Zhang, Theorem 2.13. For irreducible Harish–Chandra coefficients with the stated central character and strict inequalities, cohomology is concentrated, the middle degree is irreducible and Harish–Chandra, and unitarizability passes to it. |
-| [inductionInStages](../../../lean/Upq/Aq/Transitivity.lean#L104) | Knapp–Vogan, induction in stages, with the same normalization. For compatible nested parabolics and concentrated inner induction the spectral sequence gives the middle degree isomorphism. No concentration hypothesis on the outer induction is used. |
+| [inductionInStages](../../../lean/Upq/Aq/Transitivity.lean#L104) | Knapp–Vogan, Theorem 11.77, with the same normalization. For compatible nested parabolics and concentrated inner induction the spectral sequence gives the middle degree isomorphism. No concentration hypothesis on the outer induction is used. |
 
 The [construction of the parabolic](../../../lean/Upq/Aq/Parabolic.lean), [degree](../../../lean/Upq/Aq/RootCount.lean), [determinant lines](../../../lean/Upq/Aq/InducingLine.lean), [unitarity](../../../lean/Upq/Aq/UnitaryLine.lean), [arbitrary character classification](../../../lean/Upq/Aq/ArbitraryCharacter.lean), [root inequalities](../../../lean/Upq/Aq/WeaklyFair.lean) and [central character](../../../lean/Upq/Aq/LineEntries.lean) are proved. The [mediocre inequalities](../../../lean/Upq/Aq/Transitivity.lean), [compatibility under refinement](../../../lean/Upq/Aq/ConsecutiveStage.lean), [compact case](../../../lean/Upq/Aq/CompactBorel.lean) and [good range for the lower enlargement](../../../lean/Upq/Aq/MiddleGood.lean) are also proved.
 

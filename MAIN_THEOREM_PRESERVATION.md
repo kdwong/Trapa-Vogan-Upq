@@ -10,5 +10,5 @@ The catalogue records the scope of the conditional proofs.
 | Lemma 30.1 | The enlargement used in the weakly fair character argument, within the hypotheses in its formal statement. | [Lemma 30.1](lean/Upq/Aq/StableMultiplicity.lean) |
 | Corollary 1.4 | The deduction from the first-signature criterion and the weakly fair character presentation. | [Corollary 1.4](lean/Upq.lean) |
 
-See the [proof notes](docs/blueprint/Continuation.md) and the
+See the [proof notes](docs/blueprint/Continuation.md), the [admitted results and references](docs/knowledge/paper/admissions.md), and the
 [comparison of external hypotheses](lean/verification/assumptions.tsv).

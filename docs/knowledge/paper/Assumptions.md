@@ -1,5 +1,7 @@
 # External hypotheses of Theorem 1.1
 
+The [admitted results](admissions.md) give the precise references for all 38 project axioms used by the principal results, including every entry below.
+
 The proof of [Theorem 1.3](../../../lean/Upq/Aq/Main.lean) uses part of this list and the separate [hypotheses on character induction](CharacterInduction.md). The [dependency report](../../../lean/verification/dependencies.txt) distinguishes the inputs for each theorem.
 
 The theorem in [Main.lean](../../../lean/Upq/Main.lean) concerns the algebraic Harish–Chandra pair of $`U(p,q)`$. Its [statement](../../../lean/Upq/Statement.lean) quantifies over the module, its invariant Hermitian form and a single specified lowest type. The ambient category is [ABPTV’s category of algebraic modules](../../../lean/vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Modules/Category.lean#L40). Its Harish–Chandra objects satisfy finite generation and admissibility. Both identifications are checked in [Audit.lean](../../../lean/Audit.lean). The matrix coordinates, compact highest weights and central character use the conventions of FPP. The module is independent of any choice of induction parameters.
@@ -28,7 +30,7 @@ All remaining names belong to `Upq.External`. The group is $`U(p,q)`$ and its co
 
 | Declaration | Assertion used |
 | --- | --- |
-| [`standardPair`](../../../lean/Upq/Realization.lean) | The algebraic pair with the specified matrix coordinates and compact types exists in every rank. |
+| [`standardPair`](../../../lean/Upq/StandardPair.lean#L9) | The algebraic pair with the specified matrix coordinates and compact types exists in every rank. |
 | [`hcDifferential`](../../../lean/Upq/CompactTheory.lean) | The compact differential of a Harish–Chandra module is rational, gives the same isotypic components and realizes multiplicities on highest vectors. |
 | [`compactResolution`](../../../lean/Upq/CompactTheory.lean) | Locally finite rational representations admit the canonical isotypic projections, with finite support on each vector. |
 | [`compactPieri`](../../../lean/Upq/CompactTheory.lean) | The single-box Pieri rules for the two rows identify the corresponding highest multiplicity spaces. |
