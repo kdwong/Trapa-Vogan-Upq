@@ -1,5 +1,7 @@
 # Ordinary theta correspondence in the stable and convergent ranges
 
+[Lemmas 3–5](Justification.md#oscillator-representations) prove the compatibility of the evaluation map, the convergence estimate for a Hermitian source, descent through the algebraic relations and the opposite-column formula.
+
 The external assertion [ordinaryFock](../../../lean/Upq/OscillatorResults.lean#L192) records the following results for **the same** oscillator representation, the natural map to coinvariants in each rank and the same unweighted Cartan measure. Its individual assertions are in [Oscillator.lean](../../../lean/Upq/Oscillator.lean), [SeeSaw.lean](../../../lean/Upq/SeeSaw.lean) and [FockDegrees.lean](../../../lean/Upq/FockDegrees.lean).
 
 ## Normalizations

@@ -12,18 +12,23 @@ Every item marked **Lean declaration** remains assumed, even where the
 mathematical deduction is elementary. **Proved in Lean** designates deductions
 from the indicated inputs.
 
+[Deductions from the external theorems](Justification.md) gives the
+mathematical arguments for the constructions and changes of convention
+in all 38 entries. Its lemmas are proofs in mathematical prose. They
+do not change which statements are axioms in Lean.
+
 ## Findings of the reference review
 
 | Entries | Scope of the justification |
 | --- | --- |
-| 1, 9–11, 14–16 | The algebraic pair, coaction multiplicities and simultaneous realization of the compact data require the identifications described below. |
-| 2–8, 12–13 | The deductions from compact highest weight theory, complete reducibility and the Pieri rule use the specified weight and adjoint conventions. |
-| 17–18 | The cited invariant theory gives generators. Lean now proves the prescribed degrees and the trace differentiation identity. |
-| 19 | The joint oscillator realizations, compatibility of the pairings and the uniform convergence bound remain additional assumptions. |
-| 20–27 | The ordinary induction results require a realization of the abstract flags. Lean proves the multiplicity in entry 21 and the exchange in entry 27. Entry 25 now requires the specified blocks. |
-| 28–31 | The distinctions between left and right induction, the range conditions and the degree conventions are explicit. |
-| 32–35 | The block parameters must match the chosen functors. Entry 35 is restricted to separated irreducible enlargements. |
-| 36–38 | The ordinary Euler and tensor identities do not by themselves supply the simultaneous character operations. Lean now proves finiteness of the partition sum in entry 36. |
+| 1–16 | [The compact pair and Lemmas 1–2](Justification.md#compact-representations-and-invariant-theory) give the highest spaces, multiplicities, compatible actions and tensor bounds. |
+| 17–18 | [The two quivers](Justification.md#compact-representations-and-invariant-theory) give the generators. Lean proves the degree restrictions and trace differentiation. |
+| 19 | [Lemmas 3–5](Justification.md#oscillator-representations) identify the evaluation map, prove a uniform convergence bound and compute the added-column factor for Hermitian sources. |
+| 20–25 | [Lemmas 6–7](Justification.md#the-ordinary-principal-series) identify every permitted flag and treat repeated and zero exponents. Entry 21 is proved in Lean. |
+| 26–27 | [Lemma 8 and the cone calculation](Justification.md#intertwining-integrals) treat the two rank-one integrals. Entry 27 is proved in Lean. |
+| 28–31 | [Lemma 9 and its applications](Justification.md#normalization-and-the-three-ranges) specify the character shift, the relevant duality in each degree and the spectral sequence. |
+| 32–35 | [Lemmas 10–11](Justification.md#the-block-labels) explain which orientations are retained and prove the two label conditions for separated induction. |
+| 36–38 | [Lemma 12 and the character constructions](Justification.md#euler-classes-and-finite-characters) specify compatible Euler classes and justify the quantifier on the exterior action. |
 
 The manuscript *First Signatures and Unitarity for U(p,q)*, dated
 14 December 2026, supplies the numbering of the results being formalized.
@@ -61,6 +66,8 @@ scope details for [Theorem 1.1](Assumptions.md) and
 
 ## Compact groups and highest weights
 
+[The algebraic construction and proofs of Lemmas 1–2](Justification.md#compact-representations-and-invariant-theory).
+
 ### 1. The algebraic pair for $`U(p,q)`$
 
 The standard algebraic pair exists in every rank with the matrix realization, the
@@ -73,7 +80,7 @@ coordinate-ring and compact-type identifications are included in the assumption.
 [Etingof](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138),
 Theorem 25.17 and [§27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=147),
 for the classification of simple modules of the semisimple factors and the passage
-to general linear groups. [Wong–Zhang](https://arxiv.org/html/2401.15660v2), Theorem 2.3(a)–(b),
+to general linear groups. [Wong–Zhang](https://arxiv.org/html/2401.15660v3), Theorem 2.3(a)–(b),
 identifies $`\lambda_a`$-data with compact types.
 
 **Additional assumption.** Neither classification supplies the full [algebraic
@@ -422,6 +429,8 @@ logarithms is required.
 
 ## Invariant theory
 
+[The two quiver specializations following Lemma 2](Justification.md#compact-representations-and-invariant-theory).
+
 ### 17. Traces of oriented cycles
 
 For matrices $`X,Y,Z`$ with two blocks of sizes $`p,q`$, let
@@ -498,6 +507,8 @@ closure under addition and scalar multiplication, including the zero polynomial.
 
 ## Ordinary theta correspondence
 
+[Proofs of the evaluation, convergence and added-column assertions](Justification.md#oscillator-representations).
+
 ### 19. Ordinary oscillator realizations and the integral on tensors
 
 For each [datum](../../../lean/Upq/Datum.lean#L11) with $`p,q>0`$ and integers $`a,b`$,
@@ -543,7 +554,9 @@ chosen lifts. Its integrands are continuous at zero with prescribed value there.
 This is a separate kernel assertion from Sun–Zhu (2.3). No equality of the
 radical with $`\ker q`$ is assumed. Passage to these algebraic vectors and
 a uniform convergence bound for a possibly nonunitary Hermitian source
-remain external. The declaration specifies properties of the spaces, maps
+remain external to Lean. [Lemmas 3–5](Justification.md#oscillator-representations)
+give the deduction from the classical results, including a sufficient bound
+on the total rank and the common choice of measure. The declaration specifies properties of the spaces, maps
 and measure without identifying them by definition with a polynomial ring,
 a tensor product or a particular Cartan density.
 
@@ -560,6 +573,8 @@ The limit and sign transfer are proved separately.
 **Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## Normalized real parabolic induction
+
+[The proof for arbitrary flags and the closed chamber](Justification.md#the-ordinary-principal-series).
 
 ### 20. Existence of the normalized complete-flag module
 
@@ -661,6 +676,12 @@ of that constituent gives $`\omega`$ by the highest weight theorem.
 [Hecht–Schmid, Blattner’s formula](https://doi.org/10.1007/BF01404112)
 for the remaining discrete series gives at least one nonzero partition number
 since the alternating sum is nonzero.
+See [Baldoni–Vergne, §2.2, equation (1)](https://webusers.imj-prg.fr/~michele.vergne/publications/discreteseries.pdf#page=13)
+and [§4.1](https://webusers.imj-prg.fr/~michele.vergne/publications/discreteseries.pdf#page=40)
+for the unitary group. Their two parameters are the discrete series
+parameter $`\lambda`$ and the compact Harish–Chandra parameter
+$`\nu+\rho_c`$. [The deduction](Justification.md#support-on-restriction)
+also fixes the order of the noncompact roots.
 
 **Additional assumption.** The simultaneous support assertion in these block
 coordinates. Lean asks for a bijection of positions in each block giving
@@ -754,6 +775,12 @@ give uniqueness and survival for an allowed Langlands parameter. Part (4)
 presupposes admissibility of the continuous parameter. Irreducibility at
 zero alone does not justify reversing that implication. The [discussion on p. 34](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=34)
 allows one or two summands after a change of Cartan subgroup.
+[Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51)
+gives independence for weak parameters. [Lemma 7](Justification.md#quotients-on-chamber-walls)
+groups equal positive exponents, includes all zero exponents in the residual
+factor and uses [Sakellaridis, Theorem 10.5.2](https://math.jhu.edu/~sakellar/automorphic-files/book.pdf#page=140)
+on the coarser parabolic.
+See also the [induction in stages on p. 63](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=63).
 
 **Additional assumption.** Identification of the abstract block flags and
 of the selected lowest type throughout the closed chamber, including
@@ -801,6 +828,9 @@ $`I_l`$ and at least one $`u_l\ne0`$. The scalar must describe evaluation
 on each represented string. These [coefficient identifications](PrincipalSeries.md)
 are additional to meromorphic continuation. The axiom requires neither a
 specified Laurent expansion nor a product of operators.
+[Lemma 8](Justification.md#intertwining-integrals) computes the simultaneous
+normalization $`c_k=z_k+d/2`$ with $`d=|\gamma_i-\gamma_j|`$ and
+$`z_k=t+1/(k+1)`$. The subsequent cone calculation treats the last radius.
 
 **Proved in Lean.** The [gamma recurrence and cancellation](../../../lean/Upq/FlagIntertwiners.lean#L42)
 give the homogeneous beta identity at every positive regular parameter.
@@ -836,6 +866,8 @@ $`J`$ is required. $`\square`$
 **Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## Cohomological ranges and induction in stages
+
+[The common normalization and the three range arguments](Justification.md#normalization-and-the-three-ranges).
 
 ### 28. Unitarity in the weakly fair range
 
@@ -955,6 +987,8 @@ is proved separately.
 
 ## Langlands parameters and block recovery
 
+[Definitions of the two multisets and proofs of the identification and restoration assertions](Justification.md#the-block-labels).
+
 ### 32. Block data for a simple module of real infinitesimal character
 
 For every irreducible Harish–Chandra module $`X`$ of real infinitesimal character
@@ -1028,10 +1062,14 @@ for the continuous parameter. [Wong–Zhang, Theorem 2.3](https://arxiv.org/pdf/
 distinguishes the residual tempered modules by their compact data, and
 [§§2.1–2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=6) describe
 the complex characters and the choice between tempered constituents.
+The precise rule for changing orientations is given by
+[Wong, end of Example 4.9, p. 14, before Definition 4.10](https://arxiv.org/pdf/2210.08684#page=14).
+The [reconstruction in Lemma 10](Justification.md#orientation-and-the-two-multisets) proves
+that the two multisets remember exactly the data modulo those changes.
 
 **Additional assumption.** The exact correspondence between the stated
 [two multisets](../../../lean/Upq/Aq/RestoreLabels.lean#L21) and equivalence classes of
-Langlands parameters remains an input in both directions. In particular, a
+Langlands parameters remains an input to Lean in both directions. In particular, a
 parallelogram with no remaining positions loses its orientation, whereas
 one with a zero exponent retains it. Theorem 6.1 alone does not give this rule.
 [Validity of each remaining block](../../../lean/Upq/Aq/RestoreLabels.lean#L45) and
@@ -1058,6 +1096,12 @@ of **left** induction. On three parts of sizes $`m,N,m`$, the doubled contents
 are restored by adding $`N+m,0,-(N+m)`$, respectively. See the
 [calculation](dependence.md#the-shift-in-entry-35) for the distinction from the
 shift printed after [Wong–Zhang, §2.3, (7)](https://arxiv.org/pdf/2401.15660v3#page=8).
+The coordinate gaps give the strict good range. [Knapp–Vogan, Theorem 0.50(a),(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31)
+gives concentration and the middle-degree isomorphism. Apply
+[Vogan, Proposition 6.3.6](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187)
+with a single surviving outer degree for the subquotient condition, and
+[Salamanca-Riba–Vogan, Proposition 2.8 and Theorems 2.9 and 2.13](https://math.mit.edu/~dav/unitAMrev.pdf#page=15)
+for the lowest type. [Lemma 11](Justification.md#restoring-the-three-parts) gives the argument.
 
 **Additional assumption.** In this separated irreducible case the designated
 subquotient occurs in the normalized **right** induction with the full restored
@@ -1070,6 +1114,8 @@ are proved in Lean.
 **Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## Euler classes and tensor identities
+
+[The simultaneous choice of character formulas](Justification.md#euler-classes-and-finite-characters).
 
 ### 36. Compact Euler multiplicity for a finite family of mixed rectangles
 
@@ -1331,6 +1377,10 @@ in Lemma 23.3.
 
 ## External bibliography
 
+- [On Some Conjectures of the Unitary Dual of U(p,q)](https://arxiv.org/pdf/2210.08684). K. D. Wong, arXiv:2210.08684v3, Algorithm 2.3, Theorem 2.4, Proposition 4.5, Definition 4.7 and the end of Example 4.9.
+- [Smooth Fréchet Globalizations of Harish-Chandra Modules](https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bern-Kroetz-2014.pdf#page=45). J. Bernstein and B. Krötz, Theorem 10.6 and §10.4.
+- [The Langlands classification](https://math.jhu.edu/~sakellar/automorphic-files/book.pdf#page=140). Y. Sakellaridis, notes on automorphic representations, Definition 10.5.1 and Theorem 10.5.2.
+- [Real Geometric Invariant Theory and Ricci Soliton Metrics on Two-step Nilmanifolds](https://math.ou.edu/~mjablonski/math/Jablonski-Thesis_main-04-10-2008.pdf#page=61). M. Jablonski, dissertation, Lemma 4.18.
 - [A Langlands classification for unitary representations](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf#page=8). D. A. Vogan, Jr., Advanced Studies in Pure Mathematics 26, §3, Lemma 3.2.
 - [Right derived functors and injective resolutions](https://stacks.math.columbia.edu/tag/0156). The Stacks Project, Chapter 13, Lemma 13.20.4(1).
 - [Tensor Categories](https://pages.uoregon.edu/vostrik/book/surv-205.pdf#page=22). P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, Mathematical Surveys and Monographs 205, 2015, Theorem 1.5.4.
@@ -1348,7 +1398,8 @@ in Lemma 23.3.
 - [First Occurrence for the Dual Pairs U(p,q), U(r,s)](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/067CC33C0E6A7CA220B464E50B7A65AA/S0008414X0000729Xa.pdf/first-occurrence-for-the-dual-pairs-up-q-ur-s.pdf). A. Paul, Canadian Journal of Mathematics 51 (1999), 636–657.
 - [Theta Correspondence and the Orbit Method](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/08/ICM2022-Sun-and-Zhu.pdf). B. Sun and C.-B. Zhu, Proceedings of the International Congress of Mathematicians 2022.
 - [Intertwining Operators for Semisimple Groups, II](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf). A. W. Knapp and E. M. Stein, Inventiones Mathematicae 60 (1980), 9–84.
-- [The Unitary Dual of U(n,2)](https://doi.org/10.1093/imrn/rnae097). K. D. Wong and H. Zhang, International Mathematics Research Notices 2024, 10678–10707. The links in the entries use [the authors’ text, version 2](https://arxiv.org/html/2401.15660v2).
+- [The Unitary Dual of U(n,2)](https://doi.org/10.1093/imrn/rnae097). K. D. Wong and H. Zhang, International Mathematics Research Notices 2024, 10678–10707. The references to §2 use the authors’ [version 3](https://arxiv.org/pdf/2401.15660v3).
+- [Discrete series representations and K multiplicities for U(p,q). User’s guide](https://webusers.imj-prg.fr/~michele.vergne/publications/discreteseries.pdf). V. Baldoni and M. Vergne, §2.2, equation (1), and §4.1.
 - [A Proof of Blattner’s Conjecture](https://doi.org/10.1007/BF01404112). H. Hecht and W. Schmid, Inventiones Mathematicae 31 (1975), 129–154.
 - [Unitary Representations of Real Reductive Groups](https://math.mit.edu/~dav/hermitianFormsSMF.pdf). J. Adams, M. van Leeuwen, P. Trapa and D. A. Vogan, Jr., Astérisque 417 (2020).
 - [Homogeneous Functions on Light Cones: The Infinitesimal Structure of Some Degenerate Principal Series Representations](https://arxiv.org/abs/math/9301214). R. Howe and E.-C. Tan, Bulletin of the American Mathematical Society 28 (1993), 1–74.

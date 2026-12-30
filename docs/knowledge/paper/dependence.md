@@ -107,6 +107,7 @@ realizations. Lean [descends the pairing](../../../lean/Upq/OscillatorResults.le
 and [constructs a common finite measure](../../../lean/Upq/OscillatorResults.lean#L14).
 It deduces [convergence of the rescaled forms](../../../lean/Upq/OscillatorLimit.lean#L57)
 and [the required signs](../../../lean/Upq/StableSigns.lean#L28).
+[Lemmas 3–5](Justification.md#oscillator-representations) give a common realization and the convergence proof for Hermitian sources.
 The full index equality of Proposition 3.1 is unnecessary for this deduction.
 
 **Entries 22 and 24–27.** The [support assumption](../../../lean/Upq/Parabolic.lean#L129)
@@ -180,7 +181,10 @@ uses the three constants of the lemma.
 the left induction by its lowest compact types. Entry 35 also identifies
 its full parameter in the right induction used here. This includes the
 continuous parameters and the orientations of the residual tempered
-blocks. That identification remains an assumption. Its only direct
+blocks. The identification remains an assumption in Lean.
+[Lemma 11](Justification.md#the-block-labels) gives the mathematical deduction
+using exactness in the outer good range and the induction-in-stages
+spectral sequence for the full principal series. Its only direct
 application is [extension of the labels](../../../lean/Upq/Aq/Recovery.lean#L37)
 in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 35.
 

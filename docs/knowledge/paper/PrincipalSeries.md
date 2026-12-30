@@ -1,5 +1,7 @@
 # External theorems for the principal series
 
+[Lemmas 6–7](Justification.md#the-ordinary-principal-series) give the uniqueness of the flag realization and the quotient argument for repeated and zero exponents. [Lemma 8](Justification.md#intertwining-integrals) computes one normalization on all two-axis strings.
+
 ## Compact types
 
 Let $`K=U(p)\times U(n)`$, where $`p\geq n`$, and put $`d=p-n`$. Write $`L_\delta`$ for the irreducible representation of $`U(n)`$ with highest weight $`\delta\in\mathbb Z^n`$, the positive roots being $`e_i-e_j`$ for $`i<j`$. The scalar product is conjugate linear in the first variable.

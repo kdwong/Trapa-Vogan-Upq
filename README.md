@@ -7,6 +7,7 @@ cohomological induction for $`U(p,q)`$. The numbering follows the
 
 [Paper blueprint](Trapa-Vogan-Upq.md) · [Progress](progress.html) ·
 [Admitted results and references](docs/knowledge/paper/admissions.md) ·
+[Deductions from the external theorems](docs/knowledge/paper/Justification.md) ·
 [Statement catalogue](MAIN_THEOREM_PRESERVATION.md) ·
 [Local reading and build instructions](docs/publishing.md)
 

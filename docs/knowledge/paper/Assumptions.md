@@ -1,5 +1,7 @@
 # Hypotheses of Theorem 1.1
 
+[Deductions from the external theorems](Justification.md) gives the mathematical arguments for these specializations, including the abstract compact actions and the uniform analytic estimate.
+
 The [catalogue of assumptions](admissions.md) separates the cited results from the additional hypotheses in each application. See also the [logical dependence of the principal results](dependence.md).
 
 The proof of [Theorem 1.3](../../../lean/Upq/Aq/Main.lean) uses part of this list and the separate [hypotheses on character induction](CharacterInduction.md). The [dependency report](../../../lean/verification/dependencies.txt) distinguishes the inputs for each theorem.
