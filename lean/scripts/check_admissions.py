@@ -2,7 +2,7 @@
 
 Run after ProjectAxioms.lean. With --statements, ask Lean to print the actual
 types, including the hypotheses supplied by surrounding sections.
-This tests coverage and identity of names. A bibliographic implication
+This tests the entry format, coverage and identity of names. A bibliographic implication
 must still be checked mathematically against the cited source.
 """
 import argparse
@@ -57,11 +57,20 @@ def require(ok, message):
 def catalogue():
     text = CATALOGUE.read_text("utf-8-sig")
     sections = re.split(r"^### (\d+)\. ", text, flags=re.M)
+    labels = ["Assumption", "Lean declaration", "Reference", "Justification"]
     require(list(map(int, sections[1::2])) == list(range(1, 1 + len(sections[1::2]))), "Entry numbering changed")
     recorded = {}
     counts = dict(re.findall(r"^\| \[([^]]+)\]\([^)]*\)[^|]*\| (\d+) \|$", sections[0], re.M))
     for key, body in zip(sections[1::2], sections[2::2]):
         num = int(key)
+        body = body.partition("\n## ")[0]
+        fields = re.split(r"^\*\*([^*\n]+)\.\*\*", body, flags=re.M)
+        require(fields[1::2] == labels, f"Expected {labels} in order in entry {num}")
+        parts = dict(zip(labels, fields[2::2]))
+        for label, value in parts.items():
+            require(value.strip(), f"Empty {label} in entry {num}")
+        require(re.search(r"\]\(https://", parts["Reference"]), f"Missing external source in entry {num}")
+        require("[Printed type](" in parts["Lean declaration"], f"Missing printed type in entry {num}")
         refs = list(LINK.finditer(body))
         require(len(refs) == 1, f"Expected one axiom for entry {num}")
         link = refs[0]
@@ -72,9 +81,6 @@ def catalogue():
         require(decl[0] == "axiom" and name.endswith("." + decl[1]), f"{name} at {file}:{line}")
         require(name not in recorded, f"Repeated declaration {name}")
         recorded[name] = num
-        item = body[link.end():]
-        require("**Reference.**" in item and "https://" in item.split("**Reference.**", 1)[1],
-                f"Missing external source for {name}")
     count = sum(len(re.findall(r"^axiom ", f.read_text("utf-8-sig"), re.M))
                 for f in [ROOT / "Upq.lean", *(ROOT / "Upq").rglob("*.lean")])
     require(count == len(recorded), "Unlisted project axiom")

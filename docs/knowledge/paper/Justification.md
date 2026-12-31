@@ -41,7 +41,8 @@ $`X\mapsto-JX^*J`$ on $`\mathfrak{gl}_{p+q}(\mathbb C)`$. Block conjugation acts
 on the off-diagonal blocks, for $`(A,B)\in\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$, by $`T\mapsto ATB^{-1}`$ and $`U\mapsto BUA^{-1}`$.
 The compact types are the tensor products of the two highest weight modules.
 The trivial line suffices for the auxiliary assignment to block data in entry 1.
-Entry 15 relates the assigned representation to the specified module.
+Entry 15 assigns block data to a given module by its lowest type and occurrence
+in an induced series.
 
 ## Oscillator representations
 
@@ -68,7 +69,7 @@ vacuum characters cancel.
 $`B=\mathcal P\otimes X^\vee`$, $`P=B^K`$ and
 $`T=B/\mathfrak g B`$, where $`\mathfrak g B`$ is the span of the
 diagonal action of the complexified source Lie algebra. Let
-$`q:B\to T`$ be the quotient and $`\pi=q|_P`$. Then the dual of
+$`Q:B\to T`$ be the quotient and $`\pi=Q|_P`$. Then the dual of
 the restriction of $`\pi`$ to a harmonic highest space of least possible degree
 is the restriction map of compact Frobenius reciprocity.
 
@@ -193,7 +194,7 @@ under the smaller group in the two arguments separately. Differentiate
 these identities of continuous pairings on smooth vectors. The first
 gives $`H(Zv,w)=0`$ and the second $`H(v,Zw)=0`$. The commuting larger
 group preserves the form. Restrict to the algebraic tensors and take
-the quotient map of Lemma 3. Only $`\ker q\subseteq\mathrm{rad}H`$
+the quotient map of Lemma 3. Only $`\ker Q\subseteq\mathrm{rad}H`$
 is required. This argument uses no equality of smooth and algebraic theta
 lifts and no assertion of positivity of the source on all types.
 
@@ -247,12 +248,6 @@ $`u_i(k)=\mathrm{sech}^2(t_i)\tanh^{2k}(t_i)`$.
 Its sum is one by the geometric series. This also covers $`t_i=0`$.
 Inclusion preserves old compact matrix units and degrees, and the new
 diagonal entries act by their vacuum weights. $`\square`$
-
-The classical arguments specify compatible choices for the algebraic
-realization. The [formula assumed in Lean](../../../lean/Upq/OscillatorResults.lean#L192)
-is existential. The graded space, coefficient functions and quotient
-there are specified by their properties. Constructing these objects
-inside Lean remains separate from proving their consequences.
 
 ## The ordinary principal series
 

@@ -85,18 +85,15 @@ The conjecture is not assumed. Three distinctions matter.
 
 ## Assumptions requiring particular care
 
-**Entry 4.** [Loke–Ma, Proposition 2.1](https://arxiv.org/pdf/1302.1031#page=7)
-allows an irreducible genuine module on the smaller side. The subsequent
-unitarity argument in §2.2 assumes a unitarizable source and cannot be used
-to prove the assertion for an arbitrary Hermitian source. Entry 4 assumes
-the [harmonic evaluation map](../../../lean/Upq/SeeSaw.lean#L25),
-the integral on algebraic tensors and the orthogonal sum rule in compatible
-realizations. Lean [descends the pairing](../../../lean/Upq/OscillatorResults.lean#L170)
-and [constructs a common finite measure](../../../lean/Upq/OscillatorResults.lean#L14).
-It deduces [convergence of the rescaled forms](../../../lean/Upq/OscillatorLimit.lean#L57)
-and [the required signs](../../../lean/Upq/StableSigns.lean#L28).
-[Lemmas 3–5](Justification.md#oscillator-representations) give a common realization and the convergence proof for Hermitian sources.
-The full index equality of Proposition 3.1 is unnecessary for this deduction.
+**Entry 4.** The [reduction for Theorem 1.1](../../../lean/Upq/Reduction.lean#L13)
+must transfer a negative square together with the first compact tests.
+At this point the source is Hermitian and its unitarity is still at issue.
+[Loke–Ma, Proposition 2.1](https://arxiv.org/pdf/1302.1031#page=7) applies
+to the compact spectrum. Their unitarity argument in §2.2 would require
+unitarity of the source. The [five clauses of entry 4](admissions.md#ordinary-theta-correspondence)
+give a single family in which Lean proves [convergence of the rescaled forms](../../../lean/Upq/OscillatorLimit.lean#L57)
+and [transfer of signs](../../../lean/Upq/StableSigns.lean#L28). Theorem 1.3 is independent
+of this assumption.
 
 **Entries 6 and 8–10.** The [support assumption](../../../lean/Upq/Parabolic.lean#L129)
 precedes the [partial-sum inequalities](../../../lean/Upq/Parabolic.lean#L143).
