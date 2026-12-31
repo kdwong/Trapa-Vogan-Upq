@@ -1,7 +1,6 @@
 # Assumptions and references
 
-Each **Assumption** states one of the 22 project axioms. The **Reference**
-identifies the external results. The **Justification** explains how they apply.
+Each entry states one of the 22 project axioms and explains how the cited results apply.
 The [Lean dependencies](dependence.md#which-assumptions-are-used) include
 axioms whose [proofs are given in prose](Justification.md).
 
@@ -40,17 +39,11 @@ must give an irreducible Harish–Chandra module for each valid datum.
 
 **Lean declaration.** [`Upq.External.standardPair`](../../../lean/Upq/StandardPair.lean#L9). [Printed type](../../../lean/verification/axiom-statements.txt#L1).
 
-**Reference.** For the block diagonal maximal compact subgroup $`K=U(p)\times U(q)`$,
-see [Kobayashi, §2.3, p. 22](https://www.ms.u-tokyo.ac.jp/~toshi/texpdf/18-Memoirs92.pdf#page=26)
-and [Knapp, Proposition 7.19(a), p. 448](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=466).
-For the compact types see [Etingof, Theorem 25.17](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138)
-and [§27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=147).
-
-**Justification.** [Lemmas 1–2](Justification.md#the-algebraic-pair) give the maximal compact
-subgroup, its complexification and separation by real points. The off-diagonal blocks
-provide the rational actions. The trivial module suffices for the assignment
-above. [Entry 15](#15-block-data-for-a-simple-module-of-real-infinitesimal-character)
-relates the block data to a prescribed module.
+**Justification.** The block diagonal subgroup $`K=U(p)\times U(q)`$ is maximal compact
+by [Kobayashi, §2.3, p. 22](https://www.ms.u-tokyo.ac.jp/~toshi/texpdf/18-Memoirs92.pdf#page=26) and [Knapp, Proposition 7.19(a), p. 448](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=466). [Lemmas 1–2](Justification.md#the-algebraic-pair) also give its complexification and separation by real
+points. The compact types follow from [Etingof, Theorem 25.17](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138) and [§27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=147). The off-diagonal blocks
+give the two rational actions. The trivial module suffices for the
+auxiliary assignment. [Entry 15](#15-block-data-for-a-simple-module-of-real-infinitesimal-character) relates the block data to a prescribed module.
 
 ## Invariant theory
 
@@ -67,17 +60,14 @@ may have arbitrary multidegrees.
 
 **Lean declaration.** [`Upq.External.traceGenerators`](../../../lean/Upq/TraceTheorem.lean#L140). [Printed type](../../../lean/verification/axiom-statements.txt#L2).
 
-**Reference.** [Craw–Yamagishi, Theorem 2.2(a), p. 5](https://arxiv.org/pdf/2312.08527#page=5) gives the trace generators
-when the group acts at every vertex. See [Etingof, §7, Theorem 7.5](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf) for the exponential map.
-
 **Justification.** By linearity the derivative vanishes for every block diagonal $`E`$.
-Hence $`F`$ is constant along conjugation by $`\exp(-tE)`$. Exponentials generate
-the connected complex block group. Take the four blocks of each matrix as
-arrows between the two vertices. A cycle trace is a trace with projections
-$`(I\pm J)/2`$ inserted. Expanding gives the asserted words. A vertex of
-dimension zero can be omitted. Lean proves the [derivative condition](../../../lean/Upq/TraceTheorem.lean#L60)
-for the kernel in question and [extracts multidegree](../../../lean/Upq/TraceTheorem.lean#L146)
-$`(n,1,1)`$ by [homogeneous projection](../../../lean/Upq/GradedSpan.lean#L11).
+Thus $`F`$ is constant along conjugation by $`\exp(-tE)`$. The exponential map is locally invertible at zero
+by [Etingof, §7, Theorem 7.5](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf). Hence exponentials generate the connected block group.
+Take the four blocks of each matrix as arrows between two vertices.
+[Craw–Yamagishi, Theorem 2.2(a), p. 5](https://arxiv.org/pdf/2312.08527#page=5) gives the traces
+of cycles. Inserting the projections $`(I\pm J)/2`$ and expanding gives
+the asserted words. A vertex of dimension zero can be omitted. Lean
+proves the [derivative condition](../../../lean/Upq/TraceTheorem.lean#L60) for the kernel in question and [extracts multidegree](../../../lean/Upq/TraceTheorem.lean#L146) $`(n,1,1)`$ by [homogeneous projection](../../../lean/Upq/GradedSpan.lean#L11).
 
 ### 3. Contractions of vectors and covectors
 
@@ -90,19 +80,15 @@ the entries of $`D`$ and $`CB`$. Products of all degrees are allowed, including 
 
 **Lean declaration.** [`Upq.External.contractionGenerators`](../../../lean/Upq/VectorCovectors.lean#L51). [Printed type](../../../lean/verification/axiom-statements.txt#L6).
 
-**Reference.** [Craw–Yamagishi, Theorem 2.2(b), p. 5](https://arxiv.org/pdf/2312.08527#page=5) gives the entries of paths
-between vertices on which the group acts trivially. Part (a) also allows
-traces of cycles entirely among the other vertices.
-
 **Justification.** On $`A=0`$, the derivative argument of entry 2 gives invariance under
 $`(B,C,D)\mapsto(gB,Cg^{-1},D)`$ for $`g\in\mathrm{GL}_p(\mathbb C)`$.
-The arrows are $`B:\mathbb C^n\to\mathbb C^p`$, $`C:\mathbb C^p\to\mathbb C^n`$
-and $`D:\mathbb C^n\to\mathbb C^n`$. No cycle stays at $`\mathbb C^p`$.
+Apply [Craw–Yamagishi, Theorem 2.2(b), p. 5](https://arxiv.org/pdf/2312.08527#page=5) to the arrows $`B:\mathbb C^n\to\mathbb C^p`$,
+$`C:\mathbb C^p\to\mathbb C^n`$ and $`D:\mathbb C^n\to\mathbb C^n`$.
+No cycle stays at $`\mathbb C^p`$, so part (a) contributes no generators.
 Every path from $`\mathbb C^n`$ back to itself is a product of $`D`$ and
-$`CB`$, with [entries](../../../lean/Upq/VectorCovectors.lean#L19) $`(CB)_{ji}=\sum_a C_{ja}B_{ai}`$.
-Independence of $`A`$ gives the claim on all matrices. If $`p=0`$, only $`D`$
-remains. If $`n=0`$, $`f`$ is constant. Lean proves the [degrees of the generators](../../../lean/Upq/VectorCovectors.lean#L24)
-and [extracts degree](../../../lean/Upq/VectorCovectors.lean#L58) $`r`$.
+$`CB`$, with [entries](../../../lean/Upq/VectorCovectors.lean#L19) $`(CB)_{ji}=\sum_a C_{ja}B_{ai}`$. Independence of $`A`$
+gives the claim on all matrices. If $`p=0`$, only $`D`$ remains. If $`n=0`$,
+$`f`$ is constant. Lean proves the [degrees of the generators](../../../lean/Upq/VectorCovectors.lean#L24) and [extracts degree](../../../lean/Upq/VectorCovectors.lean#L58) $`r`$.
 
 ## Ordinary theta correspondence
 
@@ -165,27 +151,25 @@ degree $`\sum_i|\eta_i-v_i|`$, where $`v=(0^r,(q-p)^s)`$ is the vacuum weight.
 
 **Lean declaration.** [`Upq.External.ordinaryFock`](../../../lean/Upq/OscillatorResults.lean#L192). [Printed type](../../../lean/verification/axiom-statements.txt#L12).
 
-**Reference.** [Folland](https://press.princeton.edu/books/ebook/9781400882427/harmonic-analysis-in-phase-space-pdf), Chapter 4, gives the oscillator representation.
-[Loke–Ma, §1 and Proposition 2.1, (7)–(9)](https://arxiv.org/pdf/1302.1031#page=7) describe the full lift and its compact spectrum.
-[Paul](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/067CC33C0E6A7CA220B464E50B7A65AA/S0008414X0000729Xa.pdf/first-occurrence-for-the-dual-pairs-up-q-ur-s.pdf#page=4), Theorem 2.2(2), Lemma 2.5 and Theorem 2.11, treats minimum degrees,
-joint harmonics and infinitesimal characters, respectively. For the vacuum coefficient see
-[Weedbrook et al., (40)–(41)](https://arxiv.org/pdf/1110.3234#page=8) and [He, (1) and the Cartan determinant calculation on p. 11](https://www.math.lsu.edu/~hongyu/pub/fun_thetaf.pdf#page=11). [Sun–Zhu](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/08/ICM2022-Sun-and-Zhu.pdf#page=5), Definition 2.2 and (2.1)–(2.2), give the integral pairing
-under a convergence hypothesis. Equation (2.3) takes the quotient by the
-left kernel of that pairing.
+**Justification.** For the polynomial oscillator representation $`\mathcal P`$ of
+[Folland](https://press.princeton.edu/books/ebook/9781400882427/harmonic-analysis-in-phase-space-pdf), Chapter 4, [Lemma 3](Justification.md#harmonic-evaluation) takes $`B=\mathcal P\otimes X^\vee`$, $`P=B^{U(p)\times U(q)}`$
+and $`Q`$ the quotient by the infinitesimal action. This gives the kernel
+in (5). For (2), put $`\pi=Q|_P`$. The dual of the restriction of $`\pi`$
+to $`P_\eta^0`$ is the restriction map in the compact spectrum calculation
+of [Loke–Ma, §1 and Proposition 2.1, (7)–(9)](https://arxiv.org/pdf/1302.1031#page=7). Lean uses [injectivity of the dual map](../../../lean/Upq/SeeSaw.lean#L32) to obtain surjectivity
+on highest weight spaces. For the joint harmonics in (1) and the two
+quotient assertions in (3), see [Paul](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/067CC33C0E6A7CA220B464E50B7A65AA/S0008414X0000729Xa.pdf/first-occurrence-for-the-dual-pairs-up-q-ur-s.pdf#page=4), Lemma 2.5 and Theorems 2.2(2) and 2.11.
 
-**Justification.** [Lemma 3](Justification.md#harmonic-evaluation) takes $`B=\mathcal P\otimes X^\vee`$
-for the polynomial oscillator representation $`\mathcal P`$, $`P=B^{U(p)\times U(q)}`$
-and $`Q`$ the quotient by the infinitesimal action. This gives
-$`\pi=Q|_P`$ in (2) and the kernel formula in (5). [Lemma 4](Justification.md#convergence-for-hermitian-sources)
-gives one threshold and measure without assuming unitarity of $`X`$.
-[Lemma 5](Justification.md#adding-opposite-columns) treats the two new columns.
-Lean uses [injectivity of the dual map](../../../lean/Upq/SeeSaw.lean#L32) to obtain
-surjectivity on highest weight spaces. It [descends the form](../../../lean/Upq/OscillatorResults.lean#L170)
-using $`\ker Q\subseteq\mathrm{rad}\,H`$. Equality is unnecessary.
-The recurrence in (4) gives the [factor](../../../lean/Upq/OscillatorResults.lean#L53)
-$`\prod_i\cosh(t_i)^{-2}`$. With the [orthogonal sum](../../../lean/Upq/OscillatorResults.lean#L129)
-and [common finite measure](../../../lean/Upq/OscillatorResults.lean#L204), Lean proves the
-[limit of forms](../../../lean/Upq/OscillatorLimit.lean#L57) and [transfer of signs](../../../lean/Upq/StableSigns.lean#L28).
+For (4), [Lemma 5](Justification.md#adding-opposite-columns) computes the coefficient of the two new columns using
+the vacuum coefficient in [Weedbrook et al., (40)–(41)](https://arxiv.org/pdf/1110.3234#page=8) and [He, (1) and the Cartan determinant calculation on p. 11](https://www.math.lsu.edu/~hongyu/pub/fun_thetaf.pdf#page=11). Lean derives the [factor](../../../lean/Upq/OscillatorResults.lean#L53)
+$`\prod_i\cosh(t_i)^{-2}`$ from the recurrence.
+
+For (5), [Lemma 4](Justification.md#convergence-for-hermitian-sources) verifies the convergence condition of [Sun–Zhu](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/08/ICM2022-Sun-and-Zhu.pdf#page=5), Definition 2.2,
+with one threshold and measure for all sufficiently large ranks, even
+when $`X`$ is nonunitary. Equations (2.1)–(2.2) give the integral pairing.
+Equation (2.3) takes the quotient by its left kernel. Here Lean [descends the form](../../../lean/Upq/OscillatorResults.lean#L170) to
+$`B/\ker Q`$ using only $`\ker Q\subseteq\mathrm{rad}\,H`$.
+The [orthogonal sum](../../../lean/Upq/OscillatorResults.lean#L129), vacuum factor and [common finite measure](../../../lean/Upq/OscillatorResults.lean#L204) then give the [limit of forms](../../../lean/Upq/OscillatorLimit.lean#L57) and [transfer of signs](../../../lean/Upq/StableSigns.lean#L28) in Lean.
 
 ## Normalized real parabolic induction
 
@@ -238,15 +222,12 @@ Such data are called a [realization](../../../lean/Upq/NormalizedFlag.lean#L38) 
 
 **Lean declaration.** [`Upq.External.flag`](../../../lean/Upq/ParabolicParameters.lean#L40). [Printed type](../../../lean/verification/axiom-statements.txt#L24).
 
-**Reference.** [Vogan, Definition 4.1.11, Proposition 4.1.12 and (4.1.13)–(4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80) give normalized
-induction and restriction to the compact group. See [Wong–Zhang, §2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=7) for the character
-$`J_1(\gamma_i,2\nu_i)`$ and [Vogan, Lemma 3.2](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf#page=8)
-for finite length.
-
-**Justification.** Inversion changes Vogan’s right covariance into left covariance.
-Compact Frobenius reciprocity at the identity gives (1) by connectedness
-of $`K`$ and $`K_M`$. Differentiating covariance gives (2). [Lemma 6](Justification.md#the-ordinary-principal-series) proves
-uniqueness for fixed coordinates. The axiom asserts existence.
+**Justification.** Apply [Vogan, Definition 4.1.11, Proposition 4.1.12 and (4.1.13)–(4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80) to the character $`J_1(\gamma_i,2\nu_i)`$ on each paired
+axis as in [Wong–Zhang, §2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=7). Finite length follows from [Vogan, Lemma 3.2](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf#page=8). Inversion changes Vogan’s
+right covariance into left covariance. Compact Frobenius reciprocity
+at the identity gives (1) by connectedness of $`K`$ and $`K_M`$.
+Differentiating covariance gives (2). This proves existence.
+[Lemma 6](Justification.md#the-ordinary-principal-series) proves uniqueness for fixed coordinates.
 
 ### 6. A nonzero support term for every occurring compact type
 
@@ -270,15 +251,12 @@ the following conditions.
 
 **Lean declaration.** [`Upq.External.realParabolicSupport`](../../../lean/Upq/Parabolic.lean#L129). [Printed type](../../../lean/verification/axiom-statements.txt#L26).
 
-**Reference.** [Wong–Zhang, Theorem 2.3, §2.1, Method II, steps (i)–(iii), and §2.2](https://arxiv.org/pdf/2401.15660v3#page=5) give the inducing
-representation. [Vogan, (4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=81) gives compact multiplicities. For [Hecht–Schmid, Blattner’s formula](https://doi.org/10.1007/BF01404112) in these coordinates
-see [Baldoni–Vergne, §2.2, equation (1)](https://webusers.imj-prg.fr/~michele.vergne/publications/discreteseries.pdf#page=13) and [§4.1](https://webusers.imj-prg.fr/~michele.vergne/publications/discreteseries.pdf#page=40).
-
-**Justification.** [Remove all pairs](Justification.md#support-on-restriction), including those
-of exponent zero. A torus component of a lifted highest vector gives (1) and
-(2). A nonzero residual multiplicity forces a nonzero term of Blattner’s
-formula, giving (3). The axiom requires no occurrence of $`\omega`$ itself.
-Lean [passes to the prescribed lowest type and proves the inequalities](../../../lean/Upq/Parabolic.lean#L143).
+**Justification.** [Remove all pairs](Justification.md#support-on-restriction), including those of exponent zero, in the inducing construction
+of [Wong–Zhang, Theorem 2.3, §2.1, Method II, steps (i)–(iii), and §2.2](https://arxiv.org/pdf/2401.15660v3#page=5). Compact restriction by [Vogan, (4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=81) gives a residual constituent. A torus
+component of a lifted highest vector gives (1) and (2). The nonzero
+residual multiplicity forces a nonzero term in [Hecht–Schmid, Blattner’s formula](https://doi.org/10.1007/BF01404112), giving (3) in the
+coordinates of [Baldoni–Vergne, §2.2, equation (1)](https://webusers.imj-prg.fr/~michele.vergne/publications/discreteseries.pdf#page=13) and [§4.1](https://webusers.imj-prg.fr/~michele.vergne/publications/discreteseries.pdf#page=40). The axiom requires no occurrence of $`\omega`$
+itself. Lean [passes to the prescribed lowest type and proves the inequalities](../../../lean/Upq/Parabolic.lean#L143).
 
 ### 7. The irreducible tempered module at zero radial parameter
 
@@ -294,14 +272,10 @@ $`I_\sigma(\gamma,0)`$ is irreducible with lowest compact type $`\tau`$.
 
 **Lean declaration.** [`Upq.External.temperedBlocks`](../../../lean/Upq/ParabolicParameters.lean#L46). [Printed type](../../../lean/verification/axiom-statements.txt#L35).
 
-**Reference.** [Wong–Zhang, Theorem 2.3 and §2.1, Methods I and II](https://arxiv.org/pdf/2401.15660v3#page=5) give the tempered correspondence and
-the count $`2^r`$ of constituents for $`r`$ parallelograms.
-[Wong, Proposition 4.5](https://arxiv.org/pdf/2210.08684#page=12) gives the inverse compact correspondence.
-
-**Justification.** Here $`r=0`$, and the unpaired positions give the trivial residual
-representation. The [row calculation](Justification.md#blocks-without-parallelograms)
-identifies the lowest type in the two constructions. Lean [constructs the blocks](../../../lean/Upq/LowerType.lean#L47)
-under the narrower bounds needed in the application.
+**Justification.** By [Wong–Zhang, Theorem 2.3 and §2.1, Methods I and II](https://arxiv.org/pdf/2401.15660v3#page=5) the number of tempered constituents is $`2^r`$ for $`r`$
+parallelograms. Here $`r=0`$, and the unpaired positions give the trivial
+residual representation. The [row calculation](Justification.md#blocks-without-parallelograms) using [Wong, Proposition 4.5](https://arxiv.org/pdf/2210.08684#page=12) identifies the lowest type in
+the two constructions. Lean [constructs the blocks](../../../lean/Upq/LowerType.lean#L47) under the narrower bounds of the application.
 
 ### 8. Continuous parameters for rectangles and upper trapezoids
 
@@ -320,15 +294,11 @@ $`\rho_{p+q}`$ up to permutation, with both of the following properties.
 
 **Lean declaration.** [`Upq.External.upperParameters`](../../../lean/Upq/ParabolicParameters.lean#L56). [Printed type](../../../lean/verification/axiom-statements.txt#L43).
 
-**Reference.** [Wong–Zhang, Definition 2.5, Method II and the final remark of §2.2](https://arxiv.org/pdf/2401.15660v3#page=6) identify the distinguished
-factor. [Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32) gives the infinitesimal character. See the [discussion on p. 34](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=34) and
-[Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51) on the choice of parabolic.
-
-**Justification.** [Inverting the compact correspondence](Justification.md#blocks-without-parallelograms)
-recovers the blocks from $`\tau`$. Each paired character contributes the
-two displayed coordinates. Relabelling equal exponents preserves the
-distinguished factor. Part (2) is conditional on occurrence of $`\tau`$.
-Entry 9 addresses that occurrence.
+**Justification.** [Inverting the compact correspondence](Justification.md#blocks-without-parallelograms) recovers the blocks from $`\tau`$. By [Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32) each paired character
+contributes the two coordinates in (1). The distinguished factor
+of [Wong–Zhang, Definition 2.5, Method II and the final remark of §2.2](https://arxiv.org/pdf/2401.15660v3#page=6) is independent of the order among equal exponents. See the [discussion on p. 34](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=34) and
+[Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51) of Adams–van Leeuwen–Trapa–Vogan. Part (2) is conditional on
+occurrence of $`\tau`$, which entry 9 addresses.
 
 ### 9. Survival of the lowest type in simple quotients
 
@@ -340,17 +310,14 @@ every simple quotient of every realization of $`I_\sigma(\gamma,\nu)`$ contains 
 
 **Lean declaration.** [`Upq.External.blockLowestInQuotient`](../../../lean/Upq/ParabolicParameters.lean#L66). [Printed type](../../../lean/verification/axiom-statements.txt#L46).
 
-**Reference.** [Wong–Zhang, §2.1, Method II and the final remark of §2.2](https://arxiv.org/pdf/2401.15660v3#page=7) identify the distinguished
-quotient for a dominant order. [Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32) and [Proposition 6.6(1)–(4)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=35) treat allowed parameters.
-See the [discussion on p. 34](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=34), [Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51) and [induction in stages](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=63)
-for the choice of parabolic, and [Sakellaridis, Theorem 10.5.2](https://math.jhu.edu/~sakellar/automorphic-files/book.pdf#page=140) for the strictly dominant quotient.
-
-**Justification.** [Lemma 7](Justification.md#quotients-on-chamber-walls) groups equal positive
-exponents and absorbs the zero exponents into the residual unitary factor.
-This yields a strictly dominant parameter for the coarser parabolic and
-identifies its quotient on the chamber walls. Proposition 6.6(4) presupposes
-admissibility of the parameter, which cannot be inferred from irreducibility
-at zero alone.
+**Justification.** [Wong–Zhang, §2.1, Method II and the final remark of §2.2](https://arxiv.org/pdf/2401.15660v3#page=7) identify the distinguished quotient for a dominant order.
+[Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32) and [Proposition 6.6(1)–(4)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=35) apply to allowed parameters. Part (4) presupposes admissibility,
+which does not follow from irreducibility at zero alone. To treat the
+walls, [Lemma 7](Justification.md#quotients-on-chamber-walls) groups equal positive exponents and absorbs zero exponents
+into the residual unitary factor. This yields strictly decreasing positive
+exponents. By [induction in stages](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=63) one can use the coarser parabolic,
+where [Sakellaridis, Theorem 10.5.2](https://math.jhu.edu/~sakellar/automorphic-files/book.pdf#page=140) identifies its quotient. For
+independence of the order see the [discussion on p. 34](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=34) and [Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51) of Adams–van Leeuwen–Trapa–Vogan.
 
 ### 10. The compact picture and regular rank-one integrals
 
@@ -382,23 +349,14 @@ For all real exponents in every order there exist the following
 
 **Lean declaration.** [`Upq.External.compactModel`](../../../lean/Upq/FlagIntertwiners.lean#L142). [Printed type](../../../lean/verification/axiom-statements.txt#L56).
 
-**Reference.** [Vogan, Definition 4.1.11, (4.1.13)–(4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80)
-for restriction to the compact group, and [Proposition 4.1.18](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82)
-for induction in stages.
-[Knapp–Stein](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27),
-Theorem 4.2(iii), (6.3), (6.6), Theorem 6.6 and Proposition 7.1(i), (iii)–(iv),
-for continuation, the convergent integral, intertwining,
-change of axes and adjoints of the unnormalized operators.
-[Howe–Tan](https://arxiv.org/abs/math/9301214), §4, Lemma 4.1, for the unitary-group
-harmonic transitions.
-[Garrett](https://www-users.cse.umn.edu/~garrett/m/v/intertwinings_SL2C.pdf#page=3), §2, for
-the $`\mathrm{SL}_2(\mathbb C)`$ integral.
-
-**Justification.** [Lemma 8](Justification.md#the-two-axis-integral) takes $`z_k=t+1/(k+1)`$,
-$`c_k=z_k+d/2`$. This identifies the coefficients on all strings, including
-at singular parameters. The [last-axis calculation](Justification.md#the-last-axis-integral)
-gives the harmonic transitions. Lean proves the [gamma recurrence](../../../lean/Upq/FlagIntertwiners.lean#L42)
-and [passes to the limit](../../../lean/Upq/FlagIntertwiners.lean#L70) before composing the operators.
+**Justification.** Compact restriction and induction in stages under [Vogan, Definition 4.1.11, (4.1.13)–(4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80) and [Proposition 4.1.18](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82) give the
+common compact picture. For the unnormalized operators, [Knapp–Stein](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27), Theorem 4.2(iii),
+(6.3), (6.6), Theorem 6.6 and Proposition 7.1(i), (iii)–(iv), give the
+convergent integral, continuation, intertwining, change of axes and adjoints.
+The [last-axis calculation](Justification.md#the-last-axis-integral) uses the harmonic transitions of [Howe–Tan](https://arxiv.org/abs/math/9301214), §4, Lemma 4.1.
+For the $`\mathrm{SL}_2(\mathbb C)`$ integral of [Garrett](https://www-users.cse.umn.edu/~garrett/m/v/intertwinings_SL2C.pdf#page=3), §2, [Lemma 8](Justification.md#the-two-axis-integral) takes
+$`z_k=t+1/(k+1)`$ and $`c_k=z_k+d/2`$ simultaneously for all strings.
+Lean proves the [gamma recurrence](../../../lean/Upq/FlagIntertwiners.lean#L42) and [passes to the limit](../../../lean/Upq/FlagIntertwiners.lean#L70) before composing the operators.
 
 ## Cohomological ranges and induction in stages
 
@@ -417,14 +375,10 @@ The conclusion permits the zero module.
 
 **Lean declaration.** [`Upq.Aq.External.weaklyFair`](../../../lean/Upq/Aq/WeaklyFair.lean#L126). [Printed type](../../../lean/verification/axiom-statements.txt#L59).
 
-**Reference.** [Knapp–Vogan, Definition 0.52 and Theorem 0.53(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=33) and [Theorem 0.54](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=34)
-give the weakly fair condition, the middle-degree isomorphism and unitarity.
-
-**Justification.** The Levi half-sum vanishes on the Levi center. Theorem 0.54 gives
-positivity for left induction and Theorem 0.53(b) transports the form to
-right induction. Lean computes the [root sum](../../../lean/Upq/Aq/WeaklyFair.lean#L42),
-identifies the [weakly fair inequality](../../../lean/Upq/Aq/WeaklyFair.lean#L61) and
-[applies the result to a presentation](../../../lean/Upq/Aq/WeaklyFair.lean#L134).
+**Justification.** The Levi half-sum vanishes on the Levi center, so the inequality is
+the weakly fair condition of [Knapp–Vogan, Definition 0.52](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=33). [Theorem 0.54](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=34) gives positivity for left induction.
+The middle-degree isomorphism of [Theorem 0.53(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=33) transports the form to
+right induction. Lean computes the [root sum](../../../lean/Upq/Aq/WeaklyFair.lean#L42), identifies the [weakly fair inequality](../../../lean/Upq/Aq/WeaklyFair.lean#L61) and [applies the result to a presentation](../../../lean/Upq/Aq/WeaklyFair.lean#L134).
 
 ### 12. Cohomology of a character in the mediocre range
 
@@ -440,14 +394,11 @@ isomorphic to $`\mathcal R_P^{S_P}Z`$ is an irreducible Harish–Chandra module.
 
 **Lean declaration.** [`Upq.Aq.External.trapa`](../../../lean/Upq/Aq/Transitivity.lean#L89). [Printed type](../../../lean/verification/axiom-statements.txt#L65).
 
-**Reference.** [Trapa, Definition 3.4 and Lemma 3.5(c)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=6) supply the hypothesis of [Theorem 3.1(b)(i),(iv)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5)
-for left induction. For Hermitian duality and finite length see [Knapp–Vogan, Proposition 0.43(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=25) and [Theorems 0.44(b) and 0.46(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26).
-
-**Justification.** For $`0\le j\le 2S_P`$, [Hermitian duality](Justification.md#normalization-and-the-three-ranges)
-gives $`\mathcal R^j_P Z\simeq(\mathcal L_j Z)^h`$ since $`Z^h\simeq Z`$.
-Finite length permits dualizing the simplicity assertion. Above $`2S_P`$
-the relative cochains vanish. Lean proves the equivalence with
-[admissible ordering](../../../lean/Upq/Aq/Transitivity.lean#L66).
+**Justification.** [Trapa, Definition 3.4 and Lemma 3.5(c)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=6) supply the hypothesis of [Theorem 3.1(b)(i),(iv)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5) for left induction. Since $`Z^h\simeq Z`$,
+[Hermitian duality](Justification.md#normalization-and-the-three-ranges) by [Knapp–Vogan, Proposition 0.43(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=25) and [Theorems 0.44(b) and 0.46(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26) gives $`\mathcal R^j_P Z\simeq(\mathcal L_j Z)^h`$
+for $`0\le j\le 2S_P`$. Finite length permits dualizing the simplicity
+assertion. Above $`2S_P`$ the relative cochains vanish. Lean proves the
+equivalence with [admissible ordering](../../../lean/Upq/Aq/Transitivity.lean#L66).
 
 ### 13. Concentration, irreducibility and unitarity in the good range
 
@@ -460,17 +411,11 @@ nonzero, irreducible and Harish–Chandra. It is unitarizable whenever $`Z`$ is.
 
 **Lean declaration.** [`Upq.Aq.External.good_range`](../../../lean/Upq/Aq/RangeTheorems.lean#L21). [Printed type](../../../lean/verification/axiom-statements.txt#L74).
 
-**Reference.** [Knapp–Vogan, Definition 0.49, Theorems 0.50(a),(b),(c′) and 0.51(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31) and [Theorem 0.46(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26)
-give the good-range conclusions and finite length.
-
-**Justification.** The central character condition tests the determinant-twisted module
-in reverse block order. The [determinant](../../../lean/Upq/Aq/RootGrading.lean#L74)
-adds $`2\rho(\mathfrak u)`$ and the ambient half-sum contributes
-$`\rho_{\mathfrak l}-\rho(\mathfrak u)`$. Thus the [shifted coordinates](../../../lean/Upq/Aq/ScalarTwist.lean#L22)
-test the ordinary Levi character plus $`\rho(\mathfrak u)`$, by
-[Lemma 9](Justification.md#normalization-and-the-three-ranges).
-Theorem 0.50(b) transfers unitarity to right induction. Lean verifies
-[the inequalities for the enlargement](../../../lean/Upq/Aq/MiddleGood.lean).
+**Justification.** In reverse block order the [determinant](../../../lean/Upq/Aq/RootGrading.lean#L74) adds $`2\rho(\mathfrak u)`$ and the ambient
+half-sum contributes $`\rho_{\mathfrak l}-\rho(\mathfrak u)`$. By [Lemma 9](Justification.md#normalization-and-the-three-ranges) the
+[shifted coordinates](../../../lean/Upq/Aq/ScalarTwist.lean#L22) therefore test the ordinary Levi character plus $`\rho(\mathfrak u)`$.
+This is the good-range condition in [Knapp–Vogan, Definition 0.49, Theorems 0.50(a),(b),(c′) and 0.51(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31). Theorem 0.50(b) transfers
+unitarity to right induction, and [Theorem 0.46(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26) gives finite length. Lean verifies [the inequalities for the enlargement](../../../lean/Upq/Aq/MiddleGood.lean).
 
 ### 14. Concentrated inner cohomology and induction in stages
 
@@ -488,13 +433,11 @@ $$
 
 **Lean declaration.** [`Upq.Aq.External.inductionInStages`](../../../lean/Upq/Aq/Transitivity.lean#L104). [Printed type](../../../lean/verification/axiom-statements.txt#L86).
 
-**Reference.** [Vogan, *Representations of Real Reductive Lie Groups*, Proposition 6.3.6, pp. 351–353](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187) gives the spectral sequence for right induction in stages.
-
 **Justification.** The top exterior power of the fine nilradical factors as the product
-of the two twists. Only row $`b=S_R`$ survives in the spectral sequence,
-so total degree $`S_P=S_Q+S_R`$ has just one term. No outer range hypothesis
-is needed. Lean [verifies compatibility](../../../lean/Upq/Aq/Transitivity.lean#L46)
-for the refinement used here.
+of the two twists. In the spectral sequence for right induction in stages
+of [Vogan, *Representations of Real Reductive Lie Groups*, Proposition 6.3.6, pp. 351–353](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187), only row $`b=S_R`$ survives. Total degree $`S_P=S_Q+S_R`$ therefore
+has just one term, without any outer range hypothesis. Lean [verifies compatibility](../../../lean/Upq/Aq/Transitivity.lean#L46) for the
+refinement used here.
 
 ## Langlands parameters and block recovery
 
@@ -516,15 +459,11 @@ contributes $`c`$.
 
 **Lean declaration.** [`Upq.Aq.External.classification`](../../../lean/Upq/Aq/BlockWitness.lean#L76). [Printed type](../../../lean/verification/axiom-statements.txt#L99).
 
-**Reference.** [Wong–Zhang, Definitions 2.1–2.2, Theorem 2.3 and Example 2.4](https://arxiv.org/pdf/2401.15660v3#page=3) give the compact and tempered
-correspondences. The general parametrization is in [§2.2, Definition 2.5, Method I and the paragraph before Example 2.6](https://arxiv.org/pdf/2401.15660v3#page=6). See [Knapp–Vogan, Proposition 0.48](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31) for the
-infinitesimal character of cohomological induction.
-
-**Justification.** [Method I](Justification.md#the-block-labels) subtracts $`\rho(\mathfrak u)`$
-from the contents in the Levi. Induction restores that shift. Lean proves
-[validity after forgetting the order](../../../lean/Upq/Aq/BlockWitness.lean#L51) and
-[comparison with a prescribed integral spectrum](../../../lean/Upq/Aq/BlockWitness.lean#L84).
-The inducing representation may have dimension greater than one.
+**Justification.** [Wong–Zhang, Definitions 2.1–2.2, Theorem 2.3 and Example 2.4](https://arxiv.org/pdf/2401.15660v3#page=3) give the compact and tempered correspondences. The general
+parametrization in [§2.2, Definition 2.5 and the paragraph before Example 2.6](https://arxiv.org/pdf/2401.15660v3#page=6) uses [Method I](Justification.md#the-block-labels), which subtracts $`\rho(\mathfrak u)`$ from
+the contents in the Levi. By [Knapp–Vogan, Proposition 0.48](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31) induction restores that shift. The
+inducing representation may have dimension greater than one. Lean proves
+[validity after forgetting the order](../../../lean/Upq/Aq/BlockWitness.lean#L51) and [comparison with a prescribed integral spectrum](../../../lean/Upq/Aq/BlockWitness.lean#L84).
 
 ### 16. Real induction from the block parameters
 
@@ -539,14 +478,9 @@ $`I_\sigma(\gamma,\nu)`$, including every order among equal exponents.
 
 **Lean declaration.** [`Upq.Aq.External.methodII`](../../../lean/Upq/Aq/LargeFlag.lean#L21). [Printed type](../../../lean/verification/axiom-statements.txt#L108).
 
-**Reference.** [Wong–Zhang, §2.1, Method II, steps (i) and (iii)](https://arxiv.org/pdf/2401.15660v3#page=5) and [§2.2, Method II and the paragraph before Example 2.6](https://arxiv.org/pdf/2401.15660v3#page=7) describe real
-induction and the constituent selected by its lowest type.
-
-**Justification.** Each pair gives the character $`(z/|z|)^{2c}|z|^{2t}`$. The residual
-highest weight is $`\rho_h-\rho_h=0`$. The [lowest type identifies the
-same constituent](Justification.md#the-block-labels) in both constructions.
-Lean proves the [constraints on unpaired entries](../../../lean/Upq/Aq/Saturation.lean)
-and the [passage to a quotient](../../../lean/Upq/Aq/LargeFlag.lean#L47).
+**Justification.** In [Wong–Zhang, §2.1, Method II, steps (i) and (iii)](https://arxiv.org/pdf/2401.15660v3#page=5) each pair gives the character $`(z/|z|)^{2c}|z|^{2t}`$. The
+residual highest weight is $`\rho_h-\rho_h=0`$. By [§2.2, Method II and the paragraph before Example 2.6](https://arxiv.org/pdf/2401.15660v3#page=7) the [lowest type identifies the same constituent](Justification.md#the-block-labels) in both
+constructions. Lean proves the [constraints on unpaired entries](../../../lean/Upq/Aq/Saturation.lean) and the [passage to a quotient](../../../lean/Upq/Aq/LargeFlag.lean#L47).
 
 ### 17. Equality of the designated real Langlands parameters
 
@@ -564,14 +498,10 @@ multisets agree.
 
 **Lean declaration.** [`Upq.Aq.External.langlands`](../../../lean/Upq/Aq/RestoreLabels.lean#L67). [Printed type](../../../lean/verification/axiom-statements.txt#L123).
 
-**Reference.** [Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32) classifies by Langlands triples.
-[Wong–Zhang, Theorem 2.3](https://arxiv.org/pdf/2401.15660v3#page=3) and [§§2.1–2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=6) identify the residual tempered representation.
-[Wong, end of Example 4.9, p. 14, before Definition 4.10](https://arxiv.org/pdf/2210.08684#page=14) gives the rule for changing orientations.
-
-**Justification.** [Lemma 10](Justification.md#orientation-and-the-two-multisets)
-reconstructs the parameters modulo the allowed changes. A parallelogram loses
-its orientation only when it disappears. Lean proves [validity of the residual
-blocks](../../../lean/Upq/Aq/RestoreLabels.lean#L45) and [cancellation of common factors](../../../lean/Upq/Aq/RestoreLabels.lean#L57).
+**Justification.** By [Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32) it suffices to compare the Langlands triples. [Wong–Zhang, Theorem 2.3](https://arxiv.org/pdf/2401.15660v3#page=3) and [§§2.1–2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=6) identify
+the residual tempered representation. Applying the orientation rule of [Wong, end of Example 4.9, p. 14, before Definition 4.10](https://arxiv.org/pdf/2210.08684#page=14),
+[Lemma 10](Justification.md#orientation-and-the-two-multisets) reconstructs the parameters modulo the permitted changes. A parallelogram
+loses its orientation only when it disappears. Lean proves [validity of the residual blocks](../../../lean/Upq/Aq/RestoreLabels.lean#L45) and [cancellation of common factors](../../../lean/Upq/Aq/RestoreLabels.lean#L57).
 
 ### 18. Induction from three separated consecutive parts of a block datum
 
@@ -590,17 +520,12 @@ datum, including the exponents and residual orientations.
 
 **Lean declaration.** [`Upq.Aq.External.separatedPartition`](../../../lean/Upq/Aq/Recovery.lean#L25). [Printed type](../../../lean/verification/axiom-statements.txt#L130).
 
-**Reference.** [Salamanca-Riba–Vogan, (2.3a)–(2.3h)](https://math.mit.edu/~dav/unitAMrev.pdf#page=17) and [Theorem 2.13(a)–(b)](https://math.mit.edu/~dav/unitAMrev.pdf#page=18) identify the
-distinguished subquotient of left induction by lowest types. See [Salamanca-Riba–Vogan, Proposition 2.8 and Theorems 2.9 and 2.13](https://math.mit.edu/~dav/unitAMrev.pdf#page=15) for the
-lowest types, [Knapp–Vogan, Theorem 0.50(a),(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31) for the middle-degree isomorphism and [Vogan, Proposition 6.3.6](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187) for induction in stages.
-
-**Justification.** The [root count](dependence.md#the-shift-in-entry-18) distinguishes
-the outer shift from the inner shift after [Wong–Zhang, §2.3, (7)](https://arxiv.org/pdf/2401.15660v3#page=8). The gaps give the strict
-good range. [Lemma 11](Justification.md#restoring-the-three-parts) uses
-induction in stages to recover the full parameters in right induction.
-The lowest type alone would be insufficient. Lean proves [separation and
-restoration](../../../lean/Upq/Aq/RestoreLabels.lean#L157) and [passes from the
-subquotient to an isomorphism](../../../lean/Upq/Aq/Recovery.lean#L37).
+**Justification.** [Salamanca-Riba–Vogan, (2.3a)–(2.3h)](https://math.mit.edu/~dav/unitAMrev.pdf#page=17) and [Theorem 2.13(a)–(b)](https://math.mit.edu/~dav/unitAMrev.pdf#page=18) identify the distinguished subquotient of left induction
+by its lowest types, as computed in [Salamanca-Riba–Vogan, Proposition 2.8 and Theorems 2.9 and 2.13](https://math.mit.edu/~dav/unitAMrev.pdf#page=15). The [root count](dependence.md#the-shift-in-entry-18) distinguishes the outer shift
+from the inner shift after [Wong–Zhang, §2.3, (7)](https://arxiv.org/pdf/2401.15660v3#page=8). The gaps give the strict good range, so
+[Knapp–Vogan, Theorem 0.50(a),(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31) identifies the middle degrees. Using induction in stages by [Vogan, Proposition 6.3.6](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187),
+[Lemma 11](Justification.md#restoring-the-three-parts) recovers the full parameters in right induction. The lowest type alone
+would be insufficient. Lean proves [separation and restoration](../../../lean/Upq/Aq/RestoreLabels.lean#L157) and [passes from the subquotient to an isomorphism](../../../lean/Upq/Aq/Recovery.lean#L37).
 
 ## Euler classes and tensor identities
 
@@ -637,17 +562,12 @@ at the later ends of the rectangles.
 
 **Lean declaration.** [`Upq.Aq.External.blattnerCauchy`](../../../lean/Upq/Aq/CompactEuler.lean#L437). [Printed type](../../../lean/verification/axiom-statements.txt#L150).
 
-**Reference.** [Vogan, *Representations of Real Reductive Lie Groups*, Theorem 6.3.12, pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190) gives the Euler equality for
-a finite-length coefficient. [Macdonald, Chapter I, §4, (4.3)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf) gives the Cauchy identity. [Wong–Zhang, (24)](https://arxiv.org/html/2401.15660v3) treats
-the special case of a character.
-
-**Justification.** [Lemma 12](Justification.md#euler-classes-and-finite-characters) replaces
-alternating compact cohomology by cochains. Concentration leaves the
-positive sign in degree $`S_P`$. Lean proves the [determinant shifts](../../../lean/Upq/Aq/CompactEuler.lean#L238)
-and [tensor contraction](../../../lean/Upq/Aq/CompactEuler.lean#L199). Each rectangle has
-an endpoint outside the distinguished block. Its label [determines the
-partition](../../../lean/Upq/Aq/CompactEuler.lean#L305), giving [finite support](../../../lean/Upq/Aq/CompactEuler.lean#L340)
-and the [two-rectangle formula](../../../lean/Upq/Aq/CompactEuler.lean#L450).
+**Justification.** In the Euler equality of [Vogan, *Representations of Real Reductive Lie Groups*, Theorem 6.3.12, pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190) for a finite-length coefficient, [Lemma 12](Justification.md#euler-classes-and-finite-characters)
+replaces alternating compact cohomology by cochains. Concentration leaves
+the positive sign in degree $`S_P`$. Applying the Cauchy identity of [Macdonald, Chapter I, §4, (4.3)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf)
+to each rectangle gives the Schur factors. [Wong–Zhang, (24)](https://arxiv.org/html/2401.15660v3) treats the special case
+of a character. Lean proves the [determinant shifts](../../../lean/Upq/Aq/CompactEuler.lean#L238) and [tensor contraction](../../../lean/Upq/Aq/CompactEuler.lean#L199). Each rectangle has an endpoint
+outside the distinguished block. Its label [determines the partition](../../../lean/Upq/Aq/CompactEuler.lean#L305), giving [finite support](../../../lean/Upq/Aq/CompactEuler.lean#L340) and the [two-rectangle formula](../../../lean/Upq/Aq/CompactEuler.lean#L450).
 
 ### 20. The Euler operation on the inducing side
 
@@ -682,20 +602,15 @@ of the defining representation or its dual. The following properties are require
 
 **Lean declaration.** [`Upq.Aq.Pf.External.cohomologicalEuler`](../../../lean/Upq/Aq/LeviTensor.lean#L478). [Printed type](../../../lean/verification/axiom-statements.txt#L168).
 
-**Reference.** [Vogan, Definition 7.2.8 and Lemma 7.2.9(a)–(b), pp. 444–445](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=234) give the tensor
-identity on classes. For the ingredients see [Lemma 6.1.22 and (6.1.23), p. 313](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=168) (coinduction),
-[Lemma 6.2.12, pp. 332–333](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=178) (exact sequence) and [Lemmas 7.2.2(b)–(c) and 7.2.3(b), pp. 437–440](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=230) (tensoring and filtrations).
-[Knapp–Vogan, Theorem 0.46(a)–(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26) and [Proposition 0.48](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31) give finite length and infinitesimal characters.
-See also [Stacks, Lemma 13.20.4(1)](https://stacks.math.columbia.edu/tag/0156), [Etingof–Gelaki–Nikshych–Ostrik, Theorem 1.5.4](https://pages.uoregon.edu/vostrik/book/surv-205.pdf#page=22) and [Macdonald, Chapter I, §5, (5.17)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=84).
+**Justification.** The [construction](Justification.md#the-inducing-character) realizes the tensor identity of [Vogan, Definition 7.2.8 and Lemma 7.2.9(a)–(b), pp. 444–445](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=234) with $`C(Z)`$ the shifted
+Weyl numerator and $`D(W)`$ the character of $`W^*|_L`$. For (1), [Knapp–Vogan, Theorem 0.46(a)–(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26) and
+[Proposition 0.48](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31) give finite length and the infinitesimal character. For (3), filter by
+block grades and apply exact coinduction as in Vogan’s [Lemma 6.1.22 and (6.1.23), p. 313](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=168)
+and [Lemmas 7.2.2(b)–(c) and 7.2.3(b), pp. 437–440](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=230). For (4), take the classes of the connecting images in the
+long exact sequence of [Lemma 6.2.12, pp. 332–333](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=178). See also [Stacks, Lemma 13.20.4(1)](https://stacks.math.columbia.edu/tag/0156) and [Etingof–Gelaki–Nikshych–Ostrik, Theorem 1.5.4](https://pages.uoregon.edu/vostrik/book/surv-205.pdf#page=22).
 
-**Justification.** The [construction](Justification.md#the-inducing-character) takes $`C(Z)`$
-to be the shifted Weyl numerator and $`D(W)`$ the character of $`W^*|_L`$.
-Filtering by block grades gives (3). Connecting images give the classes in
-(4). Lean uses the [derived projection formula](../../../lean/vendor/FPP/ClassicalFPP/ZuckermanTensorProjection.lean#L93)
-[in each degree](../../../lean/Upq/Aq/LeviTensor.lean#L229) and [cancels the connecting
-classes](../../../lean/Upq/Aq/LeviTensor.lean#L286). [Additivity](../../../lean/Upq/Aq/LeviTensor.lean#L326)
-then gives the [tensor identity on numerators](../../../lean/Upq/Aq/LeviTensor.lean#L372)
-and [expansion for both signs](../../../lean/Upq/Aq/LeviTensor.lean#L424).
+Lean uses the [derived projection formula](../../../lean/vendor/FPP/ClassicalFPP/ZuckermanTensorProjection.lean#L93) [in each degree](../../../lean/Upq/Aq/LeviTensor.lean#L229) and [cancels the connecting classes](../../../lean/Upq/Aq/LeviTensor.lean#L286). [Additivity](../../../lean/Upq/Aq/LeviTensor.lean#L326) then gives the [tensor identity on numerators](../../../lean/Upq/Aq/LeviTensor.lean#L372). For exterior
+multiplication see [Macdonald, Chapter I, §5, (5.17)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=84). Lean proves the [expansion for both signs](../../../lean/Upq/Aq/LeviTensor.lean#L424).
 
 ### 21. Compact Euler characters
 
@@ -718,19 +633,11 @@ $$
 
 **Lean declaration.** [`Upq.Aq.Pf.External.compactCharacter`](../../../lean/Upq/Aq/CompactTests.lean#L118). [Printed type](../../../lean/verification/axiom-statements.txt#L170).
 
-**Reference.** [Vogan, Theorem 6.3.12 and the grading element in (6.3.13), pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190),
-[Etingof, Theorem 26.4](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=141)
-and [Conrad–Landesman, Theorem 15.3](https://math.stanford.edu/~conrad/210CPage/handouts/lie_groups_notes.pdf#page=66)
-give the generalized Blattner, Weyl character and Weyl integration formulas.
-
-**Justification.** [Grade block $`i`$ by $`-i`$](Justification.md#the-compact-formula).
-Each mixed root has positive grade, so the largest absolute grade of the
-remaining finite product bounds every contributing exponent. This gives
-stabilization for each fixed test. Weyl integration supplies the
-[order of the compact Levi Weyl group](../../../lean/Upq/Aq/CompactFormula.lean#L47).
-Lean proves the [finite integral identity](../../../lean/Upq/Aq/EulerTrace.lean#L620)
-and [passes to the limit](../../../lean/Upq/Aq/EulerTrace.lean#L574) to obtain the
-[compact trace](../../../lean/Upq/Aq/EulerTrace.lean#L659).
+**Justification.** Apply the Weyl character formula of [Etingof, Theorem 26.4](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=141) to the generalized Blattner
+formula of [Vogan, Theorem 6.3.12 and the grading element in (6.3.13), pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190). [Grade block $`i`$ by $`-i`$](Justification.md#the-compact-formula). Each mixed root has positive grade, so the largest
+absolute grade of the remaining finite product bounds every contributing
+exponent. This gives stabilization for each fixed test. Weyl integration
+by [Conrad–Landesman, Theorem 15.3](https://math.stanford.edu/~conrad/210CPage/handouts/lie_groups_notes.pdf#page=66) supplies the [order of the compact Levi Weyl group](../../../lean/Upq/Aq/CompactFormula.lean#L47). Lean proves the [finite integral identity](../../../lean/Upq/Aq/EulerTrace.lean#L620) and [passes to the limit](../../../lean/Upq/Aq/EulerTrace.lean#L574) to obtain the [compact trace](../../../lean/Upq/Aq/EulerTrace.lean#L659).
 
 ### 22. Normalized real induction
 
@@ -761,17 +668,12 @@ numerator alternating over the residual positions.
 
 **Lean declaration.** [`Upq.Aq.Pf.External.principalCharacter`](../../../lean/Upq/Aq/CompactTests.lean#L123). [Printed type](../../../lean/verification/axiom-statements.txt#L172).
 
-**Reference.** [Vogan, Lemma 4.5.2(a)–(b), pp. 206–207](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=112) gives the tensor filtration.
-See [Definition 4.1.11 and (4.1.13)–(4.1.15), pp. 142–145](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80) for compact restriction, [Lemma 4.1.16, p. 146](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82) for the infinitesimal character,
-[Etingof, Theorem 35.6](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=191) for Peter–Weyl and [Vogan, Lemma 3.2, especially (2)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf#page=8) for finite length. [Vogan, Corollary 7.2.10, pp. 445–446](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=234) concerns the resulting coherent families.
-
-**Justification.** The [real induction calculation](Justification.md#the-real-formula) gives
-the common shift in (1). Evaluation gives (2), and [Lemma 6](Justification.md#the-ordinary-principal-series)
-identifies the modules in (3). [Connectedness](../../../lean/Upq/Connected.lean#L58)
-and Jordan–Hölder identify the exterior action on classes. Lean proves the
-[residual wall calculation](../../../lean/Upq/Aq/RealEuler.lean#L72) and
-[exterior expansion](../../../lean/Upq/Aq/RealEuler.lean#L89), then [specializes to
-the action of entry 20](../../../lean/Upq/Aq/CompactTests.lean#L126).
+**Justification.** For (1), the [real induction calculation](Justification.md#the-real-formula) uses [Vogan, Lemma 4.5.2(a)–(b), pp. 206–207](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=112) for the tensor filtration and [Lemma 4.1.16, p. 146](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82) for the common
+shift. Evaluation in the compact realization of [Definition 4.1.11 and (4.1.13)–(4.1.15), pp. 142–145](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80) gives (2) by Peter–Weyl
+([Etingof, Theorem 35.6](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=191)). For (3), [Vogan, Lemma 3.2, especially (2)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf#page=8) gives finite length and [Lemma 6](Justification.md#the-ordinary-principal-series) identifies the modules.
+[Vogan, Corollary 7.2.10, pp. 445–446](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=234) concerns the associated coherent families. [Connectedness](../../../lean/Upq/Connected.lean#L58) and Jordan–Hölder
+identify the exterior action on classes. Lean proves the [residual wall calculation](../../../lean/Upq/Aq/RealEuler.lean#L72) and [exterior expansion](../../../lean/Upq/Aq/RealEuler.lean#L89),
+then [specializes to the action of entry 20](../../../lean/Upq/Aq/CompactTests.lean#L126).
 
 ## External bibliography
 

@@ -57,7 +57,7 @@ def require(ok, message):
 def catalogue():
     text = CATALOGUE.read_text("utf-8-sig")
     sections = re.split(r"^### (\d+)\. ", text, flags=re.M)
-    labels = ["Assumption", "Lean declaration", "Reference", "Justification"]
+    labels = ["Assumption", "Lean declaration", "Justification"]
     require(list(map(int, sections[1::2])) == list(range(1, 1 + len(sections[1::2]))), "Entry numbering changed")
     recorded = {}
     counts = dict(re.findall(r"^\| \[([^]]+)\]\([^)]*\)[^|]*\| (\d+) \|$", sections[0], re.M))
@@ -69,7 +69,7 @@ def catalogue():
         parts = dict(zip(labels, fields[2::2]))
         for label, value in parts.items():
             require(value.strip(), f"Empty {label} in entry {num}")
-        require(re.search(r"\]\(https://", parts["Reference"]), f"Missing external source in entry {num}")
+        require(re.search(r"\]\(https://", parts["Justification"]), f"Missing external source in entry {num}")
         require("[Printed type](" in parts["Lean declaration"], f"Missing printed type in entry {num}")
         refs = list(LINK.finditer(body))
         require(len(refs) == 1, f"Expected one axiom for entry {num}")
