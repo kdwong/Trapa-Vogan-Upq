@@ -31,14 +31,21 @@ library modules used in verification.
 
 | Result | Lean declaration | Project axioms |
 | --- | --- | ---: |
-| Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 25 |
-| Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 31 |
-| Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 37 |
+| Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 15 |
+| Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 22 |
+| Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 27 |
 
 The [catalogue of assumptions](docs/knowledge/paper/admissions.md) distinguishes
 published results from the additional identifications assumed in Lean.
 The [statements printed by Lean](lean/verification/axiom-statements.txt)
 include the implicit hypotheses. The original numbering is retained.
+The [single-group highest weight results](docs/knowledge/paper/admissions.md#compact-groups-and-highest-weights)
+in entries 2–8 are proved without project axioms. The proofs adapt
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632/TauCeti/Algebra/Lie/GeneralLinear)
+to the matrix units used here. The [product one-box rule](lean/Upq/ProductPieri.lean),
+[interpolation](lean/Upq/CompactInterpolation.lean) and
+[lower inclusion](lean/Upq/LowerMultiplicity.lean) in entries 11–13 require
+only entry 10, the [isotypic projections](lean/Upq/CompactTheory.lean#L110).
 The [compact multiplicity formula](lean/Upq/CompactReciprocity.lean#L63)
 and [adjacent flag exchange](lean/Upq/AdjacentFlags.lean#L77) are proved.
 The two character formulas in entry 38 remain separate assumptions.
@@ -49,7 +56,7 @@ comes from weakly fair unitarity.
 
 The [verification record](lean/verification/README.md) gives the scope of the
 Lean checks. The [source comparison](lean/verification/reduction.md)
-measures reductions since 26 December 2026 and accounts separately for the
+compares the 26 December 2026 proofs with those preceding the highest weight proofs and accounts separately for the
 earlier arguments on compact forms and principal symbols.
 
 ## Build

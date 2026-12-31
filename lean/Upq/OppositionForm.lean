@@ -12,11 +12,6 @@ open scoped InnerProductSpace
 namespace Upq
 open Angular
 
-/-- The highest weight has multiplicity one in its irreducible GL(n)
-module. This is the ordinary finite-dimensional highest weight theorem. -/
-axiom Angular.Space.External.highestLine {n} {L : Space n} {γ : Angular.Weight n}
-    (h : L.Simple γ) : Module.finrank ℂ (L.weight γ) = 1
-
 namespace Picture
 variable {p n : ℕ} {G : UnitaryPair p n} {T : Representations.{0} G.pair}
   {γ : Angular.Weight n} {C : Picture G T γ} {π : Actions G T}

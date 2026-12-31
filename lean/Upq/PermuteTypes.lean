@@ -1,3 +1,4 @@
+import Upq.CompactPermutation
 import Upq.CompactRoots
 import Upq.CompactSigns
 
@@ -8,15 +9,6 @@ open LinearMap
 open scoped InnerProductSpace
 namespace Upq.Angular
 variable {n : ℕ} {L : Space n} {A B : Order n}
-
-/-- The action of a permutation matrix in a finite-dimensional unitary
-representation of U(n). This is the ordinary integration theorem for
-compact Lie algebras with integral torus weights, followed by conjugation
-of the matrix units by a permutation matrix. See Hall, Lie Groups, Lie
-Algebras, and Representations, Chapters 5 and 12. -/
-axiom Space.External.permutation (hl : L.Rational) (π : Equiv.Perm (Fin n)) :
-    ∃ f : Module.End ℂ L.V, (∀ x y, ⟪f x,f y⟫_ℂ = ⟪x,y⟫_ℂ) ∧
-      ∀ i j x, L.E (π i) (π j) (f x) = f (L.E i j x)
 
 namespace Order
 def Crossing.permute (π : Equiv.Perm (Fin n)) (c : Crossing n) : Crossing n :=

@@ -9,20 +9,20 @@ are distinct from the manuscript.
 
 **Conclusion.** Neither principal theorem is used to prove the other.
 Both use the independently proved list assertion of Theorem 18.1.
-No circular use of a principal conclusion was found in the 37 assumptions.
+No circular use of a principal conclusion was found in the 27 assumptions.
 The results remain conditional on those assumptions, including the
 specializations distinguished in the catalogue.
 
 | Result | Earlier results used | Project axioms, counted transitively |
 | --- | --- | ---: |
-| [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9) | [Compact criterion](../../../lean/Upq/ConcreteCriterion.lean#L22) and [deletion](../../../lean/Upq/ExtremeTests.lean#L76) | 18 |
-| [Theorem 1.1](../../../lean/Upq/Main.lean#L19) | Theorem 18.1 and the reduction to upper invariants | 25 |
-| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) | Theorem 18.1 in the separation argument, character induction and the rank reduction | 31 |
-| [Corollary 1.4](../../../lean/Upq.lean#L24) | Theorems 1.1 and 1.3 | 37 |
+| [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9) | [Compact criterion](../../../lean/Upq/ConcreteCriterion.lean#L22) and [deletion](../../../lean/Upq/ExtremeTests.lean#L76) | 9 |
+| [Theorem 1.1](../../../lean/Upq/Main.lean#L19) | Theorem 18.1 and the reduction to upper invariants | 15 |
+| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) | Theorem 18.1 in the separation argument, character induction and the rank reduction | 22 |
+| [Corollary 1.4](../../../lean/Upq.lean#L24) | Theorems 1.1 and 1.3 | 27 |
 
 The counts include declarations used in types, definitions and proofs.
 The [axiom report](../../../lean/verification/dependencies.txt) and
-[comparison by declaration](../../../lean/verification/assumptions.tsv)
+[theorem dependencies](../../../lean/verification/theorems.tsv)
 record the assumptions. The relations between the theorems were checked
 separately by following references in their types and proof terms, including
 auxiliary declarations. A reference to the **statement** of a theorem as
@@ -40,7 +40,7 @@ Using that implication to supply (26) in §20 would be circular.
 The actual [proof of (26)](../../../lean/Upq/ConcreteCriterion.lean#L22)
 uses the argument by least length and [deletion of an extreme row](../../../lean/Upq/ExtremeTests.lean#L76).
 It uses neither principal theorem. Its project axioms are precisely
-entries 1–10, 12–13, 16, 18, 20, 23 and 25–26. The [proof of entry 21](../../../lean/Upq/CompactReciprocity.lean#L63) uses entries 9, 12 and 13.
+entries 1, 9–10, 16, 18, 20, 23 and 25–26. The [proof of entry 21](../../../lean/Upq/CompactReciprocity.lean#L63) uses only entries 9 and 10 as assumptions.
 
 For Theorem 1.1, the [reduction](../../../lean/Upq/Reduction.lean#L13)
 transports a negative square together with the first tests. In compact

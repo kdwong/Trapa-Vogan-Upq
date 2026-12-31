@@ -8,21 +8,6 @@ open scoped InnerProductSpace
 namespace Upq.Angular.Space
 variable {n : ℕ} {L M : Space n} {γ δ : Weight n}
 
-theorem partial_box (i k : Fin n) : ∑ j ∈ Iic k, box i j = if i ≤ k then 1 else 0 := by
-  simp [box]
-
-theorem partial_changed (γ : Weight n) (i j k : Fin n) :
-    ∑ l ∈ Iic k, (γ + box i - box j) l =
-      (∑ l ∈ Iic k, γ l) + (if i ≤ k then 1 else 0) - (if j ≤ k then 1 else 0) := by
-  simp only [Pi.sub_apply,Pi.add_apply,sum_sub_distrib,sum_add_distrib,partial_box]
-
-theorem Simple.kill_highest (h : L.Simple γ) {v : L.V} (hv : v ∈ L.weight γ)
-    (i j : Fin n) (hij : i < j) : L.E i j v = 0 := by
-  by_contra hn
-  have hh := External.dominance h (h.rational.shift i j hv) hn i
-  rw [partial_changed,if_pos le_rfl,if_neg hij.not_ge] at hh
-  omega
-
 theorem Simple.first_change (h : L.Simple δ) {i j : Fin n}
     (he : δ = γ - box j + box i) {v : L.V} (hv : v ∈ L.weight γ) (hn : v ≠ 0) :
     i ≤ j := by

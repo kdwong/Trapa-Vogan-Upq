@@ -1,47 +1,11 @@
 axiom Upq.External.standardPair : ∀ (p n : ℕ), Nonempty (Upq.UnitaryPair p n)
-axiom Upq.Angular.Space.External.simple : ∀ {n : ℕ} {δ : Upq.Angular.Weight n}, Antitone δ → ∃ L, L.Simple δ
-axiom Upq.Angular.Space.External.highestLine : ∀ {n : ℕ} {L : Upq.Angular.Space n} {γ : Upq.Angular.Weight n},
-  L.Simple γ → Module.finrank ℂ ↥(L.weight γ) = 1
-axiom Upq.Angular.Space.External.highestCopy : ∀ {n : ℕ} {L N : Upq.Angular.Space n} {δ : Upq.Angular.Weight n},
-  L.Simple δ →
-    N.Rational → ∀ {y : N.V}, y ∈ N.weight δ → y ≠ 0 → (∀ (i j : Fin n), i < j → (N.E i j) y = 0) → ∃ e x, e.f x = y
-axiom Upq.Angular.Space.External.complete : ∀ {n : ℕ} {M : Upq.Angular.Space n}, M.Rational → Nonempty M.Decomposition
-axiom Upq.Angular.Space.External.dominance : ∀ {n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n},
-  L.Simple δ →
-    ∀ {γ : Upq.Angular.Weight n} {v : L.V}, v ∈ L.weight γ → v ≠ 0 → ∀ (k : Fin n), ∑ i ≤ k, γ i ≤ ∑ i ≤ k, δ i
-axiom Upq.Angular.Space.External.pieri : ∀ {n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n},
-  L.Simple δ → (∃ D, D.Types (Upq.Angular.AddBox δ)) ∧ ∃ D, D.Types (Upq.Angular.Subtract δ)
-axiom Upq.Angular.Space.External.permutation : ∀ {n : ℕ} {L : Upq.Angular.Space n},
-  L.Rational →
-    ∀ (π : Equiv.Perm (Fin n)),
-      ∃ f,
-        (∀ (x y : L.V), inner ℂ (f x) (f y) = inner ℂ x y) ∧
-          ∀ (i j : Fin n) (x : L.V), (L.E (π i) (π j)) (f x) = f ((L.E i j) x)
 axiom Upq.External.hcDifferential : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (T : ClassicalFPP.Representations G.pair),
   T.IsHarishChandra →
     Upq.Compact.Rational (G.units T) ∧
       ∀ (μ : Upq.Dominant p q),
         G.space T μ = Upq.Compact.isotype (G.units T) μ ∧ G.multiplicity T μ = Module.finrank ℂ ↥(G.hw T μ)
-axiom Upq.External.compactResolution : ∀ {p q : ℕ} {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+axiom Upq.External.compactResolution : ∀ {p q : ℕ} {V : Type} [inst : AddCommGroup V] [inst_1 : _root_.Module ℂ V]
   {E : Upq.Compact.Action p q V}, Upq.Compact.Rational E → Nonempty (Upq.Compact.Resolution E)
-axiom Upq.External.compactPieri : ∀ {p q : ℕ} {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
-  {E : Upq.Compact.Action p q V},
-  Upq.Compact.Rational E →
-    Upq.Compact.Pieri E (Upq.TensorPair.dual E) (-1) ∧ Upq.Compact.Pieri E (Upq.TensorPair.defining E) 1
-axiom Upq.External.highestHom : ∀ {p q : ℕ} {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
-  {E : Upq.Compact.Action p q V},
-  Upq.Compact.Rational E →
-    ∀ {μ : Upq.Dominant p q} {v w : V},
-      v ∈ Upq.Compact.highest E μ → v ≠ 0 → w ∈ Upq.Compact.highest E μ → ∃ T, Upq.Compact.Intertwines E E T ∧ T v = w
-axiom Upq.External.lowerCopy : ∀ {p n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n} {V : Type}
-  [inst : AddCommGroup V] [inst_1 : Module ℂ V] {E : Upq.Compact.Action p n V},
-  Upq.Compact.Rational E →
-    ∀ (hl : L.Simple δ) (S : Submodule ℂ V),
-      Upq.Compact.Stable E S →
-        ∀ {x : V},
-          x ∈ S →
-            x ∈ Upq.Compact.highest E (Upq.Angular.dominantLower p ⋯) →
-              x ≠ 0 → ∃ T, Upq.LowerMap L E T ∧ Function.Injective ⇑T ∧ ∀ (v : L.V), T v ∈ S
 axiom Upq.External.cartanProduct : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (α β : Upq.Dominant p q),
   {γ | 0 < G.tensorMultiplicity α β γ}.Finite ∧
     ∀ (γ : Upq.Dominant p q),
@@ -234,6 +198,16 @@ axiom Upq.Aq.Pf.External.compactCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPair
   Upq.Aq.Pf.Refine.SeriesFormula G (Upq.Aq.Pf.External.leviCharacters G).V
 axiom Upq.Aq.Pf.External.principalCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (T : Upq.Aq.Pf.Exterior G),
   Nonempty (Upq.Aq.Pf.Isotropic.PrincipalOperation G T)
+'Upq.Angular.Space.External.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.External.highestLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.External.highestCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.External.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.External.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.External.pieri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Space.External.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.compactPieri' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.External.highestHom' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.External.lowerCopy' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
 'Upq.External.traceTheorem' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.traceGenerators]
 'Upq.External.vectorCovectors' depends on axioms: [propext,
  Classical.choice,
@@ -242,9 +216,8 @@ axiom Upq.Aq.Pf.External.principalCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPa
 'Upq.External.inducedMultiplicity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.hcDifferential,
- Upq.External.highestHom,
- Upq.External.lowerCopy]
+ Upq.External.compactResolution,
+ Upq.External.hcDifferential]
 'Upq.External.oscillator' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -265,7 +238,6 @@ axiom Upq.Aq.Pf.External.principalCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPa
  Classical.choice,
  Quot.sound,
  Upq.Aq.External.trapa,
- Upq.Angular.Space.External.simple,
  Upq.Aq.Pf.External.cohomologicalEuler,
  Upq.Aq.Pf.External.compactCharacter,
  Upq.Aq.Pf.External.principalCharacter]

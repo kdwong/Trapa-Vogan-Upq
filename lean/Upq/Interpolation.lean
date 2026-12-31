@@ -1,3 +1,4 @@
+import Upq.CompactInterpolation
 import Upq.CompactInvariants
 import Upq.AdjointFiltration
 import Upq.EnvelopingDensity
@@ -13,20 +14,6 @@ open ClassicalFPP UniversalEnvelopingAlgebra Finset
 namespace Upq
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-namespace External
-open Upq.Compact
-variable {p q : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
-
-/-- Highest weight classification and complete reducibility. A nonzero
-highest vector generates a simple summand. A homomorphism on this summand
-extends by zero on a complement. -/
-axiom highestHom {E : Action p q V} (hr : Rational E)
-    {μ : Dominant p q} {v w : V} (hv : v ∈ highest E μ) (hne : v ≠ 0)
-    (hw : w ∈ highest E μ) :
-    ∃ T : Module.End ℂ V, Intertwines E E T ∧ T v = w
-
-end External
-
 namespace Kernel
 open Upq.Compact TensorPair
 variable {ι V : Type} [AddCommGroup V] [Module ℂ V] [DecidableEq ι]

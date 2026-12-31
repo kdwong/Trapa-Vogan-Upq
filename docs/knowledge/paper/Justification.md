@@ -420,7 +420,7 @@ when the axes change. $`\square`$
 
 **Entry 21.** The multiplicity calculation is already
 [proved in Lean](../../../lean/Upq/CompactReciprocity.lean#L63) using only the
-compact universal property and entries 9, 12 and 13.
+compact universal property and entry 9 and the theorems in entries 12–13 (both proved from entry 10).
 
 ### Support on restriction
 

@@ -1,0 +1,8 @@
+The accompanying Apache License 2.0 applies to the following adaptations
+of Tau Ceti by the Tau Ceti contributors, copyright 2026.
+
+TauCetiLower.lean and TauCetiHeight.lean adapt GeneralLinear/Uniqueness.lean.
+TauCetiPieri.lean adapts GeneralLinear/Pieri.lean.
+The adaptations use the Upq matrix units and Lean 4.33.0.
+
+https://github.com/TauCetiProject/TauCeti/tree/9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632/TauCeti/Algebra/Lie/GeneralLinear

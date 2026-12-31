@@ -1,3 +1,4 @@
+import Upq.CompactPieri
 import Upq.TypeSplitting
 import Upq.HighestExchange
 

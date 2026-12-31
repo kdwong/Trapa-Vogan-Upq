@@ -8,23 +8,21 @@ The proof of [Theorem 1.3](../../../lean/Upq/Aq/Main.lean) uses part of this lis
 
 The theorem in [Main.lean](../../../lean/Upq/Main.lean) concerns the algebraic Harish–Chandra pair of $`U(p,q)`$. Its [statement](../../../lean/Upq/Statement.lean) quantifies over the module, its invariant Hermitian form and a single specified lowest type. The ambient category is [ABPTV’s category of algebraic modules](../../../lean/vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Modules/Category.lean#L40). Its Harish–Chandra objects satisfy finite generation and admissibility. Both identifications are checked in [Audit.lean](../../../lean/Audit.lean). The matrix coordinates, compact highest weights and central character use the conventions of FPP. The module is independent of any choice of induction parameters.
 
-The [axiom report](../../../lean/verification/dependencies.txt) for both `Upq.theorem11` and `Upq.first_signatures` lists `propext`, `Classical.choice` and `Quot.sound`, together with the following 25 project axioms. The links give the exact hypotheses, including the conditions on the maps. Several declarations collect more than one classical assertion. The report records dependence on these statements. Their derivation from the cited literature is outside the formal proof.
+The [axiom report](../../../lean/verification/dependencies.txt) for both `Upq.theorem11` and `Upq.first_signatures` lists `propext`, `Classical.choice` and `Quot.sound`, together with the following 15 project axioms. The links give the exact hypotheses, including the conditions on the maps. Several declarations collect more than one classical assertion. The report records dependence on these statements. Their derivation from the cited literature is outside the formal proof.
 
 The [finite dimension of the isotypic components](../../../lean/Upq/CompactTheory.lean) follows from admissibility. The proofs of [compact splitting](../../../lean/Upq/GeneralCompact.lean), [existence of simple quotients](../../../lean/Upq/SimpleQuotient.lean) and [density of the enveloping algebra on finite-dimensional subspaces](../../../lean/Upq/EnvelopingDensity.lean) use the algebraic pair, [connectedness](../../../lean/Upq/Connected.lean) and the Jacobson density theorem. These statements require no additional external hypotheses.
 
 ## Compact representations of a single unitary group
 
-In this paragraph names belong to `Upq.Angular.Space.External`. A rational compact representation is finite dimensional, has integral torus weights, and satisfies the matrix unit relations and $`E_{ij}^*=E_{ji}`$ as in [CompactModule](../../../lean/Upq/CompactModule.lean).
+The [assertions in entries 2–8](admissions.md#compact-groups-and-highest-weights)
+are proved without project axioms. They include existence, uniqueness of the highest
+line, isometric embedding, orthogonal decomposition, dominance, both one-box rules
+and the action of coordinate permutations.
 
-| Declaration | Assertion used |
-| --- | --- |
-| [`simple`](../../../lean/Upq/CompactHighest.lean) | Every dominant integral weight is the highest weight of a simple compact representation. |
-| [`highestCopy`](../../../lean/Upq/CompactHighest.lean) | A nonzero highest vector of the specified weight belongs to the image of an isometric equivariant embedding of that simple type. |
-| [`highestLine`](../../../lean/Upq/OppositionForm.lean) | The highest weight space of a simple representation has dimension one. |
-| [`complete`](../../../lean/Upq/OrthogonalTypes.lean) | Every rational compact representation has an orthogonal decomposition into simple subrepresentations. |
-| [`dominance`](../../../lean/Upq/CompactPieri.lean) | The initial sums of a weight of a simple representation are bounded by those of its highest weight. |
-| [`pieri`](../../../lean/Upq/CompactPieri.lean) | The highest weights in the defining and dual defining tensor products are precisely the dominant single-coordinate additions and subtractions. |
-| [`permutation`](../../../lean/Upq/PermuteTypes.lean) | Permutation of the matrix units is effected by an isometry. |
+For a product of two unitary groups, [the one-box multiplicity formula](../../../lean/Upq/ProductPieri.lean),
+[interpolation on a highest weight space](../../../lean/Upq/CompactInterpolation.lean) and
+[the simple lower inclusion](../../../lean/Upq/LowerMultiplicity.lean) use only the isotypic
+projections of entry 10.
 
 ## The algebraic pair and the product compact group
 
@@ -35,9 +33,6 @@ All remaining names belong to `Upq.External`. The group is $`U(p,q)`$ and its co
 | [`standardPair`](../../../lean/Upq/StandardPair.lean#L9) | The algebraic pair with the specified matrix coordinates and compact types exists in every rank. |
 | [`hcDifferential`](../../../lean/Upq/CompactTheory.lean) | The compact differential of a Harish–Chandra module is rational, gives the same isotypic components and realizes multiplicities on highest vectors. |
 | [`compactResolution`](../../../lean/Upq/CompactTheory.lean) | Locally finite rational representations admit the canonical isotypic projections, with finite support on each vector. |
-| [`compactPieri`](../../../lean/Upq/CompactTheory.lean) | The single-box Pieri rules for the two rows identify the corresponding highest multiplicity spaces. |
-| [`highestHom`](../../../lean/Upq/Interpolation.lean) | An equivariant endomorphism can carry a given nonzero highest vector to any specified highest vector of the same weight. |
-| [`lowerCopy`](../../../lean/Upq/LowerMultiplicity.lean) | A stable subspace containing a highest vector of weight $`(0,\delta)`$ contains a copy of the simple lower representation of weight $`\delta`$. |
 | [`cartanProduct`](../../../lean/Upq/Schur.lean) | The tensor product has finite compact support and the sum of the highest weights occurs with multiplicity one. |
 | [`tensorWeyl`](../../../lean/Upq/Schur.lean) | The extremal Weyl inequalities bound a coordinate of a tensor constituent by the corresponding coordinate of one factor plus an extremal coordinate of the other. |
 
@@ -52,7 +47,7 @@ The [common grading argument](../../../lean/Upq/GradedSpan.lean#L11) proves that
 
 ## Parabolic induction, oscillator representations and the compact picture
 
-The [compact Frobenius multiplicity](../../../lean/Upq/CompactReciprocity.lean#L63) follows from entries 9, 12 and 13 of the [catalogue](admissions.md) and the universal property of the inducing functional.
+The [compact Frobenius multiplicity](../../../lean/Upq/CompactReciprocity.lean#L63) follows from entry 9 and the theorems in entries 12–13 (both proved from entry 10) of the [catalogue](admissions.md) and the universal property of the inducing functional.
 
 The [oscillator hypotheses](Oscillator.md) and [principal series hypotheses](PrincipalSeries.md) specify the normalizations and references. In particular the common finite measure is constructed from the unweighted Cartan measure, and the elementary intertwiners precede the calculation of the normalized opposition form.
 

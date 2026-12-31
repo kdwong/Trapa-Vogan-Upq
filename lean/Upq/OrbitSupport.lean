@@ -1,3 +1,4 @@
+import Upq.ProductPieri
 import Upq.TensorProjection
 import Upq.Commutation
 import Upq.Contributions

@@ -21,9 +21,22 @@ RESULTS = {
     "Theorem 1.3": "Upq.theorem13",
     "Corollary 1.4": "Upq.corollary14",
 }
-PROVED = {21: "Upq.External.inducedMultiplicity", 27: "Upq.External.adjacentFlags"}
+COMPACT = {
+    2: "Upq.Angular.Space.External.simple",
+    3: "Upq.Angular.Space.External.highestLine",
+    4: "Upq.Angular.Space.External.highestCopy",
+    5: "Upq.Angular.Space.External.complete",
+    6: "Upq.Angular.Space.External.dominance",
+    7: "Upq.Angular.Space.External.pieri",
+    8: "Upq.Angular.Space.External.permutation",
+    11: "Upq.External.compactPieri",
+    12: "Upq.External.highestHom",
+    13: "Upq.External.lowerCopy",
+}
+PROVED = {**COMPACT, 21: "Upq.External.inducedMultiplicity", 27: "Upq.External.adjacentFlags"}
 LINK = re.compile(r"\*\*Lean declaration\.\*\* \[\x60([\w.]+)\x60\]\(([^#]+)#L(\d+)\)")
 REPLACEMENTS = [
+    *COMPACT.values(),
     "Upq.External.traceTheorem", "Upq.External.vectorCovectors",
     "Upq.External.inducedMultiplicity", "Upq.External.oscillator",
     "Upq.External.flagIntertwiners", "Upq.External.adjacentFlags",
@@ -50,6 +63,13 @@ def catalogue():
         if num in PROVED:
             require(PROVED[num] in body and "**Proved in Lean.**" in body,
                     f"Missing proof link in entry {num}")
+        if num in COMPACT:
+            name = COMPACT[num]
+            match = re.search(r"\[" + chr(96) + re.escape(name) + chr(96) + r"\]\(([^#]+)#L(\d+)\)", body)
+            require(match, f"Missing theorem location for {name}")
+            source = (CATALOGUE.parent / match[1]).resolve()
+            decl = source.read_text("utf-8-sig").splitlines()[int(match[2])-1].split()
+            require(decl[:2] == ["theorem", "External." + name.split(".")[-1]], f"Check {name}")
         for i, link in enumerate(refs):
             name, file, line = link.groups()
             source = (CATALOGUE.parent / file).resolve()
@@ -88,8 +108,14 @@ def check_dependencies(recorded, counts):
     require(set(recorded) == table["Upq.corollary14"] ==
             (table["Upq.theorem11"] | table["Upq.theorem13"]), "Check union of assumptions")
     require(all(name in table for name in PROVED.values()), "Missing former axiom as theorem")
+    for num, name in COMPACT.items():
+        expected = set() if num <= 8 else {"Upq.External.compactResolution"}
+        require(table[name] == expected, f"Unexpected project assumptions for {name}")
     for name in REPLACEMENTS:
         require(name in table, f"Missing derived theorem {name}")
+        if not table[name]:
+            print(name, "uses no project axioms")
+            continue
         print(name, "uses entries", ", ".join(
             str(recorded[a]) + ("a" if a.endswith(".compactCharacter") else "b"
                                  if a.endswith(".principalCharacter") else "")
@@ -112,6 +138,15 @@ def write_statements(recorded):
 
 def check_printed_types(recorded):
     lines = (REPORT / "axiom-statements.txt").read_text("utf-8-sig").splitlines()
+    statements = "\n".join(lines)
+    with (REPORT / "theorems.tsv").open(encoding="utf-8-sig", newline="") as f:
+        table = {r["theorem"]: set(filter(None, r["assumptions"].split(", ")))
+                 for r in csv.DictReader(f, delimiter="\t") if r["theorem"] in REPLACEMENTS}
+    for name in REPLACEMENTS:
+        m = re.search(rf"^'{re.escape(name)}' depends on axioms: \[([^\]]*)\]", statements, re.M)
+        require(m, f"Missing axiom report for {name}")
+        used = {a.strip() for a in m[1].split(",")} - {"propext", "Classical.choice", "Quot.sound"}
+        require(used == table[name], f"Check printed assumptions for {name}")
     text = CATALOGUE.read_text("utf-8-sig")
     anchors = re.findall(r"\[Printed type\]\([^)]*axiom-statements\.txt#L(\d+)\)", text)
     require(len(anchors) == len(recorded), "Missing links to the printed types")

@@ -1,5 +1,7 @@
 # The proofs of Theorems 1.1 and 1.3 after the change of foundations
 
+This historical comparison ends with [the reference review](https://github.com/kdwong/Trapa-Vogan-Upq/tree/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/verification). All counts and references to the current proofs below refer to that revision. Ten further assumptions have since been proved. See the [updated catalogue](../../docs/knowledge/paper/admissions.md) and [verification report](README.md).
+
 ## Mathematical scope
 
 The [signature criterion](../Upq/Main.lean), the [eight forms of Theorem 1.3](../Upq/Aq/Main.lean) and [Corollary 1.4](../Upq.lean) retain their statements. The [source comparison](../scripts/compare_proofs.py) checks the three concluding files against 26 December after replacing the former notation for the category and the expanded Harish–Chandra predicate.

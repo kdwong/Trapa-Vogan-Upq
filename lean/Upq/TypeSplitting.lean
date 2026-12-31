@@ -1,4 +1,4 @@
-import Upq.CompactPieri
+import Upq.CompactDecomposition
 
 /-! # Orthogonal expansion on a fixed weight space -/
 

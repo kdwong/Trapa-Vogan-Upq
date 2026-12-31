@@ -8,14 +8,13 @@ The [Lean dependency report](../../../lean/verification/dependencies.txt) record
 
 ## Dependence on the project axioms
 
-All eight formulations of [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) have the same 31 project axioms in the [Lean report](../../../lean/verification/dependencies.txt). This count excludes `propext`, `Classical.choice` and `Quot.sound`. The following 19 are among the [25 inputs to Theorem 1.1](Assumptions.md).
+All eight formulations of [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) have the same 22 project axioms in the [Lean report](../../../lean/verification/dependencies.txt). This count excludes `propext`, `Classical.choice` and `Quot.sound`. The following 10 are among the [15 inputs to Theorem 1.1](Assumptions.md).
 
 | Namespace | Declarations shared by both proofs |
 | --- | --- |
-| `Upq.Angular.Space.External` | `complete`, `dominance`, `highestCopy`, `highestLine`, `permutation`, `pieri`, `simple` |
-| `Upq.External` | `cartanProduct`, `compactResolution`, `flag`, `compactModel`, `hcDifferential`, `highestHom`, `integrateLower`, `lowerCopy`, `blockLowestInQuotient`, `standardPair`, `temperedBlocks`, `contractionGenerators` |
+| `Upq.External` | `cartanProduct`, `compactResolution`, `flag`, `compactModel`, `hcDifferential`, `integrateLower`, `blockLowestInQuotient`, `standardPair`, `temperedBlocks`, `contractionGenerators` |
 
-The other 12 are specified below. [Corollary 1.4](../../../lean/Upq.lean) uses the union of the two sets of inputs, hence 37 project axioms. For example, the oscillator hypothesis is used by Theorem 1.1 and the corollary. The proof of Theorem 1.3 is independent of it. The two proofs share [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9). The [row deletion in the proof of Theorem 1.3](../../../lean/Upq/Aq/LeadingSign.lean#L15) uses this result independently of Theorem 1.1.
+The other 12 are specified below. [Corollary 1.4](../../../lean/Upq.lean) uses the union of the two sets of inputs, hence 27 project axioms. For example, the oscillator hypothesis is used by Theorem 1.1 and the corollary. The proof of Theorem 1.3 is independent of it. The two proofs share [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9). The [row deletion in the proof of Theorem 1.3](../../../lean/Upq/Aq/LeadingSign.lean#L15) uses this result independently of Theorem 1.1.
 
 The [full multiplicity statement of Lemma 30.1](../../../lean/Upq/Aq/StableMultiplicity.lean#L141) also uses `Upq.External.tensorWeyl` to identify the multiplicity when the two exterior partitions are zero. The deduction of Theorem 1.3 needs only the two [occurrences](../../../lean/Upq/Aq/Reduction.lean#L24), proved directly from the pairing. The [recovery of the original module](../../../lean/Upq/Aq/Recovery.lean#L52) uses only `standardPair`, `classification`, `trapa`, `separatedPartition` and `langlands`.
 

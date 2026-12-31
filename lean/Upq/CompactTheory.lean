@@ -6,7 +6,7 @@ import Upq.Forms
 The circle weights are integral. Only the elementary matrices internal to
 a row enter the compact action. The other values of E are unrestricted.
 The external statements are ordinary highest weight theory, complete
-reducibility and the single-box Pieri formulas. -/
+reducibility and the comparison with compact coactions. -/
 
 noncomputable section
 open ClassicalFPP
@@ -108,12 +108,6 @@ theorem compactDifferential (D : Datum) :
 /-- Complete reducibility of locally finite rational representations
 of a product of general linear groups in characteristic zero. -/
 axiom compactResolution {E : Action p q V} (h : Rational E) : Nonempty (Resolution E)
-
-/-- The two ordinary one-box Pieri rules for a product of general linear
-groups [Ma95, Chapter I, §5]. The defining representation is the direct
-sum of the two defining representations. -/
-axiom compactPieri {E : Action p q V} (h : Rational E) :
-    Pieri E (dual E) (-1) ∧ Pieri E (defining E) 1
 
 end External
 end Upq
