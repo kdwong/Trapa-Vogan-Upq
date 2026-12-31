@@ -1,5 +1,5 @@
 import Upq.Aq.PowerModule
-import ClassicalFPP.LieInductionCompactBaseChange
+import Upq.Aq.ConnectedCounit
 import ClassicalFPP.RelativePairCoefficients
 
 /-! # The ordinary Zuckerman counit on upper invariants -/
@@ -27,18 +27,8 @@ abbrev counit (X : Representations.{0} M) : ((Γ).obj X).V →ₗ[ℂ] X.V :=
   X.zuckermanCounit.{0,0} (P := P) hP (res₀)
 
 theorem counit_injective (X : Representations.{0} M) :
-    Function.Injective (S.counit hP X) := by
-  let U := (Γ).obj X
-  let L := S.counit hP X
-  let T := S.p.stable U (LinearMap.ker L) (by
-    intro x v h
-    have hu : L (U.action x v) = X.action x (L v) :=
-      (morphism_intertwines ((A).counit.app X)).1 _ _
-    rw [LinearMap.mem_ker,hu,show L v = 0 from h,map_zero])
-  have hz := (isZuckerman_zuckermanModule.{0,0} (P := P) X hP (res₀)).map_ext
-    T.inclusion_intertwines (intertwines_zero T.asGK U)
-    (LinearMap.ext fun t ↦ (show L t.val = 0 from t.property).trans (map_zero L).symm)
-  exact (injective_iff_map_eq_zero _).mpr fun v hv ↦ LinearMap.congr_fun hz ⟨v,hv⟩
+    Function.Injective (S.counit hP X) :=
+  Nest.injective S.res hP S.p X
 
 abbrev fixed (X : Representations.{0} M) : Submodule ℂ X.V :=
   actionInvariantSubmodule (S.top X).action.toLinearMap

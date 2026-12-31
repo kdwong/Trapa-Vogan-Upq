@@ -26,8 +26,8 @@ This supplies the final hypothesis of [the compact criterion](../../lean/Upq/Con
 
 ## Verification
 
-The [dependency report](../../lean/verification/dependencies.txt) records 6 project axioms for Theorem 1.1 and 13 for each of the eight forms of Theorem 1.3. The [five common hypotheses](../knowledge/paper/dependence.md#which-assumptions-are-used) give a union of 14 axioms for Corollary 1.4. The only other axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [dependency report](../../lean/verification/dependencies.txt) records 6 project axioms for Theorem 1.1 and 12 for each of the eight forms of Theorem 1.3. The [five common hypotheses](../knowledge/paper/dependence.md#which-assumptions-are-used) give a union of 13 axioms for Corollary 1.4. The only other axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-The [kernel replay](../../lean/verification/replay.txt) checked 18,550 declarations in [1,315 project modules](../../lean/verification/verified.json) and 8,793 library declarations used in their proofs. No checked declaration refers to an omitted declaration.
+The [kernel replay](../../lean/verification/replay.txt) checked 18,845 declarations in [1,333 project modules](../../lean/verification/verified.json) and 8,917 library declarations used in their proofs. No checked declaration refers to an omitted declaration.
 
 The [build instructions](../publishing.md) give the Lake commands and list the included dependency sources. The [comparison](../../lean/verification/reduction.md) records the archived baselines and the scope of the reduction.

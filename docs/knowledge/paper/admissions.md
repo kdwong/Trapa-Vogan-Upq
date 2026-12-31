@@ -1,14 +1,14 @@
 # Assumptions and references
 
-Each of the 14 entries states one project axiom. The [dependency table](dependence.md#which-assumptions-are-used)
+Each of the 13 entries states one project axiom. The [dependency table](dependence.md#which-assumptions-are-used)
 records which assumptions each theorem uses. The [mathematical deductions](Justification.md)
 give the specializations of the cited results that remain outside Lean.
 
 | Result | Project axioms used |
 | --- | ---: |
 | [Theorem 1.1](../../../lean/Upq/Main.lean) | 6 |
-| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), each of its eight forms | 13 |
-| [Corollary 1.4](../../../lean/Upq.lean) | 14 |
+| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), each of its eight forms | 12 |
+| [Corollary 1.4](../../../lean/Upq.lean) | 13 |
 
 The two theorems share five assumptions. The [counts](../../../lean/verification/dependencies.txt)
 exclude the logical axioms `propext`, `Classical.choice` and `Quot.sound`.
@@ -18,7 +18,7 @@ exclude the logical axioms `propext`, `Classical.choice` and `Quot.sound`.
 - [The algebraic pair](#the-algebraic-pair)
 - [Ordinary theta correspondence](#ordinary-theta-correspondence)
 - [Normalized real parabolic induction](#normalized-real-parabolic-induction)
-- [Cohomological ranges and induction in stages](#cohomological-ranges-and-induction-in-stages)
+- [Cohomological induction](#cohomological-induction)
 - [Langlands parameters and block recovery](#langlands-parameters-and-block-recovery)
 - [Euler classes and compact multiplicities](#euler-classes-and-compact-multiplicities)
 - [External bibliography](#external-bibliography)
@@ -42,7 +42,7 @@ must give an irreducible Harish–Chandra module for each valid datum.
 by [Kobayashi, §2.3, p. 22](https://www.ms.u-tokyo.ac.jp/~toshi/texpdf/18-Memoirs92.pdf#page=26) and [Knapp, Proposition 7.19(a), p. 448](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=466). [Lemmas 1–2](Justification.md#the-algebraic-pair) also give its complexification and separation by real
 points. The compact types follow from [Etingof, Theorem 25.17](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138) and [§27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=147). The off-diagonal blocks
 give the two rational actions. The trivial module suffices for the
-auxiliary assignment. [Entry 9](#9-block-data-for-a-simple-module-of-real-infinitesimal-character) relates the block data to a prescribed module.
+auxiliary assignment. [Entry 8](#8-block-data-for-a-simple-module-of-real-infinitesimal-character) relates the block data to a prescribed module.
 
 ## Ordinary theta correspondence
 
@@ -225,7 +225,7 @@ For decreasing $`\gamma`$ with $`|\gamma_i|\leq p-n`$, Lean proves that
 $`(0^p,\gamma)`$ is the [unique lowest type](../../../lean/Upq/PrincipalQuotient.lean#L32)
 and [occurs in every simple quotient](../../../lean/Upq/PrincipalQuotient.lean#L42).
 
-## Cohomological ranges and induction in stages
+## Cohomological induction
 
 For a block parabolic $`P`$ with nilradical $`\mathfrak u`$, put
 $`S_P=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$. Write $`\mathcal R_P^j`$
@@ -259,13 +259,13 @@ $$
 Then $`\mathcal R_P^\bullet Z`$ is concentrated. Every nonzero module
 isomorphic to $`\mathcal R_P^{S_P}Z`$ is an irreducible Harish–Chandra module.
 
-**Lean declaration.** [`Upq.Aq.External.trapa`](../../../lean/Upq/Aq/Transitivity.lean#L90). [Printed type](../../../lean/verification/axiom-statements.txt#L28).
+**Lean declaration.** [`Upq.Aq.External.trapa`](../../../lean/Upq/Aq/Transitivity.lean#L40). [Printed type](../../../lean/verification/axiom-statements.txt#L28).
 
 **Justification.** [Trapa, Definition 3.4 and Lemma 3.5(c)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=6) supply the hypothesis of [Theorem 3.1(b)(i),(iv)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5) for left induction. Since $`Z^h\simeq Z`$,
 [Hermitian duality](Justification.md#normalization-and-the-three-ranges) by [Knapp–Vogan, Proposition 0.43(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=25) and [Theorems 0.44(b) and 0.46(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26) gives $`\mathcal R^j_P Z\simeq(\mathcal L_j Z)^h`$
 for $`0\le j\le 2S_P`$. Finite length permits dualizing the simplicity
 assertion. Above $`2S_P`$ the relative cochains vanish. Lean proves the
-equivalence with [admissible ordering](../../../lean/Upq/Aq/Transitivity.lean#L67).
+equivalence with [admissible ordering](../../../lean/Upq/Aq/Transitivity.lean#L20).
 
 ### 7. Concentration, irreducibility and unitarity in the good range
 
@@ -284,34 +284,6 @@ half-sum contributes $`\rho_{\mathfrak l}-\rho(\mathfrak u)`$. By [Lemma 9](Just
 This is the good-range condition in [Knapp–Vogan, Definition 0.49, Theorems 0.50(a),(b),(c′) and 0.51(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31). Theorem 0.50(b) transfers
 unitarity to right induction, and [Theorem 0.46(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26) gives finite length. Lean verifies [the inequalities for the enlargement](../../../lean/Upq/Aq/MiddleGood.lean).
 
-### 8. Spectral sequence for induction in stages
-
-**Assumption.** Let $`P`$ refine one block of $`Q`$ by $`R`$ with
-[compatible projections, roots and determinant lines](../../../lean/Upq/Aq/Transitivity.lean#L21).
-The exponent on that block of $`Q`$ is zero. Let $`Z,W`$ be the prescribed
-determinant lines for $`P,R`$, respectively. For each $`j\geq0`$ there is a
-[product](../../../lean/Upq/Aq/Extension.lean#L38) $`V_j`$ of $`\mathcal R_R^j W`$
-on this block with the unchanged characters on the other blocks.
-There is a first-quadrant cohomological spectral sequence
-
-$$
- E_2^{i,j}\simeq\mathcal R_Q^i V_j
- \quad\Longrightarrow\quad \mathcal R_P^{i+j} Z.
-$$
-
-In total degree $`n`$ the terms $`E_{n+2}^{i,n-i}`$ are the successive
-quotients of a [finite decreasing filtration](../../../lean/Upq/Aq/SingleRow.lean#L15)
-of $`\mathcal R_P^n Z`$.
-
-**Lean declaration.** [`Upq.Aq.External.stageSequence`](../../../lean/Upq/Aq/Transitivity.lean#L105). [Printed type](../../../lean/verification/axiom-statements.txt#L49).
-
-**Justification.** [Vogan, *Representations of Real Reductive Lie Groups*, Proposition 6.3.6, pp. 351–353](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187)
-applies because the two normalizing determinants multiply to the fine
-determinant. Lean verifies [compatibility](../../../lean/Upq/Aq/Transitivity.lean#L47)
-and proves [degeneration in a single row](../../../lean/Upq/Aq/SingleRow.lean#L57).
-When the inner induction is concentrated, the [middle-degree isomorphism](../../../lean/Upq/Aq/Transitivity.lean#L118)
-follows in every outer range.
-
 ## Langlands parameters and block recovery
 
 A [block datum](Justification.md#the-block-labels) specifies row sizes, contents,
@@ -320,7 +292,7 @@ shapes, orientations and exponents. A valid multiset of blocks
 is a lowest type and the module is a subquotient of the prescribed
 middle-degree induction from the block principal series.
 
-### 9. Block data for a simple module of real infinitesimal character
+### 8. Block data for a simple module of real infinitesimal character
 
 **Assumption.** For every irreducible Harish–Chandra module $`X`$ of real infinitesimal
 character there exists a [valid ordered datum](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockData.lean#L137)
@@ -330,7 +302,7 @@ in which $`X`$ occurs as a subquotient. Each exponent $`t`$ in a block of
 content $`c`$ contributes $`c+t,c-t`$ to that character. Each unmatched position
 contributes $`c`$.
 
-**Lean declaration.** [`Upq.Aq.External.classification`](../../../lean/Upq/Aq/BlockWitness.lean#L76). [Printed type](../../../lean/verification/axiom-statements.txt#L65).
+**Lean declaration.** [`Upq.Aq.External.classification`](../../../lean/Upq/Aq/BlockWitness.lean#L76). [Printed type](../../../lean/verification/axiom-statements.txt#L49).
 
 **Justification.** [Wong–Zhang, Definitions 2.1–2.2, Theorem 2.3 and Example 2.4](https://arxiv.org/pdf/2401.15660v3#page=3) give the compact and tempered correspondences. The general
 parametrization in [§2.2, Definition 2.5 and the paragraph before Example 2.6](https://arxiv.org/pdf/2401.15660v3#page=6) uses [Method I](Justification.md#the-block-labels), which subtracts $`\rho(\mathfrak u)`$ from
@@ -338,7 +310,7 @@ the contents in the Levi. By [Knapp–Vogan, Proposition 0.48](https://www.math.
 inducing representation may have dimension greater than one. Lean proves
 [validity after forgetting the order](../../../lean/Upq/Aq/BlockWitness.lean#L51) and [comparison with a prescribed integral spectrum](../../../lean/Upq/Aq/BlockWitness.lean#L84).
 
-### 10. Real induction from the block parameters
+### 9. Real induction from the block parameters
 
 **Assumption.** Let $`D`$ label an irreducible Harish–Chandra module $`X`$ for
 $`U(p,q)`$, where $`p=q+h`$. Suppose $`D`$ has no parallelograms, every
@@ -349,13 +321,13 @@ $`\nu_i\ge0`$ and $`\nu\circ\sigma`$ weakly decreasing. Then $`X`$ is a
 subquotient of every realization of [the principal series](#3-the-compact-picture-and-elementary-intertwining-operators)
 $`I_\sigma(\gamma,\nu)`$, including every order among equal exponents.
 
-**Lean declaration.** [`Upq.Aq.External.methodII`](../../../lean/Upq/Aq/LargeFlag.lean#L21). [Printed type](../../../lean/verification/axiom-statements.txt#L74).
+**Lean declaration.** [`Upq.Aq.External.methodII`](../../../lean/Upq/Aq/LargeFlag.lean#L21). [Printed type](../../../lean/verification/axiom-statements.txt#L58).
 
 **Justification.** In [Wong–Zhang, §2.1, Method II, steps (i) and (iii)](https://arxiv.org/pdf/2401.15660v3#page=5) each pair gives the character $`(z/|z|)^{2c}|z|^{2t}`$. The
 residual highest weight is $`\rho_h-\rho_h=0`$. By [§2.2, Method II and the paragraph before Example 2.6](https://arxiv.org/pdf/2401.15660v3#page=7) the [lowest type identifies the same constituent](Justification.md#the-block-labels) in both
 constructions. Lean proves the [constraints on unpaired entries](../../../lean/Upq/Aq/Saturation.lean) and the [passage to a quotient](../../../lean/Upq/Aq/LargeFlag.lean#L48).
 
-### 11. Equality of the designated real Langlands parameters
+### 10. Equality of the designated real Langlands parameters
 
 **Assumption.** Suppose $`D,E`$ label irreducible Harish–Chandra modules $`X,Y`$ for the
 same pair. For each datum form [two multisets](../../../lean/Upq/Aq/RestoreLabels.lean#L21).
@@ -369,14 +341,14 @@ same pair. For each datum form [two multisets](../../../lean/Upq/Aq/RestoreLabel
 Then $`X\simeq Y`$ if and only if the first multisets agree and the second
 multisets agree.
 
-**Lean declaration.** [`Upq.Aq.External.langlands`](../../../lean/Upq/Aq/RestoreLabels.lean#L67). [Printed type](../../../lean/verification/axiom-statements.txt#L89).
+**Lean declaration.** [`Upq.Aq.External.langlands`](../../../lean/Upq/Aq/RestoreLabels.lean#L67). [Printed type](../../../lean/verification/axiom-statements.txt#L73).
 
 **Justification.** By [Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32) it suffices to compare the Langlands triples. [Wong–Zhang, Theorem 2.3](https://arxiv.org/pdf/2401.15660v3#page=3) and [§§2.1–2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=6) identify
 the residual tempered representation. Applying the orientation rule of [Wong, end of Example 4.9, p. 14, before Definition 4.10](https://arxiv.org/pdf/2210.08684#page=14),
 [Lemma 10](Justification.md#orientation-and-the-two-multisets) reconstructs the parameters modulo the permitted changes. A parallelogram
 loses its orientation only when it disappears. Lean proves [validity of the residual blocks](../../../lean/Upq/Aq/RestoreLabels.lean#L45) and [cancellation of common factors](../../../lean/Upq/Aq/RestoreLabels.lean#L57).
 
-### 12. Induction from three separated consecutive parts of a block datum
+### 11. Induction from three separated consecutive parts of a block datum
 
 **Assumption.** Let $`N=p+q>0`$ and $`m,M`$ be positive integers. Let $`D`$ label an
 irreducible Harish–Chandra module $`X`$ for $`U(p,q)`$. Suppose its signed
@@ -391,10 +363,10 @@ $`\det^M\boxtimes X\boxtimes\det^{-M}`$ to $`U(p,q+2m)`$ in middle degree
 is irreducible, it has a simple Harish–Chandra subquotient with this full
 datum, including the exponents and residual orientations.
 
-**Lean declaration.** [`Upq.Aq.External.separatedPartition`](../../../lean/Upq/Aq/Recovery.lean#L25). [Printed type](../../../lean/verification/axiom-statements.txt#L96).
+**Lean declaration.** [`Upq.Aq.External.separatedPartition`](../../../lean/Upq/Aq/Recovery.lean#L25). [Printed type](../../../lean/verification/axiom-statements.txt#L80).
 
 **Justification.** [Salamanca-Riba–Vogan, (2.3a)–(2.3h)](https://math.mit.edu/~dav/unitAMrev.pdf#page=17) and [Theorem 2.13(a)–(b)](https://math.mit.edu/~dav/unitAMrev.pdf#page=18) identify the distinguished subquotient of left induction
-by its lowest types, as computed in [Salamanca-Riba–Vogan, Proposition 2.8 and Theorems 2.9 and 2.13](https://math.mit.edu/~dav/unitAMrev.pdf#page=15). The [root count](dependence.md#the-shift-in-entry-12) distinguishes the outer shift
+by its lowest types, as computed in [Salamanca-Riba–Vogan, Proposition 2.8 and Theorems 2.9 and 2.13](https://math.mit.edu/~dav/unitAMrev.pdf#page=15). The [root count](dependence.md#the-shift-in-entry-11) distinguishes the outer shift
 from the inner shift after [Wong–Zhang, §2.3, (7)](https://arxiv.org/pdf/2401.15660v3#page=8). The gaps give the strict good range, so
 [Knapp–Vogan, Theorem 0.50(a),(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31) identifies the middle degrees. Using induction in stages by [Vogan, Proposition 6.3.6](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187),
 [Lemma 11](Justification.md#restoring-the-three-parts) recovers the full parameters in right induction. The lowest type alone
@@ -409,9 +381,9 @@ The [centered Euler class](../../../lean/Upq/Aq/CenteredClass.lean#L95) is the f
 $`\mathcal E_P(Z)=\sum_j(-1)^{j+S_P}[\mathcal R_P^jZ]`$.
 For finite-dimensional $`Z`$, its [existence](../../../lean/Upq/Aq/EulerFinite.lean)
 and [independence of the realization of the inducing character](../../../lean/Upq/Aq/EulerValues.lean)
-follow in Lean from entry 9.
+follow in Lean from entry 8.
 
-### 13. Blattner multiplicity with a Harish–Chandra coefficient
+### 12. Blattner multiplicity with a Harish–Chandra coefficient
 
 **Assumption.** Suppose $`\mathcal R_P^\bullet Z`$ is concentrated and
 $`Y\simeq\mathcal R_P^{S_P}Z`$ is Harish–Chandra. The
@@ -437,7 +409,7 @@ $`m_i`$ of $`\chi_i`$ in $`Z|_{K_L}\otimes\det U_n\otimes\mathrm{Sym}\,U_n`$
 uses the dimensions of the joint highest weight spaces in each matrix
 polynomial algebra. The two highest weights are summed independently.
 
-**Lean declaration.** [`Upq.Aq.External.blattner`](../../../lean/Upq/Aq/CompactEuler.lean#L447). [Printed type](../../../lean/verification/axiom-statements.txt#L116).
+**Lean declaration.** [`Upq.Aq.External.blattner`](../../../lean/Upq/Aq/CompactEuler.lean#L447). [Printed type](../../../lean/verification/axiom-statements.txt#L100).
 
 **Justification.** [Vogan, Theorem 6.3.12, pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190)
 applies to finite-length inducing modules. [Lemma 12](Justification.md#euler-classes-and-finite-characters)
@@ -446,7 +418,7 @@ Lean proves the [Cauchy decomposition](../../../lean/Upq/Aq/RectangularCauchy.le
 [finite support](../../../lean/Upq/Aq/CompactEuler.lean#L351) and the [two-rectangle formula](../../../lean/Upq/Aq/CompactEuler.lean#L474).
 The distinguished block may be infinite-dimensional.
 
-### 14. Blattner formula for finite-dimensional inducing modules
+### 13. Blattner formula for finite-dimensional inducing modules
 
 **Assumption.** Let $`Z`$ be a finite-dimensional Levi module and
 $`F`$ a simple compact type. Write $`(r_i,s_i)`$ for the block signatures.
@@ -469,7 +441,7 @@ Here $`|W_{K_L}|=\prod_i r_i!s_i!`$. The character of $`Z`$ is taken in any
 diagonal eigenbasis. Its coordinates may be assigned to the two rows
 in any order preserving the block labels and the prescribed row sizes.
 
-**Lean declaration.** [`Upq.Aq.Pf.External.finiteBlattner`](../../../lean/Upq/Aq/CompactTests.lean#L116). [Printed type](../../../lean/verification/axiom-statements.txt#L135).
+**Lean declaration.** [`Upq.Aq.Pf.External.finiteBlattner`](../../../lean/Upq/Aq/CompactTests.lean#L116). [Printed type](../../../lean/verification/axiom-statements.txt#L119).
 
 **Justification.** Apply [Vogan, Theorem 6.3.12 and (6.3.13), pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190)
 and [Weyl integration, Conrad–Landesman, Theorem 15.3](https://math.stanford.edu/~conrad/210CPage/handouts/lie_groups_notes.pdf#page=66)

@@ -1,5 +1,4 @@
-import Upq.Connected
-import ClassicalFPP.PairCoordinateAdjointTransport
+import Upq.Aq.PairMap
 import ClassicalFPP.RelativePairCoefficients
 import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
@@ -18,18 +17,6 @@ section
 open Representations
 
 /-! ## Projection onto the upper and lower summands of a compact pair -/
-
-structure PairMap (P : GKCoordinates C g) (M : GKCoordinates B g) where
-  coordinate : B →ₐc[ℂ] C
-  lie : g →ₗ⁅ℂ⁆ g
-  compatibility : ∀ D, lie (P.inclusion D) = M.inclusion (coordinateTangentMap coordinate D)
-
-def PairMap.restrict [Rp : P.Presentation] [R : M.Presentation] (a : PairMap P M) (hp : ConnectedPair P) :
-    Representations.{0} M ⥤ Representations.{0} P :=
-  letI := finiteTangent P
-  pairCoordinateTransportFunctor M P a.coordinate a.lie a.compatibility
-    (pairCoordinate_adjoint_of_connected M P a.coordinate a.lie Rp.separates hp
-      R.adjoint_differential Rp.adjoint_differential a.compatibility) Rp.separates
 
 structure SplitPair (P : GKCoordinates C g) (M : GKCoordinates B g) where
   p : ConnectedPair P

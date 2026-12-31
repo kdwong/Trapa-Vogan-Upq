@@ -2,5 +2,11 @@
   "repository": "https://github.com/kdwong/FPP-Level-p",
   "reference_revision": "44f13f4179a7653474ee3a2d1ecdc70c0cdd15e4",
   "other_sources": "Whole-paper FPP sources recorded in the verification table",
-  "verified_module_record": "../../verification/foundations.tsv"
+  "verified_module_record": "../../verification/foundations.tsv",
+  "additional_revisions": {
+    "a154e110e38b134a0390572b1a9e6cd74979d71c": [
+      "ClassicalFPP.DerivedZuckermanStages",
+      "ClassicalFPP.SectionFourZuckermanStages"
+    ]
+  }
 }

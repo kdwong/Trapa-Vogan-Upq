@@ -46,22 +46,6 @@ axiom Upq.Aq.External.good_range : ∀ {p q : ℕ} {G : Upq.UnitaryPair p q} {X 
                 X.IsIrreducible ∧
                   (Z.IsUnitarizable P.conjugation →
                     ((P.N.rightInductionFunctor ⋯ P.N.degree).obj Z).IsUnitarizable G.context.conjugation)
-axiom Upq.Aq.External.stageSequence : ∀ {p q r s : ℕ} {A B I : Upq.Aq.Columns} {G : Upq.UnitaryPair p q}
-  {H : Upq.UnitaryPair r s} {P : Upq.Aq.Parabolic H A} {Q : Upq.Aq.Parabolic H B} {R : Upq.Aq.Parabolic G I}
-  {k : Fin (List.length B)} {u : Upq.Aq.Nest.Within Q.layout k p q},
-  Upq.Aq.Nest.Compatible P Q R u →
-    ∀ {Z : ClassicalFPP.Representations P.pair} {W : ClassicalFPP.Representations R.pair},
-      P.character Z →
-        R.character W →
-          ∃ E,
-            (Upq.Aq.FirstQuadrant.Abuts E fun n => (P.N.rightInductionFunctor ⋯ n).obj Z) ∧
-              ∀ (j : ℕ),
-                ∃ V,
-                  Upq.Aq.Nest.Within.Product G Q u ((R.N.rightInductionFunctor ⋯ j).obj W) V ∧
-                    ∀ (i : ℕ),
-                      Nonempty
-                        ((E.page 2 Upq.Aq.External.stageSequence._proof_1).X (i, j) ≅
-                          (Q.N.rightInductionFunctor ⋯ i).obj V)
 axiom Upq.Aq.External.classification : ∀ {p q : ℕ} {G : Upq.UnitaryPair p q} {X : ClassicalFPP.Representations G.pair},
   X.IsHarishChandra →
     X.IsIrreducible →
@@ -157,7 +141,9 @@ axiom Upq.Aq.Pf.External.finiteBlattner : ∀ {p q : ℕ} (G : Upq.UnitaryPair p
 'Upq.UnitaryPair.Flag.lowest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.BlockInduction.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Blocks.centered_of_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Aq.FirstQuadrant.OneRow.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Nest.Compatible.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Nest.Compatible.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.External.inductionInStages' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Rectangular.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Rectangular.cauchy_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.CompactCharacter.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -187,10 +173,6 @@ axiom Upq.Aq.Pf.External.finiteBlattner : ∀ {p q : ℕ} (G : Upq.UnitaryPair p
  Classical.choice,
  Quot.sound,
  Upq.Aq.External.classification]
-'Upq.Aq.External.inductionInStages' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.Aq.External.stageSequence]
 'Upq.Aq.External.blattnerCauchy' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.blattner]
 'Upq.Aq.External.compact_euler' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.blattner]
 'Upq.Aq.Pf.External.principalSeries' depends on axioms: [propext,

@@ -1,5 +1,5 @@
 module	theorem	assumptions	compact_resolution
-Upq	Upq.corollary14	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.ordinaryFock, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq	Upq.corollary14	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.ordinaryFock, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.ActionAt	Upq.Angular.Space.action_entry		
 Upq.ActionAt	Upq.Angular.Space.auxiliary_entry		
 Upq.ActionAt	Upq.Angular.Space.exchange_index		
@@ -208,6 +208,8 @@ Upq.Aq.AlternatingLift	Upq.Angular.Order.fused_radical	Upq.External.compactModel
 Upq.Aq.AlternatingLift	Upq.Angular.Order.shuffle_radical		
 Upq.Aq.AlternatingLift	Upq.Angular.Space.Supported.card		
 Upq.Aq.AlternatingLift	Upq.Angular.Space.Supported.of_head		
+Upq.Aq.AmbientDegree	Upq.Aq.Nest.Compatible.comparison		
+Upq.Aq.AmbientDegree	Upq.Aq.Nest.Compatible.concentrated		
 Upq.Aq.ArbitraryCharacter	Upq.Aq.Layout.actual_exponent		
 Upq.Aq.ArbitraryCharacter	Upq.Aq.Layout.assign_block		
 Upq.Aq.ArbitraryCharacter	Upq.Aq.Layout.parameter		
@@ -400,6 +402,11 @@ Upq.Aq.BlockRho	Upq.Aq.Parabolic.determinant_sum
 Upq.Aq.BlockRho	Upq.Aq.Parabolic.radical_support		
 Upq.Aq.BlockRho	Upq.Aq.Parabolic.root_diagonal		
 Upq.Aq.BlockRho	Upq.Aq.Parabolic.rootsEquiv_symm		
+Upq.Aq.BlockSection	Upq.Aq.Nest.Corner.absent		
+Upq.Aq.BlockSection	Upq.Aq.Nest.Corner.commutator		
+Upq.Aq.BlockSection	Upq.Aq.Nest.Corner.entry		
+Upq.Aq.BlockSection	Upq.Aq.Nest.Corner.restrict		
+Upq.Aq.BlockSection	Upq.Aq.Nest.Corner.unique		
 Upq.Aq.BlockStage	Upq.Aq.BlockInduction.occurrence		
 Upq.Aq.BlockStage	Upq.Aq.BlockInduction.selected_cochain		
 Upq.Aq.BlockWitness	Upq.Aq.Blocks.coordinates		
@@ -440,19 +447,19 @@ Upq.Aq.BoundedInduction	Upq.Aq.Pf.WeylTensor.induction_bound
 Upq.Aq.BoundedLowest	Upq.Blocks.Equality.of_centered		
 Upq.Aq.BoundedLowest	Upq.Datum.centered_labels	Upq.Aq.External.classification	
 Upq.Aq.BoundedLowest	Upq.Datum.lowest_unique	Upq.Aq.External.classification	
-Upq.Aq.ByPolynomials	Upq.Aq.Encoded.back	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ByPolynomials	Upq.Aq.Encoded.more	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ByPolynomials	Upq.Aq.Encoded.back	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ByPolynomials	Upq.Aq.Encoded.more	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ByPolynomials	Upq.Aq.Encoded.point		
 Upq.Aq.ByPolynomials	Upq.Aq.Gives.bounds		
 Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.balance		
 Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.counts		
 Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.dual		
 Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.empty		
-Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.encode	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.encode	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.insert		
 Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.runs		
 Upq.Aq.ByPolynomials	Upq.Aq.PolynomialResults.uniform		
-Upq.Aq.ByPolynomials	Upq.Aq.by_polynomials	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ByPolynomials	Upq.Aq.by_polynomials	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ByPolynomials	Upq.Aq.decrease		
 Upq.Aq.ByPolynomials	Upq.Aq.extend_band		
 Upq.Aq.ByPolynomials	Upq.Aq.foot_band		
@@ -559,6 +566,8 @@ Upq.Aq.CoinducedAction	Upq.Aq.Rows.permutation_matrix
 Upq.Aq.CoinducedAction	Upq.Aq.frame.congr_simp		
 Upq.Aq.CoinductionTensor	Upq.Aq.Parabolic.coinduceQ_epi		
 Upq.Aq.CoinductionTensor	Upq.Aq.Parabolic.coinduceQ_exact		
+Upq.Aq.CoinductionTensor	Upq.Aq.Parabolic.coinduce_epi		
+Upq.Aq.CoinductionTensor	Upq.Aq.Parabolic.coinduce_homology		
 Upq.Aq.CoinductionTensor	Upq.Aq.Parabolic.restrictQ_finite		
 Upq.Aq.Column	Upq.Aq.Column.card_entries		
 Upq.Aq.Column	Upq.Aq.Column.le_high		
@@ -581,7 +590,7 @@ Upq.Aq.Column	Upq.Aq.rank_nil
 Upq.Aq.Column	Upq.Aq.restored_center		
 Upq.Aq.ColumnRuns	Upq.Aq.Pf.Criterion.results	Upq.External.standardPair	
 Upq.Aq.ColumnRuns	Upq.Aq.Pf.Criterion.runs	Upq.External.standardPair	
-Upq.Aq.ColumnRuns	Upq.Aq.Pf.Criterion.theorem13	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ColumnRuns	Upq.Aq.Pf.Criterion.theorem13	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ColumnRuns	Upq.Aq.Pf.Divisible.run		
 Upq.Aq.ColumnRuns	Upq.Aq.Pf.Indexes.distinct		
 Upq.Aq.ColumnRuns	Upq.Aq.Pf.Indexes.fits		
@@ -625,6 +634,18 @@ Upq.Aq.CompactCochain	Upq.Aq.Parabolic.cochain
 Upq.Aq.CompactCochain	Upq.Aq.Parabolic.compact_finite		
 Upq.Aq.CompactCochain	Upq.Aq.Rows.Realizes.finite		
 Upq.Aq.CompactCochain	Upq.Aq.Rows.tangent_realizes		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.average		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.big		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.bracket		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.commute		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.compact		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.covariant		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.mk.inj		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.mk.injEq		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.mk.sizeOf_spec		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.preserves		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.small		
+Upq.Aq.CompactComplement	Upq.Aq.Nest.Factor.split		
 Upq.Aq.CompactConjugacy	Upq.Aq.Pf.Matching.action		
 Upq.Aq.CompactConjugacy	Upq.Aq.Pf.Matching.instAdditiveRepresentationsBGAmbientPairTensorProductRealComplexA₀SubtypeMemLieSubalgebraLeviNAmbient		
 Upq.Aq.CompactDeterminant	Upq.Aq.Relative.Wedge.action_diagonal		
@@ -748,7 +769,7 @@ Upq.Aq.CompactMaximum	Upq.Aq.Rows.raising
 Upq.Aq.CompactMerge	Upq.Aq.DetPower.compact_iso	Upq.Aq.External.trapa	
 Upq.Aq.CompactMerge	Upq.Aq.DetPower.compact_line	Upq.Aq.External.trapa	
 Upq.Aq.CompactMerge	Upq.Aq.Parabolic.compact_iso	Upq.Aq.External.trapa	
-Upq.Aq.CompactMerge	Upq.Aq.merge_compact	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.CompactMerge	Upq.Aq.merge_compact	Upq.Aq.External.trapa, Upq.External.standardPair	
 Upq.Aq.CompactMultiplicity	Upq.Aq.Parabolic.admissible		
 Upq.Aq.CompactNumerator	Upq.Aq.Pf.Contours.alternating_integral		
 Upq.Aq.CompactNumerator	Upq.Aq.Pf.Contours.alternation		
@@ -851,9 +872,13 @@ Upq.Aq.Concentration	Upq.Aq.Relative.Wedge.positive_iff
 Upq.Aq.Concentration	Upq.Aq.Relative.Wedge.signed_ne		
 Upq.Aq.Concentration	Upq.Aq.Relative.Wedge.threshold		
 Upq.Aq.Concentration	Upq.Aq.Relative.Wedge.weight_positive		
+Upq.Aq.ConnectedCounit	Upq.Aq.Nest.counit_action		
+Upq.Aq.ConnectedCounit	Upq.Aq.Nest.injective		
+Upq.Aq.ConnectedCounit	Upq.Aq.Nest.lift		
+Upq.Aq.ConnectedCounit	Upq.Aq.Nest.natural		
 Upq.Aq.ConsecutiveStage	Upq.Aq.Admissible.shift		
-Upq.Aq.ConsecutiveStage	Upq.Aq.Nest.Segment.stages	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa	
-Upq.Aq.ConsecutiveStage	Upq.Aq.consecutive	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa	
+Upq.Aq.ConsecutiveStage	Upq.Aq.Nest.Segment.stages	Upq.Aq.External.trapa	
+Upq.Aq.ConsecutiveStage	Upq.Aq.consecutive	Upq.Aq.External.trapa	
 Upq.Aq.Coordinates	Upq.Aq.Occurs.fixed		
 Upq.Aq.Coordinates	Upq.Aq.Occurs.rows		
 Upq.Aq.Coordinates	Upq.Aq.Row.Label.sorted		
@@ -1351,6 +1376,9 @@ Upq.Aq.ExteriorTensor	Upq.Aq.Pf.Supported.cut_eq
 Upq.Aq.ExteriorTensor	Upq.Aq.Pf.cut_apply		
 Upq.Aq.ExteriorTensor	Upq.Aq.Pf.cut_monotone		
 Upq.Aq.ExteriorTensor	Upq.Aq.Pf.monotone_from_simples		
+Upq.Aq.FactorInduction	Upq.Aq.Nest.Factor.comparison		
+Upq.Aq.FactorInduction	Upq.Aq.Nest.Factor.forward		
+Upq.Aq.FactorInduction	Upq.Aq.Nest.Factor.reverse		
 Upq.Aq.FallingRun	Upq.Angular.Falling.previous		
 Upq.Aq.FallingRun	Upq.Angular.Falling.reach		
 Upq.Aq.FallingRun	Upq.Angular.Falling.run		
@@ -1363,13 +1391,13 @@ Upq.Aq.Far	Upq.Aq.margin_exists
 Upq.Aq.FarColumn	Upq.Aq.Band.ext		
 Upq.Aq.FarColumn	Upq.Aq.Band.upper_band		
 Upq.Aq.FarColumn	Upq.Aq.BottomOrder.invert		
-Upq.Aq.FarColumn	Upq.Aq.BottomOrder.place	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.FarColumn	Upq.Aq.BottomOrder.sort	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.FarColumn	Upq.Aq.Encoded.far	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.FarColumn	Upq.Aq.Gives.merge	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.FarColumn	Upq.Aq.BottomOrder.place	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.FarColumn	Upq.Aq.BottomOrder.sort	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.FarColumn	Upq.Aq.Encoded.far	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.FarColumn	Upq.Aq.Gives.merge	Upq.Aq.External.trapa, Upq.External.standardPair	
 Upq.Aq.FarColumn	Upq.Aq.PrefixCounts.balanced		
 Upq.Aq.FarColumn	Upq.Aq.PrefixCounts.pure		
-Upq.Aq.FarColumn	Upq.Aq.bottom_placement	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.FarColumn	Upq.Aq.bottom_placement	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.FarColumn	Upq.Aq.far_split		
 Upq.Aq.FarColumn	Upq.Aq.gap_cut		
 Upq.Aq.FarColumn	Upq.Aq.last_band		
@@ -1688,6 +1716,11 @@ Upq.Aq.InitialMetric	Upq.Angular.Space.theta_entry
 Upq.Aq.InitialMetric	Upq.Angular.Space.theta_pair		
 Upq.Aq.InitialMetric	Upq.Angular.Space.theta_principal		
 Upq.Aq.InitialMetric	Upq.Angular.Space.theta_signed		
+Upq.Aq.InnerCoinduction	Upq.Aq.Nest.Compatible.extend		
+Upq.Aq.InnerCoinduction	Upq.Aq.Nest.Compatible.image		
+Upq.Aq.InnerCoinduction	Upq.Aq.Nest.Compatible.induced		
+Upq.Aq.InnerCoinduction	Upq.Aq.Nest.Compatible.kill		
+Upq.Aq.InnerCoinduction	Upq.Aq.Nest.Compatible.lower		
 Upq.Aq.InsertModule	Upq.Aq.outside.congr_simp		
 Upq.Aq.IntegralPairs	Upq.Aq.Blocks.Saturated.identify		
 Upq.Aq.IntegralPairs	Upq.Aq.Bounded.angular		
@@ -1741,7 +1774,7 @@ Upq.Aq.Interior	Upq.Aq.Gives.big
 Upq.Aq.Interior	Upq.Aq.Gives.inside	Upq.External.standardPair	
 Upq.Aq.Interior	Upq.Aq.Gives.labels		
 Upq.Aq.Interior	Upq.Aq.Gives.reorder		
-Upq.Aq.Interior	Upq.Aq.Gives.sort	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Interior	Upq.Aq.Gives.sort	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.Interior	Upq.Aq.Gives.toSquare		
 Upq.Aq.Interior	Upq.Aq.Link.cons		
 Upq.Aq.Interior	Upq.Aq.Link.left		
@@ -1756,8 +1789,8 @@ Upq.Aq.Interior	Upq.Aq.Reorder.labels
 Upq.Aq.Interior	Upq.Aq.Represents.transfer		
 Upq.Aq.Interior	Upq.Aq.Square.adm		
 Upq.Aq.Interior	Upq.Aq.Square.sig		
-Upq.Aq.Interior	Upq.Aq.Travel.cross	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Interior	Upq.Aq.Travel.pass	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Interior	Upq.Aq.Travel.cross	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Interior	Upq.Aq.Travel.pass	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.Interior	Upq.Aq.Travel.reverse		
 Upq.Aq.Interior	Upq.Aq.Wings.E_high		
 Upq.Aq.Interior	Upq.Aq.Wings.E_low		
@@ -1768,7 +1801,7 @@ Upq.Aq.Interior	Upq.Aq.Wings.W_low
 Upq.Aq.Interior	Upq.Aq.Wings.cover		
 Upq.Aq.Interior	Upq.Aq.Wings.exists_for		
 Upq.Aq.Interior	Upq.Aq.Wings.exists_size		
-Upq.Aq.Interior	Upq.Aq.Wings.extend_iff	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa	
+Upq.Aq.Interior	Upq.Aq.Wings.extend_iff	Upq.Aq.External.trapa	
 Upq.Aq.Interior	Upq.Aq.Wings.high		
 Upq.Aq.Interior	Upq.Aq.Wings.large		
 Upq.Aq.Interior	Upq.Aq.Wings.low		
@@ -1776,9 +1809,9 @@ Upq.Aq.Interior	Upq.Aq.Wings.mk.inj
 Upq.Aq.Interior	Upq.Aq.Wings.mk.injEq		
 Upq.Aq.Interior	Upq.Aq.Wings.mk.sizeOf_spec		
 Upq.Aq.Interior	Upq.Aq.Wings.pos		
-Upq.Aq.Interior	Upq.Aq.Wings.produce	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
-Upq.Aq.Interior	Upq.Aq.Wings.restore	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
-Upq.Aq.Interior	Upq.Aq.Wings.result	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa	
+Upq.Aq.Interior	Upq.Aq.Wings.produce	Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.Interior	Upq.Aq.Wings.restore	Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.Interior	Upq.Aq.Wings.result	Upq.Aq.External.trapa	
 Upq.Aq.Interior	Upq.Aq.Wings.sig		
 Upq.Aq.Interior	Upq.Aq.Wings.surroundings		
 Upq.Aq.Interior	Upq.Aq.bands_entries		
@@ -1965,7 +1998,6 @@ Upq.Aq.LeviFactor	Upq.Aq.Parabolic.factor_exists
 Upq.Aq.LeviHighest	Upq.Aq.Pf.WeylTensor.TopCoefficient.tensor		
 Upq.Aq.LeviHighest	Upq.Aq.Pf.WeylTensor.compact_coefficient		
 Upq.Aq.LeviIdentification	Upq.Aq.Nest.Within.Product.isZero		
-Upq.Aq.LeviIdentification	Upq.Aq.Nest.Within.Product.iso		
 Upq.Aq.LeviIdentification	Upq.Aq.Parabolic.induction_isZero		
 Upq.Aq.LeviLift	Upq.Aq.Defining.defining		
 Upq.Aq.LeviLift	Upq.Aq.Defining.det		
@@ -2113,20 +2145,20 @@ Upq.Aq.LocalMoves	Upq.Aq.Congruent.right
 Upq.Aq.LocalMoves	Upq.Aq.Congruent.same		
 Upq.Aq.LocalMoves	Upq.Aq.Congruent.symm		
 Upq.Aq.LocalMoves	Upq.Aq.Congruent.trans		
-Upq.Aq.LocalMoves	Upq.Aq.Exchange.move	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.LocalMoves	Upq.Aq.Fusion.move	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.LocalMoves	Upq.Aq.Inside.allowed	Upq.Aq.External.blattner, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
-Upq.Aq.LocalMoves	Upq.Aq.Inside.big_first	Upq.Aq.External.blattner, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
-Upq.Aq.LocalMoves	Upq.Aq.Inside.big_last	Upq.Aq.External.blattner, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.LocalMoves	Upq.Aq.Exchange.move	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.LocalMoves	Upq.Aq.Fusion.move	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.LocalMoves	Upq.Aq.Inside.allowed	Upq.Aq.External.blattner, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.LocalMoves	Upq.Aq.Inside.big_first	Upq.Aq.External.blattner, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.LocalMoves	Upq.Aq.Inside.big_last	Upq.Aq.External.blattner, Upq.Aq.External.trapa, Upq.External.standardPair	
 Upq.Aq.LocalMoves	Upq.Aq.Inside.left		
-Upq.Aq.LocalMoves	Upq.Aq.Inside.live	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.LocalMoves	Upq.Aq.Inside.live	Upq.Aq.External.trapa, Upq.External.standardPair	
 Upq.Aq.LocalMoves	Upq.Aq.Inside.part		
-Upq.Aq.LocalMoves	Upq.Aq.Inside.replace	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.LocalMoves	Upq.Aq.Inside.replace	Upq.Aq.External.trapa, Upq.External.standardPair	
 Upq.Aq.LocalMoves	Upq.Aq.Inside.right		
 Upq.Aq.LocalMoves	Upq.Aq.Inside.tail		
 Upq.Aq.LocalMoves	Upq.Aq.Live.inside		
 Upq.Aq.LocalMoves	Upq.Aq.Live.replace		
-Upq.Aq.LocalMoves	Upq.Aq.Same.among	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.LocalMoves	Upq.Aq.Same.among	Upq.Aq.External.trapa, Upq.External.standardPair	
 Upq.Aq.LocalMoves	Upq.Aq.exchange_exists		
 Upq.Aq.LocalMoves	Upq.Aq.two_pos		
 Upq.Aq.LongBlock	Upq.Angular.Reach.prepend		
@@ -2183,14 +2215,14 @@ Upq.Aq.Main	Upq.Aq.Parabolic.weakly_fair_unitary	Upq.Aq.External.weaklyFair
 Upq.Aq.Main	Upq.Aq.Presentation.integral		
 Upq.Aq.Main	Upq.Aq.Presentation.properties	Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair	
 Upq.Aq.Main	Upq.Aq.Presentation.simple	Upq.Aq.External.trapa	
-Upq.Aq.Main	Upq.theorem13	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Main	Upq.theorem13_characters	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Main	Upq.theorem13_degree	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Main	Upq.theorem13_explicit	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Main	Upq.theorem13_image	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Main	Upq.theorem13_roots	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Main	Upq.theorem13_spectrum	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Main	Upq.weakly_fair_characters	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Main	Upq.theorem13	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Main	Upq.theorem13_characters	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Main	Upq.theorem13_degree	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Main	Upq.theorem13_explicit	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Main	Upq.theorem13_image	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Main	Upq.theorem13_roots	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Main	Upq.theorem13_spectrum	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Main	Upq.weakly_fair_characters	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.Aq.Pf.External.finiteBlattner, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.MarkedRows	Upq.Angular.Marked.keep		
 Upq.Aq.MarkedRows	Upq.Angular.Marked.ordered		
 Upq.Aq.MarkedRows	Upq.Angular.Marked.pass		
@@ -2274,6 +2306,15 @@ Upq.Aq.MatrixEuler	Upq.Aq.exists_label
 Upq.Aq.MatrixEuler	Upq.Aq.occurs_at		
 Upq.Aq.MatrixEuler	Upq.Aq.pair_eq		
 Upq.Aq.MatrixEuler	Upq.Aq.positive_multiplicity		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.bracket		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.diagonal_mem		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.embed_matrix		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.extract_eq		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.ofRow		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.outer		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.section_eq		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.sub_mem		
+Upq.Aq.MatrixStage	Upq.Aq.Nest.Within.supported		
 Upq.Aq.Meeting	Upq.Angular.ShiftRun.meet		
 Upq.Aq.Meeting	Upq.Angular.separated_le		
 Upq.Aq.Meeting	Upq.Angular.separated_lower		
@@ -2375,6 +2416,10 @@ Upq.Aq.NormalizedCenter	Upq.Aq.Parabolic.positive_le
 Upq.Aq.NormalizedCenter	Upq.Aq.Parabolic.positive_zero		
 Upq.Aq.NormalizedCenter	Upq.Aq.Parabolic.spectrum_of_coinduced		
 Upq.Aq.NormalizedCenter	Upq.Aq.Parabolic.spectrum_of_levi		
+Upq.Aq.NormalizedStages	Upq.Aq.Nest.Compatible.incl.congr_simp		
+Upq.Aq.NormalizedStages	Upq.Aq.Nest.Compatible.normalized_line		
+Upq.Aq.NormalizedStages	Upq.Aq.Nest.Compatible.split_twist		
+Upq.Aq.NormalizedStages	Upq.Aq.Nest.Compatible.trace_projection		
 Upq.Aq.NumeratorSymmetry	Upq.Aq.Pf.WeylTensor.numerator_move		
 Upq.Aq.NumeratorSymmetry	Upq.Aq.Pf.WeylTensor.singular_numerator		
 Upq.Aq.OneDegree	Upq.Aq.CompactRelative.matching		
@@ -2392,7 +2437,7 @@ Upq.Aq.OrderedPermutation	Upq.Aq.Pf.Matching.side
 Upq.Aq.OrdinaryCharacter	Upq.Aq.Pf.Refine.determinant_shift		
 Upq.Aq.OrdinaryCharacter	Upq.Aq.Pf.Refine.monomial_add		
 Upq.Aq.OrdinaryCharacter	Upq.Aq.Pf.Refine.ordinary_character		
-Upq.Aq.OriginalRank	Upq.Aq.Encoded.sorted	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.OriginalRank	Upq.Aq.Encoded.sorted	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.OriginalRank	Upq.Aq.JoinedColumn.down		
 Upq.Aq.OriginalRank	Upq.Aq.JoinedColumn.high		
 Upq.Aq.OriginalRank	Upq.Aq.JoinedColumn.low		
@@ -2401,19 +2446,24 @@ Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.bounds
 Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.first		
 Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.high		
 Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.highs		
-Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.inner	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.link	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.inner	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.link	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.low		
 Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.lows		
 Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.middle		
-Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.outer	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.realize	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.outer	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.realize	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.second		
 Upq.Aq.OriginalRank	Upq.Aq.TwoCuts.sig		
-Upq.Aq.OriginalRank	Upq.Aq.at_rank	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.OriginalRank	Upq.Aq.at_rank	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.OriginalRank	Upq.Aq.join_exists		
 Upq.Aq.OriginalRank	Upq.Aq.split_band		
 Upq.Aq.OriginalRank	Upq.Aq.split_bands		
+Upq.Aq.OuterDegree	Upq.Aq.Nest.Compatible.extract_projection		
+Upq.Aq.OuterDegree	Upq.Aq.Nest.Compatible.identifies		
+Upq.Aq.OuterDegree	Upq.Aq.Nest.Compatible.normalized_product		
+Upq.Aq.OuterDegree	Upq.Aq.Nest.Compatible.product_iso		
+Upq.Aq.OuterDegree	Upq.Aq.Nest.Compatible.vanishes		
 Upq.Aq.OuterLabels	Upq.Aq.Blocks.extend_valid		
 Upq.Aq.OuterLabels	Upq.Aq.Blocks.nodup_scale		
 Upq.Aq.OuterLabels	Upq.Aq.Blocks.outer_bounds		
@@ -2430,6 +2480,15 @@ Upq.Aq.PairCoordinates	Upq.Aq.Blocks.signed
 Upq.Aq.PairCoordinates	Upq.Aq.Blocks.steps_scaled		
 Upq.Aq.PairCoordinates	Upq.Aq.translateEntries_add		
 Upq.Aq.PairCoordinates	Upq.Aq.translateEntries_inj		
+Upq.Aq.PairMap	Upq.Aq.PairMap.action		
+Upq.Aq.PairMap	Upq.Aq.PairMap.compatibility		
+Upq.Aq.PairMap	Upq.Aq.PairMap.instAdditiveRepresentationsRestrict		
+Upq.Aq.PairMap	Upq.Aq.PairMap.instPreservesEpimorphismsRepresentationsRestrict		
+Upq.Aq.PairMap	Upq.Aq.PairMap.instPreservesHomologyRepresentationsRestrict		
+Upq.Aq.PairMap	Upq.Aq.PairMap.instPreservesMonomorphismsRepresentationsRestrict		
+Upq.Aq.PairMap	Upq.Aq.PairMap.mk.inj		
+Upq.Aq.PairMap	Upq.Aq.PairMap.mk.injEq		
+Upq.Aq.PairMap	Upq.Aq.PairMap.mk.sizeOf_spec		
 Upq.Aq.PairedProjection	Upq.Aq.Pf.Isotropic.Fibre.Projects.diagonal		
 Upq.Aq.PairedProjection	Upq.Aq.Pf.Isotropic.Fibre.Projects.radical		
 Upq.Aq.PairedProjection	Upq.Aq.Pf.Isotropic.Fibre.Projects.residual		
@@ -2518,10 +2577,6 @@ Upq.Aq.Postcomposition	Upq.Aq.SplitPair.Target.sq
 Upq.Aq.Postcomposition	Upq.Aq.SplitPair.Target.top_mono		
 Upq.Aq.PowerModule	Upq.Aq.ConnectedPair.by_evaluation		
 Upq.Aq.PowerModule	Upq.Aq.ConnectedPair.power_action		
-Upq.Aq.PowerModule	Upq.Aq.PairMap.compatibility		
-Upq.Aq.PowerModule	Upq.Aq.PairMap.mk.inj		
-Upq.Aq.PowerModule	Upq.Aq.PairMap.mk.injEq		
-Upq.Aq.PowerModule	Upq.Aq.PairMap.mk.sizeOf_spec		
 Upq.Aq.PowerModule	Upq.Aq.SplitPair.aa		
 Upq.Aq.PowerModule	Upq.Aq.SplitPair.ab		
 Upq.Aq.PowerModule	Upq.Aq.SplitPair.add		
@@ -2682,7 +2737,7 @@ Upq.Aq.RankSigns	Upq.Aq.Realization.contracted_coeff
 Upq.Aq.RankSigns	Upq.Aq.Realization.contracted_rep		
 Upq.Aq.RankSigns	Upq.Aq.Realization.mixed_pairing		
 Upq.Aq.RankSigns	Upq.Aq.Realization.mixed_transfer	Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.RankSigns	Upq.Aq.by_columns	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.RankSigns	Upq.Aq.by_columns	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.RankSigns	Upq.Aq.freeCap_elementary		
 Upq.Aq.RankSigns	Upq.Aq.freeCap_equiv		
 Upq.Aq.RankSigns	Upq.Aq.freeCup_elementary		
@@ -2692,6 +2747,11 @@ Upq.Aq.RankSigns	Upq.Aq.rMatrix_elementary
 Upq.Aq.RankSigns	Upq.Aq.rMatrix_equiv		
 Upq.Aq.RankSigns	Upq.Aq.rank_signs	Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.RankSigns	Upq.Aq.sum_bend		
+Upq.Aq.RationalStages	Upq.Aq.Nest.generator		
+Upq.Aq.RationalStages	Upq.Aq.Nest.invariant		
+Upq.Aq.RationalStages	Upq.Aq.Nest.restricted		
+Upq.Aq.RationalStages	Upq.Aq.Nest.separated		
+Upq.Aq.RationalStages	Upq.Aq.Nest.transitive		
 Upq.Aq.RealCenter	Upq.Aq.Pf.Isotropic.Induced.central_coefficient		
 Upq.Aq.RealCenter	Upq.Aq.Pf.Isotropic.highest_functional		
 Upq.Aq.RealChange	Upq.Aq.Pf.Isotropic.Axial.conjugate_apply		
@@ -2822,8 +2882,20 @@ Upq.Aq.RectangularWeights	Upq.Aq.Two.Part.mk.injEq
 Upq.Aq.RectangularWeights	Upq.Aq.Two.Part.mk.sizeOf_spec		
 Upq.Aq.RectangularWeights	Upq.Aq.Two.Part.nonneg		
 Upq.Aq.RectangularWeights	Upq.Aq.Two.Part.pad		
-Upq.Aq.Reduction	Upq.Aq.of_upper	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
-Upq.Aq.Reduction	Upq.Aq.reduction	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.standardPair	
+Upq.Aq.Reduction	Upq.Aq.of_upper	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.Reduction	Upq.Aq.reduction	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.standardPair	
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.block		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.compact		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.degree		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.determinant		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.diagonal		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.exponent_zero		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.line		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.projection		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.roots		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.unaltered		
+Upq.Aq.Refinement	Upq.Aq.Nest.Compatible.upper		
+Upq.Aq.Refinement	Upq.Aq.Nest.Segment.Agrees.compatible		
 Upq.Aq.ReflectionTrace	Upq.Aq.Pf.WeylTensor.reflection_trace		
 Upq.Aq.RegularSpan	Upq.Aq.Pf.WeylTensor.regular_span		
 Upq.Aq.Relabel	Upq.Aq.Layout.relabel_block		
@@ -2873,35 +2945,35 @@ Upq.Aq.RestrictedInjectives	Upq.Aq.UpperFactor.mk.injEq
 Upq.Aq.RestrictedInjectives	Upq.Aq.UpperFactor.mk.sizeOf_spec		
 Upq.Aq.RestrictedInjectives	Upq.Aq.UpperFactor.span		
 Upq.Aq.RestrictedInjectives	Upq.Aq.UpperFactor.vanish		
-Upq.Aq.Retraction	Upq.Aq.Parts.merge	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
-Upq.Aq.Retraction	Upq.Aq.Parts.retract	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
-Upq.Aq.Retraction	Upq.Aq.retract	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.Retraction	Upq.Aq.Parts.merge	Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.Retraction	Upq.Aq.Parts.retract	Upq.Aq.External.trapa, Upq.External.standardPair	
+Upq.Aq.Retraction	Upq.Aq.retract	Upq.Aq.External.trapa, Upq.External.standardPair	
 Upq.Aq.ReturnColumn	Upq.Aq.Admissible.remove		
 Upq.Aq.ReturnColumn	Upq.Aq.Column.lower_exists		
 Upq.Aq.ReturnColumn	Upq.Aq.Column.same_band		
 Upq.Aq.ReturnColumn	Upq.Aq.Column.size_eq		
 Upq.Aq.ReturnColumn	Upq.Aq.Column.up		
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.above		
-Upq.Aq.ReturnColumn	Upq.Aq.Cut.back	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Cut.back	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.balance		
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.below		
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.counts		
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.interior		
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.interior_range		
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.last		
-Upq.Aq.ReturnColumn	Upq.Aq.Cut.lift	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ReturnColumn	Upq.Aq.Cut.link	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ReturnColumn	Upq.Aq.Cut.restore	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Cut.lift	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Cut.link	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Cut.restore	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.shifted		
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.size		
 Upq.Aq.ReturnColumn	Upq.Aq.Cut.square		
-Upq.Aq.ReturnColumn	Upq.Aq.Produces.back	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ReturnColumn	Upq.Aq.Produces.presentation	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ReturnColumn	Upq.Aq.Wings.enter	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ReturnColumn	Upq.Aq.Wings.exit	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ReturnColumn	Upq.Aq.Wings.fuse_exit	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ReturnColumn	Upq.Aq.Wings.left_end	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.ReturnColumn	Upq.Aq.Wings.right_end	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Produces.back	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Produces.presentation	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Wings.enter	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Wings.exit	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Wings.fuse_exit	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Wings.left_end	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ReturnColumn	Upq.Aq.Wings.right_end	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ReturnColumn	Upq.Aq.admissible_turn		
 Upq.Aq.ReturnColumn	Upq.Aq.admissible_turn_left		
 Upq.Aq.ReturnColumn	Upq.Aq.admissible_turn_right		
@@ -3039,7 +3111,13 @@ Upq.Aq.Saturation	Upq.Aq.Blocks.steps_iff
 Upq.Aq.ScalarCoordinate	Upq.Aq.coinduced_bound		
 Upq.Aq.ScalarCoordinate	Upq.Aq.coinduced_weight		
 Upq.Aq.ScalarCoordinate	Upq.Aq.weight_sum_nonpos		
-Upq.Aq.ScalarPlan	Upq.Aq.from_lists	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.ScalarDiagonal	Upq.Aq.Nest.Within.commutator_zero		
+Upq.Aq.ScalarDiagonal	Upq.Aq.Nest.Within.diagonal_matrix		
+Upq.Aq.ScalarDiagonal	Upq.Aq.Nest.Within.difference		
+Upq.Aq.ScalarDiagonal	Upq.Aq.Nest.Within.distinct		
+Upq.Aq.ScalarDiagonal	Upq.Aq.Nest.Within.extend_intertwiner		
+Upq.Aq.ScalarDiagonal	Upq.Aq.Nest.Within.extract_diagonal		
+Upq.Aq.ScalarPlan	Upq.Aq.from_lists	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.good_range, Upq.Aq.External.langlands, Upq.Aq.External.methodII, Upq.Aq.External.separatedPartition, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ScalarPlan	Upq.Aq.intervals	Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ScalarPlan	Upq.Aq.scalar	Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.ScalarPlan	Upq.Aq.two_bands	Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
@@ -3199,31 +3277,27 @@ Upq.Aq.Simultaneous	Upq.Aq.Correspondence.same_pair
 Upq.Aq.Simultaneous	Upq.Aq.Correspondence.stableD		
 Upq.Aq.Simultaneous	Upq.Aq.Correspondence.stableP		
 Upq.Aq.Simultaneous	Upq.Aq.Correspondence.transpose		
-Upq.Aq.SingleRow	Upq.Aq.FirstQuadrant.OneRow.collapse		
-Upq.Aq.SingleRow	Upq.Aq.FirstQuadrant.OneRow.off		
-Upq.Aq.SingleRow	Upq.Aq.FirstQuadrant.OneRow.persists		
-Upq.Aq.SingleRow	Upq.Aq.FirstQuadrant.OneRow.zero		
 Upq.Aq.Slide	Upq.Aq.Column.Before.inversion		
 Upq.Aq.Slide	Upq.Aq.Column.band_eq		
 Upq.Aq.Slide	Upq.Aq.Encloses.same		
-Upq.Aq.Slide	Upq.Aq.Exchange.reorder	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Slide	Upq.Aq.Inside.swap	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.Exchange.reorder	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.Inside.swap	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.Slide	Upq.Aq.Reorder.before		
 Upq.Aq.Slide	Upq.Aq.Reorder.center		
 Upq.Aq.Slide	Upq.Aq.Reorder.cons		
 Upq.Aq.Slide	Upq.Aq.Reorder.every		
 Upq.Aq.Slide	Upq.Aq.Reorder.find		
-Upq.Aq.Slide	Upq.Aq.Reorder.insert	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.Reorder.insert	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.Slide	Upq.Aq.Reorder.left		
 Upq.Aq.Slide	Upq.Aq.Reorder.perm		
 Upq.Aq.Slide	Upq.Aq.Reorder.refl		
 Upq.Aq.Slide	Upq.Aq.Reorder.right		
 Upq.Aq.Slide	Upq.Aq.Reorder.same		
-Upq.Aq.Slide	Upq.Aq.Reorder.sort	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.Reorder.sort	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.Slide	Upq.Aq.Reorder.symm		
 Upq.Aq.Slide	Upq.Aq.Reorder.trans		
-Upq.Aq.Slide	Upq.Aq.Travel.left	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Slide	Upq.Aq.Travel.right	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.Travel.left	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.Travel.right	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.Slide	Upq.Aq.Travel.unique		
 Upq.Aq.Slide	Upq.Aq.admissible_append		
 Upq.Aq.Slide	Upq.Aq.admissible_cons		
@@ -3237,12 +3311,12 @@ Upq.Aq.Slide	Upq.Aq.excess_append
 Upq.Aq.Slide	Upq.Aq.excess_cons		
 Upq.Aq.Slide	Upq.Aq.excess_nil		
 Upq.Aq.Slide	Upq.Aq.excess_turn		
-Upq.Aq.Slide	Upq.Aq.fair_order	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Slide	Upq.Aq.place	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Slide	Upq.Aq.presentation	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Slide	Upq.Aq.slide_left	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Slide	Upq.Aq.slide_right	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
-Upq.Aq.Slide	Upq.Aq.unitary_induction	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.stageSequence, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.fair_order	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.place	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.presentation	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.slide_left	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.slide_right	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
+Upq.Aq.Slide	Upq.Aq.unitary_induction	Upq.Aq.External.blattner, Upq.Aq.External.classification, Upq.Aq.External.methodII, Upq.Aq.External.trapa, Upq.Aq.External.weaklyFair, Upq.External.compactModel, Upq.External.standardGeneration, Upq.External.standardPair	
 Upq.Aq.SpectralLength	Upq.Aq.Pf.finite_quotient		
 Upq.Aq.SpectralLength	Upq.Aq.Pf.finite_subobject		
 Upq.Aq.SpectralLength	Upq.Aq.Pf.multiplicity_exact		
@@ -3274,6 +3348,12 @@ Upq.Aq.StablePair	Upq.Aq.Layout.truncate_mem
 Upq.Aq.StablePair	Upq.Aq.Layout.truncate_mul		
 Upq.Aq.StablePair	Upq.Aq.matrixSupported_mul		
 Upq.Aq.StablePair	Upq.Aq.mul_support		
+Upq.Aq.StageFactors	Upq.Aq.Nest.Compatible.different		
+Upq.Aq.StageFactors	Upq.Aq.Nest.Compatible.inclusion_diff		
+Upq.Aq.StageFactors	Upq.Aq.Nest.Compatible.projection_diff		
+Upq.Aq.StageFactors	Upq.Aq.Nest.Compatible.sub_entry		
+Upq.Aq.StageFactors	Upq.Aq.Nest.Within.inclusion_diff		
+Upq.Aq.StageFactors	Upq.Aq.Nest.Within.projection_diff		
 Upq.Aq.StageLayouts	Upq.Aq.Nest.Segment.Agrees.card_eq		
 Upq.Aq.StageLayouts	Upq.Aq.Nest.Segment.Agrees.contracted		
 Upq.Aq.StageLayouts	Upq.Aq.Nest.Segment.Agrees.expanded		
@@ -3300,6 +3380,15 @@ Upq.Aq.StageLayouts	Upq.Aq.Nest.Segment.outside_rank
 Upq.Aq.StageLayouts	Upq.Aq.Nest.Segment.refine_layout		
 Upq.Aq.StageLayouts	Upq.Aq.Nest.Segment.refine_one		
 Upq.Aq.StageLayouts	Upq.Aq.Nest.Segment.same		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.composite		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.finer		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.inclusion		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.inner_entry		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.nested		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.onto		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.outer_entry		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.restriction		
+Upq.Aq.StageRestriction	Upq.Aq.Nest.Compatible.tangent_eq		
 Upq.Aq.StageShape	Upq.Aq.Layout.mk.congr_simp		
 Upq.Aq.StageShape	Upq.Aq.Nest.Counts.layout_eq		
 Upq.Aq.StageShape	Upq.Aq.Nest.Segment.coarse_sig		
@@ -3321,10 +3410,27 @@ Upq.Aq.StageShape	Upq.Aq.Nest.select_lower
 Upq.Aq.StageShape	Upq.Aq.Nest.select_upper		
 Upq.Aq.StageShape	Upq.Aq.Nest.total		
 Upq.Aq.StageShape	Upq.Aq.Nest.within_exists		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Compatible.exterior		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Compatible.fine_incl		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Compatible.sub_inclusion		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Within.ambient_incl		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Within.compact_in		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Within.rest_tangent		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Within.rest_zero		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Within.select_matrix		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Within.select_section		
+Upq.Aq.StageTangents	Upq.Aq.Nest.Within.stable		
+Upq.Aq.StageTangents	Upq.Aq.Nest.tangent_image		
+Upq.Aq.StageTwist	Upq.Aq.Nest.Compatible.intermediate_action		
+Upq.Aq.StageTwist	Upq.Aq.Nest.Compatible.intermediate_rest		
+Upq.Aq.StageTwist	Upq.Aq.Nest.Outer.inducing_diff		
+Upq.Aq.StageTwist	Upq.Aq.Nest.Outer.projectionPair		
+Upq.Aq.StageTwist	Upq.Aq.Nest.Outer.twist_diff		
+Upq.Aq.StageTwist	Upq.Aq.Nest.normalized_action		
 Upq.Aq.Stages	Upq.Aq.Insertion.nontrivial		
 Upq.Aq.Stages	Upq.Aq.insertion_frame		
 Upq.Aq.Stages	Upq.Aq.surround_degree		
-Upq.Aq.Stages	Upq.Aq.surround_iff	Upq.Aq.External.stageSequence, Upq.Aq.External.trapa	
+Upq.Aq.Stages	Upq.Aq.surround_iff	Upq.Aq.External.trapa	
 Upq.Aq.Statement	Upq.Aq.compact_flag_fair		
 Upq.Aq.Support	Upq.Aq.Induces.support		
 Upq.Aq.Support	Upq.Aq.Parabolic.chargeWeight_eq		
@@ -3420,20 +3526,8 @@ Upq.Aq.Transfer	Upq.Aq.Grid.shift
 Upq.Aq.Transfer	Upq.Aq.Grid.ue		
 Upq.Aq.Transfer	Upq.Aq.Grid.ui		
 Upq.Aq.Transfer	Upq.Aq.Grid.uu		
-Upq.Aq.Transitivity	Upq.Aq.External.inductionInStages	Upq.Aq.External.stageSequence	
+Upq.Aq.Transitivity	Upq.Aq.External.inductionInStages		
 Upq.Aq.Transitivity	Upq.Aq.External.mediocre	Upq.Aq.External.trapa	
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.block		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.compact		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.degree		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.determinant		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.diagonal		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.exponent_zero		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.line		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.projection		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.roots		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.unaltered		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Compatible.upper		
-Upq.Aq.Transitivity	Upq.Aq.Nest.Segment.Agrees.compatible		
 Upq.Aq.Transitivity	Upq.Aq.admissible_iff_mediocre		
 Upq.Aq.TranslatedTriangles	Upq.Aq.define_twist		
 Upq.Aq.TranslatedTriangles	Upq.Aq.triangle_twist		

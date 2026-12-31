@@ -8,9 +8,9 @@ Entry numbers refer to the [catalogue of assumptions](admissions.md).
 | 2 | [Oscillator representations and the integral](#oscillator-representations) |
 | 3–4, 10 | [Ordinary principal series, including chamber walls](#the-ordinary-principal-series) |
 | 3 | [Intertwining integrals](#intertwining-integrals) |
-| 5–8 | [Normalization and the three ranges](#normalization-and-the-three-ranges) |
-| 9–12 | [Block labels, orientations and separated induction](#the-block-labels) |
-| 13–14 | [Euler classes and compact multiplicities](#euler-classes-and-finite-characters) |
+| 5–7 | [Normalization and the three ranges](#normalization-and-the-three-ranges) |
+| 8–11 | [Block labels, orientations and separated induction](#the-block-labels) |
+| 12–13 | [Euler classes and compact multiplicities](#euler-classes-and-finite-characters) |
 
 ## The algebraic pair
 
@@ -39,7 +39,7 @@ $`X\mapsto-JX^*J`$ on $`\mathfrak{gl}_{p+q}(\mathbb C)`$. Block conjugation acts
 on the off-diagonal blocks, for $`(A,B)\in\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$, by $`T\mapsto ATB^{-1}`$ and $`U\mapsto BUA^{-1}`$.
 The compact types are the tensor products of the two highest weight modules.
 The trivial line suffices for the auxiliary assignment to block data in entry 1.
-Entry 9 assigns block data to a given module by its lowest type and occurrence
+Entry 8 assigns block data to a given module by its lowest type and occurrence
 in an induced series.
 
 ## Oscillator representations
@@ -485,7 +485,7 @@ uses one intertwiner in the common compact picture of entry 3.
 
 ## Normalization and the three ranges
 
-**Convention for entries 5–14.** Let $`\mathfrak q=\mathfrak l+\mathfrak u`$
+**Convention for entries 5–13.** Let $`\mathfrak q=\mathfrak l+\mathfrak u`$
 be the block upper triangular parabolic and put $`K_L=K\cap L`$,
 $`S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$.
 Write $`\mathcal R^j_{\mathfrak q}Z`$ for normalized right induction.
@@ -535,7 +535,7 @@ isomorphism of Theorem 0.53(b). Differentiating invariance for
 $`\mathfrak u(p,q)`$ and extending sesquilinearly gives adjoint
 $`X\mapsto JX^*J`$. On the zero module positivity is vacuous.
 
-**Entry 6.** The equivalent [ordering test](../../../lean/Upq/Aq/Transitivity.lean#L67)
+**Entry 6.** The equivalent [ordering test](../../../lean/Upq/Aq/Transitivity.lean#L20)
 is [Trapa, Definition 3.4 and Lemma 3.5(c)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=6).
 Apply [Theorem 3.1(b)(i),(iv)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5).
 Here one must transfer vanishing in **each** degree from left induction
@@ -570,22 +570,9 @@ test every root of $`\mathfrak u`$. Apply [Knapp–Vogan, Definition 0.49,
 Theorems 0.50(a),(b),(c′) and 0.51(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31).
 Part (b) transfers the unitarity assertion to the right functor.
 
-**Entry 8.** For the [specified refinement](../../../lean/Upq/Aq/Transitivity.lean#L21)
-the quotient of the fine radical by the outer radical is the inner
-radical. Taking top exterior powers gives the tensor product of the two
-determinants. Compact degrees add by the same root decomposition. The
-unchanged factors have identity induction in degree zero. By
-[Vogan, Proposition 6.3.6](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187)
-the terms in bidegree $`(a,b)`$ of the second page are outer induction
-in degree $`a`$ of inner induction in degree $`b`$. In total degree $`n`$
-the incoming and outgoing differentials vanish for $`r\ge n+2`$ by the
-first-quadrant condition. The resulting filtration is the one in
-[entry 8](admissions.md#8-spectral-sequence-for-induction-in-stages).
-The [single-row argument](../../../lean/Upq/Aq/SingleRow.lean) is proved in Lean.
-
 ## The block labels
 
-**Definitions for entries 9–12.** Write $`N=p+q`$. A datum $`D`$ for
+**Definitions for entries 8–11.** Write $`N=p+q`$. A datum $`D`$ for
 $`U(p,q)`$ is a multiset of blocks with distinct contents, ordered when
 needed by decreasing content. In the
 [ordered FPP datum](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockData.lean#L137)
@@ -613,7 +600,7 @@ $`X`$ requires validity and **both** of the following properties.
    from the prescribed block principal series. This is the [subquotient
    condition](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockInduction.lean#L235).
 
-**Entries 9–10.** Start with a lowest type of the given irreducible
+**Entries 8–9.** Start with a lowest type of the given irreducible
 module. [Wong, Algorithm 2.3](https://arxiv.org/pdf/2210.08684#page=4) and
 [Proposition 4.5](https://arxiv.org/pdf/2210.08684#page=12)
 give the compact datum and its inverse. In applying the Hermitian
@@ -654,7 +641,7 @@ with the given lowest type in **both** constructions. The character on
 a complex factor of Method II is $`(z/|z|)^{2c}|z|^{2t}`$.
 [Salamanca-Riba–Vogan, Propositions 4.1–4.2 and Theorem 4.3](https://math.mit.edu/~dav/unitAMrev.pdf#page=23)
 give the passage to real induction with the same split character.
-In entry 10 the unpaired upper contents are $`\rho_h`$ and there
+In entry 9 the unpaired upper contents are $`\rho_h`$ and there
 are no unpaired lower positions. Subtracting $`\rho_h`$ gives the trivial
 residual representation. Repeated exponents allow several dominant
 orders, all giving isomorphic inductions by
@@ -663,7 +650,7 @@ Lemma 6 applies to every realization.
 
 ### Orientation and the two multisets
 
-**Lemma 10 (entry 11).** Let $`D,E`$ label simple Harish–Chandra
+**Lemma 10 (entry 10).** Let $`D,E`$ label simple Harish–Chandra
 modules $`X,V`$ of the same group. Let $`P(D)`$ record each pair
 $`(2c,t)`$ with $`t>0`$, counted with multiplicity. Let $`T(D)`$ delete
 one place in each row for each recorded pair, retain the other entries
@@ -701,7 +688,7 @@ changes whether the orientation is remembered.
 
 ### Restoring the three parts
 
-**Lemma 11 (entry 12).** Let $`N,m>0`$ and let $`X`$ be a simple Harish–Chandra module with labels $`D`$
+**Lemma 11 (entry 11).** Let $`N,m>0`$ and let $`X`$ be a simple Harish–Chandra module with labels $`D`$
 and coordinates $`x+(1-N)/2`$ for $`x`$ in an integral multiset $`L`$.
 Suppose $`M>0`$ is integral and $`-M<x<M+N-1`$ for all $`x\in L`$.
 Take the ordered Levi $`U(0,m)\times U(p,q)\times U(0,m)`$ in
@@ -765,7 +752,7 @@ itself gives the requested simple subquotient. $`\square`$
 Write $`[A]`$ for the class of a finite-length module in the free
 abelian group on simple isomorphism classes, with composition
 multiplicities. Write $`K_L=K\cap L`$, $`U_c=\mathfrak u\cap\mathfrak k`$
-and $`U_n=\mathfrak u\cap\mathfrak p`$. In entries 13–14 use the single
+and $`U_n=\mathfrak u\cap\mathfrak p`$. In entries 12–13 use the single
 convention
 
 $$
@@ -774,15 +761,15 @@ $$
 $$
 
 For finite-dimensional $`Z`$ the [relative complex](../../../lean/Upq/Aq/BoundedInduction.lean)
-bounds the degree and [entry 9](admissions.md#9-block-data-for-a-simple-module-of-real-infinitesimal-character)
+bounds the degree and [entry 8](admissions.md#8-block-data-for-a-simple-module-of-real-infinitesimal-character)
 gives [finitely many possible lowest compact types](../../../lean/Upq/Aq/FiniteTests.lean)
 at each integral infinitesimal character. [Exactness of compact multiplicities](../../../lean/Upq/Aq/SpectralLength.lean)
 therefore bounds the length of each admissible module with that character.
 [Additivity](../../../lean/Upq/Aq/InductionExact.lean) gives the result for all
-finite-dimensional coefficients. In entry 13 the hypothesis of
+finite-dimensional coefficients. In entry 12 the hypothesis of
 concentration reduces the sum to the given Harish–Chandra module.
 
-**Lemma 12 (entries 13 and 14).** For a finite simple compact test $`F`$ the
+**Lemma 12 (entries 12 and 13).** For a finite simple compact test $`F`$ the
 multiplicity of $`F`$ in $`\mathcal E_{\mathfrak q}(Z)`$ equals
 
 $$
@@ -802,7 +789,7 @@ determinant on the coefficient. The signs agree since
 $`(-1)^{S-j}=(-1)^{S+j}`$. Concentration gives the ordinary
 multiplicity in degree $`S`$. $`\square`$
 
-For entry 13, a mixed rectangle from a later compact row $`B`$ to an
+For entry 12, a mixed rectangle from a later compact row $`B`$ to an
 earlier row $`A`$ is $`A\otimes B^*`$. In the symmetric algebra first decompose
 under the two groups separately, with multiplicities the dimensions of
 the joint highest weight spaces in the matrix polynomial algebra.
@@ -811,13 +798,13 @@ $`\dim B`$ to each coordinate on $`A`$ and $`-\dim A`$ to each coordinate on $`B
 On a row outside the distinguished block, at most one nonconstant
 factor occurs. On the distinguished block tensor adjunction moves
 the finite-dimensional factors to the test. This gives exactly
-[the multiplicity in entry 13](../../../lean/Upq/Aq/CompactEuler.lean#L287).
+[the multiplicity in entry 12](../../../lean/Upq/Aq/CompactEuler.lean#L287).
 The [diagonal pairing of partitions](../../../lean/Upq/Aq/RectangularCauchy.lean#L64)
 and the [finite sum](../../../lean/Upq/Aq/CompactEuler.lean#L351) are proved in Lean.
 
 ### The compact formula
 
-**Entry 14.** Apply Lemma 12 to a finite-dimensional $`Z`$. For a
+**Entry 13.** Apply Lemma 12 to a finite-dimensional $`Z`$. For a
 compact test $`F`$, the dual of the first argument contributes
 $`\mathrm{ch}(F^*)\prod_{\alpha\in\Phi(U_c)}(1-e^\alpha)`$, where
 $`\Phi(U_c)`$ is the set of roots of the compact nilradical.

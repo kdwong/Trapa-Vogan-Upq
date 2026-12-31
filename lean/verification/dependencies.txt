@@ -976,7 +976,6 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair]
 'Upq.Aq.recover' depends on axioms: [propext,
@@ -996,7 +995,6 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
  Upq.Aq.External.good_range,
  Upq.Aq.External.langlands,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair]
 'Upq.Aq.Parabolic.theta_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1015,21 +1013,12 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
  Classical.choice,
  Quot.sound,
  Upq.External.standardPair,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa]
 'Upq.Aq.admissible_iff_mediocre' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Nest.Segment.Agrees.characters' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Nest.Segment.Agrees.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Aq.Nest.Segment.stages' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.Aq.External.stageSequence,
- Upq.Aq.External.trapa]
-'Upq.Aq.consecutive' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.Aq.External.stageSequence,
- Upq.Aq.External.trapa]
+'Upq.Aq.Nest.Segment.stages' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.trapa]
+'Upq.Aq.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.trapa]
 'Upq.Aq.DetPower.derived_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.det_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.ChangeSign.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1124,11 +1113,9 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Aq.Rectangular.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.CompactCharacter.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Refine.dual_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Aq.FirstQuadrant.OneRow.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Aq.External.inductionInStages' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.Aq.External.stageSequence]
+'Upq.Aq.Nest.Compatible.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Nest.Compatible.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.External.inductionInStages' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Blattner.EulerPairing.blattner' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Rectangles.Adjacent.fit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Rectangles.Adjacent.pairing' depends on axioms: [propext,
@@ -1302,7 +1289,6 @@ Upq.theorem13 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representa
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]
@@ -1319,7 +1305,6 @@ Upq.weakly_fair_characters {p q : ℕ} (G : Upq.UnitaryPair p q) : G.Theorem13
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]
@@ -1341,7 +1326,6 @@ Upq.theorem13_explicit {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.R
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]
@@ -1363,7 +1347,6 @@ Upq.theorem13_degree {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Rep
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]
@@ -1389,7 +1372,6 @@ Upq.theorem13_roots {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Repr
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]
@@ -1413,7 +1395,6 @@ Upq.theorem13_characters {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]
@@ -1433,7 +1414,6 @@ Upq.theorem13_spectrum {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.R
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]
@@ -1452,7 +1432,6 @@ Upq.theorem13_image {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Repr
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]
@@ -1473,7 +1452,6 @@ Upq.corollary14 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Represen
  Upq.Aq.External.langlands,
  Upq.Aq.External.methodII,
  Upq.Aq.External.separatedPartition,
- Upq.Aq.External.stageSequence,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
  Upq.Aq.Pf.External.finiteBlattner]

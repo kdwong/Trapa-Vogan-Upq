@@ -1,7 +1,7 @@
-Selected 27343 declarations in the dependency closure of the project.
-39299 other declarations in the library modules are outside this closure.
-Checking 18550 declarations in 1315 project modules.
-Checking 8793 declarations in 2025 ABPTV, TauCeti and FPP modules.
+Selected 27762 declarations in the dependency closure of the project.
+39227 other declarations in the library modules are outside this closure.
+Checking 18845 declarations in 1333 project modules.
+Checking 8917 declarations in 2027 ABPTV, TauCeti and FPP modules.
 Included 88 supporting modules in the library declaration count.
 Omitted 32 unsafe or partial declarations.
   Upq.Angular.Space.LayerMap.expand._unsafe_rec
@@ -37,7 +37,7 @@ Omitted 32 unsafe or partial declarations.
   Upq.Angular.Order.operator._unsafe_rec
   Upq.Aq.charge._unsafe_rec
 No checked declaration refers to an omitted declaration.
-The project declares 14 axioms.
+The project declares 13 axioms.
 Upq.External.standardGeneration
 Upq.Aq.External.weaklyFair
 Upq.Aq.External.classification
@@ -48,7 +48,6 @@ Upq.Aq.External.langlands
 Upq.Aq.External.good_range
 Upq.Aq.External.trapa
 Upq.External.compactModel
-Upq.Aq.External.stageSequence
 Upq.Aq.External.separatedPartition
 Upq.External.ordinaryFock
 Upq.Aq.Pf.External.finiteBlattner

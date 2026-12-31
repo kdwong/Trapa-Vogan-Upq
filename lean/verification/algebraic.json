@@ -481,6 +481,7 @@
     "ClassicalFPP.DerivationWeightProduct": "2aca21953db75f37ed03c94c8f2dbadad2320679b1ce65c3a91413b7ad862da1",
     "ClassicalFPP.DerivedEnvelopingEvaluation": "c5dc24275903e658a8dd02d2754c868ad8c91dd8cd6fb0d2603bd13ffbb89239",
     "ClassicalFPP.DerivedZuckermanFiniteMultiplicity": "e1ffc4a1dad203e0c79279d9dc4f5ac9084528c82e0be341459b98da07e40889",
+    "ClassicalFPP.DerivedZuckermanStages": "52239705b6e9fcd6c99674063f57c25bce6bf68e58ffd933961a217695408223",
     "ClassicalFPP.DeterminantDifferential": "fe1949305a080389a80c443a8928a5baf3c358cdb6c1cc8961a40795d8395700",
     "ClassicalFPP.DeterminantTwistInfinitesimalCharacter": "b11fd314ef1ebdc0e0bd42df9382f0d79b57d4f3ec7a7866ad487c571b7248eb",
     "ClassicalFPP.DeterminantUnitaryTwist": "b06b6bfaab803d0a781ec10252af958961a8383049c5e878f94f7101e4630647",
@@ -1296,6 +1297,7 @@
     "ClassicalFPP.SectionFourWholeMatrixLeviCharacter": "4133c5c2b18ceaa4e6afbdd4dc311bed74f3a520d86a37a8859ac4940ddb0bb8",
     "ClassicalFPP.SectionFourWholeMatrixParameterSeparation": "175456f61f5a635abb30e34523e2deca550d757fd811c3a55ad2343e67dcbe3d",
     "ClassicalFPP.SectionFourZuckermanCentralAction": "ac6a70e50d6f9d1b66601b927f16e9e415b8834818c425c86d69b96a2c60a57f",
+    "ClassicalFPP.SectionFourZuckermanStages": "1af7d30dfe722db273610f831643f0ea972f64578cb8659484a39dae510a463c",
     "ClassicalFPP.SectionSevenChamber": "cdd2cbd4fdc5108be39921f0046872c3a1c4cd750188efec768b0a882b3165c1",
     "ClassicalFPP.SectionSevenPairCover": "c0bafbbd1e0b586892118660cba51b448b7bd3e25a3f34a347d4f1f01ee98c20",
     "ClassicalFPP.SectionSixBlocks": "e730083409c92f1994efb369fd7a945d6ffd625e696dc39564daf86d9e50b09c",
@@ -2026,6 +2028,6 @@
   },
   "toolchain": "leanprover/lean4:v4.33.0",
   "manifest": "cea0474fd296d818434ab47a006d1815bc592a9559aac839281e5a6c0119bde2",
-  "audit": "41cb90309ed20b9d39db139fd6d6f462761cc490cbaf173e16d0b2d91ee9b938",
-  "root": "4e594b408fde6dae8758b6c7b2e36ecc9cb81100f7caf5fe199e58ca0c006dea"
+  "audit": "3ab01f63073865e224de6ac49691784ba09e9b24fb82ef1edd9ecf2f60b6ca11",
+  "root": "f34981331778261e1df9783a18d340a4ff967668ca9a09ab4277ba2711591485"
 }

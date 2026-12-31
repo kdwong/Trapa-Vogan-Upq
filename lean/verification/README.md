@@ -1,19 +1,19 @@
 # Verification
 
-Lean 4.33.0 checked the [1,315 project modules](verified.json) and
+Lean 4.33.0 checked the [1,333 project modules](verified.json) and
 [Audit.lean](../Audit.lean). The [kernel replay](replay.txt) checked
-18,550 project declarations and 8,793 library declarations in their
-transitive dependencies. It inspected 2,025 foundation modules and 88 supporting
+18,845 project declarations and 8,917 library declarations in their
+transitive dependencies. It inspected 2,027 foundation modules and 88 supporting
 modules. No checked declaration uses any of the 32 omitted declarations.
 
-The project uses [14 external assumptions](../../docs/knowledge/paper/admissions.md).
+The project uses [13 external assumptions](../../docs/knowledge/paper/admissions.md).
 The [dependency report](dependencies.txt) and [printed statements](axiom-statements.txt)
 were recomputed from the proof terms, disregarding stored Upq axiom lists.
 An [independent enumeration](../scripts/ProjectAxioms.lean) gives the assumptions of
-[7,556 named theorems](theorems.tsv). The [catalogue check](../scripts/check_admissions.py)
+[7,650 named theorems](theorems.tsv). The [catalogue check](../scripts/check_admissions.py)
 compares the two reports and checks the dependencies of
-[69 further results and constructions](axiom-statements.txt#L136).
-Of these, 43 require no project axioms.
+[70 further results and constructions](axiom-statements.txt#L120).
+Of these, 45 require no project axioms.
 
 In the included library sources, two comments use revised mathematical notation.
 The [library table](foundations.tsv) marks these two rows and gives both digests.
@@ -24,7 +24,7 @@ The comparison tables refer to the revision [preceding the fifteen compact repre
 | Record | Contents |
 | --- | --- |
 | [Comparison report](reduction.md) | Changes in the proofs and their lengths since 26 December 2026 |
-| [Printed statements](axiom-statements.txt) | Actual axiom types and the dependencies of 69 results and constructions |
+| [Printed statements](axiom-statements.txt) | Actual axiom types and the dependencies of 70 results and constructions |
 | [External hypotheses](assumptions.tsv) | Comparison on the 239 previously audited declarations and 42 additional checks |
 | [Theorem dependencies](theorem-changes.tsv) | Changes among intermediate theorem declarations with the same name |
 | [Library references](references.tsv) | Direct references to named library theorems in project declaration values |

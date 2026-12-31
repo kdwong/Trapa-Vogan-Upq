@@ -29,8 +29,8 @@ def Realized.descend {D : Type} [CommRing D] [HopfAlgebra ℂ D] (L : Realized d
   exact ⟨hq.choose,DFunLike.congr_fun hq.choose_spec⟩
 
 namespace ColumnEmbedding
-variable {k : Fin J.length} (u : ColumnEmbedding d k) (L : Realized d G B)
-  (H : UnitaryPair J[k].r J[k].s)
+variable {p' q' : ℕ} {k : Fin J.length} (u : Nest.Within d k p' q') (L : Realized d G B)
+  (H : UnitaryPair p' q')
 local notation "𝒜" => ℂ ⊗[ℝ] H.A₀
 
 theorem splits : Rows.splits (p := p) (q := q)
@@ -50,7 +50,7 @@ theorem splits : Rows.splits (p := p) (q := q)
 
 def embedding : B →ₐc[ℂ] 𝒜 :=
   (L.descend (Rows.coordinate (GroupMatrix.group u.idx _ (GroupMatrix.unitary H))
-    (u.splits H) G) (by
+    (splits u H) G) (by
       intro i j h
       rw [Rows.coordinate_entry]
       by_cases hi : i ∈ Set.range u.idx
@@ -59,7 +59,7 @@ def embedding : B →ₐc[ℂ] 𝒜 :=
       rw [GroupMatrix.outside _ _ _ _ hi,if_neg (fun he ↦ h (congrArg d.block he))])).val
 
 theorem restrict_entry (i j) :
-    u.embedding L H (L.restrict (G.coords.compactCoordinateMatrix i j)) =
+    embedding u L H (L.restrict (G.coords.compactCoordinateMatrix i j)) =
       GroupMatrix.insert u.idx H.coords.compactCoordinateMatrix i j := by
   unfold embedding
   exact ((L.descend _ _).property _).trans (Rows.coordinate_entry _ _ _ _ _)

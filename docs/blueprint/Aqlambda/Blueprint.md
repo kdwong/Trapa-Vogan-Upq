@@ -50,7 +50,7 @@ For a character of exponents $`e_i`$, the restored infinitesimal character of th
 ## X · Classical representation theory
 <!-- 82–118 | A | external -->
 
-For cohomological induction use weakly fair unitarity, concentration and irreducibility in the good range, Trapa’s theorem in the mediocre range, and Vogan’s spectral sequence and generalized Blattner formula. The classification for real infinitesimal character supplies the block parameters, their induction descriptions and the identification of the designated Langlands parameters.
+For cohomological induction use weakly fair unitarity, concentration and irreducibility in the good range, Trapa’s theorem in the mediocre range, and Vogan’s generalized Blattner formula. The classification for real infinitesimal character supplies the block parameters, their induction descriptions and the identification of the designated Langlands parameters.
 
 Theorems 1.1 and 1.3 share the standard algebraic pair, the compact picture of the principal series, generation by lowest compact types, the block classification and real induction from the block parameters.
 
@@ -70,7 +70,7 @@ Thus a weakly fair list is admissible, and an admissible list satisfies the medi
 
 **Proposition.** A consecutive admissible segment can be induced first, with its central shift removed. The result can then be induced with the other blocks in their original order.
 
-**Proof.** The inner and outer radicals partition the roots of the refined radical. Block projection, compact restriction and the inducing character agree under refinement. The determinant differentials and the compact degrees add. By Trapa’s theorem only the row of the inner middle degree can be nonzero on the second page of the spectral sequence for induction in stages. All subsequent differentials vanish. The filtration in each total degree has at most one nonzero successive quotient, giving the asserted isomorphism in the sum of the two middle degrees. $`\square`$
+**Proof.** The inner and outer radicals partition the roots of the refined radical. Block projection, compact restriction and the inducing character agree under refinement. The determinant differentials and the compact degrees add. Let $`p`$ and $`q`$ be the outer and inner middle degrees, respectively. The determinant of the full nilradical is the product of the two determinant characters. The universal property of coinduction therefore identifies normalized coinduction with successive coinduction. Restricting to the Levi blocks identifies the intermediate derived functors with the inner cohomology tensored by the characters on the unchanged blocks. This identification extends to the parabolic since the omitted matrix entries are commutators with a diagonal element acting by a scalar. By Trapa’s theorem the intermediate cohomology vanishes outside degree $`q`$. The composition theorem for right derived functors now identifies the cohomology in degree $`p+q`$ with the outer cohomology in degree $`p`$ of the surviving module. $`\square`$
 
 When one compact rank vanishes, the dominant weight of an occurring compact type determines singleton columns. The highest weight vector supplies the middle cochain. Concentration and irreducibility identify the induced module with the original simple module. Pure compact factors with the same exponent can be merged.
 

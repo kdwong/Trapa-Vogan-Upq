@@ -10,9 +10,9 @@ They include hypotheses used through intermediate theorems.
 
 | Scope | Entries | Mathematical content |
 | --- | --- | --- |
-| Both theorems | 1, 3, 4, 9, 10 | The algebraic pair, compact picture, generation by lowest types, block classification and real induction |
+| Both theorems | 1, 3, 4, 8, 9 | The algebraic pair, compact picture, generation by lowest types, block classification and real induction |
 | Theorem 1.1 only | 2 | Oscillator representations and the invariant integral |
-| Theorem 1.3 only | 5–8, 11–14 | Cohomological induction, recovery of block parameters and Euler multiplicities |
+| Theorem 1.3 only | 5–7, 10–13 | Cohomological induction, recovery of block parameters and Euler multiplicities |
 
 All eight formulations of Theorem 1.3 have the same [dependencies](../../../lean/verification/dependencies.txt).
 The [list criterion](../../../lean/Upq/ListCriterion.lean#L9) uses entries 1, 3 and 4.
@@ -69,13 +69,17 @@ The following three steps establish the implication.
 
 1. [Trapa, Theorem 3.1(b)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5)
    starts with a specified character in the mediocre range.
-   [Entry 6](../../../lean/Upq/Aq/Transitivity.lean#L90) gives concentration
-   and irreducibility when the induction is nonzero. Even when entry 5
+   [Entry 6](../../../lean/Upq/Aq/Transitivity.lean#L40) gives concentration
+   and irreducibility when the induction is nonzero.
+   For a refinement by determinant characters, [induction in stages](../../../lean/Upq/Aq/Transitivity.lean#L53)
+   follows from [normalized coinduction](../../../lean/Upq/Aq/NormalizedStages.lean#L74)
+   and [composition in the unique surviving degree](../../../lean/Upq/Aq/ConcentratedStages.lean#L26).
+   Even when entry 5
    occurs within the forward argument, [the module in question](../../../lean/Upq/Aq/ReturnColumn.lean#L227)
    already comes with inducing data. The [reordering argument](../../../lean/Upq/Aq/Slide.lean#L161)
    first gives a weakly fair presentation for that module.
 2. [Wong–Zhang, §§2.1–2.3](https://arxiv.org/html/2401.15660v3) concern
-   general $`U(p,q)`$. The [induced series in entry 9](../../../lean/vendor/FPP/AlgebraicFPP/Symplectic/UnitaryInducingOrientations.lean#L48)
+   general $`U(p,q)`$. The [induced series in entry 8](../../../lean/vendor/FPP/AlgebraicFPP/Symplectic/UnitaryInducingOrientations.lean#L48)
    requires a [subquotient of induction from a block principal series](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockInduction.lean#L235).
    The conclusion of Theorem 1.3 requires an isomorphism with induction
    from a one-dimensional character in the weakly fair range.
@@ -98,12 +102,12 @@ give a single family in which Lean proves [convergence of the rescaled forms](..
 and [transfer of signs](../../../lean/Upq/StableSigns.lean#L28). Theorem 1.3 is independent
 of this assumption.
 
-**Entries 3, 4, 9 and 10.** Entry 9 gives the inducing data for an
+**Entries 3, 4, 8 and 9.** Entry 8 gives the inducing data for an
 irreducible module. The [compact cochain argument](../../../lean/Upq/Aq/BlockOrder.lean)
 then gives [the partial-sum inequalities](../../../lean/Upq/Parabolic.lean#L22).
 For the [bounded lowest type](../../../lean/Upq/Aq/BoundedLowest.lean#L31), the
 [block calculation](../../../lean/Upq/Aq/BalancedContents.lean) supplies the hypotheses
-of entry 10. The occurrence as a subquotient becomes a
+of entry 9. The occurrence as a subquotient becomes a
 [quotient](../../../lean/Upq/Aq/LargeFlag.lean#L48) by multiplicity one and entry 4.
 This proves the [principal-series assertion](../../../lean/Upq/PrincipalSeries.lean#L26).
 Entry 3 provides the elementary intertwiners.
@@ -116,14 +120,14 @@ follow from [regular radial integrals and a common limiting scalar](../../../lea
 and [comparison of forms on the quotient](../../../lean/Upq/OppositionForm.lean)
 are proved separately.
 
-**Entries 13 and 14.** Both use [Vogan, Theorem 6.3.12](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190).
-Entry 13 permits an infinite-dimensional coefficient on one Levi block and
-assumes concentration. Entry 14 permits arbitrary finite-dimensional coefficients
+**Entries 12 and 13.** Both use [Vogan, Theorem 6.3.12](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190).
+Entry 12 permits an infinite-dimensional coefficient on one Levi block and
+assumes concentration. Entry 13 permits arbitrary finite-dimensional coefficients
 in every range. The [Cauchy identity](../../../lean/Upq/Aq/RectangularCauchy.lean),
 [compact alternation](../../../lean/Upq/Aq/Blattner.lean) and
 [stable multiplicities](../../../lean/Upq/Aq/StableMultiplicity.lean) are deductions.
 
-## The shift in entry 12
+## The shift in entry 11
 
 Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be the parabolic for the individual
 blocks in decreasing order of content. Let
@@ -152,7 +156,7 @@ and with sign $`-1`$ for every earlier coordinate outside its group.
 Consequently $`2\rho(\mathfrak u')`$ has the stated values.
 This is the [root count](../../../lean/Upq/Aq/WeaklyFair.lean#L42)
 for the [three groups](../../../lean/Upq/Aq/Extension.lean#L15)
-used in [entry 12](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
+used in [entry 11](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
 
 **Remark.** The sentence after (7) in [Wong–Zhang, §2.3](https://arxiv.org/pdf/2401.15660v3#page=8)
 uses $`\rho(\mathfrak u)-\rho(\mathfrak u')`$. By (2.3f) of
@@ -170,7 +174,7 @@ affects the citation. The [restoration in Lean](../../../lean/Upq/Aq/RestoreLabe
 uses the three constants of the lemma.
 
 **Scope.** Theorem 2.13(b) identifies a distinguished subquotient in
-the left induction by its lowest compact types. Entry 12 also identifies
+the left induction by its lowest compact types. Entry 11 also identifies
 its full parameter in the right induction used here. This includes the
 continuous parameters and the orientations of the residual tempered
 blocks. The identification remains an assumption in Lean.
@@ -178,19 +182,19 @@ blocks. The identification remains an assumption in Lean.
 using exactness in the outer good range and the induction-in-stages
 spectral sequence for the full principal series. Its only direct
 application is [extension of the labels](../../../lean/Upq/Aq/Recovery.lean#L37)
-in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 12.
+in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 11.
 
 ## The two induction formulas
 
 For cohomological induction, [finite length](../../../lean/Upq/Aq/EulerFinite.lean) and
 [the expansion in regular Weyl numerators](../../../lean/Upq/Aq/EulerOperation.lean)
-use only entry 9. The [identification of simple Levi modules](../../../lean/Upq/Aq/LeviCoefficient.lean)
+use only entry 8. The [identification of simple Levi modules](../../../lean/Upq/Aq/LeviCoefficient.lean)
 and [compact conjugacy](../../../lean/Upq/Aq/InductionConjugacy.lean) require no project axioms.
 The [long exact sequence](../../../lean/Upq/Aq/DerivedClasses.lean),
 [filtration](../../../lean/Upq/Aq/ParabolicFiltration.lean) and
 [derived projection formula](../../../lean/vendor/FPP/ClassicalFPP/ZuckermanTensorProjection.lean#L93)
 give the [tensor identity](../../../lean/Upq/Aq/LeviTensor.lean#L367).
-Entry 14 gives the [compact multiplicities](../../../lean/Upq/Aq/BlattnerFormula.lean).
+Entry 13 gives the [compact multiplicities](../../../lean/Upq/Aq/BlattnerFormula.lean).
 The [Weyl character formula](../../../lean/Upq/Aq/WeylCharacter.lean) and
 [stabilization](../../../lean/Upq/Aq/RootPartition.lean) are proved independently.
 

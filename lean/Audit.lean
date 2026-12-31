@@ -362,7 +362,8 @@ open CategoryTheory in
 #print axioms Upq.Aq.Rectangular.cauchy
 #print axioms Upq.CompactCharacter.weyl
 #print axioms Upq.Aq.Pf.Refine.dual_weyl
-#print axioms Upq.Aq.FirstQuadrant.OneRow.collapse
+#print axioms Upq.Aq.Nest.Compatible.comparison
+#print axioms Upq.Aq.Nest.Compatible.concentrated
 #print axioms Upq.Aq.External.inductionInStages
 #print axioms Upq.Aq.Blattner.EulerPairing.blattner
 #print axioms Upq.Aq.Rectangles.Adjacent.fit_iff
