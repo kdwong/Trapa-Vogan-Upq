@@ -99,64 +99,38 @@ fun {p q} G X =>
 'Upq.UnitaryPair.simpleQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.UnitaryPair.finite_space' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Compact.negative_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Compact.reynolds' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.Compact.reynolds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Kernel.adjointRational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Kernel.PBW.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Kernel.PBW.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Kernel.PBW.symmetrize' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.Kernel.PBW.symmetrize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.UnitaryPair.envelopingDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.CompactProduct.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.UnitaryPair.firstTests_of_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.UnitaryPair.theorem11_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.UnitaryPair.unitary_of_no_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Datum.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Datum.double_positive' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.compactResolution,
- Upq.External.hcDifferential,
- Upq.External.traceGenerators]
+'Upq.Datum.double_positive' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.traceGenerators]
 'Upq.Datum.segment_choice' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.realParabolicSupport]
 'Upq.Datum.contribution_positive' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactResolution,
- Upq.External.hcDifferential,
  Upq.External.traceGenerators]
 'Upq.Datum.lifted_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.liftCharacter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Fock.SeeSaw.stable' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.hcDifferential]
-'Upq.ThetaFamily.convergence' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.cartanProduct,
- Upq.External.hcDifferential]
-'Upq.ThetaFamily.transport' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.cartanProduct,
- Upq.External.compactResolution,
- Upq.External.hcDifferential,
- Upq.External.tensorWeyl,
- Upq.External.traceGenerators]
+'Upq.Fock.SeeSaw.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.ThetaFamily.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.ThetaFamily.transport' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.traceGenerators]
 'Upq.Datum.lift_negative' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
- Upq.External.compactResolution,
- Upq.External.hcDifferential,
  Upq.External.ordinaryFock,
- Upq.External.tensorWeyl,
  Upq.External.traceGenerators]
 'Upq.Datum.reduce' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
- Upq.External.compactResolution,
- Upq.External.hcDifferential,
  Upq.External.ordinaryFock,
  Upq.External.realParabolicSupport,
- Upq.External.tensorWeyl,
  Upq.External.traceGenerators]
 Upq.Datum.reduce (D : Upq.Datum) (μ : D.Weight) (bad : D.Bad μ) : Upq.Datum.Reduced
 def Upq.Datum.Reduced : Prop :=
@@ -180,10 +154,7 @@ Upq.Hermitian.intersection {V : Type} [NormedAddCommGroup V] [InnerProductSpace 
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.temperedBlocks,
  Upq.External.upperParameters]
 Upq.Datum.compact_realization (D : Upq.Datum) (hz : D.InRange) :
@@ -195,11 +166,8 @@ Upq.Datum.compact_realization (D : Upq.Datum) (hz : D.InRange) :
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.criterion (delete : Upq.Angular.Opposition.oneSigns.DeleteTests) (D : Upq.Angular.Rows) :
@@ -208,16 +176,11 @@ Upq.Angular.Opposition.criterion (delete : Upq.Angular.Opposition.oneSigns.Delet
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.ordinaryFock,
  Upq.External.realParabolicSupport,
  Upq.External.temperedBlocks,
- Upq.External.tensorWeyl,
  Upq.External.traceGenerators,
  Upq.External.upperParameters]
 Upq.of_list_criterion
@@ -242,10 +205,7 @@ Upq.auxiliary_exchange {p n : ℕ} {V : Type} [AddCommGroup V] [_root_.Module �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.polynomial_adjoint' depends on axioms: [propext,
@@ -253,10 +213,7 @@ Upq.auxiliary_exchange {p n : ℕ} {V : Type} [AddCommGroup V] [_root_.Module �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.Realization.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -265,10 +222,7 @@ Upq.auxiliary_exchange {p n : ℕ} {V : Type} [AddCommGroup V] [_root_.Module �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Order.endpoint_of_singular {n : ℕ} {A : Upq.Angular.Order n} {R : Upq.Angular.Rows}
@@ -277,11 +231,10 @@ Upq.Angular.Order.endpoint_of_singular {n : ℕ} {A : Upq.Angular.Order n} {R : 
 'ClassicalFPP.ABPTV.lie_stable_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.RowProjection.lie_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.UnitaryPair.liftUpperAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Compact.upper_reynolds' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.Compact.upper_reynolds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Kernel.PBW.fixed_mem' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators]
 'Upq.Kernel.PBW.fixed_mem_of_lift' depends on axioms: [propext,
  Classical.choice,
@@ -304,11 +257,8 @@ Upq.UnitaryPair.upper_irreducible {p n : ℕ} (G : Upq.UnitaryPair p n) (T : Cla
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Order.everywhere_iff {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {t : ℝ} (ha : A.Presents D) :
@@ -318,11 +268,8 @@ Upq.Angular.Order.everywhere_iff {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.An
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.upper_bound {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -332,11 +279,8 @@ Upq.Angular.Opposition.upper_bound {mixed : Upq.Angular.Rows → ℤ → ℤ →
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.upper_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -349,10 +293,7 @@ Upq.Angular.Opposition.tests_iff {D : Upq.Angular.Rows} :
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.first_residue_nonnegative {n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n}
@@ -370,10 +311,7 @@ Upq.Angular.Opposition.first_residue_nonnegative {n : ℕ} {L : Upq.Angular.Spac
  Classical.choice,
  Quot.sound,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair]
 Upq.Angular.Order.scalar_order {n : ℕ} {L : Upq.Angular.Space n} {A : Upq.Angular.Order n} {w : L.Bundle} {z : ℝ}
   (ha : Antitone A.γ) (hl : L.Rational) (hw : w ∈ L.defining.weight A.γ)
@@ -384,11 +322,8 @@ Upq.Angular.Order.scalar_order {n : ℕ} {L : Upq.Angular.Space n} {A : Upq.Angu
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.lemma_7_2 {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {s b : ℤ}
@@ -405,11 +340,8 @@ Upq.Angular.Opposition.lemma_7_2 {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.An
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.poles {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} : (Upq.Angular.Opposition.signs mixed).Poles
@@ -418,10 +350,7 @@ Upq.Angular.Opposition.poles {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.equal_counts {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -431,11 +360,8 @@ Upq.Angular.Opposition.equal_counts {mixed : Upq.Angular.Rows → ℤ → ℤ �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.lower_counts {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -449,10 +375,7 @@ Upq.Angular.Order.cyclic_weight {n : ℕ} {L : Upq.Angular.Space n} {A : Upq.Ang
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Order.endpoint_moments {n : ℕ} {L : Upq.Angular.Space n} {M : Upq.Angular.Space (n + 1)}
@@ -467,10 +390,7 @@ Upq.Angular.Order.endpoint_moments {n : ℕ} {L : Upq.Angular.Space n} {M : Upq.
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.remove_portion {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -480,10 +400,7 @@ Upq.Angular.Opposition.remove_portion {mixed : Upq.Angular.Rows → ℤ → ℤ 
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.below_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -492,10 +409,7 @@ Upq.Angular.Opposition.below_point {mixed : Upq.Angular.Rows → ℤ → ℤ →
  Classical.choice,
  Quot.sound,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair]
 Upq.Angular.Order.compressed_inverse {n : ℕ} {L : Upq.Angular.Space n} {M : Upq.Angular.Space (n + 1)}
   {A : Upq.Angular.Order n} {x : Upq.Angular.Row} {k : Fin (n + 1)} {R : Upq.Angular.Rows} (F : L.HeadFace M x.γ)
@@ -511,10 +425,7 @@ Upq.Angular.Order.compressed_inverse {n : ℕ} {L : Upq.Angular.Space n} {M : Up
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.restore_tests {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -524,11 +435,8 @@ Upq.Angular.Opposition.restore_tests {mixed : Upq.Angular.Rows → ℤ → ℤ �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.outside {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -538,10 +446,7 @@ Upq.Angular.Opposition.outside {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.adjugate_positive' depends on axioms: [propext,
@@ -549,10 +454,7 @@ Upq.Angular.Opposition.outside {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.Drop.nonnegative_after' depends on axioms: [propext,
@@ -560,11 +462,8 @@ Upq.Angular.Opposition.outside {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Opposition.drop_list' depends on axioms: [propext,
@@ -572,11 +471,8 @@ Upq.Angular.Opposition.outside {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.drop_list {D : Upq.Angular.Rows} {r s : ℤ}
@@ -589,11 +485,8 @@ Upq.Angular.Opposition.drop_list {D : Upq.Angular.Rows} {r s : ℤ}
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.extreme_iff {D : Upq.Angular.Rows} {x y : Upq.Angular.Row} (he : Upq.Angular.Extreme x D)
@@ -604,11 +497,8 @@ Upq.Angular.Opposition.extreme_iff {D : Upq.Angular.Rows} {x y : Upq.Angular.Row
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Opposition.delete_extreme' depends on axioms: [propext,
@@ -616,11 +506,8 @@ Upq.Angular.Opposition.extreme_iff {D : Upq.Angular.Rows} {x y : Upq.Angular.Row
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.delete_extreme {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -630,10 +517,7 @@ Upq.Angular.Opposition.delete_extreme {mixed : Upq.Angular.Rows → ℤ → ℤ 
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Opposition.first_insert' depends on axioms: [propext,
@@ -641,10 +525,7 @@ Upq.Angular.Opposition.delete_extreme {mixed : Upq.Angular.Rows → ℤ → ℤ 
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.first_insert {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -654,11 +535,8 @@ Upq.Angular.Opposition.first_insert {mixed : Upq.Angular.Rows → ℤ → ℤ �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.insert_necessary {D : Upq.Angular.Rows} {x : Upq.Angular.Row} (he : Upq.Angular.Extreme x D)
@@ -671,10 +549,7 @@ Upq.Angular.Opposition.insert_necessary {D : Upq.Angular.Rows} {x : Upq.Angular.
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.lemma74' depends on axioms: [propext,
@@ -682,10 +557,7 @@ Upq.Angular.Opposition.insert_necessary {D : Upq.Angular.Rows} {x : Upq.Angular.
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Order.lemma74 {n d : ℕ} {A : Upq.Angular.Order n} {L : Upq.Angular.Space n} {D : Upq.Angular.Rows} {a : ℤ}
@@ -698,10 +570,7 @@ Upq.Angular.Order.lemma74 {n d : ℕ} {A : Upq.Angular.Order n} {L : Upq.Angular
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Space.HeadFace.sym_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -710,10 +579,7 @@ Upq.Angular.Order.lemma74 {n d : ℕ} {A : Upq.Angular.Order n} {L : Upq.Angular
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Order.double_passage {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L : Upq.Angular.Space n} {a c b : ℤ}
@@ -728,10 +594,7 @@ Upq.Angular.Order.double_passage {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L 
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Opposition.strict_insertion' depends on axioms: [propext,
@@ -739,10 +602,7 @@ Upq.Angular.Order.double_passage {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L 
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.strict_insertion : Upq.Angular.Opposition.StrictInsertion
@@ -750,20 +610,14 @@ Upq.Angular.Opposition.strict_insertion : Upq.Angular.Opposition.StrictInsertion
  Classical.choice,
  Quot.sound,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair]
 'Upq.Angular.Order.singular_passage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.singular_radical' depends on axioms: [propext,
@@ -771,11 +625,8 @@ Upq.Angular.Opposition.strict_insertion : Upq.Angular.Opposition.StrictInsertion
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Order.singular_radical {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L : Upq.Angular.Space n} {b : ℤ}
@@ -793,10 +644,7 @@ Upq.Angular.Order.singular_radical {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Opposition.lower_point' depends on axioms: [propext,
@@ -804,11 +652,8 @@ Upq.Angular.Order.singular_radical {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.lower_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -818,11 +663,8 @@ Upq.Angular.Opposition.lower_point {mixed : Upq.Angular.Rows → ℤ → ℤ →
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.reinsert {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
@@ -833,10 +675,7 @@ Upq.Angular.Opposition.reinsert {mixed : Upq.Angular.Rows → ℤ → ℤ → �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Opposition.direct_mixed' depends on axioms: [propext,
@@ -844,11 +683,8 @@ Upq.Angular.Opposition.reinsert {mixed : Upq.Angular.Rows → ℤ → ℤ → �
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.direct_mixed {D R : Upq.Angular.Rows} {g : ℕ} {a b w : ℤ}
@@ -870,10 +706,7 @@ Upq.Angular.SignPredicates.criterion_of_conflict {S : Upq.Angular.SignPredicates
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.last_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -882,10 +715,7 @@ Upq.Angular.SignPredicates.criterion_of_conflict {S : Upq.Angular.SignPredicates
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.last_intertwining' depends on axioms: [propext,
@@ -893,10 +723,7 @@ Upq.Angular.SignPredicates.criterion_of_conflict {S : Upq.Angular.SignPredicates
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.last_cover' depends on axioms: [propext,
@@ -904,11 +731,8 @@ Upq.Angular.SignPredicates.criterion_of_conflict {S : Upq.Angular.SignPredicates
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Order.last_degree_zero' depends on axioms: [propext,
@@ -916,11 +740,8 @@ Upq.Angular.SignPredicates.criterion_of_conflict {S : Upq.Angular.SignPredicates
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 'Upq.Angular.Opposition.last_row' depends on axioms: [propext,
@@ -928,11 +749,8 @@ Upq.Angular.SignPredicates.criterion_of_conflict {S : Upq.Angular.SignPredicates
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.last_row : Upq.Angular.Opposition.oneSigns.LastRow
@@ -941,10 +759,7 @@ Upq.Angular.Opposition.last_row : Upq.Angular.Opposition.oneSigns.LastRow
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.JointFace.direct_preimage {n a b : ℕ} {S : Upq.Angular.Sides n a b} {L : Upq.Angular.Space a}
@@ -957,10 +772,7 @@ Upq.Angular.JointFace.direct_preimage {n a b : ℕ} {S : Upq.Angular.Sides n a b
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.crossing_test {n : ℕ} {A : Upq.Angular.Order n} {x : Upq.Angular.Row} {D R : Upq.Angular.Rows}
@@ -971,10 +783,7 @@ Upq.Angular.Opposition.crossing_test {n : ℕ} {A : Upq.Angular.Order n} {x : Up
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.delete_tests : Upq.Angular.Opposition.oneSigns.DeleteTests
@@ -983,10 +792,7 @@ Upq.Angular.Opposition.delete_tests : Upq.Angular.Opposition.oneSigns.DeleteTest
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.Opposition.delete_endpoint {D : Upq.Angular.Rows} {x : Upq.Angular.Row}
@@ -997,10 +803,7 @@ Upq.Angular.Opposition.delete_endpoint {D : Upq.Angular.Rows} {x : Upq.Angular.R
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Angular.list_criterion (D : Upq.Angular.Rows) : Upq.Angular.Opposition.tests D → Upq.Angular.Opposition.positive D
@@ -1009,11 +812,8 @@ Upq.Angular.list_criterion (D : Upq.Angular.Rows) : Upq.Angular.Opposition.tests
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks]
 Upq.Datum.upper_fixed_positive (D : Upq.Datum) (hz : D.InRange) (ht : D.CompactTests) (ν : D.Weight)
@@ -1023,11 +823,8 @@ Upq.Datum.upper_fixed_positive (D : Upq.Datum) (hz : D.InRange) (ht : D.CompactT
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.External.upperParameters]
@@ -1049,18 +846,13 @@ Upq.theorem11 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representa
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.ordinaryFock,
  Upq.External.realParabolicSupport,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
- Upq.External.tensorWeyl,
  Upq.External.traceGenerators,
  Upq.External.upperParameters]
 Upq.first_signatures {p q : ℕ} (G : Upq.UnitaryPair p q) : G.Theorem11
@@ -1068,18 +860,13 @@ Upq.first_signatures {p q : ℕ} (G : Upq.UnitaryPair p q) : G.Theorem11
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.ordinaryFock,
  Upq.External.realParabolicSupport,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
- Upq.External.tensorWeyl,
  Upq.External.traceGenerators,
  Upq.External.upperParameters]
 def Upq.Aq.Induces : {p q : ℕ} →
@@ -1283,11 +1070,8 @@ Upq.Aq.UpperExtension.coefficients {p q m : ℕ} {G : Upq.UnitaryPair p q} {H : 
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.classification,
@@ -1296,13 +1080,9 @@ Upq.Aq.UpperExtension.coefficients {p q m : ℕ} {G : Upq.UnitaryPair p q} {H : 
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1314,13 +1094,9 @@ Upq.Aq.UpperExtension.coefficients {p q m : ℕ} {G : Upq.UnitaryPair p q} {H : 
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1353,11 +1129,8 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.classification,
@@ -1370,13 +1143,9 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1400,7 +1169,6 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
 'Upq.Aq.reduction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
  Upq.External.standardPair,
  Upq.Aq.External.blattnerCauchy,
  Upq.Aq.External.classification,
@@ -1459,11 +1227,8 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.classification,
@@ -1476,7 +1241,6 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
 'Upq.Aq.LowerExtension.good_range' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
  Upq.Aq.External.blattnerCauchy,
  Upq.Aq.External.good_range]
 'Upq.Aq.Parabolic.compact_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1500,10 +1264,7 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
   ∃ N i q,
     Function.Injective ⇑(ClassicalFPP.Representations.linearMap i) ∧
       Function.Surjective ⇑(ClassicalFPP.Representations.linearMap q)
-'Upq.Aq.quotient_of_generating_type' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.hcDifferential]
+'Upq.Aq.quotient_of_generating_type' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.SectionThree.nonempty_iso_of_irreducible_subquotient' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -1527,10 +1288,7 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
  Quot.sound,
  Upq.External.blockLowestInQuotient,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.temperedBlocks,
  Upq.Aq.External.classification,
  Upq.Aq.External.methodII]
@@ -1539,25 +1297,20 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Aq.Rectangles.Adjacent.pairing' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
  Upq.Aq.External.blattnerCauchy]
 'Upq.Aq.Rectangles.Frame.sole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Rectangles.Frame.shared' depends on axioms: [propext, Quot.sound]
-'Upq.Aq.Rectangles.Frame.global' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.cartanProduct]
+'Upq.Aq.Rectangles.Frame.global' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Rectangles.Frame.pairing' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
  Upq.Aq.External.blattnerCauchy]
-'Upq.Aq.Cauchy.euler' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.cartanProduct]
+'Upq.Aq.Cauchy.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Two.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Two.sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.two_rectangles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
- Upq.External.compactResolution,
- Upq.External.hcDifferential,
  Upq.Aq.External.blattnerCauchy,
  Upq.Aq.External.trapa]
 'Upq.Aq.Pf.Series.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1597,19 +1350,9 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Aq.Pf.Refine.compact_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Refine.TraceFormula.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Cauchy.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Aq.Cauchy.unit_types' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.cartanProduct,
- Upq.External.tensorWeyl]
-'Upq.Aq.Cauchy.window_multiplicity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.cartanProduct]
-'Upq.Aq.Cauchy.Labels.exact_multiplicity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.cartanProduct]
+'Upq.Aq.Cauchy.unit_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Cauchy.window_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Cauchy.Labels.exact_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 Upq.Aq.lemma301 {p q : ℕ} {G : Upq.UnitaryPair p q} {X : ClassicalFPP.Representations G.pair} (hc : X.IsHarishChandra)
   (hi : X.IsIrreducible) (hs : G.IntegralCharacter X) (ξ : Upq.Dominant p q) :
   ∃ N,
@@ -1623,8 +1366,6 @@ Upq.Aq.lemma301 {p q : ℕ} {G : Upq.UnitaryPair p q} {X : ClassicalFPP.Represen
 'Upq.Aq.lemma301' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
- Upq.External.tensorWeyl,
  Upq.Aq.External.blattnerCauchy,
  Upq.Aq.External.good_range]
 'Upq.Aq.Parabolic.weakly_fair_unitary' depends on axioms: [propext,
@@ -1648,13 +1389,9 @@ Upq.theorem13 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representa
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1674,13 +1411,9 @@ Upq.weakly_fair_characters {p q : ℕ} (G : Upq.UnitaryPair p q) : G.Theorem13
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1705,13 +1438,9 @@ Upq.theorem13_explicit {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.R
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1736,13 +1465,9 @@ Upq.theorem13_degree {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Rep
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1771,13 +1496,9 @@ Upq.theorem13_roots {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Repr
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1804,13 +1525,9 @@ Upq.theorem13_characters {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1833,13 +1550,9 @@ Upq.theorem13_spectrum {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.R
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1861,13 +1574,9 @@ Upq.theorem13_image {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Repr
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
  Upq.Aq.External.blattnerCauchy,
@@ -1890,18 +1599,13 @@ Upq.corollary14 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Represen
  Classical.choice,
  Quot.sound,
  Upq.External.blockLowestInQuotient,
- Upq.External.cartanProduct,
  Upq.External.compactModel,
- Upq.External.compactResolution,
  Upq.External.contractionGenerators,
  Upq.External.flag,
- Upq.External.hcDifferential,
- Upq.External.integrateLower,
  Upq.External.ordinaryFock,
  Upq.External.realParabolicSupport,
  Upq.External.standardPair,
  Upq.External.temperedBlocks,
- Upq.External.tensorWeyl,
  Upq.External.traceGenerators,
  Upq.External.upperParameters,
  Upq.Aq.External.blattnerCauchy,

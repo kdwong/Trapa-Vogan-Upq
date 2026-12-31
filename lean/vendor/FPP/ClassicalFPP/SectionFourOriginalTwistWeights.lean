@@ -104,7 +104,7 @@ def originalCommonDeterminantWeight (C : BottomLayerCartan (D) (Q)) : C.Weight :
   (χ).differential.toLinearMap.comp ((Q).leviPair.inclusion.toLinearMap.comp C.tangent)
 
 /-- On every original axis the actual determinant twist adds precisely
-$(n+1)\operatorname{sgn}(c_i)$, with zero contribution at zero content. -/
+$(n+1)\mathrm{sgn}(c_i)$, with zero contribution at zero content. -/
 theorem originalCommonDeterminantWeight_coordinates (C : BottomLayerCartan (D) (Q))
     (i : Fin n) :
     originalNativeCompactWeightCoordinates n

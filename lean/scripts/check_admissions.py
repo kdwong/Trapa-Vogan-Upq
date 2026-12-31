@@ -29,9 +29,14 @@ COMPACT = {
     6: "Upq.Angular.Space.External.dominance",
     7: "Upq.Angular.Space.External.pieri",
     8: "Upq.Angular.Space.External.permutation",
+    9: "Upq.External.hcDifferential",
+    10: "Upq.External.compactResolution",
     11: "Upq.External.compactPieri",
     12: "Upq.External.highestHom",
     13: "Upq.External.lowerCopy",
+    14: "Upq.External.cartanProduct",
+    15: "Upq.External.tensorWeyl",
+    16: "Upq.External.integrateLower",
 }
 PROVED = {**COMPACT, 21: "Upq.External.inducedMultiplicity", 27: "Upq.External.adjacentFlags"}
 LINK = re.compile(r"\*\*Lean declaration\.\*\* \[\x60([\w.]+)\x60\]\(([^#]+)#L(\d+)\)")
@@ -52,35 +57,24 @@ def require(ok, message):
 def catalogue():
     text = CATALOGUE.read_text("utf-8-sig")
     sections = re.split(r"^### (\d+)\. ", text, flags=re.M)
-    require(list(map(int, sections[1::2])) == list(range(1, 39)), "Entry numbering changed")
+    require(list(map(int, sections[1::2])) == list(range(1, 1 + len(sections[1::2]))), "Entry numbering changed")
     recorded = {}
     counts = dict(re.findall(r"^\| \[([^]]+)\]\([^)]*\)[^|]*\| (\d+) \|$", sections[0], re.M))
     for key, body in zip(sections[1::2], sections[2::2]):
         num = int(key)
         refs = list(LINK.finditer(body))
-        count = 0 if num in PROVED else 2 if num == 38 else 1
-        require(len(refs) == count, f"Check entry {num} and its declaration links")
-        if num in PROVED:
-            require(PROVED[num] in body and "**Proved in Lean.**" in body,
-                    f"Missing proof link in entry {num}")
-        if num in COMPACT:
-            name = COMPACT[num]
-            match = re.search(r"\[" + chr(96) + re.escape(name) + chr(96) + r"\]\(([^#]+)#L(\d+)\)", body)
-            require(match, f"Missing theorem location for {name}")
-            source = (CATALOGUE.parent / match[1]).resolve()
-            decl = source.read_text("utf-8-sig").splitlines()[int(match[2])-1].split()
-            require(decl[:2] == ["theorem", "External." + name.split(".")[-1]], f"Check {name}")
-        for i, link in enumerate(refs):
-            name, file, line = link.groups()
-            source = (CATALOGUE.parent / file).resolve()
-            require(source.is_relative_to(ROOT / "Upq"), f"Check path for {name}")
-            decl = source.read_text("utf-8-sig").splitlines()[int(line)-1].split()
-            require(decl[0] == "axiom" and name.endswith("." + decl[1]), f"{name} at {file}:{line}")
-            require(name not in recorded, f"Repeated declaration {name}")
-            recorded[name] = num
-            item = body[link.end():refs[i+1].start() if i+1 < len(refs) else None]
-            require("**Reference.**" in item and "https://" in item.split("**Reference.**", 1)[1],
-                    f"Missing external source for {name}")
+        require(len(refs) == 1, f"Expected one axiom for entry {num}")
+        link = refs[0]
+        name, file, line = link.groups()
+        source = (CATALOGUE.parent / file).resolve()
+        require(source.is_relative_to(ROOT / "Upq"), f"Check path for {name}")
+        decl = source.read_text("utf-8-sig").splitlines()[int(line)-1].split()
+        require(decl[0] == "axiom" and name.endswith("." + decl[1]), f"{name} at {file}:{line}")
+        require(name not in recorded, f"Repeated declaration {name}")
+        recorded[name] = num
+        item = body[link.end():]
+        require("**Reference.**" in item and "https://" in item.split("**Reference.**", 1)[1],
+                f"Missing external source for {name}")
     count = sum(len(re.findall(r"^axiom ", f.read_text("utf-8-sig"), re.M))
                 for f in [ROOT / "Upq.lean", *(ROOT / "Upq").rglob("*.lean")])
     require(count == len(recorded), "Unlisted project axiom")
@@ -108,18 +102,24 @@ def check_dependencies(recorded, counts):
     require(set(recorded) == table["Upq.corollary14"] ==
             (table["Upq.theorem11"] | table["Upq.theorem13"]), "Check union of assumptions")
     require(all(name in table for name in PROVED.values()), "Missing former axiom as theorem")
-    for num, name in COMPACT.items():
-        expected = set() if num <= 8 else {"Upq.External.compactResolution"}
-        require(table[name] == expected, f"Unexpected project assumptions for {name}")
+    proofs = (CATALOGUE.parent / "Justification.md").read_text("utf-8-sig")
+    for num, name in PROVED.items():
+        match = re.search(r"\[" + chr(96) + re.escape(name) + chr(96) + r"\]\(([^#]+)#L(\d+)\)", proofs)
+        require(match, f"Missing theorem location for {name}")
+        source = (CATALOGUE.parent / match[1]).resolve()
+        decl = source.read_text("utf-8-sig").splitlines()[int(match[2])-1].split()
+        require(decl[0] == "theorem" and name.endswith("." + decl[1]), f"Check {name}")
+        if num != 27:
+            require(not table[name], f"Unexpected project assumptions for {name}")
+    require(table[PROVED[27]] == {"Upq.External.flag", "Upq.External.compactModel"},
+            "Check the dependencies of adjacent flag exchange")
     for name in REPLACEMENTS:
         require(name in table, f"Missing derived theorem {name}")
         if not table[name]:
             print(name, "uses no project axioms")
             continue
         print(name, "uses entries", ", ".join(
-            str(recorded[a]) + ("a" if a.endswith(".compactCharacter") else "b"
-                                 if a.endswith(".principalCharacter") else "")
-            for a in sorted(table[name], key=lambda a: (recorded[a], a))))
+            str(recorded[a]) for a in sorted(table[name], key=recorded.get)))
 
 
 def write_statements(recorded):

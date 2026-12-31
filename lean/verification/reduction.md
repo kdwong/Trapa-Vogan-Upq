@@ -1,6 +1,6 @@
 # The proofs of Theorems 1.1 and 1.3 after the change of foundations
 
-This historical comparison ends with [the reference review](https://github.com/kdwong/Trapa-Vogan-Upq/tree/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/verification). All counts and references to the current proofs below refer to that revision. Ten further assumptions have since been proved. See the [updated catalogue](../../docs/knowledge/paper/admissions.md) and [verification report](README.md).
+This historical comparison ends with [the reference review](https://github.com/kdwong/Trapa-Vogan-Upq/tree/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/verification). All counts and references to the current proofs below refer to that revision. Fifteen further assumptions have since been proved. See the [updated catalogue](../../docs/knowledge/paper/admissions.md) and [verification report](README.md).
 
 ## Mathematical scope
 
@@ -197,7 +197,7 @@ The first argument added 61 lines, of which 36 are proof lines. The second added
 
 ## Verification
 
-The [project check](../../docs/publishing.md) passed for [all 1,144 project modules](verified.json) and [Audit.lean](../Audit.lean). The [dependency report](dependencies.txt) records 25 external declarations for [Theorem 1.1](../../docs/knowledge/paper/Assumptions.md) and 31 for each of the eight forms of [Theorem 1.3](../../docs/knowledge/paper/CharacterInduction.md). The two proofs have 19 in common. Corollary 1.4 uses their union of 37 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
+The [project check](../../docs/publishing.md) passed for [all 1,144 project modules](verified.json) and [Audit.lean](../Audit.lean). The [dependency report](dependencies.txt) records 25 external declarations for [Theorem 1.1](https://github.com/kdwong/Trapa-Vogan-Upq/tree/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/docs/knowledge/paper) and 31 for each of the eight forms of [Theorem 1.3](https://github.com/kdwong/Trapa-Vogan-Upq/tree/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/docs/knowledge/paper). The two proofs have 19 in common. Corollary 1.4 uses their union of 37 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
 
 The [kernel replay](../scripts/Replay.lean) checked 16,211 project declarations and all 8,554 library declarations in their transitive dependency closure among the ABPTV, FPP, TauCeti and supporting modules. The [report](replay.txt) records the 2,020 foundation modules and 88 supporting modules inspected. It lists 32 unsafe or partial declarations. No checked declaration refers to them. The external assertions remain hypotheses. Replay checks their types and the proofs that use them.
 

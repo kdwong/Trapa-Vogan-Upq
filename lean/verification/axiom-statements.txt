@@ -1,31 +1,4 @@
 axiom Upq.External.standardPair : ∀ (p n : ℕ), Nonempty (Upq.UnitaryPair p n)
-axiom Upq.External.hcDifferential : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (T : ClassicalFPP.Representations G.pair),
-  T.IsHarishChandra →
-    Upq.Compact.Rational (G.units T) ∧
-      ∀ (μ : Upq.Dominant p q),
-        G.space T μ = Upq.Compact.isotype (G.units T) μ ∧ G.multiplicity T μ = Module.finrank ℂ ↥(G.hw T μ)
-axiom Upq.External.compactResolution : ∀ {p q : ℕ} {V : Type} [inst : AddCommGroup V] [inst_1 : _root_.Module ℂ V]
-  {E : Upq.Compact.Action p q V}, Upq.Compact.Rational E → Nonempty (Upq.Compact.Resolution E)
-axiom Upq.External.cartanProduct : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (α β : Upq.Dominant p q),
-  {γ | 0 < G.tensorMultiplicity α β γ}.Finite ∧
-    ∀ (γ : Upq.Dominant p q),
-      (∀ (i : Upq.Index p q), Upq.entry (↑γ) i = Upq.entry (↑α) i + Upq.entry (↑β) i) → G.tensorMultiplicity α β γ = 1
-axiom Upq.External.tensorWeyl : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (α β γ : Upq.Dominant p q),
-  0 < G.tensorMultiplicity α β γ →
-    ∀ (i : Upq.Index p q) (x y : ℝ),
-      ((∀ (j : Upq.Index p q), Upq.sign i = Upq.sign j → Upq.entry (↑β) j ≤ x) →
-          Upq.entry (↑γ) i ≤ Upq.entry (↑α) i + x) ∧
-        ((∀ (j : Upq.Index p q), Upq.sign i = Upq.sign j → y ≤ Upq.entry (↑α) j) →
-          y + Upq.entry (↑β) i ≤ Upq.entry (↑γ) i)
-axiom Upq.External.integrateLower : ∀ {p n : ℕ} {L : Upq.Angular.Space n} (G : Upq.UnitaryPair p n)
-  (T : ClassicalFPP.Representations G.pair),
-  T.IsHarishChandra →
-    L.Rational →
-      ∀ (k : G.K),
-        ∃ U,
-          ∀ (S : L.V →ₗ[ℂ] ↑(Langlands.HarishChandra.GK.V T)),
-            Upq.LowerMap L (G.units T) S →
-              ∀ (v : L.V), (ClassicalFPP.RationalComodule.atPoint (G.points k).ofConv T.coaction) (S v) = S (U v)
 axiom Upq.External.traceGenerators : ∀ {p q n : ℕ} (L : Upq.Kernel.Polynomial p q),
   (∀ (i j l k : Upq.Index p q), Upq.Kernel.Homogeneous n fun X => L X i j l k) →
     Upq.Kernel.Simultaneous (Upq.Kernel.marked L) →
@@ -205,24 +178,21 @@ axiom Upq.Aq.Pf.External.principalCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPa
 'Upq.Angular.Space.External.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Angular.Space.External.pieri' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Angular.Space.External.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.External.compactPieri' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
-'Upq.External.highestHom' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
-'Upq.External.lowerCopy' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactResolution]
+'Upq.External.hcDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.compactResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.compactPieri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.highestHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.lowerCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.cartanProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.tensorWeyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.integrateLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.External.traceTheorem' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.traceGenerators]
 'Upq.External.vectorCovectors' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Upq.External.contractionGenerators]
-'Upq.External.inducedMultiplicity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.compactResolution,
- Upq.External.hcDifferential]
-'Upq.External.oscillator' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Upq.External.cartanProduct,
- Upq.External.ordinaryFock]
+'Upq.External.inducedMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.oscillator' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.ordinaryFock]
 'Upq.External.flagIntertwiners' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
 'Upq.External.adjacentFlags' depends on axioms: [propext,
  Classical.choice,
@@ -232,7 +202,6 @@ axiom Upq.Aq.Pf.External.principalCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPa
 'Upq.Aq.External.compact_euler' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.cartanProduct,
  Upq.Aq.External.blattnerCauchy]
 'Upq.Aq.Pf.External.inductionFormulas' depends on axioms: [propext,
  Classical.choice,

@@ -1207,7 +1207,7 @@
     "ClassicalFPP.SectionFourOriginalStabilizerCoefficients": "2dfcf448460e08190921933ca107177889cf216d1f0b41885a77b54b0d687cfb",
     "ClassicalFPP.SectionFourOriginalTangentIntertwiner": "6a292a63945e5e830a7fb060e6718ceb0e7d6a6cf07372f5b1d7c89d73b11733",
     "ClassicalFPP.SectionFourOriginalTensorDifferential": "5fd5ea7851809004355f0c813f40256dc2d2a6b6bdfef54ff5f5883ab470ab30",
-    "ClassicalFPP.SectionFourOriginalTwistWeights": "8d5b305dd96a685675040b6f71ffc42ae434c547efe972c4ae9908528d4d55a5",
+    "ClassicalFPP.SectionFourOriginalTwistWeights": "ae8829a8fdef89b9392c4b258c30bfd3f1ac88168be14d5484c6f8c0017bd2ac",
     "ClassicalFPP.SectionFourOriginalUnitaryRealForm": "8364a8adbff8e38791ad417a451dfe7acb7b6cfd95b577ad4b811573bd7a448a",
     "ClassicalFPP.SectionFourOriginalWeightProjection": "67af224a45c93bc7f50ef98dca56e9bb9fda61a6cf68bf08189419bf2df96189",
     "ClassicalFPP.SectionFourPBWCenterProjection": "62ab0428be00ab8c461d9a111be55f5fa594b9f1950e6985995068650dd8656f",
@@ -1451,7 +1451,7 @@
     "LanglandsLean.AlgebraicGeometry.AlgebraicSubgroup": "728e0d3e4fb1f9e3bd2e216f1adeb735ac2e9566e88d51ff83b5c1d0e2a82848",
     "LanglandsLean.AlgebraicGeometry.Comodule": "f0624513438adaa44d3141a547bc5cb7315cbb7d233f2ba78f18d27a19814067",
     "LanglandsLean.AlgebraicGeometry.Conventions": "168d9e97314138faf156301973d30e3465d5f720a091b13d588ca9d5fbca3826",
-    "LanglandsLean.AlgebraicGeometry.DiagGroup": "8930aa0e0ae3b8c5fe29ddb9306c9e828a922882a6e4ce61ea98db42bdc1c0cb",
+    "LanglandsLean.AlgebraicGeometry.DiagGroup": "a4ca47efd6582f6d6abd53a7c40e7dc0d5f76c3c053a1935385c4e5e585567eb",
     "LanglandsLean.AlgebraicGeometry.Examples.GLn": "87ac2d725f693a8bb7d2947091731bc87154c83490c94bbfd4756742f1b5f079",
     "LanglandsLean.AlgebraicGeometry.FixedSubgroupSmoothness": "d3e913c6185192f83228aba3d8a3fdad6be467b0500777b9ace552e3677efbdd",
     "LanglandsLean.AlgebraicGeometry.GeneralLinearHopf": "1bd281746ec3c37a30da651edc826b399ba843bb577dad185cb42d84d1418f24",
@@ -2022,5 +2022,5 @@
   "toolchain": "leanprover/lean4:v4.33.0",
   "manifest": "cea0474fd296d818434ab47a006d1815bc592a9559aac839281e5a6c0119bde2",
   "audit": "e245f73c6d45920f9c703f8809686b8604297fd178d4dab86a0d93bbbd3913de",
-  "root": "85860f10b2d6c7d54f1e74f7f3c2d572ef40fcb06d53fcda73bf6b2e918c8384"
+  "root": "541bb2d87f97bcd1ec169c1d95933a91087cf493a6165f3cfd5b25a055b18b57"
 }

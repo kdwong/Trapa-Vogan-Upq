@@ -1,5 +1,8 @@
 import Upq.ShapeBounds
 import Upq.Units
+import Upq.CompactTheory
+import Upq.HighestTensor
+import ClassicalFPP.RationalTangent
 
 /-! # Tensor product multiplicities for the compact pair
 
@@ -39,21 +42,65 @@ def UnitaryPair.tensorMultiplicity (G : UnitaryPair p q) (α β γ : Dominant p 
     (Fin (G.rep γ).dim → ℂ)
     ((Fin (G.rep α).dim → ℂ) ⊗[ℂ] (Fin (G.rep β).dim → ℂ)))
 
+namespace UnitaryPair
+open Compact.Split
+variable (G : UnitaryPair p q) (α β γ : Dominant p q)
+
+abbrev tensorC :=
+  letI := (G.rep α).action
+  letI := (G.rep β).action
+  TauCeti.Comodule.tensor ℂ (ℂ ⊗[ℝ] G.A₀)
+    (Fin (G.rep α).dim → ℂ) (Fin (G.rep β).dim → ℂ)
+
+lemma mult_top : G.tensorMultiplicity α β γ =
+    Module.finrank ℂ (Compact.highest (G.diff (G.tensorC α β)) γ) :=
+  (G.compare (G.tensorC α β) γ).2
+
+lemma tensor_rule : TensorRule (G.diff (G.rep α).action) (G.diff (G.rep β).action)
+    (G.diff (G.tensorC α β)) := by
+  let _ := (G.rep α).action
+  let _ := (G.rep β).action
+  intro i j v w
+  exact RationalComodule.differential_tensor (G.root i j) v w
+
+lemma cyclicTop : ∃ x ∈ Compact.highest (G.diff (G.rep α).action) α,
+    x ≠ 0 ∧ Cyclic (G.diff (G.rep α).action) x := by
+  obtain ⟨x,hx,hn⟩ := G.rep_top α
+  exact ⟨x,hx,hn,fun S hs h ↦ G.simple_diff (G.rep α) hs
+    ((Submodule.ne_bot_iff _).mpr ⟨x,h,hn⟩)⟩
+
+end UnitaryPair
+
 /-- Finite complete reducibility and the multiplicity-one Cartan summand
 for a tensor product of two irreducible compact types. -/
-axiom External.cartanProduct (G : UnitaryPair p q) (α β : Dominant p q) :
+theorem External.cartanProduct (G : UnitaryPair p q) (α β : Dominant p q) :
     {γ | 0 < G.tensorMultiplicity α β γ}.Finite ∧
     ∀ γ : Dominant p q, (∀ i, entry γ.val i = entry α.val i + entry β.val i) →
-      G.tensorMultiplicity α β γ = 1
+      G.tensorMultiplicity α β γ = 1 := by
+  simp only [G.mult_top]
+  refine ⟨Compact.Split.finite_tops _,?_⟩
+  intro γ he
+  obtain ⟨v,hv,hn,hc⟩ := G.cyclicTop α
+  obtain ⟨w,hw,hm,hg⟩ := G.cyclicTop β
+  exact Compact.Split.cartan (G.tensor_rule α β) (G.rational_diff _) hc hv hn
+    (G.rational_diff _) hg hw hm he
 
 /-- The two extremal Weyl inequalities for Littlewood–Richardson
 coefficients, applied within each row. Equivalently these follow by
 restricting the tensor product to the highest line of either factor
 and using the weight polytope of the other factor. -/
-axiom External.tensorWeyl (G : UnitaryPair p q) (α β γ : Dominant p q)
+theorem External.tensorWeyl (G : UnitaryPair p q) (α β γ : Dominant p q)
     (h : 0 < G.tensorMultiplicity α β γ) (i : Index p q) (x y : ℝ) :
     ((∀ j, sign i = sign j → entry β.val j ≤ x) → entry γ.val i ≤ entry α.val i + x) ∧
-    ((∀ j, sign i = sign j → y ≤ entry α.val j) → y + entry β.val i ≤ entry γ.val i)
+    ((∀ j, sign i = sign j → y ≤ entry α.val j) → y + entry β.val i ≤ entry γ.val i) := by
+  rw [G.mult_top] at h
+  have : Nontrivial (Compact.highest (G.diff (G.tensorC α β)) γ) :=
+    (Module.finrank_pos_iff (R := ℂ)).mp h
+  obtain ⟨z,hz⟩ := exists_ne (0 : Compact.highest (G.diff (G.tensorC α β)) γ)
+  obtain ⟨v,hv,hn,hc⟩ := G.cyclicTop α
+  obtain ⟨w,hw,hm,hg⟩ := G.cyclicTop β
+  exact Compact.Split.both (G.tensor_rule α β) (G.rational_diff _) hc hv hn
+    (G.rational_diff _) hg hw hm z.property (fun e ↦ hz (Subtype.ext e)) i x y
 
 namespace Shape
 variable (Q : Shape p q) (G : UnitaryPair p q) (a b : ℤ)

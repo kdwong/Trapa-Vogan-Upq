@@ -187,7 +187,7 @@ end Fock
 
 /-- Ordinary Fock realizations in the stable range with the unweighted
 Cartan measure. Convergence is required only above a fixed dimension
-bound for the source. See External/Oscillator.md for the individual
+bound for the source. See entry 4 of the catalogue of assumptions for the individual
 results on harmonics, reciprocity, theta quotients and the pairing. -/
 axiom External.ordinaryFock (D : Datum) (a b : ℤ) (_ : 0 < D.p) (_ : 0 < D.q) :
     ∃ μ : Measure (Cartan (min D.p D.q)), IsLocallyFiniteMeasure μ ∧ μ.IsOpenPosMeasure ∧

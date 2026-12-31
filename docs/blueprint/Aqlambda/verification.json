@@ -113,11 +113,11 @@
     "details": "The linked account specifies the new declarations, the normalizations and the separate deductions from each input. The two principal equivalences and the column construction are proved in the project.",
     "links": [
       [
-        "../../knowledge/paper/CharacterInduction.md",
+        "../../knowledge/paper/admissions.md#cohomological-ranges-and-induction-in-stages",
         "Hypotheses for Theorem 1.3"
       ],
       [
-        "../../knowledge/paper/Assumptions.md",
+        "../../knowledge/paper/dependence.md#which-assumptions-are-used",
         "Shared inputs"
       ],
       [
@@ -658,7 +658,7 @@
         "Corollary 1.4"
       ],
       [
-        "../../knowledge/paper/CharacterInduction.md",
+        "../../knowledge/paper/admissions.md#cohomological-ranges-and-induction-in-stages",
         "External inputs"
       ],
       [

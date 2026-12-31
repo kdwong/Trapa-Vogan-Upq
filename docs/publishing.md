@@ -16,8 +16,9 @@ lake env lean --trust=0 --run scripts/Replay.lean --used-libraries
 ```
 
 The Lake manifest pins Mathlib and the real covering group library. The
-included ABPTV and FPP sources agree byte for byte with the declarations'
-recorded source inputs. The other Lie integration sources inspected during
+[source record](../lean/verification/foundations.tsv) gives the digests of the
+included ABPTV and FPP sources. Two comments have updated mathematical
+notation. The declarations agree with the verified sources. The other Lie integration sources inspected during
 kernel replay are listed in [ABPTV's source record](../lean/vendor/ABPTV/SOURCES.json).
 A fresh build creates its compiled files locally.
 

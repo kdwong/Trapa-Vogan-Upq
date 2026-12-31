@@ -9,16 +9,31 @@ are distinct from the manuscript.
 
 **Conclusion.** Neither principal theorem is used to prove the other.
 Both use the independently proved list assertion of Theorem 18.1.
-No circular use of a principal conclusion was found in the 27 assumptions.
+No circular use of a principal conclusion was found in the 22 assumptions.
 The results remain conditional on those assumptions, including the
 specializations distinguished in the catalogue.
 
+## Which assumptions are used
+
+The numbers below refer to the [catalogue of assumptions](admissions.md).
+They include hypotheses used through intermediate theorems.
+
+| Scope | Entries | Mathematical content |
+| --- | --- | --- |
+| Both theorems | 1, 3, 5, 7, 9, 10 | The standard pair, contractions of vectors and covectors, flag existence, tempered blocks, survival in quotients and the compact picture |
+| Theorem 1.1 only | 2, 4, 6, 8 | Traces of cycles, the oscillator representation, support of a compact type and continuous parameters |
+| Theorem 1.3 only | 11–22 | Cohomological induction, block parameters, Euler characters and tensor identities |
+
+All eight formulations of Theorem 1.3 have the same dependencies. Corollary 1.4 uses the union.
+The [highest weight results](Justification.md#compact-representation-theorems) and the
+[compact multiplicity formula](../../../lean/Upq/CompactReciprocity.lean#L63) use no project axioms.
+
 | Result | Earlier results used | Project axioms, counted transitively |
 | --- | --- | ---: |
-| [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9) | [Compact criterion](../../../lean/Upq/ConcreteCriterion.lean#L22) and [deletion](../../../lean/Upq/ExtremeTests.lean#L76) | 9 |
-| [Theorem 1.1](../../../lean/Upq/Main.lean#L19) | Theorem 18.1 and the reduction to upper invariants | 15 |
-| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) | Theorem 18.1 in the separation argument, character induction and the rank reduction | 22 |
-| [Corollary 1.4](../../../lean/Upq.lean#L24) | Theorems 1.1 and 1.3 | 27 |
+| [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9) | [Compact criterion](../../../lean/Upq/ConcreteCriterion.lean#L22) and [deletion](../../../lean/Upq/ExtremeTests.lean#L76) | 6 |
+| [Theorem 1.1](../../../lean/Upq/Main.lean#L19) | Theorem 18.1 and the reduction to upper invariants | 10 |
+| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) | Theorem 18.1 in the separation argument, character induction and the rank reduction | 18 |
+| [Corollary 1.4](../../../lean/Upq.lean#L24) | Theorems 1.1 and 1.3 | 22 |
 
 The counts include declarations used in types, definitions and proofs.
 The [axiom report](../../../lean/verification/dependencies.txt) and
@@ -40,7 +55,7 @@ Using that implication to supply (26) in §20 would be circular.
 The actual [proof of (26)](../../../lean/Upq/ConcreteCriterion.lean#L22)
 uses the argument by least length and [deletion of an extreme row](../../../lean/Upq/ExtremeTests.lean#L76).
 It uses neither principal theorem. Its project axioms are precisely
-entries 1, 9–10, 16, 18, 20, 23 and 25–26. The [proof of entry 21](../../../lean/Upq/CompactReciprocity.lean#L63) uses only entries 9 and 10 as assumptions.
+entries 1, 3, 5, 7, 9 and 10.
 
 For Theorem 1.1, the [reduction](../../../lean/Upq/Reduction.lean#L13)
 transports a negative square together with the first tests. In compact
@@ -66,11 +81,11 @@ $`\rho_N+\mathbb Z^N`$ up to permutation. A
 is an isomorphism of $`X`$ with a nonzero weakly fair middle-degree
 cohomological induction of a determinant character.
 
-**From a presentation to unitarity.** Entry 28 is the classical implication
+**From a presentation to unitarity.** Entry 11 is the classical implication
 for a given unitary inducing line. [Knapp–Vogan, Theorems 0.53(b) and 0.54](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=33)
 identify the middle left and right inductions and give unitarity.
 [`Presentation.unitary`](../../../lean/Upq/Aq/WeaklyFair.lean#L134) uses
-entry 28 as its only project axiom.
+entry 11 as its only project axiom.
 
 **From unitarity to a presentation.** This is Vogan’s conjecture, stated in
 [Trapa, Conjecture 1.1](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=1).
@@ -78,13 +93,13 @@ The conjecture is not assumed. Three distinctions matter.
 
 1. [Trapa, Theorem 3.1(b)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5)
    starts with a specified character in the mediocre range.
-   [Entry 29](../../../lean/Upq/Aq/Transitivity.lean#L89) gives concentration
-   and irreducibility when the induction is nonzero. Even when entry 28
+   [Entry 12](../../../lean/Upq/Aq/Transitivity.lean#L89) gives concentration
+   and irreducibility when the induction is nonzero. Even when entry 11
    occurs within the forward argument, [the module in question](../../../lean/Upq/Aq/ReturnColumn.lean#L227)
    already comes with inducing data. The [reordering argument](../../../lean/Upq/Aq/Slide.lean#L161)
    first gives a weakly fair presentation for that module.
 2. [Wong–Zhang, §§2.1–2.3](https://arxiv.org/html/2401.15660v2) concern
-   general $`U(p,q)`$. The [induced series in entry 32](../../../lean/vendor/FPP/AlgebraicFPP/Symplectic/UnitaryInducingOrientations.lean#L48)
+   general $`U(p,q)`$. The [induced series in entry 15](../../../lean/vendor/FPP/AlgebraicFPP/Symplectic/UnitaryInducingOrientations.lean#L48)
    requires a [subquotient of induction from a block principal series](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockInduction.lean#L235).
    The conclusion of Theorem 1.3 requires an isomorphism with induction
    from a one-dimensional character in the weakly fair range.
@@ -97,10 +112,10 @@ The conjecture is not assumed. Three distinctions matter.
 
 ## Assumptions requiring particular care
 
-**Entry 19.** [Loke–Ma, Proposition 2.1](https://arxiv.org/pdf/1302.1031#page=7)
+**Entry 4.** [Loke–Ma, Proposition 2.1](https://arxiv.org/pdf/1302.1031#page=7)
 allows an irreducible genuine module on the smaller side. The subsequent
 unitarity argument in §2.2 assumes a unitarizable source and cannot be used
-to prove the assertion for an arbitrary Hermitian source. Entry 19 assumes
+to prove the assertion for an arbitrary Hermitian source. Entry 4 assumes
 the [harmonic evaluation map](../../../lean/Upq/SeeSaw.lean#L25),
 the integral on algebraic tensors and the orthogonal sum rule in compatible
 realizations. Lean [descends the pairing](../../../lean/Upq/OscillatorResults.lean#L170)
@@ -110,7 +125,7 @@ and [the required signs](../../../lean/Upq/StableSigns.lean#L28).
 [Lemmas 3–5](Justification.md#oscillator-representations) give a common realization and the convergence proof for Hermitian sources.
 The full index equality of Proposition 3.1 is unnecessary for this deduction.
 
-**Entries 22 and 24–27.** The [support assumption](../../../lean/Upq/Parabolic.lean#L129)
+**Entries 6 and 8–10.** The [support assumption](../../../lean/Upq/Parabolic.lean#L129)
 precedes the [partial-sum inequalities](../../../lean/Upq/Parabolic.lean#L143).
 The flag assumptions supply the constituent and individual operators.
 [Knapp–Stein, Proposition 7.1(i)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=30)
@@ -123,7 +138,7 @@ same compact picture. The [normalization](../../../lean/Upq/PlaneCoefficients.le
 and [comparison of forms on the quotient](../../../lean/Upq/OppositionForm.lean)
 are proved separately.
 
-**Entry 36.** [Wong–Zhang, equation (24)](https://arxiv.org/html/2401.15660v2)
+**Entry 19.** [Wong–Zhang, equation (24)](https://arxiv.org/html/2401.15660v2)
 concerns a character and concentration in one degree.
 [Vogan, Theorem 6.3.12, pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190)
 gives an equality for a finite-length inducing module. The [general compact Cauchy expansion](../../../lean/Upq/Aq/CompactEuler.lean#L437)
@@ -131,7 +146,7 @@ remains an input. The [finiteness of its coefficient sum](../../../lean/Upq/Aq/C
 and [the resulting multiplicities](../../../lean/Upq/Aq/StableMultiplicity.lean#L141)
 are deductions.
 
-## The shift in entry 35
+## The shift in entry 18
 
 Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be the parabolic for the individual
 blocks in decreasing order of content. Let
@@ -160,7 +175,7 @@ and with sign $`-1`$ for every earlier coordinate outside its group.
 Consequently $`2\rho(\mathfrak u')`$ has the stated values.
 This is the [root count](../../../lean/Upq/Aq/WeaklyFair.lean#L42)
 for the [three groups](../../../lean/Upq/Aq/Extension.lean#L15)
-used in [entry 35](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
+used in [entry 18](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
 
 **Remark.** The sentence after (7) in [Wong–Zhang, §2.3](https://arxiv.org/pdf/2401.15660v3#page=8)
 uses $`\rho(\mathfrak u)-\rho(\mathfrak u')`$. By (2.3f) of
@@ -178,7 +193,7 @@ affects the citation. The [restoration in Lean](../../../lean/Upq/Aq/RestoreLabe
 uses the three constants of the lemma.
 
 **Scope.** Theorem 2.13(b) identifies a distinguished subquotient in
-the left induction by its lowest compact types. Entry 35 also identifies
+the left induction by its lowest compact types. Entry 18 also identifies
 its full parameter in the right induction used here. This includes the
 continuous parameters and the orientations of the residual tempered
 blocks. The identification remains an assumption in Lean.
@@ -186,16 +201,16 @@ blocks. The identification remains an assumption in Lean.
 using exactness in the outer good range and the induction-in-stages
 spectral sequence for the full principal series. Its only direct
 application is [extension of the labels](../../../lean/Upq/Aq/Recovery.lean#L37)
-in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 35.
+in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 18.
 
 ## The two induction formulas
 
-[Entry 37](../../../lean/Upq/Aq/LeviTensor.lean#L478) supplies the
+[Entry 20](../../../lean/Upq/Aq/LeviTensor.lean#L478) supplies the
 cohomological Euler operation and the exterior tensor action on composition
-series. [Entry 38](../../../lean/Upq/Aq/CompactTests.lean#L118) uses that Euler
-operation in the compact character formula. Its real induction assumption is
+series. [Entry 21](../../../lean/Upq/Aq/CompactTests.lean#L118) uses that Euler
+operation in the compact character formula. The real induction assumption in entry 22 is
 quantified over the exterior action. Lean specializes it to the action chosen
-in entry 37. Neither statement uses the signed matching formula or the
+in entry 20. Neither statement uses the signed matching formula or the
 existence of a character presentation.
 
 The following elementary argument explains the tensor step of §22.2.
@@ -217,11 +232,11 @@ $$
 
 $$
 \begin{aligned}
-\operatorname{Hom}_{\mathcal C}(A,I(B)\otimes F)
-&\simeq \operatorname{Hom}_{\mathcal C}(A\otimes F^*,I(B))\\
-&\simeq \operatorname{Hom}_{\mathcal D}(R(A)\otimes R(F)^*,B)\\
-&\simeq \operatorname{Hom}_{\mathcal D}(R(A),B\otimes R(F))\\
-&\simeq \operatorname{Hom}_{\mathcal C}(A,I(B\otimes R(F))).
+\mathrm{Hom}_{\mathcal C}(A,I(B)\otimes F)
+&\simeq \mathrm{Hom}_{\mathcal C}(A\otimes F^*,I(B))\\
+&\simeq \mathrm{Hom}_{\mathcal D}(R(A)\otimes R(F)^*,B)\\
+&\simeq \mathrm{Hom}_{\mathcal D}(R(A),B\otimes R(F))\\
+&\simeq \mathrm{Hom}_{\mathcal C}(A,I(B\otimes R(F))).
 \end{aligned}
 $$
 

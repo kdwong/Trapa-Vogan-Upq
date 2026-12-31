@@ -73,7 +73,7 @@ end Picture
 /-- Induction in stages and the unnormalized SL(2,ℂ) integral of Garrett,
 §2. The source and target of the rank-one integral are kept separately
 to allow the use of the differential of each induced action. See
-External/PrincipalSeries.md for the homogeneous beta relations. -/
+entry 10 of the catalogue of assumptions for the homogeneous beta relations. -/
 theorem External.adjacentFlags (G : UnitaryPair p n) (hp : n ≤ p) (γ : Angular.Weight n)
     (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) (i j : Fin n)
     (h : i.val+1 = j.val) (ht : ν (σ j) ≤ ν (σ i)) :

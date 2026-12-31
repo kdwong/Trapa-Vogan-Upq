@@ -18,7 +18,7 @@ descriptions, and this file provides both:
    (`diagGroupOver`, underlying scheme `DiagGroup`);
 2. **By its points** (the characterization to *read*): for any
    `T` over `Spec R`,
-   \[ D(M)(T) \;=\; \operatorname{Hom}_{\mathrm{grp}}\bigl(M,\;
+   \[ D(M)(T) \;=\; \mathrm{Hom}_{\mathrm{grp}}\bigl(M,\;
       \Gamma(T)^\times\bigr), \]
    "characters of `M` valued in units of the coordinate ring" — this
    is `diagGroupPointsEquiv`, and the group structure of `D(M)` is

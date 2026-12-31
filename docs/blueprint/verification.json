@@ -16,7 +16,7 @@
         "Normalized modules"
       ],
       [
-        "../knowledge/paper/Assumptions.md",
+        "../knowledge/paper/dependence.md#which-assumptions-are-used",
         "External hypotheses of Theorem 1.1"
       ],
       [
@@ -62,7 +62,7 @@
         "Reduction of a negative square"
       ],
       [
-        "../knowledge/paper/Assumptions.md",
+        "../knowledge/paper/dependence.md#which-assumptions-are-used",
         "External hypotheses"
       ],
       [
@@ -262,7 +262,7 @@
         "External results"
       ],
       [
-        "../knowledge/paper/Oscillator.md",
+        "../knowledge/paper/admissions.md#ordinary-theta-correspondence",
         "Oscillator hypotheses"
       ]
     ]
@@ -412,7 +412,7 @@
         "The radical"
       ],
       [
-        "../knowledge/paper/PrincipalSeries.md",
+        "../knowledge/paper/admissions.md#normalized-real-parabolic-induction",
         "Principal series hypotheses"
       ]
     ]

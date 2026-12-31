@@ -20,18 +20,6 @@ open Langlands.RealCoveringGroups Representation
 open scoped TensorProduct
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The two families of compact matrix units are tangent to the compact group. -/
-theorem compact_unit (G : UnitaryPair p q) (i j : Index p q) (h : sign i = sign j) :
-    ∃ D, G.coords.lie (G.pair.inclusion D) = unitMatrix i j := by
-  apply (G.coords.compactMatrixMap_range _).mpr
-  apply UnitarySection.single_compact
-  cases i <;> cases j <;> simp [sign,UnitarySection.row] at h ⊢ <;> norm_num at h
-
-theorem units_tangent (G : UnitaryPair p q) (T : Representations.{0} G.pair)
-    {i j : Index p q} {D} (h : G.coords.lie (G.pair.inclusion D) = unitMatrix i j) :
-    G.units T i j = T.action (G.pair.inclusion D) :=
-  congrArg T.action (G.coords.lie.symm_apply_eq.mpr h.symm)
-
 /-- A compact intertwiner lifting the image of a morphism. -/
 theorem compactLift (G : UnitaryPair p q) {X Y : Representations.{0} G.pair} (π : X ⟶ Y) :
     ∃ L : Y.V →ₗ[ℂ] X.V, Intertwines (G.units Y) (G.units X) L ∧

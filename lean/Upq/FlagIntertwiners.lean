@@ -6,7 +6,7 @@ import Upq.ParabolicParameters
 
 /-! # External inputs for individual rank-one groups
 
-See External/PrincipalSeries.md for the conventions. The assertion
+See entry 10 of the catalogue of assumptions for the conventions. The assertion
 below gives a compact picture, its probability integral and Lie actions
 for the various inducing orders. Its maps are elementary unnormalized
 rank-one intertwiners. No product is specified. -/

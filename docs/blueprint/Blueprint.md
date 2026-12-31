@@ -421,7 +421,7 @@ modulo the old radical. Pair with $`Wq`$. The three terms have nonnegative real 
 ## X1 · Compact groups and parabolic induction
 <!-- 5–9, 19 | | external -->
 
-Highest weight theory, the weight polytope, complete reducibility, Pieri and Cauchy formulas, compact Frobenius reciprocity, and the first fundamental theorem for the general linear group are used in their usual forms. See [Ma95], Chapter I, §§4–5, and [We46], Chapter II. For the prescribed real parabolic realization use [WZ24], §2.2, Method II, with [HS75] for Blattner's formula. For (4), the remaining invariant-theoretic input is the Le Bruyn–Procesi trace theorem for the two-vertex quiver, as in Craw–Yamagishi, arXiv:2312.08527. These results do not supply Lemmas 2.1 or 2.2.
+The compact highest weight theorems, complete reducibility, the one-box rules and compact Frobenius reciprocity for paired flags are proved in Lean. The invariant generators and the Cauchy decomposition in the oscillator representation remain external inputs. See [Ma95], Chapter I, §§4–5, and [We46], Chapter II. For the prescribed real parabolic realization use [WZ24], §2.2, Method II, with [HS75] for Blattner's formula. For (4), the remaining invariant-theoretic input is the Le Bruyn–Procesi trace theorem for the two-vertex quiver, as in Craw–Yamagishi, arXiv:2312.08527. These results do not supply Lemmas 2.1 or 2.2.
 
 ## X2 · Oscillator representation and globalization
 <!-- 10–14 | | external -->

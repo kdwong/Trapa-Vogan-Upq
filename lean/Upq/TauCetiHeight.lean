@@ -6,7 +6,7 @@ Authors: The Tau Ceti contributors
 Adapted from TauCeti/Algebra/Lie/GeneralLinear/Uniqueness.lean,
 9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632, for two compact rows.
 -/
-import Upq.CompactTheory
+import Upq.CompactResolution
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! # Separating the generating highest space from all lowered vectors -/

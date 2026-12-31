@@ -2,6 +2,7 @@ The accompanying Apache License 2.0 applies to the following adaptations
 of Tau Ceti by the Tau Ceti contributors, copyright 2026.
 
 TauCetiLower.lean and TauCetiHeight.lean adapt GeneralLinear/Uniqueness.lean.
+CompactPrimitive.lean adapts the rank-one argument of GeneralLinear/Existence.lean.
 TauCetiPieri.lean adapts GeneralLinear/Pieri.lean.
 The adaptations use the Upq matrix units and Lean 4.33.0.
 

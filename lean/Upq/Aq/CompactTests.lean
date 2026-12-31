@@ -83,7 +83,7 @@ The basis consists of simple Harish–Chandra modules up to isomorphism.
 The order compares the coefficients of each simple module. The two
 induction formulas must refer to the very same tensor and projection
 operators. The analytic and compact conventions are recorded in
-External/CharacterInduction.md.
+entries 21–22 of the catalogue of assumptions.
 -/
 
 /-- The centered alternating sum of cohomological inductions of

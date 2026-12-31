@@ -1,4 +1,4 @@
-import Upq.CompactFrobenius
+import Upq.CompactIntegration
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! # The probability Haar integral and the trace on compact multiplicities -/
@@ -10,14 +10,6 @@ namespace Upq
 open Angular
 variable {p n : ℕ} {G : UnitaryPair p n} {T : Representations.{0} G.pair}
   {γ : Angular.Weight n} {L : Space n}
-
-/-- Integration of an integral compact differential to a unitary
-representation. Every intertwiner of differentials is equivariant for
-the connected compact group. -/
-axiom External.integrateLower (G : UnitaryPair p n) (T : Representations.{0} G.pair)
-    (ht : T.IsHarishChandra) (hl : L.Rational) (k : G.K) :
-    ∃ U : L.V ≃ₗᵢ[ℂ] L.V, ∀ S, LowerMap L (G.units T) S →
-      ∀ v, atPoint (G.points k).ofConv T.coaction (S v) = S (U v)
 
 namespace Picture
 variable (C : Picture G T γ)

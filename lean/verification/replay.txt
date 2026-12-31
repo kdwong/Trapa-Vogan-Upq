@@ -1,6 +1,6 @@
-Selected 24942 declarations in the dependency closure of the project.
+Selected 25165 declarations in the dependency closure of the project.
 39512 other declarations in the library modules are outside this closure.
-Checking 16388 declarations in 1160 project modules.
+Checking 16611 declarations in 1170 project modules.
 Checking 8554 declarations in 2020 ABPTV, TauCeti and FPP modules.
 Included 88 supporting modules in the library declaration count.
 Omitted 32 unsafe or partial declarations.
@@ -37,16 +37,13 @@ Omitted 32 unsafe or partial declarations.
   Upq.Angular.Order.operator._unsafe_rec
   Upq.Aq.charge._unsafe_rec
 No checked declaration refers to an omitted declaration.
-The project declares 27 axioms.
+The project declares 22 axioms.
 Upq.External.flag
-Upq.External.compactResolution
 Upq.External.temperedBlocks
 Upq.Aq.External.blattnerCauchy
 Upq.Aq.External.weaklyFair
-Upq.External.tensorWeyl
 Upq.Aq.External.classification
 Upq.Aq.External.methodII
-Upq.External.cartanProduct
 Upq.Aq.External.inductionInStages
 Upq.External.standardPair
 Upq.External.traceGenerators
@@ -56,12 +53,10 @@ Upq.Aq.External.good_range
 Upq.Aq.External.trapa
 Upq.External.compactModel
 Upq.External.upperParameters
-Upq.External.integrateLower
 Upq.Aq.External.separatedPartition
 Upq.External.ordinaryFock
 Upq.External.realParabolicSupport
 Upq.Aq.Pf.External.cohomologicalEuler
-Upq.External.hcDifferential
 Upq.External.blockLowestInQuotient
 Upq.Aq.Pf.External.principalCharacter
 Upq.Aq.Pf.External.compactCharacter

@@ -50,9 +50,9 @@ For a character of exponents $`e_i`$, the restored infinitesimal character of th
 ## X · Classical representation theory
 <!-- 82–118 | A | external -->
 
-Use Knapp–Vogan for the good range, weakly fair unitarity, induction in stages, the tensor identity and the compact Euler pairing. Use Trapa's vanishing and irreducibility theorem for characters in the mediocre range. For real infinitesimal character use the block parameters, the two induction descriptions and the partition of the parameters in Wong–Zhang. Compact character formulas, the Cauchy decomposition, Pieri's rule, normalized real induction and compact Frobenius reciprocity enter at their classical scope.
+Use Knapp–Vogan for the good range, weakly fair unitarity, induction in stages, the tensor identity and the compact Euler pairing. Use Trapa's vanishing and irreducibility theorem for characters in the mediocre range. For real infinitesimal character use the block parameters, the two induction descriptions and the partition of the parameters in Wong–Zhang. The compact character formulas and the tensor identity for normalized real induction are assumed in the specified normalizations. The one-box rule and the compact multiplicity formula for paired flags are proved in Lean.
 
-The hypotheses shared with the first signature proof include compact highest weight theory, invariant theory and the results used for principal series.
+Both proofs assume the standard algebraic pair, the contraction theorem for vectors and covectors, and four results on principal series. The compact highest weight theorems are proved in Lean.
 
 ## M · Compact cohomology and inequalities for occurring types
 <!-- 83–86, 87–89, 115–117 | U | internal -->
