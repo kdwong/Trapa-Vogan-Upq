@@ -47,26 +47,34 @@ give the transitive dependencies.
 
 ### 1. The algebraic pair for $`U(p,q)`$
 
-The standard algebraic pair exists in every rank with the matrix realization, the
-complexification of the compact group, and the compact types specified in `UnitaryPair`. The
-coordinate-ring and compact-type identifications are included in the assumption.
+For every pair of nonnegative integers $`p,q`$, there exists a
+[`UnitaryPair p q`](../../../lean/Upq/Statement.lean#L23). For example, the proof of
+[`exists_rank`](../../../lean/Upq/Realization.lean#L47) uses this assertion to choose a
+pair in a larger rank. No maximality condition occurs in the definition.
 
 **Lean declaration.** [`Upq.External.standardPair`](../../../lean/Upq/StandardPair.lean#L9). [Printed type](../../../lean/verification/axiom-statements.txt#L1).
 
 **Reference.**
-[Etingof](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138),
+For the classical matrix group, the block diagonal subgroup
+$`U(p)\times U(q)`$ is a maximal compact subgroup of $`U(p,q)`$.
+[Kobayashi, §2.3, p. 22](https://www.ms.u-tokyo.ac.jp/~toshi/texpdf/18-Memoirs92.pdf#page=26)
+states this identification for $`p,q\geq 1`$. See also
+[Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Proposition 7.19(a), p. 448](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=466)
+for the general reductive group theorem. The [matrix proof](Justification.md#maximal-compact-subgroup)
+also covers zero ranks.
+
+For the compact types, see [Etingof](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138),
 Theorem 25.17 and [§27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=147),
-for the classification of simple modules of the semisimple factors and the passage
+on the classification of simple modules of the semisimple factors and the passage
 to general linear groups. [Wong–Zhang](https://arxiv.org/html/2401.15660v3), Theorem 2.3(a)–(b),
 identifies $`\lambda_a`$-data with compact types.
 
-**Additional assumption.** Neither classification supplies the full [algebraic
-pair](../../../lean/Upq/Statement.lean#L23). The declaration assumes an ABPTV presentation, the Hopf
+**Additional assumption.** The [algebraic construction](Justification.md#algebraic-pair)
+requires an ABPTV presentation, the Hopf
 algebra of the compact complexification, block matrix coordinates and real involutions,
 a continuous separating family of real points, and simple comodules with the prescribed
 highest characters exhausting the compact types. The [FPP context](../../../lean/vendor/FPP/ClassicalFPP/ExternalUnitarySignatures.lean#L27)
-also contains tangent
-representations and an assignment of representations to block data, irreducible and
+also contains tangent representations and an assignment of representations to block data, irreducible and
 Harish–Chandra for valid data. No bijection for this assignment is required. The compact
 group supplying real points need not itself be identified with $`U(p)\times U(q)`$.
 

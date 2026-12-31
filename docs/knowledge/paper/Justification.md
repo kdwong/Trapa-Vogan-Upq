@@ -17,6 +17,31 @@ in mathematical prose leaves the formal status of an assumption unchanged.
 
 ## Compact representations and invariant theory
 
+### Maximal compact subgroup
+
+**Proposition.** Let $`p,q\geq 0`$ be integers, put $`J=\mathrm{diag}(I_p,-I_q)`$ and set
+$$
+G=U(p,q)=\{g\in\mathrm{GL}_{p+q}(\mathbb C):g^*Jg=J\}.
+$$
+The block diagonal subgroup $`K=U(p)\times U(q)`$ is a maximal compact subgroup of $`G`$.
+
+**Proof.** If either rank is zero then $`G=K`$. Otherwise, a unitary matrix belongs
+to $`G`$ precisely when it commutes with $`J`$, equivalently when it preserves
+both eigenspaces of $`J`$. Thus $`G\cap U(p+q)=K`$, which is compact.
+
+Suppose that $`H`$ is a compact subgroup of $`G`$ containing $`K`$. For every
+$`g\in H`$ we have $`g^*=Jg^{-1}J\in H`$ since $`J\in K`$. Consequently all
+integer powers of $`g^*g`$ belong to $`H`$ and are bounded. Each eigenvalue
+$`\lambda`$ of this positive definite Hermitian matrix is positive, and
+$`\lambda^m`$ is bounded for $`m\in\mathbb Z`$. Hence $`\lambda=1`$.
+The spectral theorem gives $`g^*g=I`$, so $`g\in K`$ and $`H=K`$. $`\square`$
+
+### Algebraic pair
+
+The preceding proposition concerns the classical matrix group. The
+[Lean assertion in entry 1](../../../lean/Upq/StandardPair.lean#L9) asks for the
+existence of the following algebraic data in every rank.
+
 **Construction for entry 1.** Put $`K=U(p)\times U(q)`$ and
 $`K_{\mathbb C}=\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$.
 Take the real algebraic group of unitary matrices in each factor. After
