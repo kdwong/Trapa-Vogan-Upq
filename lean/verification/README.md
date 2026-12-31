@@ -15,7 +15,7 @@ distinguishes the [Lean source digests](verified.json), [library sources](founda
 | [Library references](references.tsv) | Direct references to named library theorems in project declaration values |
 | [Source lengths](reduction.tsv) | Counts of source and proof lines, by file |
 
-The [catalogue check](../scripts/check_admissions.py) compares the declaration links and the recorded uses with the dependencies of the three principal results. From `lean/`, after building the project, run the following commands.
+The [catalogue check](../scripts/check_admissions.py) verifies the declaration links and the three totals in the catalogue. For each principal result it compares the full set of project axioms in [Lean's printed report](dependencies.txt) with the [theorem dependencies](theorems.tsv). From `lean/`, after building the project, run the following commands.
 
 ```sh
 lake env lean --trust=0 --run scripts/ProjectAxioms.lean verification/theorems.tsv

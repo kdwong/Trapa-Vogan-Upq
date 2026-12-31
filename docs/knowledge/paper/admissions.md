@@ -95,8 +95,6 @@ group supplying real points need not itself be identified with $`U(p)\times U(q)
 
 **Manuscript location.** §1, notation for the group and its compact types.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 2. Existence of a compact type
 
 Each dominant integral weight of $`U(n)`$ is realized by a simple compact module with that
@@ -115,8 +113,6 @@ Hermitian form over $`U(n)`$. Differentiating invariance gives $`E_{ij}^*=E_{ji}
 as required by [Simple](../../../lean/Upq/CompactModule.lean#L66). For rank zero use the trivial
 one-dimensional module.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 3. Dimension of the highest weight space
 
 The highest weight space of the indicated simple compact type is one-dimensional.
@@ -130,8 +126,6 @@ Corollary 25.11 and §27.3. A nonzero highest vector generates the simple module
 highest line survives the quotient of the Verma module and the center acts by the
 prescribed scalar. This gives dimension one for the entire simultaneous diagonal
 eigenspace [weight](../../../lean/Upq/CompactModule.lean#L48) at the highest weight.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 4. Isometric inclusion of a highest weight type
 
@@ -151,8 +145,6 @@ injectivity. The adjoint relations and Schur's lemma make the pullback metric a 
 scalar multiple of the given one. Rescaling the intertwiner preserves its image, which
 is all that is required for $`y`$ to have a preimage.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 5. Orthogonal decomposition of a compact module
 
 A rational finite-dimensional compact module splits as an orthogonal sum of simple highest
@@ -169,8 +161,6 @@ orthogonal complement of each simple submodule stable. Successive choices with
 the restricted metrics give the isometric inclusions in
 [Decomposition](../../../lean/Upq/CompactPieri.lean#L20). Repeated types are allowed.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 6. Dominance of all weights of a simple module
 
 In the given coordinate order, every weight has each initial partial sum at most the
@@ -185,8 +175,6 @@ For every weight $`\gamma`$ of the module of highest weight $`\delta`$,
 $`\delta-\gamma`$ is a nonnegative integral sum of $`e_i-e_j`$ with $`i<j`$.
 Each such root has sum zero or one over the indices $`1,\ldots,k`$. The bound therefore
 holds in the original coordinate order, without any dominance hypothesis on $`\gamma`$.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 7. One-box rules for the defining module and its dual
 
@@ -205,8 +193,6 @@ $`(\delta_1,\ldots,\delta_n)^\vee=(-\delta_n,\ldots,-\delta_1)`$. Entry 5 suppli
 orthogonal inclusions. The [condition on the types](../../../lean/Upq/CompactPieri.lean#L29)
 requires equality of the sets of highest weights only. Multiplicity one is stronger.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 8. Unitary implementation of a permutation of coordinates
 
 For a rational compact differential, a permutation of the diagonal coordinates and matrix units
@@ -223,8 +209,6 @@ $`d(X)`$ skew-Hermitian. The bracket identity gives
 $`\exp(d(X))d(Y)\exp(-d(X))=d(\exp(X)Y\exp(-X))`$
 by exponentiating the commutator action. Taking $`Y=E_{ij}`$ gives the required
 isometry for each permutation. No simultaneous choice of a group action is needed.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 9. Highest weight spaces for the compact differential
 
@@ -262,8 +246,6 @@ type, leaving the two identifications for the target module to be justified.
 Finite dimensionality of the whole isotypic space is
 [proved separately](../../../lean/Upq/CompactTheory.lean#L80).
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 10. Isotypic projections in locally finite compact modules
 
 A locally finite rational compact module admits canonical projections to its isotypic
@@ -288,8 +270,6 @@ isotype contains a simple summand, hence a nonzero highest vector of that type.
 with these properties is assumed for every locally finite integral differential, without
 any admissibility or finite multiplicity hypothesis.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 11. One-box multiplicities for the product compact group
 
 For an isotypic subspace and either the defining representation or its dual, the highest weight
@@ -310,8 +290,6 @@ linear equivalence of highest weight spaces, or vanishing, for **every** such $`
 in the specified functions on the disjoint union of the two rows. No canonical
 choice of equivalence is required.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 12. Equivariant interpolation on a highest weight space
 
 For two highest vectors of the same weight, an endomorphism commuting with the compact
@@ -328,8 +306,6 @@ in the same isotypic component. Choose a linear functional $`\ell`$ with
 $`\ell(m)=1`$, possible since $`m\ne 0`$. Tensor the identity with
 $`z\mapsto\ell(z)n`$ and extend by zero on all other components. This also covers
 the target vector zero.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 13. A simple lower-row submodule
 
@@ -348,8 +324,6 @@ $`(0,\delta)`$, so it is the given lower simple module with trivial upper action
 Composing an isomorphism with inclusion yields an injective
 [LowerMap](../../../lean/Upq/LowerMultiplicity.lean#L18). The conclusion requires the image to
 lie in the prescribed stable subspace. It does not prescribe the image of a generator.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 14. Multiplicity one of the Cartan summand
 
@@ -371,8 +345,6 @@ morphism spaces](../../../lean/Upq/Schur.lean#L32) from the specified simple typ
 coaction. Passing from the Lie algebra assertion to these spaces uses the two highest
 characters and the agreement of equivariance with differential equivariance for the
 connected complexified group, as in entry 9.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 15. Extremal tensor-product inequalities
 
@@ -398,8 +370,6 @@ the two separately quantified implications.
 of entry 14. Its interpretation as occurrence in each general linear factor is needed
 before applying the matrix inequality.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 16. Compatibility of the integrated lower action with intertwiners
 
 For each compact point there is one isometry of the rational lower type compatible with
@@ -424,8 +394,6 @@ coaction and the specified matrix differential in this identity. It assumes the
 pointwise conclusion simultaneously for all [lower intertwiners](../../../lean/Upq/LowerMultiplicity.lean#L18).
 No connectedness of the abstract group of real points or coherent choice of
 logarithms is required.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## Invariant theory
 
@@ -471,8 +439,6 @@ contragredient terms, first for $`Z`$, then for $`Y`$.
 [Projection onto one degree](../../../lean/Upq/GradedSpan.lean#L11) applied separately to
 the three variables gives the [original component](../../../lean/Upq/TraceTheorem.lean#L146) of multidegree $`(n,1,1)`$.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 18. Contractions of vectors and covectors
 
 Write $`X=\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)`$
@@ -502,8 +468,6 @@ theorem remains external.
 are one and two. The [homogeneous conclusion](../../../lean/Upq/VectorCovectors.lean#L58)
 follows by [projection](../../../lean/Upq/GradedSpan.lean#L11) onto degree $`r`$ and
 closure under addition and scalar multiplication, including the zero polynomial.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## Ordinary theta correspondence
 
@@ -570,8 +534,6 @@ The limit and sign transfer are proved separately.
 **Manuscript location.** §§3.1–3.5, including the pairing (19) and the vacuum calculation
 (20). The signature conclusions of Proposition 3.1 are excluded from the assumption.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ## Normalized real parabolic induction
 
 [The proof for arbitrary flags and the closed chamber](Justification.md#the-ordinary-principal-series).
@@ -610,8 +572,6 @@ matching ordered parameters. See the [principal series conventions](PrincipalSer
 
 **Manuscript location.** §§5.1–5.2.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 21. Compact Frobenius reciprocity on a paired flag
 
 Let $`T`$ be any Harish–Chandra module satisfying the
@@ -645,8 +605,6 @@ claim. The three project assumptions used here are entries 9, 12 and 13.
 $`\square`$
 
 **Manuscript location.** §5.2.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 22. A nonzero support term for every occurring compact type
 
@@ -693,8 +651,6 @@ are proved in Lean.
 
 **Manuscript location.** §2.3, first part of the proof of Lemma 2.2.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 23. The irreducible tempered module at zero radial parameter
 
 For every [ordered block datum](../../../lean/Upq/UpperTrapezoids.lean#L20) with zero residual
@@ -716,8 +672,6 @@ tempered induction. [Construction from the narrower bounds](../../../lean/Upq/Lo
 used in the application is proved separately.
 
 **Manuscript location.** §5.1 and the zero-parameter case in §5.4.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 24. Continuous parameters for rectangles and upper trapezoids
 
@@ -750,8 +704,6 @@ and abstract flag. Existence of a quotient and survival of the type are
 separate assertions.
 
 **Manuscript location.** §5.1.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 25. Survival of the lowest type in simple quotients
 
@@ -787,8 +739,6 @@ of the selected lowest type throughout the closed chamber, including
 repeated and zero exponents. The assertion is restricted to these blocks.
 
 **Manuscript location.** §§5.1 and 5.4.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 26. The compact picture and regular rank-one integrals
 
@@ -839,8 +789,6 @@ identity at the specialization, without division by a potentially singular coeff
 
 **Manuscript location.** §§5.3–5.5.
 
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 27. A single exchange of adjacent flags
 
 **Proved in Lean.** [`Upq.External.adjacentFlags`](../../../lean/Upq/AdjacentFlags.lean#L77)
@@ -862,8 +810,6 @@ on each compact string. The two flags are existentially chosen. No inverse of
 $`J`$ is required. $`\square`$
 
 **Manuscript location.** §§5.3 and 5.5.
-
-**Used in.** [Theorem 1.1](../../../lean/Upq/Main.lean), [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## Cohomological ranges and induction in stages
 
@@ -891,8 +837,6 @@ form in the stated algebraic conventions realize these objects. The [root sum](.
 presentation](../../../lean/Upq/Aq/WeaklyFair.lean#L134) are proved. No nonvanishing is required.
 
 **Manuscript location.** §21.2, convention for the right derived functor.
-
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 29. Cohomology of a character in the mediocre range
 
@@ -925,8 +869,6 @@ with [admissible ordering](../../../lean/Upq/Aq/Transitivity.lean#L66) is proved
 
 **Manuscript location.** §§21.2 and 22.1, including the range inequalities (114).
 
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 30. Concentration, irreducibility and unitarity in the good range
 
 Let $`Z`$ be an irreducible Harish–Chandra coefficient for a $`\theta`$-stable
@@ -954,8 +896,6 @@ is proved.
 
 **Manuscript location.** §21.2, normalization.
 
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 31. Concentrated inner cohomology and induction in stages
 
 Let $`P`$ refine a single block of $`Q`$ by the inner parabolic $`R`$.
@@ -982,8 +922,6 @@ The [compatibility of the roots, characters, twists and degrees](../../../lean/U
 is proved separately.
 
 **Manuscript location.** §22.1, last paragraph.
-
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## Langlands parameters and block recovery
 
@@ -1017,8 +955,6 @@ determinant line is asserted.
 **Manuscript location.** §21.4, the recalled parametrization at the beginning of the proof
 of Lemma 21.4.
 
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
-
 ### 33. Real induction from the block parameters
 
 Suppose $`p=q+h`$, there are no parallelograms, every lower position is paired
@@ -1043,8 +979,6 @@ and the [passage from a subquotient to a quotient](../../../lean/Upq/Aq/LargeFla
 are proved separately.
 
 **Manuscript location.** §21.4, real induction in the proof of Lemma 21.4.
-
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 34. Equality of the designated real Langlands parameters
 
@@ -1074,8 +1008,6 @@ parallelogram with no remaining positions loses its orientation, whereas
 one with a zero exponent retains it. Theorem 6.1 alone does not give this rule.
 [Validity of each remaining block](../../../lean/Upq/Aq/RestoreLabels.lean#L45) and
 [cancellation of common factors](../../../lean/Upq/Aq/RestoreLabels.lean#L57) are proved.
-
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 35. Induction from three separated consecutive parts of a block datum
 
@@ -1110,8 +1042,6 @@ A lowest type and an infinitesimal character alone do not establish this
 identification. The [separation and restoration](../../../lean/Upq/Aq/RestoreLabels.lean#L157)
 and [passage from subquotient to isomorphism](../../../lean/Upq/Aq/Recovery.lean#L37)
 are proved in Lean.
-
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## Euler classes and tensor identities
 
@@ -1177,8 +1107,6 @@ reduces the product of scalar multiplicities to the simultaneous matching
 condition and proves [the former entry 36](../../../lean/Upq/Aq/CompactEuler.lean#L450).
 
 **Manuscript location.** §22.3, preceding (115), and the compact calculation in §30.
-
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 37. The Euler operation on the inducing side
 
@@ -1264,8 +1192,6 @@ is constructed from these results.
 
 **Manuscript location.** §§22.2–22.3. See the [tensor
 argument](dependence.md#the-two-induction-formulas).
-
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ### 38. Compact Euler characters and normalized real induction
 
@@ -1372,8 +1298,6 @@ follows by using the exterior operation of entry 37.
 
 **Manuscript location.** §§22.2–22.3 and §23.2, before the evaluation of the multiplicities
 in Lemma 23.3.
-
-**Used in.** [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), [Corollary 1.4](../../../lean/Upq.lean).
 
 ## External bibliography
 

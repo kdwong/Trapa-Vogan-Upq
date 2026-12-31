@@ -37,17 +37,16 @@ def require(ok, message):
 
 
 def catalogue():
-    sections = re.split(r"^### (\d+)\. ", CATALOGUE.read_text("utf-8-sig"), flags=re.M)
+    text = CATALOGUE.read_text("utf-8-sig")
+    sections = re.split(r"^### (\d+)\. ", text, flags=re.M)
     require(list(map(int, sections[1::2])) == list(range(1, 39)), "Entry numbering changed")
     recorded = {}
-    by_result = {title: set() for title in RESULTS}
+    counts = dict(re.findall(r"^\| \[([^]]+)\]\([^)]*\)[^|]*\| (\d+) \|$", sections[0], re.M))
     for key, body in zip(sections[1::2], sections[2::2]):
         num = int(key)
         refs = list(LINK.finditer(body))
         count = 0 if num in PROVED else 2 if num == 38 else 1
         require(len(refs) == count, f"Check entry {num} and its declaration links")
-        require("**Used in.**" in body, f"Missing use for entry {num}")
-        usage = body.split("**Used in.**")[-1]
         if num in PROVED:
             require(PROVED[num] in body and "**Proved in Lean.**" in body,
                     f"Missing proof link in entry {num}")
@@ -62,22 +61,24 @@ def catalogue():
             item = body[link.end():refs[i+1].start() if i+1 < len(refs) else None]
             require("**Reference.**" in item and "https://" in item.split("**Reference.**", 1)[1],
                     f"Missing external source for {name}")
-            for title in RESULTS:
-                if f"[{title}]" in usage:
-                    by_result[title].add(name)
     count = sum(len(re.findall(r"^axiom ", f.read_text("utf-8-sig"), re.M))
                 for f in [ROOT / "Upq.lean", *(ROOT / "Upq").rglob("*.lean")])
     require(count == len(recorded), "Unlisted project axiom")
-    return recorded, by_result
+    return recorded, counts
 
 
-def check_dependencies(recorded, by_result):
+def check_dependencies(recorded, counts):
     with (REPORT / "theorems.tsv").open(encoding="utf-8-sig", newline="") as f:
         table = {r["theorem"]: set(filter(None, r["assumptions"].split(", ")))
                  for r in csv.DictReader(f, delimiter="\t")}
+    printed = (REPORT / "dependencies.txt").read_text("utf-8-sig")
     for title, name in RESULTS.items():
-        diff = by_result[title] ^ table[name]
+        match = re.search(rf"^'{re.escape(name)}' depends on axioms: \[([^\]]*)\]", printed, re.M)
+        require(match, f"Missing printed dependencies for {title}")
+        axioms = {a.strip() for a in match[1].split(",")} - {"propext", "Classical.choice", "Quot.sound"}
+        diff = axioms ^ table[name]
         require(not diff, f"{title} uses different axioms: {sorted(diff)}")
+        require(counts.get(title) == str(len(axioms)), f"Incorrect catalogue count for {title}")
         print(title, len(table[name]))
     for version in ["characters", "degree", "explicit", "image", "roots", "spectrum"]:
         require(table["Upq.theorem13_" + version] == table["Upq.theorem13"],
@@ -123,8 +124,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--statements", action="store_true")
     args = parser.parse_args()
-    recorded, by_result = catalogue()
-    check_dependencies(recorded, by_result)
+    recorded, counts = catalogue()
+    check_dependencies(recorded, counts)
     if args.statements:
         write_statements(recorded)
     check_printed_types(recorded)
