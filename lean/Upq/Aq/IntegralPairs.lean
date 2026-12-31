@@ -60,14 +60,14 @@ theorem Blocks.Saturated.identify (hs : D.Saturated h) (hv : D.Valid p q)
     T.card = q ∧ Bounded T r h ∧
     L = translateEntries (-d) (endpoints T) + string (q:ℤ) h := by
   refine ⟨?_,?_,?_⟩
-  · simpa [ClassOf] using (congrArg Multiset.card he).trans (hs.card hv)
+  · simpa [ClassOf] using (congrArg Multiset.card he).trans (hs.centered.card hv)
   · intro x hx
     have hm : x.character r ∈ D.paired := he ▸ mem_map_of_mem _ hx
     obtain ⟨b,hb,i,hb'⟩ := paired_mem hm
     have h' : x.γ + r = b.twiceContent := congrArg Prod.fst hb'
     exact h'.symm ▸ hs.bound b hb
   · have hh := (signed (D := D) (fun b h ↦ (hv.2.2.2 b h).1)).symm.trans hd
-    rw [hs.full,hs.none,steps_scaled hp,map_zero,add_zero,← he,scale_pairs hshift,
+    rw [hs.centered.full,hs.centered.none,steps_scaled hp,map_zero,add_zero,← he,scale_pairs hshift,
       ← map_add] at hh
     exact (map_injective (physical_inj (p+q))) hh.symm
 

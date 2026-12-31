@@ -50,9 +50,9 @@ For a character of exponents $`e_i`$, the restored infinitesimal character of th
 ## X · Classical representation theory
 <!-- 82–118 | A | external -->
 
-Use Knapp–Vogan for the good range, weakly fair unitarity, induction in stages, the tensor identity and the compact Euler pairing. Use Trapa's vanishing and irreducibility theorem for characters in the mediocre range. For real infinitesimal character use the block parameters, the two induction descriptions and the partition of the parameters in Wong–Zhang. The compact character formulas and the tensor identity for normalized real induction are assumed in the specified normalizations. The one-box rule and the compact multiplicity formula for the normalized principal series are proved in Lean.
+For cohomological induction use weakly fair unitarity, concentration and irreducibility in the good range, Trapa’s theorem in the mediocre range, and Vogan’s spectral sequence and generalized Blattner formula. The classification for real infinitesimal character supplies the block parameters, their induction descriptions and the identification of the designated Langlands parameters.
 
-Both proofs assume the standard algebraic pair, the contraction theorem for vectors and covectors, and four results on principal series. The compact highest weight theorems are proved in Lean.
+Theorems 1.1 and 1.3 share the standard algebraic pair, the compact picture of the principal series, generation by lowest compact types, the block classification and real induction from the block parameters.
 
 ## M · Compact cohomology and inequalities for occurring types
 <!-- 83–86, 87–89, 115–117 | U | internal -->
@@ -70,7 +70,7 @@ Thus a weakly fair list is admissible, and an admissible list satisfies the medi
 
 **Proposition.** A consecutive admissible segment can be induced first, with its central shift removed. The result can then be induced with the other blocks in their original order.
 
-**Proof.** The inner and outer radicals partition the roots of the refined radical. Block projection, compact restriction and the inducing character agree under refinement. The determinant differentials and the compact degrees add. The inner cohomology is concentrated by Trapa's theorem, so induction in stages gives the required middle degree isomorphism. $`\square`$
+**Proof.** The inner and outer radicals partition the roots of the refined radical. Block projection, compact restriction and the inducing character agree under refinement. The determinant differentials and the compact degrees add. By Trapa’s theorem only the row of the inner middle degree can be nonzero on the second page of the spectral sequence for induction in stages. All subsequent differentials vanish. The filtration in each total degree has at most one nonzero successive quotient, giving the asserted isomorphism in the sum of the two middle degrees. $`\square`$
 
 When one compact rank vanishes, the dominant weight of an occurring compact type determines singleton columns. The highest weight vector supplies the middle cochain. Concentration and irreducibility identify the induced module with the original simple module. Pure compact factors with the same exponent can be merged.
 
@@ -109,7 +109,9 @@ Consider the abelian group on isomorphism classes of simple Harish–Chandra mod
 
 **Lemma.** Tensoring by an exterior power and projecting onto a generalized infinitesimal character preserves the coefficientwise order. If $`f`$ is a strictly increasing integral function with $`f(a)\ge a`$, simultaneous substitution $`a\mapsto f(a)`$ can be effected on the finite set of labels by successive such projections.
 
-**Proof.** A step raises every entry at or above a chosen cut $`t`$ by one. Its exterior degree is the number of selected entries. Maximizing the sum of the squared distances from $`t`$ forces precisely those entries, including all occurrences of a repeated value at the cut. A finite succession of steps gives the desired substitution. Apply the same operations on the real and cohomological induction sides. $`\square`$
+**Proof.** Tensoring by a finite-dimensional representation is exact. For cohomological induction, filter the tensor factor by parabolic submodules on whose successive quotients the nilradical acts trivially. Exactness of normalized coinduction and the long exact sequence of derived functors give additivity of the alternating sum. The tensor identity therefore reduces to multiplication of the Levi character by the exterior character. The corresponding filtration for the real parabolic gives the identity for the principal series. Projection onto a generalized infinitesimal character retains precisely the constituents with that character, so preserves the order.
+
+A step raises every entry at or above a chosen cut $`t`$ by one. Its exterior degree is the number of selected entries. Maximizing the sum of the squared distances from $`t`$ forces precisely those entries, including all occurrences of a repeated value at the cut. A finite succession of steps gives the desired substitution. Apply the same operations on the real and cohomological induction sides. $`\square`$
 
 ## C · Interchanging and merging columns
 <!-- 87–91 | E O Y | internal -->

@@ -10,12 +10,15 @@ They include hypotheses used through intermediate theorems.
 
 | Scope | Entries | Mathematical content |
 | --- | --- | --- |
-| Both theorems | 1, 3, 5, 7, 9, 10 | The standard pair, contractions of vectors and covectors, existence of the [normalized principal series](admissions.md#5-existence-of-the-normalized-principal-series), tempered blocks, survival in quotients and the compact picture |
-| Theorem 1.1 only | 2, 4, 6, 8 | Traces of cycles, the oscillator representation, support of a compact type and continuous parameters |
-| Theorem 1.3 only | 11–22 | Cohomological induction, block parameters, Euler characters and tensor identities |
+| Both theorems | 1, 3, 4, 9, 10 | The algebraic pair, compact picture, generation by lowest types, block classification and real induction |
+| Theorem 1.1 only | 2 | Oscillator representations and the invariant integral |
+| Theorem 1.3 only | 5–8, 11–14 | Cohomological induction, recovery of block parameters and Euler multiplicities |
 
 All eight formulations of Theorem 1.3 have the same [dependencies](../../../lean/verification/dependencies.txt).
-The [list criterion](../../../lean/Upq/ListCriterion.lean#L9) uses precisely the six shared assumptions.
+The [list criterion](../../../lean/Upq/ListCriterion.lean#L9) uses entries 1, 3 and 4.
+The [invariant theory of traces](../../../lean/Upq/TraceTheorem.lean) and
+[contractions](../../../lean/Upq/VectorCovectors.lean) both follow from
+[Schur–Weyl duality](../../../lean/Upq/TensorCommutant.lean#L75), proved in Lean.
 
 ## The converse in §19
 
@@ -54,25 +57,25 @@ $`\rho_N+\mathbb Z^N`$ up to permutation. A
 is an isomorphism of $`X`$ with a nonzero weakly fair middle-degree
 cohomological induction of a determinant character.
 
-**From a presentation to unitarity.** Entry 11 is the classical implication
+**From a presentation to unitarity.** Entry 5 is the classical implication
 for a given unitary inducing line. [Knapp–Vogan, Theorems 0.53(b) and 0.54](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=33)
 identify the middle left and right inductions and give unitarity.
 [`Presentation.unitary`](../../../lean/Upq/Aq/WeaklyFair.lean#L134) uses
-entry 11 as its only project axiom.
+entry 5 as its only project axiom.
 
 **From unitarity to a presentation.** This is Vogan’s conjecture, stated in
 [Trapa, Conjecture 1.1](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=1).
-The conjecture is not assumed. Three distinctions matter.
+The following three steps establish the implication.
 
 1. [Trapa, Theorem 3.1(b)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5)
    starts with a specified character in the mediocre range.
-   [Entry 12](../../../lean/Upq/Aq/Transitivity.lean#L89) gives concentration
-   and irreducibility when the induction is nonzero. Even when entry 11
+   [Entry 6](../../../lean/Upq/Aq/Transitivity.lean#L90) gives concentration
+   and irreducibility when the induction is nonzero. Even when entry 5
    occurs within the forward argument, [the module in question](../../../lean/Upq/Aq/ReturnColumn.lean#L227)
    already comes with inducing data. The [reordering argument](../../../lean/Upq/Aq/Slide.lean#L161)
    first gives a weakly fair presentation for that module.
-2. [Wong–Zhang, §§2.1–2.3](https://arxiv.org/html/2401.15660v2) concern
-   general $`U(p,q)`$. The [induced series in entry 15](../../../lean/vendor/FPP/AlgebraicFPP/Symplectic/UnitaryInducingOrientations.lean#L48)
+2. [Wong–Zhang, §§2.1–2.3](https://arxiv.org/html/2401.15660v3) concern
+   general $`U(p,q)`$. The [induced series in entry 9](../../../lean/vendor/FPP/AlgebraicFPP/Symplectic/UnitaryInducingOrientations.lean#L48)
    requires a [subquotient of induction from a block principal series](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockInduction.lean#L235).
    The conclusion of Theorem 1.3 requires an isomorphism with induction
    from a one-dimensional character in the weakly fair range.
@@ -85,37 +88,42 @@ The conjecture is not assumed. Three distinctions matter.
 
 ## Assumptions requiring particular care
 
-**Entry 4.** The [reduction for Theorem 1.1](../../../lean/Upq/Reduction.lean#L13)
+**Entry 2.** The [reduction for Theorem 1.1](../../../lean/Upq/Reduction.lean#L13)
 must transfer a negative square together with the first compact tests.
 At this point the source is Hermitian and its unitarity is still at issue.
 [Loke–Ma, Proposition 2.1](https://arxiv.org/pdf/1302.1031#page=7) applies
 to the compact spectrum. Their unitarity argument in §2.2 would require
-unitarity of the source. The [five clauses of entry 4](admissions.md#ordinary-theta-correspondence)
+unitarity of the source. The [five clauses of entry 2](admissions.md#ordinary-theta-correspondence)
 give a single family in which Lean proves [convergence of the rescaled forms](../../../lean/Upq/OscillatorLimit.lean#L57)
 and [transfer of signs](../../../lean/Upq/StableSigns.lean#L28). Theorem 1.3 is independent
 of this assumption.
 
-**Entries 6 and 8–10.** The [support assumption](../../../lean/Upq/Parabolic.lean#L129)
-precedes the [partial-sum inequalities](../../../lean/Upq/Parabolic.lean#L143).
-Entries 8–9 identify the quotient containing the lowest type. Entry 10 supplies the intertwining operators.
+**Entries 3, 4, 9 and 10.** Entry 9 gives the inducing data for an
+irreducible module. The [compact cochain argument](../../../lean/Upq/Aq/BlockOrder.lean)
+then gives [the partial-sum inequalities](../../../lean/Upq/Parabolic.lean#L22).
+For the [bounded lowest type](../../../lean/Upq/Aq/BoundedLowest.lean#L31), the
+[block calculation](../../../lean/Upq/Aq/BalancedContents.lean) supplies the hypotheses
+of entry 10. The occurrence as a subquotient becomes a
+[quotient](../../../lean/Upq/Aq/LargeFlag.lean#L48) by multiplicity one and entry 4.
+This proves the [principal-series assertion](../../../lean/Upq/PrincipalSeries.lean#L26).
+Entry 3 provides the elementary intertwiners.
 [Knapp–Stein, Proposition 7.1(i)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=30)
 concerns unnormalized intertwiners. Proposition 8.5(v) concerns normalized
 operators at imaginary parameters and cannot justify the real specialization.
 The [homogeneous coefficient identities](../../../lean/Upq/PlaneCoefficients.lean#L9)
-follow from [regular radial integrals and a common limiting scalar](../../../lean/Upq/FlagIntertwiners.lean#L70).
-[Interchanging consecutive inducing factors](../../../lean/Upq/AdjacentFlags.lean#L77) uses the same compact picture. The [normalization](../../../lean/Upq/PlaneCoefficients.lean#L24)
+follow from [regular radial integrals and a common limiting scalar](../../../lean/Upq/FlagIntertwiners.lean#L62).
+[Interchanging consecutive inducing factors](../../../lean/Upq/AdjacentFlags.lean#L64) uses the same compact picture. The [normalization](../../../lean/Upq/PlaneCoefficients.lean#L24)
 and [comparison of forms on the quotient](../../../lean/Upq/OppositionForm.lean)
 are proved separately.
 
-**Entry 19.** [Wong–Zhang, equation (24)](https://arxiv.org/html/2401.15660v2)
-concerns a character and concentration in one degree.
-[Vogan, Theorem 6.3.12, pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190)
-gives an equality for a finite-length inducing module. The [general compact Cauchy expansion](../../../lean/Upq/Aq/CompactEuler.lean#L437)
-remains an input. The [finiteness of its coefficient sum](../../../lean/Upq/Aq/CompactEuler.lean#L340) is proved, as is its [two-rectangle specialization](../../../lean/Upq/Aq/CompactEuler.lean#L450). The [alternation (115)](../../../lean/Upq/Aq/Blattner.lean#L179)
-and [the resulting multiplicities](../../../lean/Upq/Aq/StableMultiplicity.lean#L141)
-are deductions.
+**Entries 13 and 14.** Both use [Vogan, Theorem 6.3.12](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190).
+Entry 13 permits an infinite-dimensional coefficient on one Levi block and
+assumes concentration. Entry 14 permits arbitrary finite-dimensional coefficients
+in every range. The [Cauchy identity](../../../lean/Upq/Aq/RectangularCauchy.lean),
+[compact alternation](../../../lean/Upq/Aq/Blattner.lean) and
+[stable multiplicities](../../../lean/Upq/Aq/StableMultiplicity.lean) are deductions.
 
-## The shift in entry 18
+## The shift in entry 12
 
 Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be the parabolic for the individual
 blocks in decreasing order of content. Let
@@ -144,7 +152,7 @@ and with sign $`-1`$ for every earlier coordinate outside its group.
 Consequently $`2\rho(\mathfrak u')`$ has the stated values.
 This is the [root count](../../../lean/Upq/Aq/WeaklyFair.lean#L42)
 for the [three groups](../../../lean/Upq/Aq/Extension.lean#L15)
-used in [entry 18](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
+used in [entry 12](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
 
 **Remark.** The sentence after (7) in [Wong–Zhang, §2.3](https://arxiv.org/pdf/2401.15660v3#page=8)
 uses $`\rho(\mathfrak u)-\rho(\mathfrak u')`$. By (2.3f) of
@@ -162,78 +170,34 @@ affects the citation. The [restoration in Lean](../../../lean/Upq/Aq/RestoreLabe
 uses the three constants of the lemma.
 
 **Scope.** Theorem 2.13(b) identifies a distinguished subquotient in
-the left induction by its lowest compact types. Entry 18 also identifies
+the left induction by its lowest compact types. Entry 12 also identifies
 its full parameter in the right induction used here. This includes the
 continuous parameters and the orientations of the residual tempered
 blocks. The identification remains an assumption in Lean.
-[Lemma 11](Justification.md#the-block-labels) gives the mathematical deduction
+[Lemma 11](Justification.md#restoring-the-three-parts) gives the mathematical deduction
 using exactness in the outer good range and the induction-in-stages
 spectral sequence for the full principal series. Its only direct
 application is [extension of the labels](../../../lean/Upq/Aq/Recovery.lean#L37)
-in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 18.
+in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 12.
 
 ## The two induction formulas
 
-[Entry 20](../../../lean/Upq/Aq/LeviTensor.lean#L478) supplies the
-cohomological Euler operation and the exterior tensor action on composition
-series. [Entry 21](../../../lean/Upq/Aq/CompactTests.lean#L118) uses that Euler
-operation in the compact character formula. The real induction assumption in entry 22 is
-quantified over the exterior action. Lean specializes it to the action chosen
-in entry 20. Neither statement uses the signed matching formula or the
-existence of a character presentation.
+For cohomological induction, [finite length](../../../lean/Upq/Aq/EulerFinite.lean) and
+[the expansion in regular Weyl numerators](../../../lean/Upq/Aq/EulerOperation.lean)
+use only entry 9. The [identification of simple Levi modules](../../../lean/Upq/Aq/LeviCoefficient.lean)
+and [compact conjugacy](../../../lean/Upq/Aq/InductionConjugacy.lean) require no project axioms.
+The [long exact sequence](../../../lean/Upq/Aq/DerivedClasses.lean),
+[filtration](../../../lean/Upq/Aq/ParabolicFiltration.lean) and
+[derived projection formula](../../../lean/vendor/FPP/ClassicalFPP/ZuckermanTensorProjection.lean#L93)
+give the [tensor identity](../../../lean/Upq/Aq/LeviTensor.lean#L367).
+Entry 14 gives the [compact multiplicities](../../../lean/Upq/Aq/BlattnerFormula.lean).
+The [Weyl character formula](../../../lean/Upq/Aq/WeylCharacter.lean) and
+[stabilization](../../../lean/Upq/Aq/RootPartition.lean) are proved independently.
 
-The following elementary argument explains the tensor step of §22.2.
-It concerns only one ingredient of these assumptions.
-
-**Lemma.** Let $`R:\mathcal C\to\mathcal D`$ be a restriction functor with
-right adjoint $`I`$. Let $`F\in\mathcal C`$ be a finite-dimensional representation with
-dual $`F^*`$. Suppose that both categories of representations are closed under
-these tensor operations, that tensoring by the dual is left adjoint to
-tensoring by the representation, and that restriction commutes with both
-operations.
-Then for every $`B\in\mathcal D`$ there is a natural isomorphism
-
-$$
-I(B)\otimes F \simeq I(B\otimes R(F)).
-$$
-
-**Proof.** For every $`A\in\mathcal C`$, tensor duality and adjunction give
-
-$$
-\begin{aligned}
-\mathrm{Hom}_{\mathcal C}(A,I(B)\otimes F)
-&\simeq \mathrm{Hom}_{\mathcal C}(A\otimes F^*,I(B))\\
-&\simeq \mathrm{Hom}_{\mathcal D}(R(A)\otimes R(F)^*,B)\\
-&\simeq \mathrm{Hom}_{\mathcal D}(R(A),B\otimes R(F))\\
-&\simeq \mathrm{Hom}_{\mathcal C}(A,I(B\otimes R(F))).
-\end{aligned}
-$$
-
-The isomorphisms are natural in $`A`$ and $`B`$. The assertion follows
-from the Yoneda lemma. $`\square`$
-
-For the right derived version, assume in addition that the categories are
-abelian with enough injectives and that tensoring with the indicated
-representations and their duals is exact. Tensoring preserves injectives
-because it has an exact left adjoint, tensoring with the dual. Applying the
-lemma to an injective resolution and taking cohomology therefore gives the
-same identity in each degree.
-
-The [derived Zuckerman projection theorem](../../../lean/vendor/FPP/ClassicalFPP/ZuckermanTensorProjection.lean#L93)
-is applied [in each degree](../../../lean/Upq/Aq/LeviTensor.lean#L229).
-The remaining [filtration assertion](../../../lean/Upq/Aq/LeviTensor.lean#L352)
-concerns the normalized coinduced module tensored with the finite coefficient
-restricted to the smaller compact group. [Alternation](../../../lean/Upq/Aq/LeviTensor.lean#L43)
-gives the exterior expansion and [a transposition](../../../lean/Upq/Aq/LeviTensor.lean#L70)
-cancels every repeated entry in a single block. The very same calculation
-applies to the [residual compact coordinates of real induction](../../../lean/Upq/Aq/RealEuler.lean#L72).
-
-The [stabilized finite coefficient formula](../../../lean/Upq/Aq/EulerTrace.lean#L642)
-assumes a finite character identity for all sufficiently large cutoffs.
-[Finite coefficient extraction](../../../lean/Upq/Aq/EulerTrace.lean#L620),
-[passage to the limit](../../../lean/Upq/Aq/EulerTrace.lean#L574) and
-[summation](../../../lean/Upq/Aq/EulerTrace.lean#L631) give the prescribed
-integrand. [Translation](../../../lean/Upq/Aq/Translation.lean#L239),
-[the signed matching identity up to a common nonzero factor](../../../lean/Upq/Aq/CompactFormula.lean#L180)
-and the [criterion for the designated constituent](../../../lean/Upq/Aq/CharacterCriterion.lean#L241)
-are deductions.
+For real parabolic induction, the [construction](../../../lean/Upq/Aq/RealGrowth.lean)
+starts with the common compact realization in entry 3. Lean proves
+[finite length](../../../lean/Upq/Aq/MetricOrthogonal.lean), the
+[tensor formula](../../../lean/Upq/Aq/RealTensor.lean) and
+[infinitesimal character](../../../lean/Upq/Aq/RealSpectrum.lean). The
+[comparison](../../../lean/Upq/Aq/CompactTests.lean) uses the same
+[exterior operations](../../../lean/Upq/Aq/ExteriorOperation.lean) on both sides.

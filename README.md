@@ -31,25 +31,25 @@ library modules used in verification.
 
 | Result | Lean declaration | Project axioms |
 | --- | --- | ---: |
-| Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 10 |
-| Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 18 |
-| Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 22 |
+| Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 6 |
+| Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 13 |
+| Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 14 |
 
-The [catalogue of assumptions](docs/knowledge/paper/admissions.md) distinguishes
-published results from the additional identifications assumed in Lean.
-The [statements printed by Lean](lean/verification/axiom-statements.txt)
-include the implicit hypotheses. The 22 entries correspond one-to-one
-to these axioms. The [proved results](lean/verification/axiom-statements.txt#L174)
-include all fifteen highest weight and compact representation statements
-of the original review. They use no project axioms. The proofs use
-[Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632/TauCeti/Algebra/Lie/GeneralLinear),
-the ABPTV category of Harish–Chandra modules and the FPP compact coordinates.
-The existence of the [standard algebraic pair](lean/Upq/StandardPair.lean#L9)
-remains an assumption.
-References to the manuscript locate arguments within the text being
-formalized. The [logical dependencies](docs/knowledge/paper/dependence.md)
-explain how both proofs use Theorem 18.1 and which direction of Theorem 1.3
-comes from weakly fair unitarity.
+The [catalogue](docs/knowledge/paper/admissions.md) states each of the 14 assumptions
+and gives the reference and the mathematical justification for its use.
+Compare the [statements printed by Lean](lean/verification/axiom-statements.txt)
+and the [dependencies of each theorem](docs/knowledge/paper/dependence.md).
+Theorems 1.1 and 1.3 share five assumptions. Only Theorem 1.1 uses the
+oscillator representation and its invariant integral.
+
+The [trace theorem](lean/Upq/TraceTheorem.lean) and the
+[contraction theorem](lean/Upq/VectorCovectors.lean) follow from
+[Schur–Weyl duality](lean/Upq/TensorCommutant.lean), proved in Lean.
+The compact highest weight proofs use
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632/TauCeti/Algebra/Lie/GeneralLinear).
+For Theorem 1.3 the [Euler class of cohomological induction](lean/Upq/Aq/EulerOperation.lean)
+is constructed from the block classification. The [tensor identity for real
+induction](lean/Upq/Aq/RealEuler.lean) uses the compact picture of the principal series.
 
 The [verification record](lean/verification/README.md) gives the scope of the
 Lean checks. The [source comparison](lean/verification/reduction.md)

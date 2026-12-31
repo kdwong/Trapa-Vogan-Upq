@@ -1,5 +1,5 @@
 import Mathlib.Topology.Category.LightProfinite.Sequence
-import Upq.Aq.RadialTrace
+import Upq.Aq.WeylDual
 
 /-! # The dual compact Weyl denominator and the longest permutation -/
 
@@ -116,22 +116,6 @@ section
 
 open CompactWeights
 variable (C : α → ℤ) (B : Fin q → ℤ) (Y : Torus q) (e : α ≃ Fin p)
-
-/-- The character of the dual upper representation in the order e.
-The lower entries in these monomials are zero. -/
-def dualUpper (q : ℕ) (L : Multiset ℤ) : Formal α q :=
-  ∑ b ∈ box p L, AddMonoidAlgebra.single (-(b ∘ e),0)
-    ((Module.finrank ℂ ((typeOf p L).weight b)) : ℂ)
-
-def upperDual (q : ℕ) : Formal α q :=
-  ∏ a ∈ (univ.filter fun a : α × α ↦ e a.1 < e a.2),
-    (1 - monomial (basic a.1 - basic a.2,0))
-
-/-- Weyl character formula for the dual of one compact representation. -/
-def DualWeyl (q : ℕ) (u : α → ℤ) : Prop :=
-  dualUpper e q (enum u) * upperDual e q =
-    ∑ τ : Perm α,
-      AddMonoidAlgebra.single ((delta (q := q) e).1 - (shiftedTarget e u ∘ τ),0) (ε τ)
 
 /-- The integrand for compact Euler induction. The opposite compact
 denominators at the Levi and the dual compact radical together give
@@ -284,8 +268,6 @@ kept finite. A noncompact root between distinct blocks contributes
 the determinant times the symmetric algebra at the ordered radii.
 The only character formulas are the two finite Weyl formulas. -/
 structure TraceFormula (G : UnitaryPair p q) (V : EulerMap G) : Prop where
-  dual : ∀ {α : Type} [Fintype α] [DecidableEq α]
-    (e : α ≃ Fin p) (u : α → ℤ), decreasing e u → DualWeyl e q u
   compact : ∀ {J : Columns}, Signature J p q →
     ∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
       (R : α ⊕ Fin q ≃ β) (v : β → Cell),
@@ -304,7 +286,7 @@ theorem TraceFormula.euler {V : EulerMap G} (h : TraceFormula G V) : CompactEule
   obtain ⟨e,he⟩ := order_exists hs hu
   obtain ⟨π,W,hw,ht⟩ := h.compact hs R v hu hd ha hn e he
   refine ⟨e,π,W,he,hw,fun u hm E hE ↦ ?_⟩
-  rw [evaluation R v e hw ha (h.dual e u hm),← compact_eq,ht u hm E hE,mul_assoc]
+  rw [evaluation R v e hw ha (dual_weyl e q u hm),← compact_eq,ht u hm E hE,mul_assoc]
 
 
 open MeasureTheory
@@ -636,37 +618,6 @@ theorem seriesPairing_eq (hB : Monotone B) (e : α ≃ Fin p) (u : α → ℤ)
   filter_upwards with g
   simp only [seriesIntegral_eq C B hB g]
 end
-
-/-- Finite compact Euler character formula. For each test the multiplicity
-stabilizes once the cutoff in each root line is sufficiently large. -/
-structure SeriesFormula (G : UnitaryPair p q) (V : EulerMap G) : Prop where
-  dual : ∀ {α : Type} [Fintype α] [DecidableEq α]
-    (e : α ≃ Fin p) (u : α → ℤ), decreasing e u → DualWeyl e q u
-  compact : ∀ {J : Columns}, Signature J p q →
-    ∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
-      (R : α ⊕ Fin q ≃ β) (v : β → Cell),
-      enum (aboveSlots R v) = opens 0 J → enum (belowSlots R v) = closes 0 J →
-      Monotone (belowSlots R v) → (enum v).Nodup →
-      ∀ (e : α ≃ Fin p), (∀ i j, e i ≤ e j → aboveSlots R v i ≤ aboveSlots R v j) →
-      ∃ (π : Perm β) (W : Multiset (Weight α q)),
-        Weyl R v e π W ∧
-        ∀ L : (Torus q → ℂ) →ₗ[ℂ] ℂ, Extracts L →
-        ∀ u : α → ℤ, decreasing e u → ∀ E : Multiset ℤ, E.card = q →
-          ∀ᶠ n : ℕ in atTop, finitePairing (aboveSlots R v) (belowSlots R v) L n e u E (character W) =
-          (sizeWeyl J : ℂ) *
-            (mult G (enum u) E (V (opens 0 J) (closes 0 J) (enum v)) : ℂ)
-
-theorem SeriesFormula.trace {V : EulerMap G} (h : SeriesFormula G V) : TraceFormula G V := by
-  refine ⟨h.dual,?_⟩
-  intro J hs α β _ _ _ _ R v hu hd ha hn e he
-  obtain ⟨π,W,hw,ht⟩ := h.compact hs R v hu hd ha hn e he
-  refine ⟨π,W,hw,?_⟩
-  intro u hm E hE
-  rw [← seriesPairing_eq _ _ ha]
-  exact tendsto_nhds_unique (seriesPairing_limit _ _ _ (radii_separate _ _ ha) e u E (character W))
-    (tendsto_const_nhds.congr' (by
-      filter_upwards [ht _ (extracts_ct q) u hm E hE] with n hn
-      exact hn.symm.trans (finitePairing_eq _ _ _ (radii_separate _ _ ha) n e u E _)))
 
 end Refine
 end Upq.Aq.Pf

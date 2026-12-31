@@ -110,7 +110,7 @@
   "X": {
     "label": "External inputs",
     "state": "external",
-    "details": "The linked account specifies the new declarations, the normalizations and the separate deductions from each input. The two principal equivalences and the column construction are proved in the project.",
+    "details": "The assumed results concern the algebraic pair, the principal series, cohomological induction, the Langlands parameters and two forms of the generalized Blattner formula.",
     "links": [
       [
         "../../knowledge/paper/admissions.md#cohomological-ranges-and-induction-in-stages",
@@ -156,10 +156,10 @@
   "O": {
     "label": "Induction in stages",
     "state": "checked",
-    "details": "The proof of the compact case also includes rank zero. The transitivity hypothesis concerns compatible parabolics with concentrated inner induction. Its application to consecutive strings is a separate theorem.",
+    "details": "The spectral sequence for induction in stages gives the asserted isomorphism by concentration of the inner cohomology. The compact case includes rank zero.",
     "links": [
       [
-        "../../../lean/Upq/Aq/Transitivity.lean#L66",
+        "../../../lean/Upq/Aq/Transitivity.lean#L67",
         "Admissible and mediocre"
       ],
       [
@@ -177,6 +177,14 @@
       [
         "../../../lean/Upq/Aq/CompactMerge.lean#L65",
         "Merging compact factors"
+      ],
+      [
+        "../../../lean/Upq/Aq/LeviIdentification.lean",
+        "Identification of the Levi factors"
+      ],
+      [
+        "../../../lean/Upq/Aq/SingleRow.lean",
+        "Degeneration in one row"
       ]
     ]
   },
@@ -260,7 +268,7 @@
   "Y": {
     "label": "Tensor identities",
     "state": "checked",
-    "details": "The unprojected tensor identities are external. Central selection, positivity, the treatment of repeated labels and the comparison with the induced principal series are proved.",
+    "details": "Both tensor identities are proved. For finite-dimensional inducing modules, the Euler class depends only on the character. The proof of the real identity uses the compact picture. Central projection selects the required labels, including their repetitions.",
     "links": [
       [
         "../../../lean/Upq/Aq/CenteredClass.lean",
@@ -269,6 +277,26 @@
       [
         "../../../lean/Upq/Aq/ExteriorTensor.lean",
         "Exterior tensor products"
+      ],
+      [
+        "../../../lean/Upq/Aq/DerivedClasses.lean",
+        "Alternating sums and exact sequences"
+      ],
+      [
+        "../../../lean/Upq/Aq/ParabolicFiltration.lean",
+        "Filtration of the tensor factor"
+      ],
+      [
+        "../../../lean/Upq/Aq/EulerFinite.lean",
+        "Finite length of the induced modules"
+      ],
+      [
+        "../../../lean/Upq/Aq/EulerValues.lean",
+        "Independence of the inducing realization"
+      ],
+      [
+        "../../../lean/Upq/Aq/EulerOperation.lean",
+        "Euler class of a finite inducing character"
       ],
       [
         "../../../lean/Upq/Aq/LeviTensor.lean",
@@ -283,7 +311,7 @@
         "Translation of the labels"
       ],
       [
-        "../../../lean/Upq/Aq/CompactTests.lean#L191",
+        "../../../lean/Upq/Aq/CompactTests.lean#L186",
         "Comparison after translation"
       ]
     ]
@@ -298,15 +326,19 @@
         "Compact Euler formula"
       ],
       [
-        "../../../lean/Upq/Aq/CompactEuler.lean#L178",
-        "Classical pairing"
+        "../../../lean/Upq/Aq/CompactEuler.lean#L167",
+        "Compact multiplicity"
       ],
       [
-        "../../../lean/Upq/Aq/SignedEuler.lean#L377",
+        "../../../lean/Upq/Aq/RectangularCauchy.lean",
+        "Cauchy formula for a rectangle"
+      ],
+      [
+        "../../../lean/Upq/Aq/SignedEuler.lean#L379",
         "Two-column specialization"
       ],
       [
-        "../../../lean/Upq/Aq/SignedEuler.lean#L363",
+        "../../../lean/Upq/Aq/SignedEuler.lean#L365",
         "Rectangular terms"
       ],
       [
@@ -333,8 +365,8 @@
     "details": "The factor may depend on the ordering and the translation. Its independence from the tested lower weight suffices for the nonvanishing argument.",
     "links": [
       [
-        "../../../lean/Upq/Aq/EulerTrace.lean#L285",
-        "Ordinary integral"
+        "../../../lean/Upq/Aq/EulerTrace.lean#L270",
+        "Compact character integral"
       ],
       [
         "../../../lean/Upq/Aq/RadialTrace.lean",
@@ -355,6 +387,14 @@
       [
         "../../../lean/Upq/Aq/CompactFormula.lean#L180",
         "Signed formula"
+      ],
+      [
+        "../../../lean/Upq/Aq/WeylCharacter.lean",
+        "Finite Weyl character formula"
+      ],
+      [
+        "../../../lean/Upq/Aq/BlattnerFormula.lean",
+        "Constant term of the finite character"
       ]
     ]
   },
@@ -380,7 +420,7 @@
         "Separation by translations"
       ],
       [
-        "../../../lean/Upq/Aq/CompactTests.lean#L252",
+        "../../../lean/Upq/Aq/CompactTests.lean#L247",
         "Criterion"
       ]
     ]

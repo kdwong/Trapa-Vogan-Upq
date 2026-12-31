@@ -9,4 +9,4 @@ dated 14 December 2026.
 | Theorem 1.3 and Corollary 1.4 | [Weakly fair cohomological induction](docs/blueprint/Aqlambda/Blueprint.md) | [Dependency diagram and proof status](docs/blueprint/Aqlambda/index.html) | [Theorem 1.3](lean/Upq/Aq/Main.lean) and [Corollary 1.4](lean/Upq.lean) |
 
 The [continuation notes](docs/blueprint/Continuation.md) give the proof
-reductions and their precise scope. The [admitted results](docs/knowledge/paper/admissions.md) distinguish published results from the additional assumptions. See also the [logical dependence of the principal results](docs/knowledge/paper/dependence.md).
+reductions and their precise scope. The [catalogue](docs/knowledge/paper/admissions.md) states each assumption and gives its justification. See also the [logical dependence of the principal results](docs/knowledge/paper/dependence.md).

@@ -1,4 +1,4 @@
-import Upq.Aq.LeviTensor
+import Upq.Aq.EulerOperation
 
 noncomputable section
 open ClassicalFPP CategoryTheory Finset Equiv
@@ -6,13 +6,6 @@ namespace Upq.Aq.Pf
 open scoped Classical
 variable {p q n : ℕ} {G : UnitaryPair p q} {X Y : Representations.{0} G.pair}
   {I J : Columns} {c d : Column} {k δ : ℤ} {α β γ : Type}
-
-theorem single_iso {U V : SimpleObject G} (h : singletonClass G U = singletonClass G V) :
-    Nonempty (U.val ≅ V.val) := by
-  have he : (Quot.mk _ U : Class G) = Quot.mk _ V :=
-    Finsupp.single_left_injective (one_ne_zero : (1:ℤ) ≠ 0) h
-  exact Quotient.exact (s := Setoid.comap Subtype.val
-    (CategoryTheory.isIsomorphicSetoid (Representations.{0} G.pair))) (a := U) (b := V) he
 
 theorem zero_iso (hx : Subsingleton X.V) (hy : Subsingleton Y.V) : Nonempty (X ≅ Y) :=
   ⟨((zero_iff X).mpr hx).iso ((zero_iff Y).mpr hy)⟩

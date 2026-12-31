@@ -1,4 +1,5 @@
 import Upq.Aq.CompactIntegration
+import Upq.CompactOuter
 
 /-! # The compact stabilizer of an isotropic flag
 
@@ -48,16 +49,6 @@ theorem Covariant.full (hc : Covariant hp γ A B D T) (hd : D.Simple δ) (ht : T
   rw [h] at hm
   exact hm
 
-theorem detect (ha : A.Rational) {f : A.V →ₗ[ℂ] ℂ} {x : A.V} (hx : f x ≠ 0) :
-    ∃ a v, v ∈ A.weight a ∧ f v ≠ 0 := by
-  by_contra! hn
-  apply hx
-  have le : Submodule.span ℂ {v | ∃ a, v ∈ A.weight a} ≤ LinearMap.ker f := by
-    apply Submodule.span_le.mpr
-    rintro v ⟨a,h⟩
-    exact hn a v h
-  exact le (ha.integral x)
-
 theorem Covariant.pairing (hc : Covariant hp γ A B D T) (ha : A.Rational)
     (hb : B.Rational) (hd : D.Simple δ) (ht : T ≠ 0) {v : D.V} (hv : v ≠ 0) :
     ∃ a x b y, x ∈ A.weight a ∧ y ∈ B.weight b ∧ ⟪v,T x y⟫_ℂ ≠ 0 := by
@@ -71,8 +62,8 @@ theorem Covariant.pairing (hc : Covariant hp γ A B D T) (ha : A.Rational)
     exact hv (inner_self_eq_zero.mp (hz hm))
   obtain ⟨x,y,hxy⟩ := hh
   let f := (innerSL ℂ v).toLinearMap
-  obtain ⟨a,u,ha,hu⟩ := detect ha (f := f.comp (T.flip y)) (x := x) hxy
-  obtain ⟨b,w,hb,hw⟩ := detect hb (f := f.comp (T u)) (x := y) hu
+  obtain ⟨a,u,ha,hu⟩ := Compact.detect ha (f := f.comp (T.flip y)) (x := x) hxy
+  obtain ⟨b,w,hb,hw⟩ := Compact.detect hb (f := f.comp (T u)) (x := y) hu
   exact ⟨a,u,b,w,ha,hb,hw⟩
 end
 

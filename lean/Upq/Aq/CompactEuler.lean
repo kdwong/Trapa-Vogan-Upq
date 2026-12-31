@@ -1,4 +1,4 @@
-import Upq.Aq.MatrixEuler
+import Upq.Aq.RectangularCauchy
 import Upq.Aq.Transitivity
 
 /-! # The noncompact rectangles of an ordered block parabolic
@@ -13,23 +13,6 @@ open scoped Classical
 namespace Upq.Aq
 variable {p q a b n m : ℕ} {J : Columns} {G : UnitaryPair p q}
   {X Y : Representations.{0} G.pair} {M : ℤ} {x y : Row}
-
-namespace Two
-abbrev Sequence := ℕ → ℤ
-
-@[ext] structure Part (n m : ℕ) where
-  f : Sequence
-  nonneg : ∀ i, 0 ≤ f i
-  dec : Antitone f
-  pad : ∀ i, n ≤ i ∨ m ≤ i → f i = 0
-
-theorem Part.eq_of_values {u v : Part n m} (h : ∀ i : Fin n, u.f i = v.f i) : u = v := by
-  refine Part.ext (funext fun i ↦ ?_)
-  by_cases hi : i < n
-  · exact h ⟨i,hi⟩
-  rw [u.pad i (.inl (le_of_not_gt hi)),v.pad i (.inl (le_of_not_gt hi))]
-
-end Two
 
 namespace Rectangles
 open Two
@@ -55,11 +38,15 @@ abbrev System.Terms := R.first.Partition × R.second.Partition
 def weight (f : Sequence) (m : ℕ) (i j : Fin n) (l : ℕ) :=
   if i < j then f l else -f (m-1-l)
 
-def Space.atTop (t : A.Partition) (i : Fin J.length) (l : ℕ) :=
-  if i = A.u then weight t.f J[i].r i A.d l else 0
+def Space.upperWeight (u : Sequence) (i : Fin J.length) (l : ℕ) :=
+  if i = A.u then weight u J[i].r i A.d l else 0
 
-def Space.atBottom (t : A.Partition) (i : Fin J.length) (l : ℕ) :=
-  if i = A.d then weight t.f J[i].s i A.u l else 0
+def Space.lowerWeight (v : Sequence) (i : Fin J.length) (l : ℕ) :=
+  if i = A.d then weight v J[i].s i A.u l else 0
+
+def Space.atTop (t : A.Partition) := A.upperWeight t.f
+
+def Space.atBottom (t : A.Partition) := A.lowerWeight t.f
 
 /-- The two coordinates of the character times the determinant
 of the noncompact nilradical. -/
@@ -75,9 +62,11 @@ def tops (t : R.Terms) (i : Fin J.length) : Row :=
 def bots (t : R.Terms) (i : Fin J.length) : Row :=
   List.ofFn fun l : Fin J[i].s ↦ botBase J i + R.first.atBottom t.1 i l + R.second.atBottom t.2 i l
 
-def dual (t : A.Partition) (i : Fin J.length) : Row × Row :=
-  (List.ofFn fun l : Fin J[i].r ↦ -A.atTop t i (J[i].r-1-l),
-   List.ofFn fun l : Fin J[i].s ↦ -A.atBottom t i (J[i].s-1-l))
+def dualWeight (u v : Sequence) (i : Fin J.length) : Row × Row :=
+  (List.ofFn fun l : Fin J[i].r ↦ -A.upperWeight u i (J[i].r-1-l),
+   List.ofFn fun l : Fin J[i].s ↦ -A.lowerWeight v i (J[i].s-1-l))
+
+def dual (t : A.Partition) := dualWeight A t.f t.f
 
 def piece (J : Columns) (i : Fin J.length) (x y : Row) : Row × Row :=
   ((x.drop (upper (J.take i.val))).take J[i].r,
@@ -272,23 +261,45 @@ theorem removeDet_eq (J : Columns) (i : Fin J.length) (x y : Row) :
     removeDet J i x y = untwist J i x y := by
   simp only [removeDet,untwist,topBase,botBase,lower,upper,determinant_eq,← add_sub_assoc]
 
-def scalarLabel (t : Labels A) (i : Fin J.length) : Pair :=
-  (List.ofFn fun k : Fin J[i].r ↦ exponent J i + determinant J Column.s i + ∑ j, (A j).atTop (t j) i k,
-   List.ofFn fun k : Fin J[i].s ↦ exponent J i + determinant J Column.r i + ∑ j, (A j).atBottom (t j) i k)
+def scalarRows (u v : ι → Two.Sequence) (i : Fin J.length) : Pair :=
+  (List.ofFn fun k : Fin J[i].r ↦ exponent J i + determinant J Column.s i +
+    ∑ j, (A j).upperWeight (u j) i k,
+   List.ofFn fun k : Fin J[i].s ↦ exponent J i + determinant J Column.r i +
+    ∑ j, (A j).lowerWeight (v j) i k)
+
+def scalarLabel (t : Labels A) := scalarRows A (fun i ↦ (t i).f) (fun i ↦ (t i).f)
 
 def scalarProduct (D : Input J) (x y : Row) (t : Labels A) : ℕ :=
   ∏ i ∈ univ.filter (fun i ↦ D.position ≠ some i),
     if piece J i x y = scalarLabel A t i then 1 else 0
 
-def localProduct (l : List ι) (x y : Row) (t : Labels A) : Input J → ℕ
+def localFactors (l : List ι) (x y : Row) (u v : ι → Two.Sequence) : Input J → ℕ
   | .line => 1
   | .factor i L V =>
-    contraction L V (removeDet J i x y) (l.map fun j ↦ dual (A j) (t j) i)
+    contraction L V (removeDet J i x y) (l.map fun j ↦ dualWeight (A j) (u j) (v j) i)
+
+def localProduct (l : List ι) (x y : Row) (t : Labels A) :=
+  localFactors A l x y (fun i ↦ (t i).f) (fun i ↦ (t i).f)
+
+/-- Compact Levi multiplicity of the inducing module times the determinant
+and symmetric algebra of the noncompact radical. The two highest weights
+of each matrix polynomial algebra vary independently. -/
+def symmetric (D : Input J) (l : List ι) (z : Blattner.Weight a b) : ℕ :=
+  let x := List.ofFn z.1
+  let y := List.ofFn z.2
+  Rectangular.symmetricMultiplicity (fun j ↦ J[(A j).u].r) (fun j ↦ J[(A j).d].s)
+    fun u v ↦ (∏ i ∈ univ.filter (fun i ↦ D.position ≠ some i),
+      if piece J i x y = scalarRows A u v i then 1 else 0) * localFactors A l x y u v D
 
 def expansion (D : Input J) (l : List ι) (z : Blattner.Weight a b) : ℕ :=
   let x := List.ofFn z.1
   let y := List.ofFn z.2
   ∑ᶠ t : Labels A, scalarProduct A D x y t * localProduct A l x y t D
+
+theorem symmetric_eq (D : Input J) (l : List ι) (z : Blattner.Weight a b) :
+    symmetric A D l z = expansion A D l z := by
+  unfold symmetric
+  exact Rectangular.cauchy_product _ _ _
 
 section
 variable {D : Input J} {A : ι → Space J}
@@ -311,12 +322,12 @@ theorem Covering.unique (ha : Covering A D) {s t : Labels A}
     intro k
     have he := congrFun (List.ofFn_injective (congrArg Prod.fst (h _ hu))) k
     have one (w : Labels A) :
-        ∑ l, (A l).atTop (w l) (A j).u k = (A j).atTop (w j) (A j).u k := by
+        ∑ l, (A l).upperWeight (w l).f (A j).u k = (A j).upperWeight (w j).f (A j).u k := by
       apply Fintype.sum_eq_single j
       intro l hl
-      rw [Space.atTop,if_neg (fun he ↦ hu (ha.upper j l (Ne.symm hl) he))]
+      rw [Space.upperWeight,if_neg (fun he ↦ hu (ha.upper j l (Ne.symm hl) he))]
     simp only [one] at he
-    simp only [Space.atTop,if_true,add_right_inj] at he
+    simp only [Space.upperWeight,if_true,add_right_inj] at he
     exact he
   have hd : D.position ≠ some (A j).d := fun h' ↦
     (A j).diff (Option.some.inj ((not_ne_iff.mp hu).symm.trans h'))
@@ -325,12 +336,12 @@ theorem Covering.unique (ha : Covering A D) {s t : Labels A}
     intro k
     have he := congrFun (List.ofFn_injective (congrArg Prod.snd (h _ hd))) k
     have one (w : Labels A) :
-        ∑ l, (A l).atBottom (w l) (A j).d k = (A j).atBottom (w j) (A j).d k := by
+        ∑ l, (A l).lowerWeight (w l).f (A j).d k = (A j).lowerWeight (w j).f (A j).d k := by
       apply Fintype.sum_eq_single j
       intro l hl
-      rw [Space.atBottom,if_neg (fun he ↦ hd (ha.lower j l (Ne.symm hl) he))]
+      rw [Space.lowerWeight,if_neg (fun he ↦ hd (ha.lower j l (Ne.symm hl) he))]
     simp only [one] at he
-    simp only [Space.atBottom,if_true,add_right_inj] at he
+    simp only [Space.lowerWeight,if_true,add_right_inj] at he
     exact he
   refine Two.Part.ext (funext fun i ↦ ?_)
   by_cases hi : i < J[(A j).d].s
@@ -397,7 +408,7 @@ theorem covering (ha : Apart R D) : Covering (sides R) D := by
 
 theorem scalarLabel_two (t : R.Terms) (i : Fin J.length) :
     scalarLabel (sides R) (labelEquiv R t) i = (tops R t i,bots R t i) := by
-  simp only [scalarLabel,Fintype.sum_bool,tops,bots,determinant_eq,topBase,botBase,
+  simp only [scalarLabel,scalarRows,Fintype.sum_bool,tops,bots,determinant_eq,topBase,botBase,
     lower,upper,← add_sub_assoc]
   congr 1 <;> apply congrArg List.ofFn <;> funext k <;> rw [← add_assoc,add_right_comm] <;> rfl
 
@@ -414,7 +425,7 @@ theorem expansion_two (z : Blattner.Weight a b) :
     cases D with
     | line => rfl
     | factor i L V =>
-      rw [localProduct,removeDet_eq]
+      rw [localProduct,localFactors,removeDet_eq]
       exact contraction_two _ _ _
   change scalarProduct _ _ x y _ * localProduct _ _ x y _ _ = summand R D x y t
   rw [hl,summand]
@@ -431,10 +442,21 @@ theorem expansion_two (z : Blattner.Weight a b) :
 end Rectangles
 
 open Rectangles in
-/-- Compact Euler formula of Knapp–Vogan (5.108a), with the symmetric
-algebra of each mixed matrix space expanded by the compact Cauchy
-identity. The Schur factors may be taken in any order. -/
-axiom External.blattnerCauchy {P : Parabolic G J} {Z : Representations.{0} P.pair}
+/-- Generalized Blattner formula, with multiplicities in the symmetric
+algebra measured by the joint highest weight spaces of polynomials. -/
+axiom External.blattner {P : Parabolic G J} {Z : Representations.{0} P.pair}
+    {ι : Type} [Fintype ι] (A : ι → Space J) (D : Input J) (hD : D.realizes P Z)
+    (_ha : Covering A D) (l : List ι) (hn : l.Nodup) (hl : ∀ j, j ∈ l) (hne : l ≠ [])
+    (hz : Concentrated P Z) (hc : Y.IsHarishChandra)
+    (he : Nonempty (Y ≅ (P.N.rightInductionFunctor G.algebraic.preservesBracket P.N.degree).obj Z))
+    {B : Blattner.Groups a b} (hs : Split J B)
+    (μ : Dominant p q) {x : Fin a → ℤ} {y : Fin b → ℤ}
+    (hx : Row.Label (List.ofFn x) μ.val.top) (hy : Row.Label (List.ofFn y) μ.val.bottom) :
+    Blattner.EulerPairing B (x,y) (symmetric A D l) (G.multiplicity Y μ)
+
+open Rectangles in
+/-- Expansion of the symmetric algebra into Schur pairs. -/
+theorem External.blattnerCauchy {P : Parabolic G J} {Z : Representations.{0} P.pair}
     {ι : Type} [Fintype ι] (A : ι → Space J) (D : Input J) (hD : D.realizes P Z)
     (ha : Covering A D) (l : List ι) (hn : l.Nodup) (hl : ∀ j, j ∈ l) (hne : l ≠ [])
     (hz : Concentrated P Z) (hc : Y.IsHarishChandra)
@@ -442,7 +464,9 @@ axiom External.blattnerCauchy {P : Parabolic G J} {Z : Representations.{0} P.pai
     {B : Blattner.Groups a b} (hs : Split J B)
     (μ : Dominant p q) {x : Fin a → ℤ} {y : Fin b → ℤ}
     (hx : Row.Label (List.ofFn x) μ.val.top) (hy : Row.Label (List.ofFn y) μ.val.bottom) :
-    Blattner.EulerPairing B (x,y) (finiteExpansion ha l) (G.multiplicity Y μ)
+    Blattner.EulerPairing B (x,y) (finiteExpansion ha l) (G.multiplicity Y μ) := by
+  rw [funext (finiteExpansion_eq ha l),← funext (symmetric_eq A D l)]
+  exact External.blattner A D hD ha l hn hl hne hz hc he hs μ hx hy
 
 open Rectangles in
 /-- The two-rectangle specialization with the compact tensor

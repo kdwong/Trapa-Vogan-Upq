@@ -8,8 +8,8 @@ namespace Upq
 open Upq.Compact
 variable {p n q : ℕ}
 
-theorem External.hcDifferential (G : UnitaryPair p n) (T : Representations.{0} G.pair)
-    (_hc : T.IsHarishChandra) : Rational (G.units T) ∧ ∀ μ : Dominant p n,
+theorem UnitaryPair.differential_decomposition (G : UnitaryPair p n)
+    (T : Representations.{0} G.pair) : Rational (G.units T) ∧ ∀ μ : Dominant p n,
       G.space T μ = isotype (G.units T) μ ∧
       G.multiplicity T μ = Module.finrank ℂ (G.hw T μ) := by
   have he := G.agreement T
@@ -35,6 +35,12 @@ theorem External.hcDifferential (G : UnitaryPair p n) (T : Representations.{0} G
     simp only [hs,hh]
   rw [eq,UnitaryPair.hw,hh]
   exact G.compare T.coaction μ
+
+theorem External.hcDifferential (G : UnitaryPair p n) (T : Representations.{0} G.pair)
+    (_hc : T.IsHarishChandra) : Rational (G.units T) ∧ ∀ μ : Dominant p n,
+      G.space T μ = isotype (G.units T) μ ∧
+      G.multiplicity T μ = Module.finrank ℂ (G.hw T μ) :=
+  G.differential_decomposition T
 
 namespace External
 open Upq.Compact TensorPair

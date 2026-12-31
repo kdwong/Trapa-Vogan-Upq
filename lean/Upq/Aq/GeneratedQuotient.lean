@@ -24,7 +24,7 @@ variable {h : ℕ} {γ : Weight q} {ν : Fin q → ℝ}
 theorem mem_unordered (k : Fin d.length) : d.block k ∈ unordered d :=
   Multiset.mem_coe.mpr (List.mem_ofFn.mpr ⟨_,rfl⟩)
 
-theorem Saturated.wider (hs : D.Saturated h) {b : UnitaryBlock} (hb : b ∈ D) :
+theorem Centered.wider (hs : D.Centered h) {b : UnitaryBlock} (hb : b ∈ D) :
     b.bottomSize ≤ b.topSize := by
   by_contra! ht
   have he : b.twiceContent ∈ D.negatives :=
@@ -42,7 +42,7 @@ theorem strict_content (hd : d.IsValid) :
 def contribution (k : ℤ) (t : ℤ) : ℤ :=
   if t < k then 1 else if k < t then -1 else 0
 
-theorem imbalance_sum (hs : (unordered d).Saturated h) (a : ℤ) :
+theorem imbalance_sum (hs : (unordered d).Centered h) (a : ℤ) :
     ∑ j, (if (d.block j).bottomSize < (d.block j).topSize then
       contribution a (d.block j).twiceContent else 0) =
         imbalance (staircase h) a := by
@@ -54,12 +54,12 @@ theorem imbalance_sum (hs : (unordered d).Saturated h) (a : ℤ) :
 
 /-! ## The distinguished compact type in Lemma 21.4 -/
 
-theorem shift_difference (hd : d.IsValid) (hs : (unordered d).Saturated h)
+theorem shift_difference (hd : d.IsValid) (hs : (unordered d).Centered h)
     (k : Fin d.length) :
     d.noncompactShift false k - d.noncompactShift true k =
       ((d.block k).twiceContent : ℝ) := by
   have hh := imbalance_sum hs (d.block k).twiceContent
-  rw [imbalance_eq (hs.bound _ (mem_unordered k)).le] at hh
+  rw [imbalance_eq (hs.bound _ (mem_unordered k))] at hh
   rw [← hh]
   simp only [UnitaryBlockDatum.noncompactShift,Bool.false_eq_true,if_false,if_true,
     ← sum_sub_distrib]
@@ -82,19 +82,19 @@ theorem shift_difference (hd : d.IsValid) (hs : (unordered d).Saturated h)
   rw [if_neg hc,he]
   ring
 
-theorem orientation_zero (hs : (unordered d).Saturated h) (k : Fin d.length) :
+theorem orientation_zero (hs : (unordered d).Centered h) (k : Fin d.length) :
     (d.block k).orientationOffset = 0 := by
   have he := hs.shapes _ (mem_unordered k)
   unfold UnitaryBlock.IsParallelogram at he
   unfold UnitaryBlock.orientationOffset
   cases h₁ : (d.block k).shape <;> simp_all
 
-theorem lowest_top (hd : d.IsValid) (hs : (unordered d).Saturated h) (i : Fin p) :
+theorem lowest_top (hd : d.IsValid) (hs : (unordered d).Centered h) (i : Fin p) :
     d.lowestWeight.top i = 0 := by
   simp only [UnitaryBlockDatum.lowestWeight,orientation_zero hs,UnitaryBlock.content]
   linarith [SectionFour.LevelRefinement.half_sum_blocks d (d.topBlock i),shift_difference hd hs (d.topBlock i)]
 
-theorem lowest_bottom (hd : d.IsValid) (hs : (unordered d).Saturated h) (i : Fin q) :
+theorem lowest_bottom (hd : d.IsValid) (hs : (unordered d).Centered h) (i : Fin q) :
     d.lowestWeight.bottom i = ((d.block (d.bottomBlock i)).twiceContent:ℝ) := by
   simp only [UnitaryBlockDatum.lowestWeight,orientation_zero hs,UnitaryBlock.content]
   linarith [SectionFour.LevelRefinement.half_sum_blocks d (d.bottomBlock i),shift_difference hd hs (d.bottomBlock i)]
@@ -104,7 +104,7 @@ theorem lowest_bottom (hd : d.IsValid) (hs : (unordered d).Saturated h) (i : Fin
 def bottomContents (d : UnitaryBlockDatum p q) : Weight q :=
   fun i ↦ (d.block (d.bottomBlock i)).twiceContent
 
-theorem paired_contents (hd : d.IsValid) (hs : (unordered d).Saturated h) :
+theorem paired_contents (hd : d.IsValid) (hs : (unordered d).Centered h) :
     (unordered d).paired.map Prod.fst = univ.val.map (bottomContents d) := by
   rw [paired,Multiset.map_bind]
   apply Multiset.ext.mpr
@@ -119,7 +119,7 @@ theorem paired_contents (hd : d.IsValid) (hs : (unordered d).Saturated h) :
     Multiset.count_replicate,min_eq_right (hs.wider (mem_unordered k)),hd.2.2.2.1,
     @eq_comm ℤ (d.block k).twiceContent t]
 
-theorem bottom_eq (hd : d.IsValid) (hs : (unordered d).Saturated h)
+theorem bottom_eq (hd : d.IsValid) (hs : (unordered d).Centered h)
     (ha : Antitone γ) (he : characters γ ν = (unordered d).paired) :
     bottomContents d = γ := by
   have heq := congrArg (Multiset.map Prod.fst) he
@@ -134,7 +134,7 @@ theorem bottom_eq (hd : d.IsValid) (hs : (unordered d).Saturated h)
     (strict_content hd).monotone (hd.2.2.2.2.2.1 h)
   exact List.ofFn_injective (List.Perm.eq_of_pairwise' (hp _ hm) (hp _ ha) heq.symm)
 
-theorem prescribed (hd : d.IsValid) (hs : (unordered d).Saturated h)
+theorem prescribed (hd : d.IsValid) (hs : (unordered d).Centered h)
     (ha : Antitone γ) (he : characters γ ν = (unordered d).paired) :
     d.lowestWeight = lowerType p γ := by
   have hb (j : Fin q) : d.lowestWeight.bottom j = (γ j:ℝ) := by
@@ -202,7 +202,7 @@ theorem quotient_of_generating_type (hx : X.IsSubquotient V) (hc : X.IsHarishCha
 open Angular
 variable {h : ℕ} {γ : Weight q} {ν : Fin q → ℝ}
 
-theorem Blocks.Labels.prescribed_type (hd : D.Labels G X) (hs : D.Saturated h)
+theorem Blocks.Labels.prescribed_type (hd : D.Labels G X) (hs : D.Centered h)
     (ha : Antitone γ) (he : characters γ ν = D.paired) :
     G.Lowest X (dominantLower p ha) := by
   obtain ⟨_,d,hv,rfl,⟨μ,hμ,ho⟩,_⟩ := hd

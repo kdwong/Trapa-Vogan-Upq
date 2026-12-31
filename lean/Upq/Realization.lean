@@ -39,10 +39,10 @@ quotient of the flag representation at a decreasing nonnegative parameter. -/
 theorem flag_lowest (A : Order n) (G : UnitaryPair p n) {d : ℕ} {γ : Weight n}
     (hp : p = n+d) (ha : Antitone γ) (hb : ∀ i, |γ i| ≤ (d:ℤ))
     (hν : Antitone (A.ν ∘ A.σ)) :
-    ∃ T : Representations.{0} G.pair, Nonempty (G.Flag T γ A.ν A.σ) ∧
+    ∃ T : Representations.{0} G.pair, ∃ F : G.Flag T γ A.ν A.σ, F.HasPicture (A := A) ∧
       ∀ Z : G.SimpleQuotient T, G.Occurs Z.Y (dominantLower p ha) := by
-  obtain ⟨T,⟨F⟩⟩ := Upq.External.flag G (by omega) γ A.ν A.σ
-  exact ⟨T,⟨F⟩,F.lowest_quotients hp ha hb A.nonnegative hν⟩
+  obtain ⟨T,F,hpict⟩ := Upq.External.flagIntertwiners G (by omega) γ A
+  exact ⟨T,F,hpict,F.lowest_quotients hp ha hb A.nonnegative hν⟩
 
 theorem exists_rank (A : Order n) :
     ∃ p, ∃ _ : UnitaryPair p n, n ≤ p ∧ ∀ i, |A.γ i| ≤ ((p-n:ℕ):ℤ) := by
@@ -57,8 +57,8 @@ theorem exists_rank (A : Order n) :
 theorem realize_rank (hA : A.Presents R) (G : UnitaryPair p n)
     (hp : n ≤ p) (hb : ∀ i, |A.γ i| ≤ ((p-n : ℕ) : ℤ)) : Nonempty A.Realization := by
   have ha := hA.2.1
-  obtain ⟨T,⟨F⟩,hs⟩ := A.flag_lowest G (show p = n+(p-n) by omega) ha hb hA.2.2
-  obtain ⟨C,he,hc,π,hf⟩ := F.picture (A := A)
+  obtain ⟨T,F,hpict,hs⟩ := A.flag_lowest G (show p = n+(p-n) by omega) ha hb hA.2.2
+  obtain ⟨C,he,hc,π,hf⟩ := hpict
   obtain ⟨Y⟩ := UnitaryPair.some_quotient F.hc (Picture.occurs hc F.hc ha)
   obtain ⟨J,hj,hw⟩ := hf.pairing hc hb hA
   obtain ⟨L,hL⟩ := Space.External.simple ha

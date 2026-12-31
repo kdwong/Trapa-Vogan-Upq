@@ -1,15 +1,7 @@
-import Upq.CompactReciprocity
-import Upq.OppositionForm
-import Upq.PrincipalQuotient
+import Upq.InductionSpace
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Upq.ParabolicParameters
 
-/-! # External inputs for individual rank-one groups
-
-See entry 10 of the catalogue of assumptions for the conventions. The assertion
-below gives a compact picture, its probability integral and Lie actions
-for the various inducing orders. Its maps are elementary unnormalized
-rank-one intertwiners. No product is specified. -/
+/-! # The compact picture and the elementary rank-one integrals -/
 
 noncomputable section
 open ClassicalFPP
@@ -88,72 +80,97 @@ end Angular
 namespace Picture
 open Angular.Order ClassicalFPP.RationalComodule
 
-/-- The compact picture with fixed labels realizes every change of
-inducing order and real exponents. Restriction to the maximal compact
-group identifies the compact action and evaluation at the identity. -/
-def ordered (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) : Signed n :=
-  (List.finRange n).map (fun k ↦ (σ k,ν (σ k)))
-
 variable (C : Picture G T γ)
-
-def Realizes (π : Actions G T) : Prop :=
-  ∀ (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)),
-    ∃ (U : Representations.{0} G.pair) (F : G.Flag U γ ν σ) (e : U.V ≃ₗ[ℂ] T.V),
-      (∀ v, C.ev (e v) = F.ev v) ∧
-      Compact.Intertwines (G.units U) (G.units T) e.toLinearMap ∧
-      ∀ Z v, e (U.action Z v) = π (ordered ν σ) Z (e v)
 
 def IntegralAction (J : Module.End ℂ T.V) (c : Crossing n) : Prop :=
   ∃ u : ℕ → ℂ, PlaneLimit (Space.diff γ c.i c.j) c.x u ∧
     ∀ (L : Space n), L.Rational → ∀ S x, C.Represents S x →
       ∀ l, L.String γ c.i c.j l x → ∀ v, C.ev (J (S v)) = u l * C.ev (S v)
 
-/-- The compact integral for opposite parameters and the elementary
-rank-one intertwiners, with no condition on their total product. -/
-structure CompactModel (A : Order n) (π : Actions G T) : Prop where
-  realizes : C.Realizes π
-  start : ∀ Z, π A.start Z = T.action Z
-  opposite : ∀ Z x y, C.metric (T.action Z x) y =
-    C.metric x (-(π A.finish (G.context.conjugation.lie Z) y))
+/-- Real parabolic induction at all real parameters on the common
+compact space. Evaluation at the identity and the inner product are fixed. -/
+structure CompactModel (a : Axes p n) (P : InductionSpace G T) : Prop where
+  compact : a.CompactInduction (G.units T) γ C.ev
+  averaged : C.Averaged
+  hc : ∀ ν σ, (P.member (ordered ν σ)).IsHarishChandra
+  differential : ∀ ν σ, a.Differential (G.units (P.member (ordered ν σ))) γ ν σ C.ev
+  opposite : ∀ ν σ Z x y, C.metric (P.lie (ordered ν σ) Z x) y =
+    C.metric x (-(P.lie (ordered (-ν) σ) (G.context.conjugation.lie Z) y))
   metric : ∀ k x y, C.metric (atPoint (G.context.conjugation.coordinate.point k).ofConv
     T.coaction x) (atPoint k.ofConv T.coaction y) = C.metric x y
   cone : ∀ (s : Signed n) (i : Fin n) (t : ℝ), 0 ≤ t →
-    (indices A.start).Perm (indices (s ++ [(i,t)])) →
-    ∃ J, Carries G T π (s ++ [(i,t)]) (s ++ [(i,-t)]) J ∧ ConeAction G T J (γ i) t
+    (indices (s ++ [(i,t)])).Perm (List.finRange n) →
+    ∃ J : Module.End ℂ T.V, (∀ Z x, J (P.lie (s ++ [(i,t)]) Z x) =
+      P.lie (s ++ [(i,-t)]) Z (J x)) ∧ ConeAction G T J (γ i) t
   plane : ∀ (s r : Signed n) (i j : Fin n) (x y : ℝ) (c : Crossing n),
     (c.i = i ∧ c.j = j ∨ c.i = j ∧ c.j = i) → c.x = x-y → c.i ≠ c.j → 0 ≤ c.x →
-    (indices A.start).Perm (indices (s ++ (i,x)::(j,y)::r)) →
-    ∃ J, Carries G T π (s ++ (i,x)::(j,y)::r) (s ++ (j,y)::(i,x)::r) J ∧ C.IntegralAction J c
+    (indices (s ++ (i,x)::(j,y)::r)).Perm (List.finRange n) →
+    ∃ J : Module.End ℂ T.V, (∀ Z v, J (P.lie (s ++ (i,x)::(j,y)::r) Z v) =
+      P.lie (s ++ (j,y)::(i,x)::r) Z (J v)) ∧ C.IntegralAction J c
 
+namespace CompactModel
+variable {C} {a : Axes p n} {P : InductionSpace G T} (h : C.CompactModel a P)
 
-theorem CompactModel.family {C : Picture G T γ} {π : Actions G T}
-    (h : C.CompactModel A π) : C.Family A π := by
-  refine ⟨h.start,h.opposite,h.metric,h.cone,?_⟩
-  intro s r i j x y c hl hx hn hp hσ
-  obtain ⟨J,hJ,u,hu,he⟩ := h.plane s r i j x y c hl hx hn hp hσ
-  exact ⟨J,hJ,u,hu.coefficients,he⟩
+def induced (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
+    G.Flag (P.member (ordered ν σ)) γ ν σ :=
+  ⟨a,C.ev,h.hc ν σ,P.compact _ h.compact,h.differential ν σ⟩
 
+include h in
+theorem reciprocity (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
+    (P.picture (ordered ν σ) C).Reciprocity :=
+  Picture.reciprocity (h.hc ν σ) (P.compact _ h.compact) (P.averaged _ h.averaged)
+
+include h in
+theorem family (A : Order n) : (P.picture A.start C).Family A P.actions := by
+  have perm : (indices A.start).Perm (List.finRange n) := index_perm A.ν A.σ
+  have carries (s t : Signed n) {J : Module.End ℂ T.V}
+      (hJ : ∀ Z x, J (P.lie s Z x) = P.lie t Z (J x)) :
+      Carries G (P.member A.start) P.actions s t J := by
+    have hj := P.carries s t hJ
+    refine ⟨hJ,fun k x ↦ ?_,?_⟩
+    · rw [P.coaction]
+      exact hj.compact k x
+    · rintro ⟨⟨i,j⟩,he⟩ v
+      change J (G.units (P.member A.start) i j v) = G.units (P.member A.start) i j (J v)
+      rw [P.diagonal A.start i j he]
+      exact hj.units ⟨(i,j),he⟩ v
+  refine ⟨fun _ ↦ rfl,h.opposite A.ν A.σ,?_,?_,?_⟩
+  · intro k x y
+    rw [P.coaction]
+    exact h.metric k x y
+  · intro s i t ht hs
+    obtain ⟨J,hJ,u,hu,hv⟩ := h.cone s i t ht (hs.symm.trans perm)
+    refine ⟨J,carries _ _ hJ,u,hu,fun v hf ↦ hv v fun i j ↦ ?_⟩
+    rw [← P.diagonal A.start (.inl i) (.inl j) rfl]
+    exact hf i j
+  · intro s r i j x y c hl hx hn hp hσ
+    obtain ⟨J,hJ,u,hu,he⟩ := h.plane s r i j x y c hl hx hn hp (hσ.symm.trans perm)
+    refine ⟨J,carries _ _ hJ,u,hu.coefficients,fun L hL S v hs ↦
+      he L hL S v ⟨(P.lower _).mp hs.1,hs.2⟩⟩
+
+end CompactModel
 end Picture
 
-/-- Compact integral for normalized induction and induction in stages,
-Knapp–Stein meromorphic rank-one intertwiners, the plane beta integral
-of Garrett §2 and the elementary null-cone transitions of Howe–Tan §4.
-A nonzero leading Laurent coefficient is used at each specialization. -/
-axiom External.compactModel (F : G.Flag T γ A.ν A.σ) :
-    ∃ C : Picture G T γ, C.ev = F.ev ∧ C.Averaged ∧
-      ∃ π : Picture.Actions G T, C.CompactModel A π
+/-- Normalized induction in the compact picture with the invariant
+integral and the rank-one intertwiners of Knapp and Stein. -/
+axiom External.compactModel (G : UnitaryPair p n) (hp : n ≤ p) (γ : Angular.Weight n) :
+    ∃ (T : Representations.{0} G.pair) (a : Axes p n) (C : Picture G T γ)
+      (P : Picture.InductionSpace G T), C.CompactModel a P
 
-theorem External.flagIntertwiners (F : G.Flag T γ A.ν A.σ) :
-    ∃ C : Picture G T γ, C.ev = F.ev ∧ C.Averaged ∧
-      ∃ π : Picture.Actions G T, C.Family A π := by
-  obtain ⟨C,he,ha,π,hπ⟩ := External.compactModel (A := A) F
-  exact ⟨C,he,ha,π,hπ.family⟩
+theorem External.flag (G : UnitaryPair p n) (hp : n ≤ p) (γ : Angular.Weight n) (ν : Fin n → ℝ)
+    (σ : Equiv.Perm (Fin n)) : ∃ T : Representations.{0} G.pair, Nonempty (G.Flag T γ ν σ) := by
+  obtain ⟨_,_,_,_,h⟩ := External.compactModel G hp γ
+  exact ⟨_,⟨h.induced ν σ⟩⟩
 
-theorem UnitaryPair.Flag.picture (F : G.Flag T γ A.ν A.σ) :
-    ∃ C : Picture G T γ, C.ev = F.ev ∧ C.Reciprocity ∧
-      ∃ π : Picture.Actions G T, C.Family A π := by
-  obtain ⟨C,he,ha,π,hf⟩ := External.flagIntertwiners (A := A) F
-  exact ⟨C,he,Picture.reciprocity F.hc (a := F.a) (by rw [he]; exact F.compact) ha,π,hf⟩
+def UnitaryPair.Flag.HasPicture (F : G.Flag T γ A.ν A.σ) : Prop :=
+  ∃ C : Picture G T γ, C.ev = F.ev ∧ C.Reciprocity ∧
+    ∃ π : Picture.Actions G T, C.Family A π
+
+theorem External.flagIntertwiners (G : UnitaryPair p n) (hp : n ≤ p) (γ : Angular.Weight n)
+    (A : Order n) : ∃ (T : Representations.{0} G.pair) (F : G.Flag T γ A.ν A.σ),
+      F.HasPicture (A := A) := by
+  obtain ⟨T,a,C,P,h⟩ := External.compactModel G hp γ
+  exact ⟨_,h.induced A.ν A.σ,P.picture A.start C,rfl,h.reciprocity _ _,_,h.family A⟩
 
 theorem Picture.occurs {C : Picture G T γ} (hc : C.Reciprocity) (ht : T.IsHarishChandra)
     (h : Antitone γ) : G.Occurs T (dominantLower p h) := by

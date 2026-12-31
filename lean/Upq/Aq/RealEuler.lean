@@ -1,71 +1,44 @@
-import Upq.Aq.PrincipalTensor
+import Upq.Aq.RealGrowth
+import Upq.Aq.RealSpectrum
+import Upq.Aq.RealDifferential
 
-/-! # Projection of the real induction formula -/
+/-! # Exterior tensor products and projection of principal series -/
+
 noncomputable section
-open ClassicalFPP CategoryTheory Finset
-open scoped Classical
-namespace Upq.Aq.Pf
-variable {p q n : ℕ} {G : UnitaryPair p q} {X Y Z : Representations.{0} G.pair}
-  {I J : Columns} {A B : Virtual G} {L E : Multiset ℤ} {U V : SimpleObject G}
+open ClassicalFPP CategoryTheory Finset Equiv
+open scoped Classical TensorProduct
+namespace Upq.Aq.Pf.Isotropic
+open Angular CompactWeights WeylTensor
+variable {p q h : ℕ} {G : UnitaryPair p q} {σ : Perm (Fin q)}
+  {x : AllSlots q h → ℤ} {T : Representations.{0} G.pair}
 
-open Equiv
-namespace Isotropic
-open CompactWeights
-variable {T : Exterior G}
+/-- Finite-length principal induction from a character on each paired
+line and a simple residual compact representation. The choices of
+paired coordinate axes give realizations of the same module. -/
+def PrincipalSeries (G : UnitaryPair p q) : Prop :=
+  ∀ {h}, q+h = p → ∀ (σ : Perm (Fin q)) (x : AllSlots q h → ℤ), Antitone (remaining p x) →
+    ∃ M : Representations.{0} G.pair, (∃ A, Series G M A) ∧
+      ∀ a : Axial p q h, Nonempty (Induced a σ (Fibre.standard p σ x) M)
 
-/-- Ordinary principal induction at a dominant compact residual weight.
-The tensor product is taken before projecting to any new character. -/
-structure RealInduction (G : UnitaryPair p q) (T : Exterior G) where
-  ind : ∀ h : ℕ, Perm (Fin q) → (AllSlots q h → ℤ) → Virtual G
-  /-- Exterior tensor product, exact induction and the compact Pieri rule. -/
-  tensor : ∀ {h}, q+h = p → ∀ σ (x : AllSlots q h → ℤ), Antitone (remaining p x) →
-    ∀ m, T.tensor 1 m (ind h σ x) = ∑ b : AllSlots q h → Bool,
-      if (∑ i, (b i).toNat) = m ∧ Antitone (remaining p (raiseBy x b))
-      then ind h σ (raiseBy x b) else 0
-  spectrum : ∀ {h}, q+h = p → ∀ σ (x : AllSlots q h → ℤ), Antitone (remaining p x) →
-    Supported (ind h σ x) (enum x)
-  /-- Composition factors of normalized principal series. -/
-  series : ∀ {h}, q+h = p → ∀ σ (x : AllSlots q h → ℤ), remaining p x = 0 →
-    ∀ {M : Representations.{0} G.pair}, G.Flag M (angular p x) (radial x) σ →
-      Series G M (ind h σ x)
-  /-- Compact Frobenius reciprocity, in the direction from an occurring
-  type to a nonzero map onto the compact inducing datum. -/
-  frobenius : ∀ {h} (hp : q+h = p) σ (x : AllSlots q h → ℤ), Antitone (remaining p x) →
-    ∀ L E, L.card = p → E.card = q → mult G L E (ind h σ x) ≠ 0 →
-      ∃ T, Covariant hp (angular p x) (typeOf p L) (typeOf q E)
-        (typeOf h (enum (remaining p x))) T ∧ T ≠ 0
+/-- The scalar compact picture and the two defining exterior actions
+suffice for all dominant integral residual parameters. -/
+theorem principalSeries (T : Exterior G) : PrincipalSeries G := by
+  intro h hp σ x hx
+  obtain ⟨M,A,hA,⟨H⟩⟩ := Realized.all T hp (axes hp) σ hx
+  exact ⟨M,⟨A,hA⟩,fun a ↦ H.change a⟩
 
-/-- The two weights on each isotropic line are separate one-dimensional
-factors. Only the residual compact coordinates can be permuted. -/
-def blocks {q h : ℕ} : AllSlots q h → Option (Fin q ⊕ Fin q) :=
-  Sum.elim some (fun _ ↦ none)
-
-open WeylTensor in
-/-- The normalized induction operation on residual Weyl numerators.
-Its tensor identity is multiplication by the finite character on the
-inducing torus. -/
-structure PrincipalOperation (G : UnitaryPair p q) (T : Exterior G) where
-  ind : ∀ h : ℕ, Perm (Fin q) → (AllSlots q h → ℤ) → Virtual G
-  character : ∀ {h}, q+h = p → ∀ σ : Perm (Fin q),
-    ∃ E : RingOf (AllSlots q h) →+ Virtual G, ∀ x, Antitone (remaining p x) →
-      E (numerator blocks x) = ind h σ x ∧
-      ∀ m, T.tensor 1 m (E (numerator blocks x)) = E (numerator blocks x * exterior 1 m)
-  spectrum : ∀ {h}, q+h = p → ∀ σ (x : AllSlots q h → ℤ), Antitone (remaining p x) →
-    Supported (ind h σ x) (enum x)
-  /-- Composition factors of normalized principal series. -/
-  series : ∀ {h}, q+h = p → ∀ σ (x : AllSlots q h → ℤ), remaining p x = 0 →
-    ∀ {M : Representations.{0} G.pair}, G.Flag M (angular p x) (radial x) σ →
-      Series G M (ind h σ x)
-  /-- Compact Frobenius reciprocity, in the direction from an occurring
-  type to a nonzero map onto the compact inducing datum. -/
-  frobenius : ∀ {h} (hp : q+h = p) σ (x : AllSlots q h → ℤ), Antitone (remaining p x) →
-    ∀ L E, L.card = p → E.card = q → mult G L E (ind h σ x) ≠ 0 →
-      ∃ T, Covariant hp (angular p x) (typeOf p L) (typeOf q E)
-        (typeOf h (enum (remaining p x))) T ∧ T ≠ 0
-
-namespace PrincipalOperation
-open WeylTensor
-variable {h : ℕ}
+theorem PrincipalSeries.classes (hs : PrincipalSeries G) :
+    ∃ I : ∀ h, Perm (Fin q) → (AllSlots q h → ℤ) → Virtual G,
+      ∀ {h} (a : Axial p q h) σ, SimpleInduction a σ (I h σ) := by
+  have he (h : ℕ) (σ : Perm (Fin q)) (x : AllSlots q h → ℤ) :
+      ∃ A : Virtual G, ∀ a : Axial p q h, Antitone (remaining p x) →
+        ∃ M : Representations.{0} G.pair, Series G M A ∧ Nonempty (Induced a σ (Fibre.standard p σ x) M) := by
+    by_cases ht : q+h = p ∧ Antitone (remaining p x)
+    · obtain ⟨M,⟨A,hA⟩,hM⟩ := hs ht.1 σ x ht.2
+      exact ⟨A,fun a _ ↦ ⟨M,hA,hM a⟩⟩
+    exact ⟨0,fun a ha ↦ False.elim (ht ⟨a.count,ha⟩)⟩
+  choose I hi using he
+  exact ⟨I,fun {h} a σ x ↦ hi h σ x a⟩
 
 /-- An exterior weight can violate dominance only by making two
 consecutive shifted coordinates equal. -/
@@ -86,45 +59,50 @@ theorem wall {x : AllSlots q h → ℤ} (hx : Antitone (remaining p x))
   cases h₁ : s (.inr i) <;> cases h₂ : s (.inr j) <;>
     simp [h₁,h₂] at ht ⊢ <;> omega
 
-def induction (M : PrincipalOperation G T) : RealInduction G T where
-  ind := M.ind
-  spectrum := M.spectrum
-  series := M.series
-  frobenius := M.frobenius
-  tensor := by
-    intro h hp σ x hx m
-    obtain ⟨E,hE⟩ := M.character hp σ
-    rw [← (hE x hx).1,(hE x hx).2,pieri,map_sum]
-    apply sum_congr rfl
-    intro s _
-    have he : x + WeylTensor.shift 1 s = raiseBy x s := by
-      funext i
-      simp [WeylTensor.shift,raiseBy]
-    rw [he,apply_ite E,map_zero]
-    by_cases hs : (∑ i, (s i).toNat) = m
-    · simp only [hs,if_true,true_and]
-      split
-      · next ha => exact (hE _ ha).1
-      · next hn =>
-        obtain ⟨i,j,hij,heq⟩ := wall hx s hn
-        exact collision blocks _ E (show Sum.inr i ≠ (Sum.inr j : AllSlots q h) by
-          simpa using hij) rfl heq
-    rw [if_neg hs,if_neg (fun h ↦ hs h.1)]
+theorem SimpleInduction.pieri {a : Axial p q h} {I : (AllSlots q h → ℤ) → Virtual G}
+    (hi : SimpleInduction a σ I) (T : Exterior G) (hx : Antitone (remaining p x)) (m : ℕ) :
+    T.tensor 1 m (I x) = ∑ b : AllSlots q h → Bool,
+      if (∑ i, (b i).toNat) = m ∧ Antitone (remaining p (raiseBy x b))
+      then I (raiseBy x b) else 0 := by
+  rw [hi.exterior T hx m,WeylTensor.pieri,map_sum]
+  apply sum_congr rfl
+  intro s _
+  let E := evalInd p σ I
+  have he : x + WeylTensor.shift 1 s = raiseBy x s := by
+    funext i
+    simp [WeylTensor.shift,raiseBy]
+  rw [he,apply_ite (evalInd p σ I),map_zero]
+  by_cases hs : (∑ i, (s i).toNat) = m
+  · simp only [hs,if_true,true_and]
+    split
+    · next ha => exact eval_numerator σ I ha
+    · next hn =>
+      obtain ⟨i,j,hij,heq⟩ := wall hx s hn
+      exact collision blocks _ E (show Sum.inr i ≠ (Sum.inr j : AllSlots q h) by
+        simpa using hij) rfl heq
+  rw [if_neg hs,if_neg (fun h ↦ hs h.1)]
 
-end PrincipalOperation
-
-def RealInduction.selected (F : RealInduction G T) : Induction G (T.project 1) where
-  ind := F.ind
-  tensor := by
-    intro h hp σ x hx m E
-    have he := T.selected (χ := fun b ↦ enum (raiseBy x b)) (F.tensor hp σ x hx m)
-      (fun b hb ↦ F.spectrum hp σ (raiseBy x b) hb.2) E
-    rw [he]
+theorem PrincipalSeries.induction (hs : PrincipalSeries G) (T : Exterior G) :
+    Nonempty (Induction G (T.project 1)) := by
+  obtain ⟨I,hi⟩ := hs.classes
+  refine ⟨I,?_,?_,?_⟩
+  · intro h hp σ x hx m E
+    have hI := hi (axes hp) σ
+    have ho (y : AllSlots q h → ℤ) (hy : Antitone (remaining p y)) :
+        Supported (I h σ y) (enum y) := by
+      obtain ⟨_,hM,⟨H⟩⟩ := hI y hy
+      exact supported_of_spectrum hM (H.spectrum hy)
+    rw [T.selected (χ := fun b ↦ enum (raiseBy x b)) (hI.pieri T hx m)
+      (fun _ hb ↦ ho _ hb.2) E]
     apply sum_congr rfl
     intro b _
-    simp only [and_assoc, and_comm]
-  quotient hp σ x hx _ hM := (F.series hp σ x hx hM).quotient
-  frobenius := F.frobenius
+    simp only [and_assoc,and_comm]
+  · intro h hp σ x hx M F
+    obtain rfl : h = p-q := by omega
+    exact (line_series F (hi F.a σ) hx).quotient
+  intro h hp σ x hx L E _ _ hm
+  obtain ⟨_,hM,⟨H⟩⟩ := hi (axes hp) σ x hx
+  exact H.frobenius hp hM hm
 
-end Isotropic
-end Upq.Aq.Pf
+end Upq.Aq.Pf.Isotropic
+end

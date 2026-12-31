@@ -163,16 +163,15 @@ def TensorPairing (F : Fock D a b r s) (μ : Measure (Cartan (min D.p D.q))) : P
       (ρ : D.G.g →ₗ⁅ℂ⁆ Module.End ℂ B.V) (H : F.G.Form B),
     Function.Surjective (linearMap q) ∧
     (∀ x, linearMap q (ι x) = F.π x) ∧
-    LinearMap.ker (linearMap q) = Submodule.span ℂ {z | ∃ Z v, ρ Z v = z} ∧
+    LinearMap.ker (linearMap q) ≤ Submodule.span ℂ {z | ∃ Z v, ρ Z v = z} ∧
     (∀ Z v w, H.toForm (ρ Z v) w = 0) ∧
     ∀ x y, (H.toForm (ι x) (ι y)).re = ∫ t, F.C x y t ∂μ
 
 theorem TensorPairing.pairing (h : F.TensorPairing μ) : F.Pairing μ := by
   obtain ⟨hc,hi,ht,B,q,ι,ρ,H,hq,hι,hk,hρ,hH⟩ := h
   have hv (v) (hz : linearMap q v = 0) (w) : H.toForm v w = 0 := by
-    have hm : v ∈ LinearMap.ker (linearMap q) := hz
+    have hm := hk (show v ∈ LinearMap.ker (linearMap q) from hz)
     clear hz
-    rw [hk] at hm
     induction hm using Submodule.span_induction with
     | mem v hv => obtain ⟨Z,u,rfl⟩ := hv; exact hρ Z u w
     | zero => simp

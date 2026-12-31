@@ -343,11 +343,27 @@ open CategoryTheory in
 #print axioms Upq.Aq.Blocks.determinant_labels
 #print axioms Upq.Aq.Blocks.partition_data
 #print axioms Upq.Aq.Blocks.cancel_common
+
+/-! Polynomial invariants and principal series -/
+#print axioms Upq.Invariant.schur_weyl
+#print axioms Upq.External.traceGenerators
+#print axioms Upq.External.contractionGenerators
+#print axioms Upq.Aq.BlockInduction.dominates
+#print axioms Upq.Datum.block_inequalities
+#print axioms Upq.UnitaryPair.Flag.minimum
+#print axioms Upq.UnitaryPair.Flag.lowest_quotients
 #print axioms Upq.Aq.External.labels
 #print axioms Upq.Aq.Blocks.Labels.extend
 #print axioms Upq.Aq.large_flag
 
 /-! Compact multiplicities and the two rectangular spaces -/
+
+/-! The Weyl formula, the Cauchy decomposition and induction in stages -/
+#print axioms Upq.Aq.Rectangular.cauchy
+#print axioms Upq.CompactCharacter.weyl
+#print axioms Upq.Aq.Pf.Refine.dual_weyl
+#print axioms Upq.Aq.FirstQuadrant.OneRow.collapse
+#print axioms Upq.Aq.External.inductionInStages
 #print axioms Upq.Aq.Blattner.EulerPairing.blattner
 #print axioms Upq.Aq.Rectangles.Adjacent.fit_iff
 #print axioms Upq.Aq.Rectangles.Adjacent.pairing
@@ -372,10 +388,51 @@ open CategoryTheory in
 #print axioms Upq.Aq.Pf.Family.tensor_law
 #print axioms Upq.Aq.Pf.ExteriorStep.project
 #print axioms Upq.Aq.Exchange.step
-#print axioms Upq.Aq.Pf.Isotropic.RealInduction.selected
+
+/-! Induction from an isotropic parabolic -/
+#print axioms Upq.Aq.Pf.finite_principal
+#print axioms Upq.Aq.Pf.tensor_series
+#print axioms Upq.Aq.Pf.WeylTensor.exteriorOperation
+#print axioms Upq.Aq.Pf.finite_tests
+#print axioms Upq.Aq.Pf.spectral_length
+#print axioms Upq.Aq.Pf.WeylTensor.induction_bound
+#print axioms Upq.Aq.Pf.WeylTensor.euler_extension
+#print axioms Upq.Aq.Pf.WeylTensor.finite_euler
+#print axioms Upq.Aq.Pf.WeylTensor.Constituents.unique
+#print axioms Upq.Aq.Pf.Matching.induced
+#print axioms Upq.Aq.Pf.WeylTensor.FiniteInduction.invariant
+#print axioms Upq.Aq.Pf.WeylTensor.FiniteInduction.expansion
+#print axioms Upq.Aq.Pf.WeylTensor.FiniteInduction.operation
+#print axioms Upq.Aq.Pf.External.cohomologicalEuler
+#print axioms Upq.Aq.Pf.Isotropic.Realized.all
+#print axioms Upq.Aq.Pf.External.principalSeries
+#print axioms Upq.Aq.Pf.Isotropic.Induced.spectrum
+#print axioms Upq.Aq.Pf.Isotropic.Induced.series
+#print axioms Upq.Aq.Pf.Isotropic.Induced.frobenius
+#print axioms Upq.Aq.Pf.Isotropic.SimpleInduction.exterior
+#print axioms Upq.Aq.Pf.Isotropic.PrincipalSeries.induction
 #print axioms Upq.Aq.Pf.Isotropic.necessary
 #print axioms Upq.Aq.Pf.Isotropic.Induction.tensor_law
 #print axioms Upq.Aq.Pf.Isotropic.Induction.principal
+
+/-! From the external induction theorems to the compact formulas -/
+#print axioms Upq.Aq.Blocks.centered_of_lowest
+#print axioms Upq.Aq.External.blattnerCauchy
+#print axioms Upq.Aq.Pf.External.compactCharacter
+#print axioms Upq.Aq.Pf.Refine.FiniteBlattner.formula
+#print axioms Upq.Aq.Pf.Refine.rootPartition_stable
+#print axioms Upq.Aq.Pf.Refine.weyl_basis
+#print axioms Upq.Aq.Pf.WeylTensor.EulerOperation.induction
+#print axioms Upq.Aq.Pf.WeylTensor.EulerOperation.spectrum
+#print axioms Upq.Aq.Pf.WeylTensor.basis_representation
+#print axioms Upq.Aq.Pf.WeylTensor.euler_exact
+#print axioms Upq.Aq.Pf.formulas
+#print axioms Upq.CompactCharacter.levi_denominator
+#print axioms Upq.Datum.lowest_unique
+#print axioms Upq.Datum.principal_series
+#print axioms Upq.External.adjacentFlags
+#print axioms Upq.External.flag
+#print axioms Upq.UnitaryPair.Flag.lowest_iff
 
 /-! Compact characters and the Weyl numerator -/
 #print axioms Upq.Aq.Pf.CompactWeights.triangular

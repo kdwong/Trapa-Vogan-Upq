@@ -23,9 +23,8 @@ theorem polynomial_swap (A : Order n) (σ : Equiv.Perm (Fin n)) (i j : Fin n)
     (A.reorder (σ * Equiv.swap i j)).P L z
       (L.defining.exchange A.γ (σ i) (σ j) (A.ν (σ i)-A.ν (σ j)) x) := by
   obtain ⟨G⟩ := External.standardPair n n
-  obtain ⟨T,T',F,F',J,u,hJ,hu,he⟩ := External.adjacentFlags G le_rfl A.γ A.ν σ i j hi ht
-  obtain ⟨C,hC,hc,_⟩ := F.picture (A := A.reorder σ)
-  obtain ⟨B,hB,_⟩ := F'.picture (A := A.reorder (σ * Equiv.swap i j))
+  obtain ⟨T,T',F,F',J,u,⟨C,hC,hc⟩,⟨B,hB⟩,hJ,hu,he⟩ :=
+    External.adjacentFlags G le_rfl A.γ A.ν σ i j hi ht
   have hf : F.a.Differential (G.units T) A.γ A.ν σ C.ev := hC.symm ▸ F.differential
   have hg : F'.a.Differential (G.units T') A.γ A.ν (σ * Equiv.swap i j) B.ev :=
     hB.symm ▸ F'.differential

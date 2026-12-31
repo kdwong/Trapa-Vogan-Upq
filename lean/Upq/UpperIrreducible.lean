@@ -33,7 +33,7 @@ theorem liftUpperAdjoint : Compact.LiftsUpperInvariants (ad (p := p) (q := n)) :
     ((ι ℂ).comp (G.coords.lie.toLieHom.comp (Rows.compactLie G).incl))
   have gen (i j : Fin p) : A (Aq.Invariant.generator G i j) = ad (.inl i) (.inl j) := by
     change LieAlgebra.ad ℂ _ (ι ℂ (G.coords.lie (Aq.Invariant.generator G i j).val)) = _
-    rw [matrix]
+    rw [Aq.RowProjection.matrix]
     rfl
   let M := N.comap e.toLinearMap
   have act (D : AlgebraicGroupLieAlgebra ℂ (𝒜)) (x : U) :

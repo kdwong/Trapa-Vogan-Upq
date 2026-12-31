@@ -15,8 +15,8 @@ theorem route_form (ha : A.Presents D) (h : Route A.start A.finish w)
     {x y : L.V} (hx : x ∈ L.weight A.γ) (hy : y ∈ L.weight A.γ) :
     ⟪L.product A.γ w x,y⟫_ℂ = ⟪A.H L x,y⟫_ℂ := by
   obtain ⟨p,G,hp,hb⟩ := A.exists_rank
-  obtain ⟨T,⟨F⟩,hs⟩ := A.flag_lowest G (show p = n+(p-n) by omega) ha.2.1 hb ha.2.2
-  obtain ⟨C,_,hc,π,hf⟩ := F.picture (A := A)
+  obtain ⟨T,F,hpict,hs⟩ := A.flag_lowest G (show p = n+(p-n) by omega) ha.2.1 hb ha.2.2
+  obtain ⟨C,_,hc,π,hf⟩ := hpict
   rw [H,operator_eq]
   exact hf.route_eq hc hb ha F.hc hs h hw hl hx hy
 

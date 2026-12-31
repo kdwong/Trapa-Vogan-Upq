@@ -143,7 +143,7 @@ The following applications occur in the proofs themselves. Each link gives the l
 | [Kernel of the Levi projection](../Upq/Aq/RootCount.lean#L44) | FPP | `relative_kernel_iff` |
 | [Section of evaluation](../Upq/Aq/Section.lean#L58) | FPP | `exists_levi_counit` |
 | [Vanishing outside the selected grade](../Upq/Aq/Concentration.lean#L172) | FPP | `vanishing_below` |
-| [Compact relative cochains](../Upq/Aq/CompactCochain.lean#L138) | FPP | `compact_embedding` |
+| [Compact relative cochains](../Upq/Aq/CompactCochain.lean#L134) | FPP | `compact_embedding` |
 | [Admissibility of the induced module](../Upq/Aq/UpperMultiplicity.lean#L132) | FPP | `induced_admissible` |
 | [Multiplicity one](../Upq/Aq/GeneratedQuotient.lean#L163) | FPP | `compactHom_of_multiplicity_one` |
 | [Uniqueness of the infinitesimal character](../Upq/Aq/SpectrumUnique.lean#L46) | FPP | `character_iff_permutation` |

@@ -339,14 +339,16 @@ theorem at_zero (t : Two.Term c d) :
       List.ofFn (fun i : Fin c.r ↦ exponent [c,d] z₀ + d.s + t.k.f i) ∧
     bots (system c d) (t.k,t.l) z₀ =
       List.ofFn (fun i : Fin c.s ↦ exponent [c,d] z₀ + d.r + t.l.f i) := by
-  simp [tops,bots,system,Space.atTop,Space.atBottom,weight,topBase,botBase,upper,lower]
+  simp [tops,bots,system,Space.atTop,Space.upperWeight,Space.atBottom,Space.lowerWeight,
+    weight,topBase,botBase,upper,lower]
 
 theorem at_one (t : Two.Term c d) :
     tops (system c d) (t.k,t.l) z₁ =
       List.ofFn (fun i : Fin d.r ↦ exponent [c,d] z₁ - c.s + -t.l.f (d.r-1-i)) ∧
     bots (system c d) (t.k,t.l) z₁ =
       List.ofFn (fun i : Fin d.s ↦ exponent [c,d] z₁ - c.r + -t.k.f (d.s-1-i)) := by
-  simp [tops,bots,system,Space.atTop,Space.atBottom,weight,topBase,botBase,upper,lower]
+  simp [tops,bots,system,Space.atTop,Space.upperWeight,Space.atBottom,Space.lowerWeight,
+    weight,topBase,botBase,upper,lower]
 
 /-! ## The compact pairing for two adjacent columns -/
 

@@ -15,26 +15,6 @@ variable {p q n : ℕ} {L E : Multiset ℤ}
 
 namespace CompactWeights
 
-theorem rearrange_le {V : Space n} (hv : V.Rational) {a b : Fin n → ℤ}
-    (h : enum a = enum b) :
-    Module.finrank ℂ (V.weight a) ≤ Module.finrank ℂ (V.weight b) := by
-  obtain ⟨π,rfl⟩ := enum_equiv h.symm
-  obtain ⟨f,hi,hf⟩ := Space.External.permutation hv π
-  have hin : Function.Injective f := by
-    apply (injective_iff_map_eq_zero f).mpr
-    intro x hx
-    have he := hi x x
-    rw [hx,inner_zero_left] at he
-    exact inner_self_eq_zero.mp he.symm
-  let T := (f.comp (V.weight (b ∘ π)).subtype).codRestrict (V.weight b) (by
-    intro v j
-    obtain ⟨i,rfl⟩ := π.surjective j
-    change V.E (π i) (π i) (f v.val) = _ • f v.val
-    rw [hf,v.property i,map_smul]
-    rfl)
-  have hT : Function.Injective T := fun _ _ he ↦ Subtype.ext (hin (Subtype.ext_iff.mp he))
-  exact LinearMap.finrank_le_finrank_of_injective hT
-
 theorem multiplicity (L : Multiset ℤ) (a : Fin n → ℤ) :
     (Module.finrank ℂ ((typeOf n L).weight a) : ℂ) = K n L (enum a) := by
   have h := domRow.rearrange ((enum_card a).trans (Fintype.card_fin n))

@@ -139,19 +139,23 @@
   },
   "C": {
     "state": "checked",
-    "details": "Lemma 2.2 is proved from the external support formulas for real parabolic induction. The proof includes removal of the paired coordinates, the comparison of both lowest types and inequality (6). FPP’s description of equality in the compact norm determines the entries of each block up to the two possible orientations.",
+    "details": "Lemma 2.2 follows from the block classification. The compact relative cochains give the partial sum inequalities for all occurring types. Equality for the specified lowest type, the two possible orientations and inequality (6) then follow from the compact norm calculation.",
     "links": [
       [
         "../../lean/Upq/Parabolic.lean",
-        "Lemma 2.2 and the external statement"
+        "Lemma 2.2"
       ],
       [
-        "../../lean/Upq/Unpaired.lean",
-        "Removing pairs"
+        "../../lean/Upq/Aq/BlockStage.lean",
+        "Relative cochains"
       ],
       [
-        "../../lean/Upq/RootOrder.lean",
-        "Two dominance comparisons"
+        "../../lean/Upq/Aq/BlockCharge.lean",
+        "Action of the block center"
+      ],
+      [
+        "../../lean/Upq/Aq/BlockOrder.lean",
+        "Partial sum inequality"
       ],
       [
         "../../lean/Upq/PartialSums.lean",
@@ -200,8 +204,12 @@
         "Lifting invariant symbols"
       ],
       [
+        "../../lean/Upq/TensorCommutant.lean",
+        "Schur–Weyl duality"
+      ],
+      [
         "../../lean/Upq/TraceTheorem.lean",
-        "External trace theorem"
+        "Trace invariants"
       ],
       [
         "../../lean/Upq/TraceCases.lean",
@@ -362,6 +370,18 @@
       [
         "../../lean/Upq/CompactRealization.lean",
         "Bounded lowest types"
+      ],
+      [
+        "../../lean/Upq/Aq/BoundedLowest.lean",
+        "Bounds on the block contents"
+      ],
+      [
+        "../../lean/Upq/PrincipalMinimum.lean",
+        "Lowest compact types"
+      ],
+      [
+        "../../lean/Upq/PrincipalQuotient.lean",
+        "Irreducible quotient"
       ],
       [
         "../../lean/Upq/PrincipalSeries.lean",
@@ -619,7 +639,11 @@
       ],
       [
         "../../lean/Upq/VectorCovectors.lean",
-        "External invariant theory"
+        "Vector and covector invariants"
+      ],
+      [
+        "../../lean/Upq/Contractions.lean",
+        "Contractions of vectors and covectors"
       ],
       [
         "../../lean/Upq/LiftContractions.lean",

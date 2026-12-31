@@ -1,18 +1,16 @@
 # Deductions from the external theorems
 
 Entry numbers refer to the [catalogue of assumptions](admissions.md).
-The specializations of the invariant theorems are given in
-[entries 2 and 3](admissions.md#invariant-theory).
 
 | Entries | Argument |
 | --- | --- |
 | 1 | [The algebraic pair](#the-algebraic-pair) |
-| 4 | [Oscillator representations and the integral](#oscillator-representations) |
-| 5–9, 16 | [Ordinary principal series, including chamber walls](#the-ordinary-principal-series) |
-| 10 | [Intertwining integrals](#intertwining-integrals) |
-| 11–14 | [Normalization and the three ranges](#normalization-and-the-three-ranges) |
-| 15–18 | [Block labels, orientations and separated induction](#the-block-labels) |
-| 19–22 | [Euler classes and finite characters](#euler-classes-and-finite-characters) |
+| 2 | [Oscillator representations and the integral](#oscillator-representations) |
+| 3–4, 10 | [Ordinary principal series, including chamber walls](#the-ordinary-principal-series) |
+| 3 | [Intertwining integrals](#intertwining-integrals) |
+| 5–8 | [Normalization and the three ranges](#normalization-and-the-three-ranges) |
+| 9–12 | [Block labels, orientations and separated induction](#the-block-labels) |
+| 13–14 | [Euler classes and compact multiplicities](#euler-classes-and-finite-characters) |
 
 ## The algebraic pair
 
@@ -36,17 +34,17 @@ of $`K`$ contains the complex span of $`\mathfrak u(p)\oplus\mathfrak u(q)`$,
 which is the full Lie algebra. Connectedness gives the assertion.
 See [Jablonski, Lemma 4.18](https://math.ou.edu/~mjablonski/math/Jablonski-Thesis_main-04-10-2008.pdf#page=61). $`\square`$
 
-For [entry 1](admissions.md#compact-groups-and-highest-weights), take the real structure
+For [entry 1](admissions.md#the-algebraic-pair), take the real structure
 $`X\mapsto-JX^*J`$ on $`\mathfrak{gl}_{p+q}(\mathbb C)`$. Block conjugation acts
 on the off-diagonal blocks, for $`(A,B)\in\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$, by $`T\mapsto ATB^{-1}`$ and $`U\mapsto BUA^{-1}`$.
 The compact types are the tensor products of the two highest weight modules.
 The trivial line suffices for the auxiliary assignment to block data in entry 1.
-Entry 15 assigns block data to a given module by its lowest type and occurrence
+Entry 9 assigns block data to a given module by its lowest type and occurrence
 in an induced series.
 
 ## Oscillator representations
 
-**Entry 4.** Write $`G=U(p,q)`$, $`K=U(p)\times U(q)`$, $`G'=U(r,s)`$
+**Entry 2.** Write $`G=U(p,q)`$, $`K=U(p)\times U(q)`$, $`G'=U(r,s)`$
 and $`K'=U(r)\times U(s)`$. Fix an irreducible Hermitian source $`X`$
 as in [the datum](../../../lean/Upq/Datum.lean#L11). The invariant
 Hermitian form is nonzero by positivity on the prescribed lowest type.
@@ -251,7 +249,7 @@ diagonal entries act by their vacuum weights. $`\square`$
 
 ## The ordinary principal series
 
-**Lemma 6 (uniqueness of the principal series).** Use the [coordinates of entry 5](admissions.md#5-existence-of-the-normalized-principal-series).
+**Lemma 6 (uniqueness of the principal series).** Use the [coordinates of entry 3](admissions.md#3-the-compact-picture-and-elementary-intertwining-operators).
 Fix the paired vectors, the angular weights $`\gamma`$, the real exponents $`\nu`$
 and the permutation $`\sigma`$. Let $`T`$ be a Harish–Chandra module with a functional
 $`e`$ satisfying [compact Frobenius reciprocity](../../../lean/Upq/FlagCoordinates.lean#L40)
@@ -303,149 +301,71 @@ conjugate by an upper permutation matrix. This proves the assertion
 with the labelled axes held fixed, and gives the corresponding transport
 when the axes change. $`\square`$
 
-**Compact Frobenius reciprocity.** Let $`L_\delta`$ be the simple lower compact
-module of highest weight $`\delta`$. For trivial residual compact type,
-the multiplicity of $`1\boxtimes L_\delta`$ in $`I_\sigma(\gamma,\nu)`$ equals
-$`\dim L_\delta[\gamma]`$, where brackets denote the torus weight space.
-See the [proof by evaluation](../../../lean/Upq/CompactReciprocity.lean#L63).
-
-### Support on restriction
-
-**Entry 6.** Choose the datum of the given irreducible module once
-by [Wong–Zhang, §§2.1–2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=5).
-Here remove *all* the pairs, even those of exponent zero. The remaining
-one-position blocks have distinct contents, so the residual inducing
-module is a discrete series, with the trivial representation for the
-empty factor. The chosen lowest type occurs in the given constituent.
-For every occurring type $`V_\mu`$, exactness of compact restriction
-and complete reducibility give a nonzero compact Levi map from
-$`V_\mu`$ to the inducing representation. Choose an irreducible summand
-in its image on the residual compact group and lift its highest vector
-equivariantly, using compact semisimplicity. Decompose the lift under the
-full diagonal torus. Every nonzero component restricts to the same Levi torus
-weight since the Levi torus is a subtorus. For any such weight
-$`\omega`$, the two entries on each paired circle sum to twice the
-content and each unpaired entry is the corresponding coordinate of the
-residual highest weight $`\nu`$. The assignment of axes supplies the
-bijections in [the restriction condition](../../../lean/Upq/Parabolic.lean#L45).
-Highest weight theory gives $`\mu-\omega`$ in the positive compact root
-cone with integral coefficients. The [Hecht–Schmid formula](https://doi.org/10.1007/BF01404112)
-for the nonzero residual multiplicity has at least one nonzero partition
-number. In [Baldoni–Vergne, §2.2, (1)](https://webusers.imj-prg.fr/~michele.vergne/publications/discreteseries.pdf#page=13)
-the compact parameter is the highest weight plus the compact half-sum.
-The Weyl element of a nonzero term, extended by the identity on the
-blocks with no residual position,
-gives the required noncompact root sum. More explicitly, if $`\kappa`$
-is the residual discrete series parameter and $`\rho_c,\rho_n`$ are the
-compact and noncompact half-sums in its positive system, this term has
-
-$$
- w(\nu+\rho_c)-(\kappa+\rho_n)
-   =\sum_{\alpha\ {\rm positive\ noncompact}} n_\alpha\alpha,
- \qquad n_\alpha\in\mathbb N.
-$$
-
-The [base weight](../../../lean/Upq/Unpaired.lean#L29) is
-$`\kappa+\rho_n-\rho_c`$. Extend the three weights by zero on blocks
-without an unpaired position. The block indices increase with content,
-so a positive noncompact root has the form $`e_i-e_j`$ with $`j<i`$
-and opposite row signs, precisely [the root test](../../../lean/Upq/Parabolic.lean#L22).
-The residual highest weight plus the compact half-sum is dominant on
-each residual row, giving the other inequality in the same test.
-The empty root system contributes
-the empty partition. Only the choice of the compact summand and its
-weight depends on $`\mu`$.
-
-### Blocks without parallelograms
-
-**Entries 7–8 and 16.** Put $`d=p-n`$. Group the equal doubled contents
-$`b`$ in [the ordered lists](../../../lean/Upq/UpperTrapezoids.lean#L20).
-Each occurrence in the paired list contributes one position to each row.
-A single unmatched occurrence contributes an extra upper position.
-The parity conditions give rectangles and upper trapezoids. In
-[Wong, Proposition 4.5 and its inverse construction](https://arxiv.org/pdf/2210.08684#page=12),
-the contribution of any other balanced block to
-$`-\rho(\mathfrak u)+2\rho(\mathfrak u\cap\mathfrak p)`$ cancels.
-An unmatched upper position below $`b`$ contributes $`-1/2`$ on the
-upper row and $`1/2`$ on the lower row. One above contributes the
-opposite signs. Thus if $`s(b)`$ counts unmatched positions below minus
-those above, the two entries are $`(b-s(b))/2`$ and $`(b+s(b))/2`$.
-The zero residual hypothesis gives $`\delta_j=d-1-2j`$ for $`0\leq j<d`$,
-so the residual compact weight is zero.
-
-There are no parallelograms. The count of tempered factors in
-[Wong–Zhang, §2.1](https://arxiv.org/pdf/2401.15660v3#page=5) is one,
-including multiplicities. The preceding row computation identifies the
-lowest type. Conversely, by the bijection of Proposition 4.5 that
-lowest type recovers the same compact datum. Apply
-[Wong, Algorithm 2.3](https://arxiv.org/pdf/2210.08684#page=4)
-and [Wong–Zhang, §2.2](https://arxiv.org/pdf/2401.15660v3#page=7).
-The split exponents are real for real infinitesimal character and can
-be made nonnegative by the paired sign changes. A pair contributes
-$`\gamma_i/2+\nu_i,\gamma_i/2-\nu_i`$ to the infinitesimal character.
-Equality of multisets of pairs permits relabelling, including at a
-repeated value. The imaginary roots are the roots of the residual compact
-factor, whose parameter is its strictly dominant half-sum. Thus the
-parameter is weak in the sense of [Adams–van Leeuwen–Trapa–Vogan,
-Definition 6.3](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=33).
-The induction is independent of the choice of parabolic
-within the weakly dominant orders by [Adams–van Leeuwen–Trapa–Vogan,
-Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51).
-Lemma 6 identifies every realization with this principal series. The unique constituent containing
-the distinguished lowest type gives the implication in entry 8.
-In entry 16 only occurrence as a subquotient is required. For the
-passage from cohomological to real induction see also
-[Salamanca-Riba–Vogan, Propositions 4.1–4.2 and Theorem 4.3](https://math.mit.edu/~dav/unitAMrev.pdf#page=22),
-which transports the split character unchanged.
-
 ### Quotients on chamber walls
 
-**Lemma 7 (entry 9).** For the block data of entry 7 suppose that
-$`I_\sigma(\gamma,0)`$ is irreducible with lowest type $`\tau`$. If the
-exponents $`\nu_i`$ are nonnegative and $`\nu\circ\sigma`$ is weakly decreasing,
-every simple quotient of $`I_\sigma(\gamma,\nu)`$ contains $`\tau`$.
+**Lemma 7 (entry 4).** For any angular weights $`\gamma`$, suppose $`\nu_i\geq0`$
+for every $`i`$ and $`\nu\circ\sigma`$ is weakly decreasing. Then the highest
+weight spaces of the lowest compact types generate $`I_\sigma(\gamma,\nu)`$
+under the complexified Lie algebra.
 
-**Proof.** Group equal strictly positive exponents into groups of sizes
-$`m_1,\ldots,m_k`$ with respective values $`t_1>\cdots>t_k>0`$.
-Absorb the $`z`$ zero exponents in the residual unitary factor. The
-coarser real Levi is
+**Proof.** By Lemma 6 it suffices to work with ordinary normalized induction.
+Group equal positive exponents into sets of sizes $`m_1,\ldots,m_k`$, with
+values $`t_1>\cdots>t_k>0`$. Absorb the $`z`$ zero exponents into the residual
+unitary factor. The resulting real Levi subgroup is
 
 $$
- \prod_{j=1}^k\mathrm{GL}_{m_j}(\mathbb C)\times U(p-n+z,z).
+ L=\prod_{j=1}^k\mathrm{GL}_{m_j}(\mathbb C)\times U(p-n+z,z).
 $$
 
-Use [induction in stages, Vogan, Proposition 4.1.18](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82).
-First set **all** radial parameters to zero and perform the inner
-induction to this Levi, obtaining $`W`$. This is unitary tempered
-induction from unitary characters and a compact residual representation.
-It is irreducible. Indeed, any proper nonzero submodule and its nonzero
-quotient would both induce nontrivially, contrary to the hypothesis.
-Exactness and preservation of nonzero modules follow in the compact
-picture from compact semisimplicity and Peter–Weyl.
+First set all radial exponents to zero. Induction from the minimal
+parabolic to $`L`$ gives a unitary tempered representation of finite
+length. Write it as a direct sum of irreducible tempered modules $`W_i`$.
+By [Vogan, Proposition 4.1.18](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82),
+induction in stages expresses $`I_\sigma(\gamma,\nu)`$ as the direct sum
+of the normalized inductions $`I_i(\nu)`$ from
 
-Restoring the positive exponents merely twists $`W`$ by
-$`\prod_j|\det_{\mathbb C}|^{2t_j}`$ on the general linear factors.
-The resulting outer parameter is strictly positive on every root of
-the outer radical. Apply the [Langlands quotient theorem, Sakellaridis, Definition 10.5.1 and Theorem 10.5.2](https://math.jhu.edu/~sakellar/automorphic-files/book.pdf#page=140).
-The regrouping is also explained in
-[Adams–van Leeuwen–Trapa–Vogan, p. 63](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=63).
-Since all the restored twists restrict trivially to the compact
-Levi, the compact restriction is unchanged. Hence $`\tau`$ is still a
-lowest type, and it survives in the unique irreducible quotient by
+$$
+ W_i\otimes\prod_{j=1}^k|\det_{\mathbb C}|^{2t_j}.
+$$
+
+Each $`I_i(\nu)`$ has the same compact restriction as $`I_i(0)`$.
+The full zero-parameter module is induced from a discrete series of
+the compact part of the minimal Levi. By Knapp, *Representation Theory
+of Semisimple Groups*, Theorem 15.9, as applied in
+[Afgoustidis, proof of Lemma 4.2](https://arxiv.org/pdf/1510.02650#page=10),
+the lowest compact types of the full module are the disjoint union of
+the lowest compact types of its irreducible constituents. Every nonzero
+summand $`I_i(0)`$ therefore contains a type of the minimum norm for
+the full module. This remains true for $`I_i(\nu)`$.
+
+The character on the displayed general linear factors is strictly
+dominant for the outer parabolic. By the [Langlands quotient theorem,
+Sakellaridis, Definition 10.5.1 and Theorem 10.5.2](https://math.jhu.edu/~sakellar/automorphic-files/book.pdf#page=140),
+each $`I_i(\nu)`$ has a unique irreducible quotient. If $`k=0`$, the outer
+induction is the identity and this follows from irreducibility of $`W_i`$.
+
+The original minimal parameter is weak in the sense of
+[Adams–van Leeuwen–Trapa–Vogan, Definition 6.3](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=33).
+The imaginary roots are those of the residual compact factor, with
+parameter its half-sum. By [Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51)
+the full module is a direct sum of standard modules with distinct
+irreducible quotients. In particular its largest semisimple quotient
+has multiplicity one in each constituent. The same holds for each
+direct summand $`I_i(\nu)`$, so its largest semisimple quotient is
+simple. Each $`I_i(\nu)`$ is therefore indecomposable. By Krull–Schmidt
+for finite-length modules it is one of the standard summands.
 [Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=35)
-applied to the Langlands standard module just obtained. Indeed by
-[Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51)
-the original weak standard module is a direct sum of standard modules
-with distinct simple quotients. Uniqueness of the quotient leaves
-exactly one summand. Here the residual compact factor
-has parameter equal to its half-sum, as required for a weak parameter.
-If $`k=0`$ the conclusion is the original irreducibility hypothesis.
-This avoids inferring admissibility on the original Cartan subgroup
-from irreducibility at zero. $`\square`$
+shows that its lowest compact types survive in the quotient.
+
+A proper Lie submodule containing all the indicated highest weight
+spaces would be stable under $`K`$ by local finiteness and connectedness.
+A simple quotient of the resulting nonzero quotient would kill all
+lowest types. Exactness of taking compact isotypic components contradicts
+the preceding paragraph. $`\square`$
 
 ## Intertwining integrals
 
-**Entry 10.** Use the compact picture of Lemma 6 with probability Haar
+**Entry 3.** Use the compact picture of Lemma 6 with probability Haar
 measure. In the formulation involving a compact group of separating
 points, its image is the entire compact real form. Indeed the image is
 closed and Zariski dense. A proper closed subgroup would admit a
@@ -453,7 +373,7 @@ nonconstant continuous function on its coset space. By Peter–Weyl,
 averaging a sufficiently close finite sum of matrix coefficients over
 the subgroup would give a nonconstant invariant matrix coefficient.
 Each coefficient extends to a regular function on the complexification
-by the [highest weight classification](admissions.md#compact-groups-and-highest-weights).
+by the [highest weight classification](admissions.md#the-algebraic-pair).
 Its constancy on the subgroup would therefore imply constancy everywhere. Thus Haar probability pushes forward
 to Haar probability. The integral is positive definite because the
 functions are continuous and Haar measure has full support. The
@@ -461,9 +381,7 @@ opposite-parameter pairing follows by change of variables on the compact
 quotient. The two half-moduli give the Jacobian and the opposite real
 characters cancel. On complex compact points the identity follows by
 continuation from the real form, with compact conjugation on the first
-argument. The parameter in the [order datum](../../../lean/Upq/OppositionWord.lean#L17)
-fixes the initial action. Taking the same compact realization for all
-signed orders gives all subsequent actions on that space.
+argument.
 
 ### The two-axis integral
 
@@ -502,8 +420,8 @@ both factors. This explains why interchanging the labels preserves
 the answer. The radial substitution $`v=|w|^2`$ gives the beta integral
 in [Garrett, §2](https://www-users.cse.umn.edu/~garrett/m/v/intertwinings_SL2C.pdf#page=4)
 in the fixed-axis convention. In the notation of
-[the finite sum](../../../lean/Upq/FlagIntertwiners.lean#L27),
-$`I_0(z)=1/(z+m/2)`$. The [gamma recurrence](../../../lean/Upq/FlagIntertwiners.lean#L42)
+[the finite sum](../../../lean/Upq/FlagIntertwiners.lean#L19),
+$`I_0(z)=1/(z+m/2)`$. The [gamma recurrence](../../../lean/Upq/FlagIntertwiners.lean#L34)
 and [finite product](../../../lean/Upq/ExchangeIntegral.lean#L42) give
 $`(z+m/2)I_l(z)=\prod_{j=1}^l(z-m/2-j)/(z+m/2+j)`$.
 All the denominators stay positive at $`t`$. Take
@@ -562,12 +480,12 @@ exactly the transitions at $`t`$ and $`-t`$ of
 Upper invariance selects the constant harmonic in every fiber. No
 general nonvanishing on that particular harmonic is required.
 
-[Interchanging two consecutive inducing factors](../../../lean/Upq/AdjacentFlags.lean#L77)
-uses one intertwiner in the common compact picture of entry 10.
+[Interchanging two consecutive inducing factors](../../../lean/Upq/AdjacentFlags.lean#L64)
+uses one intertwiner in the common compact picture of entry 3.
 
 ## Normalization and the three ranges
 
-**Convention for entries 11–21.** Let $`\mathfrak q=\mathfrak l+\mathfrak u`$
+**Convention for entries 5–14.** Let $`\mathfrak q=\mathfrak l+\mathfrak u`$
 be the block upper triangular parabolic and put $`K_L=K\cap L`$,
 $`S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$.
 Write $`\mathcal R^j_{\mathfrak q}Z`$ for normalized right induction.
@@ -605,7 +523,7 @@ $`\rho(\mathfrak u)`$ in addition to the ordinary Levi character, as in
 [Knapp–Vogan, Proposition 0.48](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31).
 $`\square`$
 
-**Entry 11.** The restriction of $`\rho_{\mathfrak l}`$ to the Levi
+**Entry 5.** The restriction of $`\rho_{\mathfrak l}`$ to the Levi
 center vanishes. For an integral determinant line with differential
 $`\lambda`$ the [weakly fair test](../../../lean/Upq/Aq/WeaklyFair.lean#L61)
 is therefore exactly the test on $`\lambda+\rho(\mathfrak u)`$ in
@@ -617,7 +535,7 @@ isomorphism of Theorem 0.53(b). Differentiating invariance for
 $`\mathfrak u(p,q)`$ and extending sesquilinearly gives adjoint
 $`X\mapsto JX^*J`$. On the zero module positivity is vacuous.
 
-**Entry 12.** The equivalent [ordering test](../../../lean/Upq/Aq/Transitivity.lean#L66)
+**Entry 6.** The equivalent [ordering test](../../../lean/Upq/Aq/Transitivity.lean#L67)
 is [Trapa, Definition 3.4 and Lemma 3.5(c)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=6).
 Apply [Theorem 3.1(b)(i),(iv)](https://www.math.utah.edu/~ptrapa/newestaql.pdf#page=5).
 Here one must transfer vanishing in **each** degree from left induction
@@ -636,7 +554,7 @@ recovers the original module on each compact type and preserves simplicity.
 The relative complex ends at $`\dim(\mathfrak k/\mathfrak k_L)=2S`$.
 This gives concentration and simplicity when the middle degree is nonzero.
 
-**Entry 13.** Consider the [functional on the Levi enveloping algebra](../../../lean/Upq/Aq/MiddleGood.lean#L25).
+**Entry 7.** Consider the [functional on the Levi enveloping algebra](../../../lean/Upq/Aq/MiddleGood.lean#L25).
 Order a Poincaré–Birkhoff–Witt basis with negative root vectors first,
 then diagonal elements, then positive root vectors in the specified
 within-block orders. Every central element has weight zero. Every
@@ -652,22 +570,22 @@ test every root of $`\mathfrak u`$. Apply [Knapp–Vogan, Definition 0.49,
 Theorems 0.50(a),(b),(c′) and 0.51(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31).
 Part (b) transfers the unitarity assertion to the right functor.
 
-**Entry 14.** For the [specified refinement](../../../lean/Upq/Aq/Transitivity.lean#L20)
+**Entry 8.** For the [specified refinement](../../../lean/Upq/Aq/Transitivity.lean#L21)
 the quotient of the fine radical by the outer radical is the inner
 radical. Taking top exterior powers gives the tensor product of the two
 determinants. Compact degrees add by the same root decomposition. The
 unchanged factors have identity induction in degree zero. By
 [Vogan, Proposition 6.3.6](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=187)
 the terms in bidegree $`(a,b)`$ of the second page are outer induction
-in degree $`a`$ of inner induction in degree $`b`$. The hypothesis
-leaves only the row $`b=S_{\rm inner}`$. No differential survives,
-and total degree $`S_{\rm outer}+S_{\rm inner}`$ has just one filtration
-quotient. This proves the asserted isomorphism without a range
-hypothesis on the outer parabolic.
+in degree $`a`$ of inner induction in degree $`b`$. In total degree $`n`$
+the incoming and outgoing differentials vanish for $`r\ge n+2`$ by the
+first-quadrant condition. The resulting filtration is the one in
+[entry 8](admissions.md#8-spectral-sequence-for-induction-in-stages).
+The [single-row argument](../../../lean/Upq/Aq/SingleRow.lean) is proved in Lean.
 
 ## The block labels
 
-**Definitions for entries 15–18.** Write $`N=p+q`$. A datum $`D`$ for
+**Definitions for entries 9–12.** Write $`N=p+q`$. A datum $`D`$ for
 $`U(p,q)`$ is a multiset of blocks with distinct contents, ordered when
 needed by decreasing content. In the
 [ordered FPP datum](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockData.lean#L137)
@@ -695,7 +613,7 @@ $`X`$ requires validity and **both** of the following properties.
    from the prescribed block principal series. This is the [subquotient
    condition](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockInduction.lean#L235).
 
-**Entries 15–16.** Start with a lowest type of the given irreducible
+**Entries 9–10.** Start with a lowest type of the given irreducible
 module. [Wong, Algorithm 2.3](https://arxiv.org/pdf/2210.08684#page=4) and
 [Proposition 4.5](https://arxiv.org/pdf/2210.08684#page=12)
 give the compact datum and its inverse. In applying the Hermitian
@@ -736,12 +654,16 @@ with the given lowest type in **both** constructions. The character on
 a complex factor of Method II is $`(z/|z|)^{2c}|z|^{2t}`$.
 [Salamanca-Riba–Vogan, Propositions 4.1–4.2 and Theorem 4.3](https://math.mit.edu/~dav/unitAMrev.pdf#page=23)
 give the passage to real induction with the same split character.
-For the residual compact factor and all realizations of the principal series in entry 16 see
-[the calculation for entries 7–8](#the-ordinary-principal-series).
+In entry 10 the unpaired upper contents are $`\rho_h`$ and there
+are no unpaired lower positions. Subtracting $`\rho_h`$ gives the trivial
+residual representation. Repeated exponents allow several dominant
+orders, all giving isomorphic inductions by
+[Adams–van Leeuwen–Trapa–Vogan, Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51).
+Lemma 6 applies to every realization.
 
 ### Orientation and the two multisets
 
-**Lemma 10 (entry 17).** Let $`D,E`$ label simple Harish–Chandra
+**Lemma 10 (entry 11).** Let $`D,E`$ label simple Harish–Chandra
 modules $`X,V`$ of the same group. Let $`P(D)`$ record each pair
 $`(2c,t)`$ with $`t>0`$, counted with multiplicity. Let $`T(D)`$ delete
 one place in each row for each recorded pair, retain the other entries
@@ -779,7 +701,7 @@ changes whether the orientation is remembered.
 
 ### Restoring the three parts
 
-**Lemma 11 (entry 18).** Let $`N,m>0`$ and let $`X`$ be a simple Harish–Chandra module with labels $`D`$
+**Lemma 11 (entry 12).** Let $`N,m>0`$ and let $`X`$ be a simple Harish–Chandra module with labels $`D`$
 and coordinates $`x+(1-N)/2`$ for $`x`$ in an integral multiset $`L`$.
 Suppose $`M>0`$ is integral and $`-M<x<M+N-1`$ for all $`x\in L`$.
 Take the ordered Levi $`U(0,m)\times U(p,q)\times U(0,m)`$ in
@@ -843,7 +765,7 @@ itself gives the requested simple subquotient. $`\square`$
 Write $`[A]`$ for the class of a finite-length module in the free
 abelian group on simple isomorphism classes, with composition
 multiplicities. Write $`K_L=K\cap L`$, $`U_c=\mathfrak u\cap\mathfrak k`$
-and $`U_n=\mathfrak u\cap\mathfrak p`$. In entries 19–21 use the single
+and $`U_n=\mathfrak u\cap\mathfrak p`$. In entries 13–14 use the single
 convention
 
 $$
@@ -851,10 +773,16 @@ $$
  \sum_{j=0}^{2S}(-1)^{j+S}[\mathcal R^j_{\mathfrak q} Z].
 $$
 
-The bound follows from the relative complex. Finite length follows
-from [Knapp–Vogan, Theorem 0.46(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26).
+For finite-dimensional $`Z`$ the [relative complex](../../../lean/Upq/Aq/BoundedInduction.lean)
+bounds the degree and [entry 9](admissions.md#9-block-data-for-a-simple-module-of-real-infinitesimal-character)
+gives [finitely many possible lowest compact types](../../../lean/Upq/Aq/FiniteTests.lean)
+at each integral infinitesimal character. [Exactness of compact multiplicities](../../../lean/Upq/Aq/SpectralLength.lean)
+therefore bounds the length of each admissible module with that character.
+[Additivity](../../../lean/Upq/Aq/InductionExact.lean) gives the result for all
+finite-dimensional coefficients. In entry 13 the hypothesis of
+concentration reduces the sum to the given Harish–Chandra module.
 
-**Lemma 12 (entry 19).** For a finite simple compact test $`F`$ the
+**Lemma 12 (entries 13 and 14).** For a finite simple compact test $`F`$ the
 multiplicity of $`F`$ in $`\mathcal E_{\mathfrak q}(Z)`$ equals
 
 $$
@@ -872,154 +800,42 @@ Replace alternating compact nilradical cohomology by its cochains.
 This puts the dual exterior factor on the test and the noncompact
 determinant on the coefficient. The signs agree since
 $`(-1)^{S-j}=(-1)^{S+j}`$. Concentration gives the ordinary
-multiplicity in degree $`S`$.
+multiplicity in degree $`S`$. $`\square`$
 
-For the [specified rectangles](../../../lean/Upq/Aq/CompactEuler.lean#L437),
-a mixed matrix space from a later row $`B`$ to an earlier row $`A`$
-is $`A\otimes B^*`$. The [Cauchy identity, Macdonald, I, §4, (4.3)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf)
-gives one summand $`S_\lambda A\otimes S_\lambda B^*`$ for each
-partition of length at most the smaller dimension. A zero dimension
-allows just the empty partition. The determinant contributes the
-dimension of $`B`$ on $`A`$ and minus the dimension of $`A`$ on $`B`$.
-The signed compact test is finite. For each simple summand of the test,
-on a row outside the distinguished block only a determinant and at most
-one Schur factor can occur. Removing the determinant and undoing
-duality if necessary recovers that partition uniquely. Each rectangle
-has such an endpoint. Thus only finitely many tuples contribute,
-including when $`Z`$ is infinite-dimensional. Move the remaining Schur
-factors to the test by duality, then decompose the resulting finite
-test against the distinguished module by compact multiplicities. This
-is exactly the [contraction](../../../lean/Upq/Aq/CompactEuler.lean#L199) and
-[finite sum](../../../lean/Upq/Aq/CompactEuler.lean#L354). $`\square`$
-
-The two specializations of the compact pairing are proved. For [two consecutive columns](../../../lean/Upq/Aq/SignedEuler.lean#L377) the compact factors of the rectangles are disjoint. Lean derives both row formulas and counts their solutions as pairs of partitions. For the [lower enlargement](../../../lean/Upq/Aq/FramePairing.lean) the two rectangles share the middle upper factor. The determinant weights give $`M+p`$ and $`-M-p`$ on the outer factors and zero on the middle factor. The proof identifies the dual Schur factors on the middle block, recovers the unique partitions from the exterior labels and treats zero contributions as well.
-
-The proof gives the [compact alternation (115)](../../../lean/Upq/Aq/Blattner.lean), its [two-block specialization](../../../lean/Upq/Aq/SignedEuler.lean), the [middle tensor multiplicities](../../../lean/Upq/Aq/MatrixEuler.lean) and [Lemma 30.1](../../../lean/Upq/Aq/StableMultiplicity.lean). For §23 it carries out [central projection](../../../lean/Upq/Aq/ExteriorTensor.lean), [translation](../../../lean/Upq/Aq/Translation.lean), [the circle calculation](../../../lean/Upq/Aq/RadialTrace.lean), [Weyl cancellation](../../../lean/Upq/Aq/WeylRefinement.lean), the [signed matching identity](../../../lean/Upq/Aq/CompactFormula.lean) and the [least-list criterion](../../../lean/Upq/Aq/CharacterCriterion.lean).
-
-### The inducing character
-
-**Construction for entry 20.** The ordered block sizes and signatures
-are the multiplicities in the [two multisets of block indices](../../../lean/Upq/Aq/Arrays.lean#L67).
-For a regular arrangement, meaning that entries within each block
-are distinct, order its integral entries $`x_{ij}`$ strictly decreasingly
-within each block, with $`0\le j<n_i`$. Use the finite-dimensional
-Levi module $`Z_x`$ of highest weight
-
-$$
- \lambda_{ij}=x_{ij}-(d_i+n_i-1-j).
-$$
-
-Here $`d_i`$ is as in Lemma 9. Consecutive differences are nonnegative
-integers. By Lemma 9 the shifted coordinates are
-
-$$
- \lambda_{ij}+\frac{n_i-1-2j}{2}+\frac{d_i-a_i}{2}
- =x_{ij}+\frac{1-N}{2}.
-$$
-
-For an initial consecutive string of bottom $`b_i`$ this gives the
-constant $`b_i-d_i`$, exactly [the determinant exponent](../../../lean/Upq/Aq/Column.lean#L70).
-Assign $`V(x)=\mathcal E_{\mathfrak q}(Z_x)`$ to the corresponding
-regular arrangement. Changes of layout permute coordinates in the
-two compact rows, hence give conjugate parabolics and isomorphic
-inductions. On arguments outside the stated conditions take zero.
-This specifies both the line and the infinitesimal support of the
-[Euler operation](../../../lean/Upq/Aq/LeviTensor.lean#L384).
-
-For a given order within the Levi, let $`e^\eta`$ denote a monomial
-of weight $`\eta`$ and set $`\delta_{ij}=d_i+n_i-1-j`$.
-For finite-dimensional coefficients define
-
-$$
- C(Z)=e^\delta\mathrm{ch}(Z)\prod_{\alpha>0\ {\rm in}\ \mathfrak l}
- (1-e^{-\alpha}),\qquad
- D(W)=\mathrm{ch}(W^*|_L).
-$$
-
-On infinite-dimensional arguments of these auxiliary functions take
-zero. The [Weyl character formula](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=141)
-identifies $`C(Z_x)`$ with the within-block alternant of $`x`$.
-Map each strictly dominant monomial to the assigned class and every
-other monomial to zero, extending additively. Each regular alternant
-in the chosen chamber has exactly one such monomial with coefficient
-one. Complete reducibility on restriction to the compact form of
-each general linear factor and integrality of the diagonal weights
-give the required value on every finite-dimensional Levi module.
-
-For the [filtration](../../../lean/Upq/Aq/LeviTensor.lean#L256) let the diagonal
-grading element have value $`-i`$ on block $`i`$. Filter $`W^*`$
-by sums of eigenspaces of grades at least $`a`$. The Levi preserves
-the grading and the radical raises it strictly. The successive quotients
-therefore have trivial radical action. Tensor with $`Z\otimes\det\mathfrak u`$
-and apply exact coinduction, using [Vogan, Lemma 6.1.22](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=168) and [Lemmas 7.2.2 and 7.2.3](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=230).
-The quotients are normalized coinductions of the tensor products of
-$`Z`$ with the graded pieces. Their numerators sum to $`C(Z)D(W)`$.
-For the [long exact sequence](../../../lean/Upq/Aq/LeviTensor.lean#L272) take
-the actual images of the connecting maps. If the middle and quotient
-cohomologies have finite length and vanish above $`n`$, each submodule
-cohomology is an extension of a submodule of the middle cohomology
-by a quotient of the preceding quotient cohomology. This proves finite
-length and the bound $`n+1`$ for the submodule, including the zero
-incoming image at degree zero. In the notation of entry 20, exactness
-gives $`B_j+C_j=A_j+D_j+D_{j+1}`$ and $`D_0=D_{n+2}=0`$. The [additivity argument](admissions.md#20-the-euler-operation-on-the-inducing-side)
-then gives [Vogan, Lemma 7.2.9](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=234).
-Take the exterior action on composition factors, choosing $`W`$ dual
-to the desired exterior power because the formula uses $`W^*`$. This
-makes all these choices simultaneously.
+For entry 13, a mixed rectangle from a later compact row $`B`$ to an
+earlier row $`A`$ is $`A\otimes B^*`$. In the symmetric algebra first decompose
+under the two groups separately, with multiplicities the dimensions of
+the joint highest weight spaces in the matrix polynomial algebra.
+The use of $`B^*`$ dualizes the second factor. The determinant contributes
+$`\dim B`$ to each coordinate on $`A`$ and $`-\dim A`$ to each coordinate on $`B`$.
+On a row outside the distinguished block, at most one nonconstant
+factor occurs. On the distinguished block tensor adjunction moves
+the finite-dimensional factors to the test. This gives exactly
+[the multiplicity in entry 13](../../../lean/Upq/Aq/CompactEuler.lean#L287).
+The [diagonal pairing of partitions](../../../lean/Upq/Aq/RectangularCauchy.lean#L64)
+and the [finite sum](../../../lean/Upq/Aq/CompactEuler.lean#L351) are proved in Lean.
 
 ### The compact formula
 
-**Entry 21.** Use this very $`V`$ in Lemma 12. Sort the given entries
-within each block, taking upper positions before lower ones. The
-sorting permutation and the multiset of torus weights of $`Z_x`$
-satisfy [the Levi identity](../../../lean/Upq/Aq/WeylRefinement.lean#L51) by
-the formula for $`C(Z_x)`$ after multiplication by $`e^{-\delta}`$.
-Neither depends on the compact test. Inverting the upper torus variables
-in the Weyl formula gives [the dual identity](../../../lean/Upq/Aq/EulerTrace.lean#L131)
-with the upper shift $`(p-1,\ldots,0)`$. By [Weyl integration, Conrad–Landesman,
-Theorem 15.3](https://math.stanford.edu/~conrad/210CPage/handouts/lie_groups_notes.pdf#page=66),
-the constant term of the compact integrand is the multiplicity times
-$`\prod_i r_i!s_i!`$, the order of the compact Levi Weyl group.
-For each mixed root $`\alpha`$ the determinant and symmetric factor
-give $`\sum_{k\ge1} e^{k\alpha}`$. Its grade is positive in every
-term. After fixing the test, take the largest absolute grade among all
-terms of the finite remaining product, adjoining zero. Each individual
-exponent contributing to weight zero is bounded by that integer.
-Thus the [finite pairing](../../../lean/Upq/Aq/EulerTrace.lean#L614) stabilizes.
-Every extractor prescribed on the monomials agrees on these finite
-sums by linearity, as required by [the quantifiers](../../../lean/Upq/Aq/EulerTrace.lean#L642).
-
-### The real formula
-
-**Entry 22.** For $`p=q+h`$ the two isotropic slots of each pair and the
-residual slots have [parameters](../../../lean/Upq/Aq/PrincipalTensor.lean#L41)
+**Entry 14.** Apply Lemma 12 to a finite-dimensional $`Z`$. For a
+compact test $`F`$, the dual of the first argument contributes
+$`\mathrm{ch}(F^*)\prod_{\alpha\in\Phi(U_c)}(1-e^\alpha)`$, where
+$`\Phi(U_c)`$ is the set of roots of the compact nilradical.
+By [Weyl integration, Conrad–Landesman, Theorem 15.3](https://math.stanford.edu/~conrad/210CPage/handouts/lie_groups_notes.pdf#page=66),
+the compact Levi contributes
 
 $$
- \gamma_i=x_i^++x_i^-+1-p-q,\qquad
- \nu_i=(x_i^+-x_i^-)/2,\qquad
- \lambda_j=x_j^0-(p-1-j)\quad(0\le j<h).
+ \frac{1}{|W_{K_L}|}
+ \prod_{\alpha\in\Delta_{K_L}^+}(1-e^\alpha)(1-e^{-\alpha}).
 $$
 
-For dominant residual weight take the actual normalized real induction
-in the specified order. For all other arguments one can take zero.
-The two characters on a pair contribute $`\gamma_i/2\pm\nu_i`$ and
-the residual entry contributes $`\lambda_j+(h-1-2j)/2`$.
-These are the original slots shifted by $`(1-p-q)/2`$, by
-[Vogan, Lemma 4.1.16](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82).
-For trivial residual weight Lemma 6 gives the composition factors
-for every realization of the principal series. In general compact reciprocity maps a nonzero compact
-embedding to a nonzero covariant map by evaluation.
-
-Define the additive map on monomials as above, imposing strict dominance
-only on the residual slots. The [tensor identity and filtration,
-Vogan, Lemma 4.5.2(a)–(b)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=112)
-multiply residual numerators by the character of the exterior power
-on all slots. The paired lines are separate one-dimensional factors and
-the residual character follows from the [exterior Pieri rule](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=84) (Macdonald, I, §5, (5.17)).
-Finally, [the exterior operation](../../../lean/Upq/Aq/ExteriorTensor.lean#L80) is
-quantified universally here. Its value on every simple class for either
-specified sign is forced by the actual tensor product. The Lie algebra
-isomorphism is a compact intertwiner by [connectedness](../../../lean/Upq/Connected.lean#L58),
-and Jordan–Hölder makes the sum of its composition factors unique.
-Additivity forces the same operation on the whole group for those signs.
-Thus the real identity applies to every allowed choice.
+The disjoint union of $`\Phi(U_c)`$ and $`\Delta_{K_L}^+`$ is $`\Delta_K^+`$.
+For each weight $`\beta`$ of $`U_n`$, the determinant times the symmetric
+algebra contributes $`\sum_{k\ge1}e^{k\beta}`$. Grade every coordinate of
+block $`i`$ by $`-i`$. All these weights have strictly positive grade, so
+only finitely many terms contribute to the constant term for fixed
+$`Z,F`$. This justifies the expansion term by term, as in
+[Vogan, (6.3.13)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190).
+The full complex Levi character is invariant under permutations within
+each block. Consequently the formula is independent of the assignment
+of coordinates to the two compact rows with the prescribed block sizes.

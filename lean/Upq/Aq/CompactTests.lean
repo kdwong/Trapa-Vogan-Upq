@@ -1,5 +1,5 @@
 import Upq.Aq.RealEuler
-import Upq.Aq.EulerTrace
+import Upq.Aq.BlattnerFormula
 
 /-! # The exterior tensor law after an increasing change of coordinates
 
@@ -82,8 +82,7 @@ variable {p q n h : ℕ} {G : UnitaryPair p q} {X Y : Representations.{0} G.pair
 The basis consists of simple Harish–Chandra modules up to isomorphism.
 The order compares the coefficients of each simple module. The two
 induction formulas must refer to the very same tensor and projection
-operators. The analytic and compact conventions are recorded in
-entries 21–22 of the catalogue of assumptions.
+operators.
 -/
 
 /-- The centered alternating sum of cohomological inductions of
@@ -113,26 +112,22 @@ structure Formulas (G : UnitaryPair p q) where
   coho : CohomologicalFormulas G P H π C
   real : PrincipalFormulas G H π R
 
-/-- The compact Euler and Weyl character formulas for the same
-Euler operation as in the cohomological tensor identity. -/
-axiom External.compactCharacter (G : UnitaryPair p q) :
-    Refine.SeriesFormula G (External.leviCharacters G).V
+/-- The generalized Blattner formula for finite-dimensional inducing modules. -/
+axiom External.finiteBlattner (G : UnitaryPair p q) : Refine.FiniteBlattner G
 
-/-- Normalized real induction and its tensor identity on the inducing
-torus. The exterior action is the one on actual composition factors. -/
-axiom External.principalCharacter (G : UnitaryPair p q) (T : Exterior G) :
-    Nonempty (Isotropic.PrincipalOperation G T)
+theorem External.compactCharacter (G : UnitaryPair p q) :
+    Refine.BlattnerFormula G (External.cohomologicalEuler G).extend :=
+  Refine.FiniteBlattner.formula (External.finiteBlattner G) (External.cohomologicalEuler G)
 
-theorem External.inductionFormulas (G : UnitaryPair p q) :
-    Refine.TraceFormula G (External.leviCharacters G).V ∧
-      Nonempty (Isotropic.RealInduction G (External.eulerInduction G).T) := by
-  obtain ⟨M⟩ := External.principalCharacter G (External.eulerInduction G).T
-  exact ⟨(External.compactCharacter G).trace,⟨M.induction⟩⟩
+/-- Existence and finite length of the principal series. -/
+theorem External.principalSeries (G : UnitaryPair p q) : Isotropic.PrincipalSeries G :=
+  Isotropic.principalSeries (WeylTensor.exteriorOperation G)
 
 theorem formulas (G : UnitaryPair p q) : Nonempty (Formulas G) := by
   let M := External.leviCharacters G
-  obtain ⟨h,⟨R₀⟩⟩ := External.inductionFormulas G
-  let R := R₀.selected
+  have h := (External.compactCharacter G).trace
+  obtain ⟨R⟩ := Isotropic.PrincipalSeries.induction (External.principalSeries G)
+    (WeylTensor.exteriorOperation G)
   refine ⟨Laurent.coefficients q,Contours.weyl q,M.project 1,M.positive 1 (.inl rfl),deform M.V,R.ordinary,
     ⟨fun hs ↦ M.tensor_law hs,?_,?_,Contours.torus_formula (Refine.euler h.euler)⟩,R.principal⟩
   · intro J k X hs ha hx hn

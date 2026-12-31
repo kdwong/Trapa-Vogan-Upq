@@ -69,8 +69,8 @@ theorem single_shape (hv : b.IsValid) (hs : b.bottomSize < b.topSize) :
   have h := hv.2.1
   cases e : b.shape <;> simp [e] at h ⊢ <;> omega
 
-theorem singles_le (hv : D.Valid p q) (hd : D.Coordinates (p+q) L)
-    (hp : p = q+h) (hw : Window q h L) : D.singles ≤ steps h := by
+theorem singles_le (hv : D.Valid p q) (hp : p = q+h)
+    (hw : ∀ b ∈ D, |b.twiceContent| ≤ (h:ℤ)) : D.singles ≤ steps h := by
   have hn : D.singles.Nodup :=
     nodup_of_le (map_le_map (filter_le _ _)) hv.2.2.1
   apply (le_iff_subset hn).mpr
@@ -80,31 +80,34 @@ theorem singles_le (hv : D.Valid p q) (hd : D.Coordinates (p+q) L)
   obtain ⟨h₁,h₂⟩ := hv.2.2.2 b hb
   have he := single_shape h₁ hs
   simp only [he,reduceCtorEq,if_false] at h₂
-  exact steps_iff.mpr ⟨content_bound hv hd hp hw hb,by omega⟩
+  have := abs_le.mp (hw b hb)
+  exact steps_iff.mpr ⟨by rw [abs_lt]; omega,by omega⟩
 
-structure Saturated (D : Blocks) (h : ℕ) : Prop where
+/-- All unpaired positions are in the upper row. The paired contents
+may reach the endpoints of the closed interval. -/
+structure Centered (D : Blocks) (h : ℕ) : Prop where
   full : D.singles = steps h
   none : D.negatives = 0
   shapes : ∀ b ∈ D, ¬ b.IsParallelogram
-  bound : ∀ b ∈ D, |b.twiceContent| < (h:ℤ)
+  bound : ∀ b ∈ D, |b.twiceContent| ≤ (h:ℤ)
 
-theorem saturate (hv : D.Valid p q) (hd : D.Coordinates (p+q) L)
-    (hp : p = q+h) (hw : Window q h L) : D.Saturated h := by
-  have hs := singles_le hv hd hp hw
+theorem centered (hv : D.Valid p q) (hp : p = q+h)
+    (hw : ∀ b ∈ D, |b.twiceContent| ≤ (h:ℤ)) : D.Centered h := by
+  have hs := singles_le hv hp hw
   have he : (steps h).card = h := by simp [steps]
   obtain ⟨ha,hb⟩ := sizes (D := D) (fun b h ↦ (hv.2.2.2 b h).1)
   rw [hv.1] at ha
   rw [hv.2.1] at hb
   have hh := card_le_card hs
   have hf := eq_of_le_of_card_le hs (by omega)
-  refine ⟨hf,card_eq_zero.mp (by omega),?_,fun _ h ↦ content_bound hv hd hp hw h⟩
+  refine ⟨hf,card_eq_zero.mp (by omega),?_,hw⟩
   intro b hmem hpar
   obtain ⟨_,hr⟩ := hv.2.2.2 b hmem
   have hne : b.shape ≠ .rectangle := by
     rcases hpar with h|h <;> simp [h]
   rw [if_neg hne] at hr
-  have ht : b.twiceContent ∈ steps h :=
-    steps_iff.mpr ⟨content_bound hv hd hp hw hmem,by omega⟩
+  have := abs_le.mp (hw b hmem)
+  have ht : b.twiceContent ∈ steps h := steps_iff.mpr ⟨by rw [abs_lt]; omega,by omega⟩
   rw [← hf] at ht
   obtain ⟨c,hc,heq⟩ := mem_map.mp ht
   obtain ⟨hc,hs⟩ := mem_filter.mp hc
@@ -113,10 +116,19 @@ theorem saturate (hv : D.Valid p q) (hd : D.Coordinates (p+q) L)
   have ht := single_shape (hv.2.2.2 c hc).1 hs
   rcases hpar with h|h <;> simp [ht] at h
 
-theorem Saturated.card (hs : D.Saturated h) (hv : D.Valid p q) :
+theorem Centered.card (hs : D.Centered h) (hv : D.Valid p q) :
     D.paired.card = q := by
   have he := (sizes (D := D) fun b hb ↦ (hv.2.2.2 b hb).1).2
   simpa [hv.2.1,hs.none] using he.symm
+
+structure Saturated (D : Blocks) (h : ℕ) : Prop where
+  centered : D.Centered h
+  bound : ∀ b ∈ D, |b.twiceContent| < (h:ℤ)
+
+theorem saturate (hv : D.Valid p q) (hd : D.Coordinates (p+q) L)
+    (hp : p = q+h) (hw : Window q h L) : D.Saturated h :=
+  ⟨centered hv hp (fun _ hb ↦ (content_bound hv hd hp hw hb).le),
+    fun _ hb ↦ content_bound hv hd hp hw hb⟩
 
 end Blocks
 end Upq.Aq

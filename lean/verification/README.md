@@ -1,20 +1,19 @@
 # Verification
 
-Lean 4.33.0 rechecked the 21 new or modified Upq files, the three principal
-files and [Audit.lean](../Audit.lean). The other modules retained their
-previously checked proofs, with matching source and compiled file digests.
-The dependency reports were recomputed from the proof terms, disregarding
-previously stored Upq axiom lists. The [independent enumeration](../scripts/ProjectAxioms.lean)
-records the project assumptions of [6,981 named theorems](theorems.tsv).
-The [catalogue check](../scripts/check_admissions.py) verifies that the fifteen
-[compact representation theorems](axiom-statements.txt#L174)
-and the compact Frobenius multiplicity formula use no project axioms.
-The five new proofs have the same statements as the former axioms, up to renaming bound variables.
+Lean 4.33.0 checked the [1,315 project modules](verified.json) and
+[Audit.lean](../Audit.lean). The [kernel replay](replay.txt) checked
+18,550 project declarations and 8,793 library declarations in their
+transitive dependencies. It inspected 2,025 foundation modules and 88 supporting
+modules. No checked declaration uses any of the 32 omitted declarations.
 
-Independent kernel replay checked 16,611 project declarations across 1,170 modules and 8,554
-library declarations in their transitive dependency closure. The record
-distinguishes the [Lean source digests](verified.json), [library sources](foundations.tsv),
-[external axioms](dependencies.txt), and [kernel check](replay.txt). The [admitted results and references](../../docs/knowledge/paper/admissions.md) identify each project axiom and its role.
+The project uses [14 external assumptions](../../docs/knowledge/paper/admissions.md).
+The [dependency report](dependencies.txt) and [printed statements](axiom-statements.txt)
+were recomputed from the proof terms, disregarding stored Upq axiom lists.
+An [independent enumeration](../scripts/ProjectAxioms.lean) gives the assumptions of
+[7,556 named theorems](theorems.tsv). The [catalogue check](../scripts/check_admissions.py)
+compares the two reports and checks the dependencies of
+[69 further results and constructions](axiom-statements.txt#L136).
+Of these, 43 require no project axioms.
 
 In the included library sources, two comments use revised mathematical notation.
 The [library table](foundations.tsv) marks these two rows and gives both digests.
@@ -25,7 +24,7 @@ The comparison tables refer to the revision [preceding the fifteen compact repre
 | Record | Contents |
 | --- | --- |
 | [Comparison report](reduction.md) | Changes in the proofs and their lengths since 26 December 2026 |
-| [Printed statements](axiom-statements.txt) | Actual axiom types and the dependencies of 23 derived results |
+| [Printed statements](axiom-statements.txt) | Actual axiom types and the dependencies of 69 results and constructions |
 | [External hypotheses](assumptions.tsv) | Comparison on the 239 previously audited declarations and 42 additional checks |
 | [Theorem dependencies](theorem-changes.tsv) | Changes among intermediate theorem declarations with the same name |
 | [Library references](references.tsv) | Direct references to named library theorems in project declaration values |

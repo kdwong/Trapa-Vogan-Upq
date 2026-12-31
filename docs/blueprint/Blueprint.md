@@ -69,7 +69,7 @@ Put $`S=S(k,t)=\{1,\ldots,k\}\cup\{p+1,\ldots,p+t\}`$ and $`\mu(S)=\sum_{i\in S}
 
 **Lemma 2.2.** For an initial union $`S`$ of blocks, every occurring $`\lambda`$ satisfies $`\lambda(S)\geq\tau(S)`$. If $`\alpha_1=\cdots=\alpha_k>\alpha_{k+1}`$, take the blocks before the one containing $`\alpha_{k+1}`$. For $`t<q`$ the first remaining lower shifted coordinate is at most the first remaining upper shifted coordinate plus one.
 
-**Proof.** In Method II of Wong–Zhang, the sums on the paired positions are the prescribed angular parameters. Apply the weight polytope inequalities and Blattner's formula to the unpaired positions. For the prescribed lowest type, summation by parts against the strictly decreasing block centers forces equality of every block total. The nonnegative summands $`d_i^2+\sigma_i\epsilon_jd_i`$ in Section 2.3 allow precisely changes of orientation on parallelograms. Formula (5) then gives (6). $`\square`$
+**Proof.** Let $`H`$ be the block diagonal matrix with entries $`1`$ on $`S`$ and $`0`$ elsewhere, and let $`\tau_0`$ denote the lowest weight prescribed by the block datum. The coinduced module has $`H`$-weights bounded below by $`\tau_0(S)+c`$, where $`c`$ is the trace of $`H`$ on the compact part of the nilradical. Indeed, the inducing character gives this value after normalization, and the opposite root vectors have nonpositive $`H`$-weights. The exterior factor of the relative cochains contributes at most $`c`$ to the source of a nonzero equivariant map, while the compact type contributes at most $`\lambda(S)`$. Thus $`\lambda(S)\ge\tau_0(S)`$. For the prescribed lowest type, summation by parts against the strictly decreasing block centers forces equality of every block total. The nonnegative summands $`d_i^2+\sigma_i\epsilon_jd_i`$ in Section 2.3 allow precisely changes of orientation on parallelograms. Formula (5) then gives (6). $`\square`$
 
 ## D · The two additional tensor factors
 <!-- 6–7 | B N X1 | internal -->
@@ -421,7 +421,7 @@ modulo the old radical. Pair with $`Wq`$. The three terms have nonnegative real 
 ## X1 · Compact groups and parabolic induction
 <!-- 5–9, 19 | | external -->
 
-The compact highest weight theorems, complete reducibility, the one-box rules and compact Frobenius reciprocity for the normalized principal series are proved in Lean. The invariant generators and the Cauchy decomposition in the oscillator representation remain external inputs. See [Ma95], Chapter I, §§4–5, and [We46], Chapter II. For the prescribed real parabolic realization use [WZ24], §2.2, Method II, with [HS75] for Blattner's formula. For (4), the remaining invariant-theoretic input is the Le Bruyn–Procesi trace theorem for the two-vertex quiver, as in Craw–Yamagishi, arXiv:2312.08527. These results do not supply Lemmas 2.1 or 2.2.
+The classification of modules of real infinitesimal character gives the block datum and the realization by cohomological induction used in Lemma 2.2. The weight inequalities follow from the relative cochains. For Lemma 2.1, Schur–Weyl duality gives the trace generators by writing permutations as products of disjoint cycles. The same argument with vectors and covectors gives the contractions used in Lemma 6.2. Both invariant-theoretic assertions are proved in Lean.
 
 ## X2 · Oscillator representation and globalization
 <!-- 10–14 | | external -->
@@ -431,7 +431,7 @@ Use the oscillator representation and its infinitesimal action as in [Fo89], the
 ## X3 · Standard intertwining operators
 <!-- 20–23 | | external -->
 
-Use the factorization and commuting algebra theorem of Knapp–Stein [KS80], including Corollary 9.8, and the Langlands quotient theorem with its image realization [La89]. The normalization, rank-one factors and specialization at repeated radii are internal calculations.
+The compact picture supplies normalized principal series, evaluation at the identity and the elementary intertwining operators. For parameters in the closed positive chamber the lowest compact types generate the standard module. The calculation of the lowest types, passage to the simple quotient and transport between realizations are proved in Lean.
 
 ## X4 · Finite-dimensional analysis
 <!-- 14, 26–80 | | external -->

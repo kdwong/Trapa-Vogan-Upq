@@ -84,10 +84,11 @@ theorem diagonal_matrix (i : 𝓘) :
 
 open Diagonal
 
-theorem integral_tangent (i : 𝓘) :
-    ∃ D, P.pair.inclusion D = P.diagonal i ∧ ∀ u : P.B,
-      IsUnit u → Coalgebra.counit (R := ℂ) u = 1 →
-        ∃ m : ℤ, tangentFunctional P.B D u = (m : ℂ) := by
+/-- A single diagonal torus supplying all the diagonal tangent vectors. -/
+theorem diagonal_torus :
+    ∃ f : P.B →ₐc[ℂ] DiagonalLaurentCoordinate 𝓘, ∀ i : 𝓘,
+      ∃ D, P.pair.inclusion D = P.diagonal i ∧ ∀ b : P.B,
+        tangentFunctional P.B D b = diagonalLaurentExponent i (f b) := by
   have h (a b : 𝓘) (hab : a ≠ b) : diagonalLaurentMatrix (p+q) a b = 0 :=
     Matrix.diagonal_apply_ne _ hab
   let φ := Rows.coordinate (Diagonal.group (p+q))
@@ -96,12 +97,13 @@ theorem integral_tangent (i : 𝓘) :
     Rows.coordinate_entry _ _ _ _ _
   obtain ⟨f,hf⟩ := P.realized.descend φ (fun a b hab ↦
     (hφ a b).trans (h a b (fun e ↦ hab (congrArg P.layout.block e))))
+  refine ⟨f,fun i ↦ ?_⟩
   let D := coordinateTangentMap f (diagonalLaurentTangent i)
   have hD (b : P.B) : tangentFunctional P.B D b = diagonalLaurentExponent i (f b) := by
     unfold D
     rw [coordinateTangentMap_functional,LinearMap.comp_apply,diagonalLaurentTangent_functional]
     rfl
-  refine ⟨D,Subtype.ext (G.coords.lie.injective ?_),fun u hu hc ↦ ?_⟩
+  refine ⟨D,Subtype.ext (G.coords.lie.injective ?_),hD⟩
   · change G.coords.lie (P.pair.inclusion D).val = G.coords.lie (P.diagonal i).val
     rw [P.diagonal_matrix,P.tangent_inclusion]
     ext a b
@@ -112,7 +114,15 @@ theorem integral_tangent (i : 𝓘) :
       simp [diagonalLaurentMatrix,Matrix.single_apply,Pi.single_apply]
     have hn : i = a → i ≠ b := fun h₁ h₂ ↦ hab (h₁.symm.trans h₂)
     simpa [h a b hab,Matrix.single_apply] using hn
-  rw [hD]
+
+theorem integral_tangent (i : 𝓘) :
+    ∃ D, P.pair.inclusion D = P.diagonal i ∧ ∀ u : P.B,
+      IsUnit u → Coalgebra.counit (R := ℂ) u = 1 →
+        ∃ m : ℤ, tangentFunctional P.B D u = (m : ℂ) := by
+  obtain ⟨f,hf⟩ := P.diagonal_torus
+  obtain ⟨D,hD,he⟩ := hf i
+  refine ⟨D,hD,fun u hu hc ↦ ?_⟩
+  rw [he]
   exact integral i (hu.map f) ((CoalgHomClass.counit_comp_apply f u).trans hc)
 
 end Parabolic

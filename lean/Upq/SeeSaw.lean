@@ -26,10 +26,10 @@ structure SeeSaw : Prop where
   hc : F.T.IsHarishChandra
   shape : ∀ η, F.P.initial η ≠ ⊥ → ∃ Q : Shape D.p D.q, η = Q.target r s
   intertwine : ∀ η, ∀ x ∈ F.P.initial η, F.π x ∈ F.G.hw F.T η
-  reciprocity : ∀ η, Function.Bijective (F.evaluation η intertwine).dualMap
+  reciprocity : ∀ η, Function.Injective (F.evaluation η intertwine).dualMap
 
 theorem SeeSaw.stable {F : Fock D a b r s} (h : F.SeeSaw) : F.StableRange := by
-  have ho (η : Dominant r s) := LinearMap.dualMap_injective_iff.mp (h.reciprocity η).1
+  have ho (η : Dominant r s) := LinearMap.dualMap_injective_iff.mp (h.reciprocity η)
   refine ⟨h.hc,?_,?_⟩
   · intro η hη
     obtain ⟨x,hx,hne⟩ := (F.G.occurs_iff_highest F.T h.hc η).mp hη

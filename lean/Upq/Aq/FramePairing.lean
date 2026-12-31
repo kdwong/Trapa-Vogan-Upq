@@ -118,12 +118,12 @@ theorem right_top (t : Parts p) : tops spaces t i₂ = [] := by
 
 theorem left_bottom (t : Parts p) :
     bots spaces t i₀ = Row.bump (M+p) (left t.1) := by
-  simp [bots,Row.bump,left,botBase,frame,system,Space.atBottom,weight,
+  simp [bots,Row.bump,left,botBase,frame,system,Space.atBottom,Space.lowerWeight,weight,
     exponent,rank,Column.size,upper,List.map_ofFn,Function.comp_def,add_comm]
 
 theorem right_bottom (t : Parts p) :
     bots spaces t i₂ = Row.bump (-(M+p)) (right t.2) := by
-  simp [bots,Row.bump,right,botBase,frame,system,Space.atBottom,weight,
+  simp [bots,Row.bump,right,botBase,frame,system,Space.atBottom,Space.lowerWeight,weight,
     exponent,rank,upper,List.map_ofFn,Function.comp_def,Fin.val_rev,
     Nat.sub_sub,add_comm]
   funext i
@@ -203,14 +203,14 @@ theorem shared (hx : x.length = p) :
 
 theorem first_dual (t : Parts p) :
     dual (spaces).first t.1 i₁ = (left t.1,List.replicate q 0) := by
-  simp [dual,Space.atTop,Space.atBottom,weight,system,frame,left]
+  simp [dual,dualWeight,Space.upperWeight,Space.lowerWeight,weight,system,frame,left]
   funext i
   congr 1
   omega
 
 theorem second_dual (t : Parts p) :
     dual (spaces).second t.2 i₁ = (right t.2,List.replicate q 0) := by
-  simp [dual,Space.atTop,Space.atBottom,weight,system,frame,right,Fin.val_rev,Nat.sub_sub,Nat.add_comm]
+  simp [dual,dualWeight,Space.upperWeight,Space.lowerWeight,weight,system,frame,right,Fin.val_rev,Nat.sub_sub,Nat.add_comm]
 
 theorem inner (t : Parts p) (hx : x.length = p) :
     interior spaces x y t dataX =

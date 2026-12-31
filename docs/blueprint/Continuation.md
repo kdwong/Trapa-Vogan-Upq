@@ -26,10 +26,8 @@ This supplies the final hypothesis of [the compact criterion](../../lean/Upq/Con
 
 ## Verification
 
-The [1,170 project modules](../../lean/verification/verified.json) were checked by kernel replay. Lean rechecked the 21 new or modified files, the three principal files and [Audit.lean](../../lean/Audit.lean). The [dependency report](../../lean/verification/dependencies.txt) records 10 project axioms for [Theorem 1.1](../knowledge/paper/dependence.md#which-assumptions-are-used) and 18 for each of the eight forms of [Theorem 1.3](../knowledge/paper/admissions.md#cohomological-ranges-and-induction-in-stages). The two proofs have 6 in common. Corollary 1.4 uses their union of 22 declarations. The only further axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the proofs depends on `sorryAx`.
+The [dependency report](../../lean/verification/dependencies.txt) records 6 project axioms for Theorem 1.1 and 13 for each of the eight forms of Theorem 1.3. The [five common hypotheses](../knowledge/paper/dependence.md#which-assumptions-are-used) give a union of 14 axioms for Corollary 1.4. The only other axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-The [kernel replay](../../lean/scripts/Replay.lean) checked 16,611 project declarations and all 8,554 library declarations in their transitive dependency closure among the ABPTV, FPP, TauCeti and supporting modules. The [report](../../lean/verification/replay.txt) records the 2,020 foundation modules and 88 supporting modules inspected. It lists 32 unsafe or partial declarations. No checked declaration refers to them. The project axioms remain hypotheses. Replay checks their types and the proofs that use them.
-
-A replay that included unused library declarations rejected a cached ABPTV result on smooth coinduction. Fresh compilation of the same source succeeded and gave a different declaration type. The theorem lies outside the transitive dependency closure of Upq. The [diagnostic](../../lean/verification/replay-library-diagnostic.txt) records the precise declaration and the comparison.
+The [kernel replay](../../lean/verification/replay.txt) checked 18,550 declarations in [1,315 project modules](../../lean/verification/verified.json) and 8,793 library declarations used in their proofs. No checked declaration refers to an omitted declaration.
 
 The [build instructions](../publishing.md) give the Lake commands and list the included dependency sources. The [comparison](../../lean/verification/reduction.md) records the archived baselines and the scope of the reduction.

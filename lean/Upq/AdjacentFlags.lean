@@ -14,18 +14,6 @@ variable {p n : ℕ} {G : UnitaryPair p n} {T T' : Representations.{0} G.pair}
 namespace Picture
 open Angular.Order
 
-theorem index_perm (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
-    (indices (ordered ν σ)).Perm (List.finRange n) := by
-  have he : indices (ordered ν σ) = (List.finRange n).map σ := by
-    rw [indices,ordered,List.map_map]
-    rfl
-  rw [he]
-  apply (List.perm_ext_iff_of_nodup ((List.nodup_finRange n).map σ.injective)
-    (List.nodup_finRange n)).mpr
-  intro i
-  exact ⟨fun _ ↦ List.mem_finRange i,fun _ ↦ List.mem_map.mpr
-    ⟨σ.symm i,List.mem_finRange _,Equiv.apply_symm_apply _ _⟩⟩
-
 /-- Interchanging consecutive entries of the inducing order changes
 exactly two adjacent labelled exponents in the compact picture. -/
 theorem ordered_swap (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) (i j : Fin n)
@@ -72,45 +60,35 @@ end Picture
 
 /-- Induction in stages and the unnormalized SL(2,ℂ) integral of Garrett,
 §2. The source and target of the rank-one integral are kept separately
-to allow the use of the differential of each induced action. See
-entry 10 of the catalogue of assumptions for the homogeneous beta relations. -/
+to allow the use of the differential of each induced action. -/
 theorem External.adjacentFlags (G : UnitaryPair p n) (hp : n ≤ p) (γ : Angular.Weight n)
     (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) (i j : Fin n)
     (h : i.val+1 = j.val) (ht : ν (σ j) ≤ ν (σ i)) :
     ∃ (T T' : Representations.{0} G.pair) (F : G.Flag T γ ν σ)
       (F' : G.Flag T' γ ν (σ * Equiv.swap i j)) (J : T.V →ₗ[ℂ] T'.V) (u : ℕ → ℂ),
+      (∃ C : Picture G T γ, C.ev = F.ev ∧ C.Reciprocity) ∧
+      (∃ B : Picture G T' γ, B.ev = F'.ev) ∧
       (∀ a b v, J (G.units T a b v) = G.units T' a b (J v)) ∧
       PlaneCoefficients (Space.diff γ (σ i) (σ j)) (ν (σ i)-ν (σ j)) u ∧
       ∀ (L : Space n), L.Rational → ∀ (S : L.V →ₗ[ℂ] T.V), LowerMap L (G.units T) S →
         ∀ x, (∀ v, F.ev (S v) = ⟪x,v⟫_ℂ) →
         ∀ l, L.String γ (σ i) (σ j) l x → ∀ v, F'.ev (J (S v)) = u l * F.ev (S v) := by
-  let A : Order n := ⟨fun _ ↦ ⟨0,0,le_rfl⟩,σ⟩
-  obtain ⟨U,⟨F₀⟩⟩ := External.flag G hp γ A.ν A.σ
-  obtain ⟨C,_,_,π,hπ⟩ := External.compactModel (A := A) F₀
-  obtain ⟨T,F,e,he,hk,h₁⟩ := hπ.realizes ν σ
-  obtain ⟨T',F',e',he',_,h₂⟩ := hπ.realizes ν (σ * Equiv.swap i j)
+  obtain ⟨U,a,C,P,hP⟩ := External.compactModel G hp γ
   obtain ⟨s,r,hσ,hτ⟩ := Picture.ordered_swap ν σ i j h
-  have hperm : (Order.indices A.start).Perm
-      (Order.indices (s ++ (σ i,ν (σ i))::(σ j,ν (σ j))::r)) := by
-    rw [← hσ]
-    exact (Picture.index_perm A.ν A.σ).trans (Picture.index_perm ν σ).symm
   let c : Order.Crossing n := ⟨σ i,σ j,ν (σ i)-ν (σ j)⟩
-  obtain ⟨J,hJ,u,hu,hev⟩ := hπ.family.plane s r (σ i) (σ j) (ν (σ i)) (ν (σ j)) c
-    (.inl ⟨rfl,rfl⟩) rfl (σ.injective.ne (by omega)) (sub_nonneg.mpr ht) hperm
-  let K := e'.symm.toLinearMap.comp (J.comp e.toLinearMap)
-  have hK (v) : e' (K v) = J (e v) := e'.apply_symm_apply _
-  refine ⟨T,T',F,F',K,u,?_,hu,?_⟩
-  · intro a b v
-    apply e'.injective
-    rw [hK,UnitaryPair.units,UnitaryPair.units,h₁,h₂,hK,hσ,hτ]
-    exact hJ.lie _ _
+  obtain ⟨J,hJ,u,hu,hev⟩ := hP.plane s r (σ i) (σ j) (ν (σ i)) (ν (σ j)) c
+    (.inl ⟨rfl,rfl⟩) rfl (σ.injective.ne (by omega)) (sub_nonneg.mpr ht)
+    (hσ ▸ Picture.index_perm ν σ)
+  refine ⟨_,_,hP.induced ν σ,hP.induced ν (σ * Equiv.swap i j),J,u,
+    ⟨P.picture _ C,rfl,hP.reciprocity _ _⟩,⟨P.picture _ C,rfl⟩,?_,hu.coefficients,?_⟩
+  · intro l k v
+    let Z := G.coords.generatorUnit (finSumFinEquiv l) (finSumFinEquiv k)
+    change J (P.lie (Picture.ordered ν σ) Z v) =
+      P.lie (Picture.ordered ν (σ * Equiv.swap i j)) Z (J v)
+    rw [hσ,hτ]
+    exact hJ _ _
   · intro L hl S hS x hx l hxl v
-    have hr : C.Represents (L := L) (e.toLinearMap.comp S) x := by
-      refine ⟨?_,hxl.1,fun y ↦ (he _).trans (hx y)⟩
-      intro ij z
-      exact (congrArg e (hS ij z)).trans (hk ij (S z))
-    rw [← he',hK,← he]
-    exact hev L hl _ _ hr l hxl v
+    exact hev L hl S x ⟨(P.lower _).mp hS,hxl.1,hx⟩ l hxl v
 
 namespace Picture
 variable {C : Picture G T γ} {B : Picture G T' γ} {i j : Fin n} {t : ℝ}

@@ -1,14 +1,4 @@
 axiom Upq.External.standardPair : ∀ (p n : ℕ), Nonempty (Upq.UnitaryPair p n)
-axiom Upq.External.traceGenerators : ∀ {p q n : ℕ} (L : Upq.Kernel.Polynomial p q),
-  (∀ (i j l k : Upq.Index p q), Upq.Kernel.Homogeneous n fun X => L X i j l k) →
-    Upq.Kernel.Simultaneous (Upq.Kernel.marked L) →
-      Upq.Kernel.marked L ∈ Submodule.span ℂ {F | ∃ r s u, Upq.Kernel.Traces r s u F}
-axiom Upq.External.contractionGenerators : ∀ {p n r : ℕ} {f : Upq.Kernel.Mat p n → ℂ},
-  Upq.Kernel.Homogeneous r f →
-    (∀ (X : Upq.Kernel.Mat p n), f (Upq.Kernel.eraseUpper X) = f X) →
-      (∀ (a b : Fin p) (X : Upq.Kernel.Mat p n),
-          HasDerivAt (fun t => f (X + t • Upq.Kernel.direction (Sum.inl a) (Sum.inl b) X)) 0 0) →
-        f ∈ Submodule.span ℂ {g | ∃ d, Upq.Kernel.Contracted d g}
 axiom Upq.External.ordinaryFock : ∀ (D : Upq.Datum) (a b : ℤ),
   0 < D.p →
     0 < D.q →
@@ -21,41 +11,14 @@ axiom Upq.External.ordinaryFock : ∀ (D : Upq.Datum) (a b : ℤ),
                 F.SchurDecomposition ∧
                   F.SeeSaw ∧
                     F.Duality ∧ (N ≤ r + s → F.TensorPairing μ) ∧ ∃ j, F.AddedColumns (M (r + 1) (s + 1) ⋯ ⋯ ⋯) j
-axiom Upq.External.flag : ∀ {p n : ℕ} (G : Upq.UnitaryPair p n),
-  n ≤ p → ∀ (γ : Upq.Angular.Weight n) (ν : Fin n → ℝ) (σ : Equiv.Perm (Fin n)), ∃ T, Nonempty (G.Flag T γ ν σ)
-axiom Upq.External.realParabolicSupport : ∀ (D : Upq.Datum),
-  ∃ d,
-    ∃ (hd : d.IsValid),
-      D.G.Occurs D.X (Upq.Blocks.base d hd) ∧
-        ∀ (μ : D.Weight),
-          D.G.Occurs D.X μ →
-            ∃ ω ν,
-              Upq.RootOrder Upq.Precedes (Upq.entry ↑μ) ω ∧
-                Upq.Blocks.BlattnerTerm d ν ∧ Upq.Blocks.CircleRestriction d ω ν
-axiom Upq.External.temperedBlocks : ∀ {p n d : ℕ} (G : Upq.UnitaryPair p n) {γ : Upq.Angular.Weight n}
-  {δ : Upq.Angular.Weight d} (B : Upq.Angular.UpperBlocks p γ δ),
-  B.residual = 0 →
-    ∀ (τ : Upq.Dominant p n),
-      (↑τ).top = B.top →
-        (↑τ).bottom = B.bottom →
-          ∀ (T : ClassicalFPP.Representations G.pair) (σ : Equiv.Perm (Fin n)) (h : G.Flag T γ 0 σ),
-            T.IsIrreducible ∧ G.Lowest T τ
-axiom Upq.External.upperParameters : ∀ {d : ℕ} (D : Upq.Datum) {γ : Upq.Angular.Weight D.q} {δ : Upq.Angular.Weight d}
-  (B : Upq.Angular.UpperBlocks D.p γ δ),
-  B.residual = 0 → (↑D.τ).top = B.top → (↑D.τ).bottom = B.bottom → ∃ ν, D.Parameters γ ν
-axiom Upq.External.blockLowestInQuotient : ∀ {p n d : ℕ} (G : Upq.UnitaryPair p n) {γ : Upq.Angular.Weight n}
-  {ν : Fin n → ℝ} {σ : Equiv.Perm (Fin n)},
-  (∀ (i : Fin n), 0 ≤ ν i) →
+axiom Upq.External.compactModel : ∀ {p n : ℕ} (G : Upq.UnitaryPair p n),
+  n ≤ p → ∀ (γ : Upq.Angular.Weight n), ∃ T a C P, C.CompactModel a P
+axiom Upq.External.standardGeneration : ∀ {p q : ℕ} {G : Upq.UnitaryPair p q} {γ : Upq.Angular.Weight q} {ν : Fin q → ℝ}
+  {σ : Equiv.Perm (Fin q)} {T : ClassicalFPP.Representations G.pair} (F : G.Flag T γ ν σ),
+  (∀ (i : Fin q), 0 ≤ ν i) →
     Antitone (ν ∘ ⇑σ) →
-      ∀ (T₀ T : ClassicalFPP.Representations G.pair) (h₀ : G.Flag T₀ γ 0 σ) (ht : G.Flag T γ ν σ),
-        T₀.IsIrreducible →
-          ∀ (τ : Upq.Dominant p n),
-            G.Lowest T₀ τ →
-              ∀ {δ : Upq.Angular.Weight d} (B : Upq.Angular.UpperBlocks p γ δ),
-                B.residual = 0 → (↑τ).top = B.top → (↑τ).bottom = B.bottom → ∀ (Z : G.SimpleQuotient T), G.Occurs Z.Y τ
-axiom Upq.External.compactModel : ∀ {p n : ℕ} {G : Upq.UnitaryPair p n} {T : ClassicalFPP.Representations G.pair}
-  {γ : Upq.Angular.Weight n} {A : Upq.Angular.Order n} (F : G.Flag T γ A.ν A.σ),
-  ∃ C, C.ev = F.ev ∧ C.Averaged ∧ ∃ π, C.CompactModel A π
+      ∀ (W : Submodule ℂ ↑(Langlands.HarishChandra.GK.V T)),
+        G.StableLie T W → (∀ (μ : Upq.Dominant p q), G.Lowest T μ → G.hw T μ ≤ W) → W = ⊤
 axiom Upq.Aq.External.weaklyFair : ∀ {p q : ℕ} {J : Upq.Aq.Columns} {G : Upq.UnitaryPair p q} (P : Upq.Aq.Parabolic G J)
   (Z : ClassicalFPP.Representations P.pair),
   P.ThetaStable →
@@ -83,19 +46,22 @@ axiom Upq.Aq.External.good_range : ∀ {p q : ℕ} {G : Upq.UnitaryPair p q} {X 
                 X.IsIrreducible ∧
                   (Z.IsUnitarizable P.conjugation →
                     ((P.N.rightInductionFunctor ⋯ P.N.degree).obj Z).IsUnitarizable G.context.conjugation)
-axiom Upq.Aq.External.inductionInStages : ∀ {p q r s : ℕ} {A B I : Upq.Aq.Columns} {G : Upq.UnitaryPair p q}
+axiom Upq.Aq.External.stageSequence : ∀ {p q r s : ℕ} {A B I : Upq.Aq.Columns} {G : Upq.UnitaryPair p q}
   {H : Upq.UnitaryPair r s} {P : Upq.Aq.Parabolic H A} {Q : Upq.Aq.Parabolic H B} {R : Upq.Aq.Parabolic G I}
   {k : Fin (List.length B)} {u : Upq.Aq.Nest.Within Q.layout k p q},
   Upq.Aq.Nest.Compatible P Q R u →
-    ∀ {Z : ClassicalFPP.Representations P.pair} {W : ClassicalFPP.Representations R.pair}
-      {X : ClassicalFPP.Representations G.pair} {V : ClassicalFPP.Representations Q.pair},
+    ∀ {Z : ClassicalFPP.Representations P.pair} {W : ClassicalFPP.Representations R.pair},
       P.character Z →
         R.character W →
-          Upq.Aq.Concentrated R W →
-            Nonempty (X ≅ (R.N.rightInductionFunctor ⋯ R.N.degree).obj W) →
-              Upq.Aq.Nest.Within.Product G Q u X V →
-                Nonempty
-                  ((P.N.rightInductionFunctor ⋯ P.N.degree).obj Z ≅ (Q.N.rightInductionFunctor ⋯ Q.N.degree).obj V)
+          ∃ E,
+            (Upq.Aq.FirstQuadrant.Abuts E fun n => (P.N.rightInductionFunctor ⋯ n).obj Z) ∧
+              ∀ (j : ℕ),
+                ∃ V,
+                  Upq.Aq.Nest.Within.Product G Q u ((R.N.rightInductionFunctor ⋯ j).obj W) V ∧
+                    ∀ (i : ℕ),
+                      Nonempty
+                        ((E.page 2 Upq.Aq.External.stageSequence._proof_1).X (i, j) ≅
+                          (Q.N.rightInductionFunctor ⋯ i).obj V)
 axiom Upq.Aq.External.classification : ∀ {p q : ℕ} {G : Upq.UnitaryPair p q} {X : ClassicalFPP.Representations G.pair},
   X.IsHarishChandra →
     X.IsIrreducible →
@@ -147,30 +113,26 @@ axiom Upq.Aq.External.separatedPartition : ∀ {p q m : ℕ} {G : Upq.UnitaryPai
                               Upq.Aq.Gaps (p + q) M L →
                                 Y.IsIrreducible →
                                   ∃ T, T.IsHarishChandra ∧ T.IsIrreducible ∧ (U + D + W).Labels H T ∧ T.IsSubquotient Y
-axiom Upq.Aq.External.blattnerCauchy : ∀ {p q a b : ℕ} {J : Upq.Aq.Columns} {G : Upq.UnitaryPair p q}
+axiom Upq.Aq.External.blattner : ∀ {p q a b : ℕ} {J : Upq.Aq.Columns} {G : Upq.UnitaryPair p q}
   {Y : ClassicalFPP.Representations G.pair} {P : Upq.Aq.Parabolic G J} {Z : ClassicalFPP.Representations P.pair}
   {ι : Type} [inst : Fintype ι] (A : ι → Upq.Aq.Rectangles.Space J) (D : Upq.Aq.Rectangles.Input J),
   Upq.Aq.Rectangles.Input.realizes P Z D →
-    ∀ (ha : Upq.Aq.Rectangles.Covering A D) (l : List ι),
-      l.Nodup →
-        (∀ (j : ι), j ∈ l) →
-          l ≠ [] →
-            Upq.Aq.Concentrated P Z →
-              Y.IsHarishChandra →
-                Nonempty (Y ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z) →
-                  ∀ {B : Upq.Aq.Blattner.Groups a b},
-                    Upq.Aq.Rectangles.Split J B →
-                      ∀ (μ : Upq.Dominant p q) {x : Fin a → ℤ} {y : Fin b → ℤ},
-                        Upq.Aq.Row.Label (List.ofFn x) (↑μ).top →
-                          Upq.Aq.Row.Label (List.ofFn y) (↑μ).bottom →
-                            Upq.Aq.Blattner.EulerPairing B (x, y) (Upq.Aq.Rectangles.finiteExpansion ha l)
-                              ↑(G.multiplicity Y μ)
-axiom Upq.Aq.Pf.External.cohomologicalEuler : {p q : ℕ} →
-  (G : Upq.UnitaryPair p q) → Upq.Aq.Pf.WeylTensor.EulerOperation G
-axiom Upq.Aq.Pf.External.compactCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q),
-  Upq.Aq.Pf.Refine.SeriesFormula G (Upq.Aq.Pf.External.leviCharacters G).V
-axiom Upq.Aq.Pf.External.principalCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q) (T : Upq.Aq.Pf.Exterior G),
-  Nonempty (Upq.Aq.Pf.Isotropic.PrincipalOperation G T)
+    Upq.Aq.Rectangles.Covering A D →
+      ∀ (l : List ι),
+        l.Nodup →
+          (∀ (j : ι), j ∈ l) →
+            l ≠ [] →
+              Upq.Aq.Concentrated P Z →
+                Y.IsHarishChandra →
+                  Nonempty (Y ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z) →
+                    ∀ {B : Upq.Aq.Blattner.Groups a b},
+                      Upq.Aq.Rectangles.Split J B →
+                        ∀ (μ : Upq.Dominant p q) {x : Fin a → ℤ} {y : Fin b → ℤ},
+                          Upq.Aq.Row.Label (List.ofFn x) (↑μ).top →
+                            Upq.Aq.Row.Label (List.ofFn y) (↑μ).bottom →
+                              Upq.Aq.Blattner.EulerPairing B (x, y) (Upq.Aq.Rectangles.symmetric A D l)
+                                ↑(G.multiplicity Y μ)
+axiom Upq.Aq.Pf.External.finiteBlattner : ∀ {p q : ℕ} (G : Upq.UnitaryPair p q), Upq.Aq.Pf.Refine.FiniteBlattner G
 'Upq.Angular.Space.External.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Angular.Space.External.highestLine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Angular.Space.External.highestCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -186,27 +148,110 @@ axiom Upq.Aq.Pf.External.principalCharacter : ∀ {p q : ℕ} (G : Upq.UnitaryPa
 'Upq.External.cartanProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.External.tensorWeyl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.External.integrateLower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.External.traceTheorem' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.traceGenerators]
-'Upq.External.vectorCovectors' depends on axioms: [propext,
+'Upq.External.inducedMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Invariant.schur_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.traceGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.traceTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.contractionGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.vectorCovectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.Flag.lowest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.BlockInduction.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.centered_of_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.FirstQuadrant.OneRow.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Rectangular.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Rectangular.cauchy_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.CompactCharacter.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.CompactCharacter.levi_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.dual_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.weyl_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.rootPartition_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Refine.FiniteBlattner.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.euler_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.euler_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.induction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.Constituents.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Matching.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.invariant_inducing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.regular_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.basis_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.EulerOperation.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.PrincipalSeries.induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.flag' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
+'Upq.External.flagIntertwiners' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
+'Upq.External.adjacentFlags' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
+'Upq.UnitaryPair.Flag.lowest_quotients' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.contractionGenerators]
-'Upq.External.inducedMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ Upq.External.standardGeneration]
+'Upq.Datum.block_inequalities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification]
+'Upq.Aq.External.inductionInStages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.stageSequence]
+'Upq.Aq.External.blattnerCauchy' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.blattner]
+'Upq.Aq.External.compact_euler' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.blattner]
+'Upq.Aq.Pf.External.principalSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.compactModel]
+'Upq.Aq.Pf.finite_tests' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
+'Upq.Aq.Pf.spectral_length' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
+'Upq.Aq.Pf.WeylTensor.finite_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification]
+'Upq.Aq.Pf.WeylTensor.euler_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification]
+'Upq.Aq.Pf.WeylTensor.FiniteInduction.invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification]
+'Upq.Aq.Pf.WeylTensor.FiniteInduction.expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification]
+'Upq.Aq.Pf.External.compactCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification,
+ Upq.Aq.Pf.External.finiteBlattner]
 'Upq.External.oscillator' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.ordinaryFock]
-'Upq.External.flagIntertwiners' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
-'Upq.External.adjacentFlags' depends on axioms: [propext,
+'Upq.Datum.lowest_unique' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
+'Upq.Datum.principal_series' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Upq.External.compactModel,
- Upq.External.flag]
-'Upq.Aq.External.compact_euler' depends on axioms: [propext,
+ Upq.External.standardGeneration,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.methodII]
+'Upq.Aq.Pf.formulas' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.blattnerCauchy]
-'Upq.Aq.Pf.External.inductionFormulas' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
+ Upq.External.compactModel,
+ Upq.Aq.External.classification,
  Upq.Aq.External.trapa,
- Upq.Aq.Pf.External.cohomologicalEuler,
- Upq.Aq.Pf.External.compactCharacter,
- Upq.Aq.Pf.External.principalCharacter]
+ Upq.Aq.Pf.External.finiteBlattner]
+'Upq.Aq.Pf.WeylTensor.exteriorOperation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.EulerOperation.induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.WeylTensor.FiniteInduction.operation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification]
+'Upq.Aq.Pf.External.cohomologicalEuler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification]
+'Upq.Aq.Pf.External.eulerInduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification]
+'Upq.Aq.Pf.External.leviCharacters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.classification,
+ Upq.Aq.External.trapa]

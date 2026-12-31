@@ -21,32 +21,82 @@ RESULTS = {
     "Theorem 1.3": "Upq.theorem13",
     "Corollary 1.4": "Upq.corollary14",
 }
-COMPACT = {
-    2: "Upq.Angular.Space.External.simple",
-    3: "Upq.Angular.Space.External.highestLine",
-    4: "Upq.Angular.Space.External.highestCopy",
-    5: "Upq.Angular.Space.External.complete",
-    6: "Upq.Angular.Space.External.dominance",
-    7: "Upq.Angular.Space.External.pieri",
-    8: "Upq.Angular.Space.External.permutation",
-    9: "Upq.External.hcDifferential",
-    10: "Upq.External.compactResolution",
-    11: "Upq.External.compactPieri",
-    12: "Upq.External.highestHom",
-    13: "Upq.External.lowerCopy",
-    14: "Upq.External.cartanProduct",
-    15: "Upq.External.tensorWeyl",
-    16: "Upq.External.integrateLower",
-}
-PROVED = {**COMPACT, 21: "Upq.External.inducedMultiplicity", 27: "Upq.External.adjacentFlags"}
-LINK = re.compile(r"\*\*Lean declaration\.\*\* \[\x60([\w.]+)\x60\]\(([^#]+)#L(\d+)\)")
-REPLACEMENTS = [
-    *COMPACT.values(),
-    "Upq.External.traceTheorem", "Upq.External.vectorCovectors",
-    "Upq.External.inducedMultiplicity", "Upq.External.oscillator",
-    "Upq.External.flagIntertwiners", "Upq.External.adjacentFlags",
-    "Upq.Aq.External.compact_euler", "Upq.Aq.Pf.External.inductionFormulas",
+UNCONDITIONAL = [
+    "Upq.Angular.Space.External.simple",
+    "Upq.Angular.Space.External.highestLine",
+    "Upq.Angular.Space.External.highestCopy",
+    "Upq.Angular.Space.External.complete",
+    "Upq.Angular.Space.External.dominance",
+    "Upq.Angular.Space.External.pieri",
+    "Upq.Angular.Space.External.permutation",
+    "Upq.External.hcDifferential",
+    "Upq.External.compactResolution",
+    "Upq.External.compactPieri",
+    "Upq.External.highestHom",
+    "Upq.External.lowerCopy",
+    "Upq.External.cartanProduct",
+    "Upq.External.tensorWeyl",
+    "Upq.External.integrateLower",
+    "Upq.External.inducedMultiplicity",
+    "Upq.Invariant.schur_weyl",
+    "Upq.External.traceGenerators", "Upq.External.traceTheorem",
+    "Upq.External.contractionGenerators", "Upq.External.vectorCovectors",
+    "Upq.UnitaryPair.Flag.lowest_iff",
+    "Upq.Aq.BlockInduction.dominates", "Upq.Aq.Blocks.centered_of_lowest",
+    "Upq.Aq.FirstQuadrant.OneRow.collapse",
+    "Upq.Aq.Rectangular.cauchy", "Upq.Aq.Rectangular.cauchy_product",
+    "Upq.CompactCharacter.weyl", "Upq.CompactCharacter.levi_denominator",
+    "Upq.Aq.Pf.Refine.dual_weyl", "Upq.Aq.Pf.Refine.weyl_basis",
+    "Upq.Aq.Pf.Refine.rootPartition_stable", "Upq.Aq.Pf.Refine.FiniteBlattner.formula",
+    "Upq.Aq.Pf.WeylTensor.euler_exact",
+    "Upq.Aq.Pf.WeylTensor.euler_extension",
+    "Upq.Aq.Pf.WeylTensor.induction_bound",
+    "Upq.Aq.Pf.WeylTensor.Constituents.unique",
+    "Upq.Aq.Pf.Matching.induced",
+    "Upq.Aq.Pf.WeylTensor.invariant_inducing",
+    "Upq.Aq.Pf.WeylTensor.regular_span",
+    "Upq.Aq.Pf.WeylTensor.basis_representation",
+    "Upq.Aq.Pf.WeylTensor.EulerOperation.spectrum",
+    "Upq.Aq.Pf.Isotropic.PrincipalSeries.induction",
 ]
+EXPECTED = {
+    "Upq.External.flag": {"Upq.External.compactModel"},
+    "Upq.External.flagIntertwiners": {"Upq.External.compactModel"},
+    "Upq.External.adjacentFlags": {"Upq.External.compactModel"},
+    "Upq.UnitaryPair.Flag.lowest_quotients": {"Upq.External.standardGeneration"},
+    "Upq.Datum.block_inequalities": {"Upq.Aq.External.classification"},
+    "Upq.Aq.External.inductionInStages": {"Upq.Aq.External.stageSequence"},
+    "Upq.Aq.External.blattnerCauchy": {"Upq.Aq.External.blattner"},
+    "Upq.Aq.External.compact_euler": {"Upq.Aq.External.blattner"},
+    "Upq.Aq.Pf.External.principalSeries": {"Upq.External.compactModel"},
+    "Upq.Aq.Pf.finite_tests": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.spectral_length": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.WeylTensor.finite_euler": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.WeylTensor.euler_congr": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.WeylTensor.FiniteInduction.invariant": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.WeylTensor.FiniteInduction.expansion": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.External.compactCharacter": {
+        "Upq.Aq.External.classification", "Upq.Aq.Pf.External.finiteBlattner"},
+    "Upq.External.oscillator": {"Upq.External.ordinaryFock"},
+    "Upq.Datum.lowest_unique": {"Upq.Aq.External.classification"},
+    "Upq.Datum.principal_series": {
+        "Upq.External.compactModel", "Upq.External.standardGeneration",
+        "Upq.Aq.External.classification", "Upq.Aq.External.methodII"},
+    "Upq.Aq.Pf.formulas": {
+        "Upq.External.compactModel", "Upq.Aq.External.trapa",
+        "Upq.Aq.External.classification", "Upq.Aq.Pf.External.finiteBlattner"},
+}
+# These are definitions. Lean prints their assumptions separately from the theorem table.
+CONSTRUCTIONS = {
+    "Upq.Aq.Pf.WeylTensor.exteriorOperation": set(),
+    "Upq.Aq.Pf.WeylTensor.EulerOperation.induction": set(),
+    "Upq.Aq.Pf.WeylTensor.FiniteInduction.operation": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.External.cohomologicalEuler": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.External.eulerInduction": {"Upq.Aq.External.classification"},
+    "Upq.Aq.Pf.External.leviCharacters": {"Upq.Aq.External.classification", "Upq.Aq.External.trapa"},
+}
+REPLACEMENTS = [*UNCONDITIONAL, *EXPECTED, *CONSTRUCTIONS]
+LINK = re.compile(r"\*\*Lean declaration\.\*\* \[\x60([\w.]+)\x60\]\(([^#]+)#L(\d+)\)")
 
 
 def require(ok, message):
@@ -90,7 +140,6 @@ def catalogue():
 def check_dependencies(recorded, counts):
     with (REPORT / "theorems.tsv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
-        modules = {r["theorem"]: r["module"] for r in rows}
         table = {r["theorem"]: set(filter(None, r["assumptions"].split(", "))) for r in rows}
     printed = (REPORT / "dependencies.txt").read_text("utf-8-sig")
     for title, name in RESULTS.items():
@@ -108,16 +157,12 @@ def check_dependencies(recorded, counts):
             "Different dependencies in the weakly fair formulation")
     require(set(recorded) == table["Upq.corollary14"] ==
             (table["Upq.theorem11"] | table["Upq.theorem13"]), "Check union of assumptions")
-    require(all(name in table for name in PROVED.values()), "Missing former axiom as theorem")
-    for num, name in PROVED.items():
-        source = ROOT.joinpath(*modules[name].split(".")).with_suffix(".lean")
-        decls = re.findall(r"^theorem\s+([\w.]+)", source.read_text("utf-8-sig"), re.M)
-        require(any(name.endswith("." + decl) for decl in decls), f"Check {name} in {source}")
-        if num != 27:
-            require(not table[name], f"Unexpected project assumptions for {name}")
-    require(table[PROVED[27]] == {"Upq.External.flag", "Upq.External.compactModel"},
-            "Check the dependencies of adjacent flag exchange")
-    for name in REPLACEMENTS:
+    for name in UNCONDITIONAL:
+        require(name in table and not table[name], f"Expected {name} without project axioms")
+    for name, allowed in EXPECTED.items():
+        require(table.get(name) == allowed, f"Check dependencies of {name}: {table.get(name)}")
+    require(all(set(deps) <= set(recorded) for deps in table.values()), "Unknown project axiom")
+    for name in [*UNCONDITIONAL, *EXPECTED]:
         require(name in table, f"Missing derived theorem {name}")
         if not table[name]:
             print(name, "uses no project axioms")
@@ -146,6 +191,7 @@ def check_printed_types(recorded):
     with (REPORT / "theorems.tsv").open(encoding="utf-8-sig", newline="") as f:
         table = {r["theorem"]: set(filter(None, r["assumptions"].split(", ")))
                  for r in csv.DictReader(f, delimiter="\t") if r["theorem"] in REPLACEMENTS}
+    table.update(CONSTRUCTIONS)
     for name in REPLACEMENTS:
         m = re.search(rf"^'{re.escape(name)}' depends on axioms: \[([^\]]*)\]", statements, re.M)
         require(m, f"Missing axiom report for {name}")

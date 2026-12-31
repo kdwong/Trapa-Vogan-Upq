@@ -32,6 +32,7 @@ structure LargeFlag (G : UnitaryPair p q) (X : Representations.{0} G.pair) (A : 
     (r : ℤ) where
   M : Representations.{0} G.pair
   F : G.Flag M (Angular.translate A.γ r) A.ν A.σ
+  picture : F.HasPicture (A := A)
   Z : G.SimpleQuotient M
   target : Z.Y = X
   angle : Antitone (Angular.translate A.γ r)
@@ -45,21 +46,28 @@ theorem LargeFlag.fixed (F : LargeFlag G X A r) : UpperFixed G X := by
   exact h
 
 theorem toFlag (hc : X.IsHarishChandra) (hi : X.IsIrreducible) (hd : D.Labels G X)
-    (hp : p = q+h) (hs : D.Saturated h) (he : ClassOf r T = D.paired)
-    (hb : Bounded T r h) (ha : A.Presents T) : Nonempty (LargeFlag G X A r) := by
+    (hp : p = q+h) (hs : D.Centered h) (he : ClassOf r T = D.paired)
+    (ha : A.Presents T) : Nonempty (LargeFlag G X A r) := by
   let γ := Angular.translate A.γ r
   have hγ := translate_antitone ha.2.1 r
-  have hb' := hb.angular ha
   have hc' : characters γ A.ν = D.paired := by
     unfold γ
     rw [A.characters_eq,ha.1,he]
-  obtain ⟨M,⟨F⟩,ho⟩ := A.flag_lowest G hp hγ hb' ha.2.2
-  obtain ⟨C,_,hr,_⟩ := F.picture (A := A)
+  have hb' (i) : |γ i| ≤ (h:ℤ) := by
+    have hm : (γ i,A.ν i) ∈ D.paired := by
+      rw [← hc']
+      exact Multiset.mem_map.mpr ⟨i,by simp,rfl⟩
+    obtain ⟨b,hb,j,heq⟩ := Blocks.paired_mem hm
+    have ht : γ i = b.twiceContent := congrArg Prod.fst heq
+    rw [ht]
+    exact hs.bound b hb
+  obtain ⟨M,F,hpict,ho⟩ := A.flag_lowest G hp hγ hb' ha.2.2
+  obtain ⟨C,_,hr,_⟩ := id hpict
   have hx := External.methodII hc hi hd hp hs.full hs.none hs.shapes hc' hγ
     A.nonnegative ha.2.2 F
   obtain ⟨Z,hZ⟩ := quotient_of_generating_type hx hc hi F.hc ho (Picture.line hr F.hc hγ)
     (Picture.occurs hr F.hc hγ) (hd.prescribed_type hs hγ hc').1
-  exact ⟨M,F,Z,hZ,hγ,ho,by simpa [hp] using hb'⟩
+  exact ⟨M,F,hpict,Z,hZ,hγ,ho,by simpa [hp] using hb'⟩
 
 /-- Lemma 21.4 in a common integral lattice. The identification is
 available for every angular order and compatible radial order. -/
@@ -71,6 +79,6 @@ theorem large_flag (hc : X.IsHarishChandra) (hi : X.IsIrreducible)
       ∀ A : Order q, A.Presents T → Nonempty (LargeFlag G X A r) := by
   obtain ⟨D,hd,hs⟩ := External.labels hc hi hl
   obtain ⟨T,ht,hb,he,heq⟩ := integral_pairs hd.1 hs hp hw hshift
-  exact ⟨T,ht,hb,heq,fun _ ha ↦ toFlag hc hi hd hp (Blocks.saturate hd.1 hs hp hw) he hb ha⟩
+  exact ⟨T,ht,hb,heq,fun _ ha ↦ toFlag hc hi hd hp (Blocks.saturate hd.1 hs hp hw).centered he ha⟩
 
 end Upq.Aq

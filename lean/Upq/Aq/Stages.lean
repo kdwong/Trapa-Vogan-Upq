@@ -1,5 +1,4 @@
 import Upq.Aq.ConsecutiveStage
-import ClassicalFPP.RightDerivedShortExact
 
 /-! # Induction in stages in integral coordinates
 
@@ -22,16 +21,9 @@ def surround (m n : ℕ) (ha : 0 < m+n) (e : ℤ) (J : Columns) : Columns :=
 
 theorem Insertion.nontrivial {U V : Columns} {hn : 0 < p+q}
     (h : Insertion U V hn G H X Y) (hy : Nontrivial Y.V) : Nontrivial X.V := by
-  obtain ⟨P,Z,⟨_,f,_⟩,⟨e⟩⟩ := h
+  obtain ⟨P,Z,⟨_,hZ⟩,⟨e⟩⟩ := h
   by_contra! hx
-  have hz := (zero_iff Z).mpr f.symm.injective.subsingleton
-  let := HasDerivedCategory.standard (Representations.{0} P.N.ambientPair)
-  let := HasDerivedCategory.standard (Representations.{0} H.pair)
-  let := Representations.enoughInjectives P.N.ambient_bracket
-  have hm : Limits.IsZero ((P.N.rightInductionFunctor H.algebraic.preservesBracket P.N.degree).obj Z) := by
-    unfold SectionFour.RelativeNormalizedInductionData.rightInductionFunctor Representations.zuckermanDerived
-    rw [Functor.comp_obj]
-    exact Functor.map_isZero _ (P.N.normalizedCoinductionFunctor.map_isZero hz)
+  have hm := P.induction_isZero P.N.degree (hZ.isZero hx)
   exact (not_nontrivial_iff_subsingleton.mpr ((zero_iff Y).mp (hm.of_iso e))) hy
 
 theorem insertion_frame (e : ℤ) (hn : 0 < p+q) (ha : 0 < m+n) :

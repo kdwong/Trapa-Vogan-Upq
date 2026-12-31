@@ -89,7 +89,7 @@ theorem in_one_degree (V : Representations.{0} P.N.ambientPair)
   let := RowProjection.finite P
   refine (nontrivial_iff_exists_ne 0).mpr (P.N.stage.isolated_multiplicity V n T ?_ ?_)
   · intro j hj f
-    exact Classical.byContradiction fun hf ↦ hj (hz j (P.admits_of_hom T V j ⟨f,0,hf⟩))
+    exact Classical.byContradiction fun hf ↦ hj (hz j (CompactRelative.admits_of_hom (G := G) P.N.stage T V j ⟨f,0,hf⟩))
   let E := ⋀[ℂ]^n P.N.stage.compactDirections
   let := P.N.stage.exteriorCompact n
   let := corestrictRationalComodule P.N.compact.coordinate.toCoalgHom T.coaction
@@ -107,7 +107,9 @@ theorem in_one_degree (V : Representations.{0} P.N.ambientPair)
   refine ⟨z+w,?_,?_⟩
   · change coactComponent (tangentFunctional P.B D) _ = _
     change T.action (P.N.stage.compactTangent D) u = _ at hw
-    refine (P.cochain_action T n D a u).trans ?_
+    refine (CompactRelative.cochain_action (G := G) P.N.stage T n D a u).trans ?_
+    change relativeExteriorAction P.N.stage.compactLeviImage n
+      (P.N.stage.restrictedCompactPair.inclusion.rangeRestrict D) a = z • a at hz'
     rw [hz',hw,add_smul]
     exact congrArg₂ (· + ·) (TensorProduct.smul_tmul' z a u).symm
       (TensorProduct.tmul_smul w a u)

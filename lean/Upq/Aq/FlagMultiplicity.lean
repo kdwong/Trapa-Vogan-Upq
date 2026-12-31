@@ -86,8 +86,8 @@ end FlagMultiplicity
 
 theorem LargeFlag.correspondence (F : LargeFlag G X A r) (ha : A.Presents T) :
     Nonempty (Correspondence A ((W G X).adjust r)) := by
-  obtain ⟨M,F,Z,rfl,hγ,hs,hb⟩ := F
-  obtain ⟨C,he,hc,π,hf⟩ := F.picture (A := A)
+  obtain ⟨M,F,hpict,Z,rfl,hγ,hs,hb⟩ := F
+  obtain ⟨C,he,hc,π,hf⟩ := hpict
   obtain ⟨J,hj,hw⟩ := hf.pairing hc hb ha
   obtain ⟨L,hL⟩ := Space.External.simple hγ
   obtain ⟨S,_,hpos,hre⟩ := hw.normalization hc hL (fun c h ↦ (A.regular ha c h).1)

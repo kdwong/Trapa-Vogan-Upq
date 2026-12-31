@@ -1,38 +1,12 @@
-import Upq.Word
+import Upq.TraceWords
 import Upq.GradedSpan
 
-/-! # The trace theorem for the two diagonal general linear groups
-
-Use the quiver with two vertices and one arrow for each of the four
-blocks of each of X,Y,Z. A path is written by separating successive
-occurrences of Y or Z by words in X and J. Both vertex projections are
-linear combinations of I and J. The three degrees count X,Y,Z respectively. -/
+/-! # The homogeneous trace theorem for two diagonal blocks -/
 
 noncomputable section
 namespace Upq.Kernel
-
-abbrev Triple (p q : ℕ) (V : Type) := Mat p q → Mat p q → Mat p q → V
-
-inductive Path {p q : ℕ} : ℕ → ℕ → ℕ → Triple p q (Mat p q) → Prop
-  | plain {n A} : Word n A → Path n 0 0 (fun X _ _ ↦ A X)
-  | y {n m i j A F} : Word n A → Path m i j F →
-      Path (n+m) (i+1) j (fun X Y Z ↦ A X * Y * F X Y Z)
-  | z {n m i j A F} : Word n A → Path m i j F →
-      Path (n+m) i (j+1) (fun X Y Z ↦ A X * Z * F X Y Z)
-
-inductive Traces {p q : ℕ} : ℕ → ℕ → ℕ → Triple p q ℂ → Prop
-  | constant (c : ℂ) : Traces 0 0 0 (fun _ _ _ ↦ c)
-  | mul {n m i j k l A F} : Path n i j A → Traces m k l F →
-      Traces (n+m) (i+k) (j+l) (fun X Y Z ↦ Matrix.trace (A X Y Z) * F X Y Z)
-
 open Finset TensorPair Upq.Compact
 variable {p q : ℕ}
-
-/-- Infinitesimal invariance under simultaneous changes of basis. -/
-def Simultaneous (F : Triple p q ℂ) : Prop :=
-  ∀ a b : Index p q, sign a = sign b → ∀ X Y Z,
-    HasDerivAt (fun t : ℂ ↦ F (X + t • direction a b X)
-      (Y + t • direction a b Y) (Z + t • direction a b Z)) 0 0
 
 private def pairWith (Y : Mat p q) (B : Index p q → Index p q → ℂ) :=
   ∑ i, ∑ j, Y i j * B i j
@@ -134,13 +108,38 @@ end Upq.Kernel
 namespace Upq.External
 open Upq.Kernel
 
-/-- Le Bruyn–Procesi, in the scalar polynomial realization for the two
-vertices. The group is connected, so invariance is tested on its Lie
-algebra. The degrees in the cycle expression are unrestricted. -/
-axiom traceGenerators {p q n : ℕ} (L : Kernel.Polynomial p q)
+/-- Simultaneously invariant homogeneous coefficients are linear
+combinations of products of traces of words in the three arguments and J. -/
+theorem traceGenerators {p q n : ℕ} (L : Kernel.Polynomial p q)
     (hh : ∀ i j l k, Homogeneous n (fun X ↦ L X i j l k))
     (he : Simultaneous (marked L)) :
-    marked L ∈ Submodule.span ℂ {F | ∃ r s u, Traces r s u F}
+    marked L ∈ Submodule.span ℂ {F | ∃ r s u, Traces r s u F} := by
+  let S := Submodule.span ℂ {F : Triple p q ℂ | ∃ r s u, Traces r s u F}
+  obtain ⟨C,hc,hf⟩ := Invariant.invariant_coefficient closed_sign block_adj block_central
+    (Triple.polynomial L hh) (by
+      intro E h z
+      obtain ⟨a,b,hab,rfl⟩ := h
+      refine ⟨fun t ↦ (z.1 + t • direction a b z.1,z.2.1 + t • direction a b z.2.1,
+        z.2.2 + t • direction a b z.2.2),?_,he a b hab _ _ _⟩
+      rintro t (i|(_|_)) <;> rfl)
+  have hm := Invariant.expand (S.comap Triple.curry) Triple.isPath
+    (Submodule.subset_span ⟨0,0,0,.constant 1⟩) Triple.isPath_mul
+    (by
+      intro A ha f h
+      obtain ⟨r,s,u,ha⟩ := ha
+      change Triple.curry f ∈ S at h
+      let M : Triple p q ℂ →ₗ[ℂ] Triple p q ℂ :=
+        ⟨⟨fun g X Y Z ↦ Matrix.trace (A (X,Y,Z)) * g X Y Z,
+          fun _ _ ↦ by ext; exact mul_add _ _ _⟩,
+          fun c g ↦ by funext X Y Z; simp [mul_left_comm]⟩
+      have hm : S ≤ S.comap M := by
+        apply Submodule.span_le.mpr
+        rintro g ⟨_,_,_,hg⟩
+        exact Submodule.subset_span ⟨_,_,_,Traces.mul ha hg⟩
+      exact hm h)
+    (L := Triple.factors n) Triple.letter_path hc
+  rw [hf] at hm
+  exact hm
 
 /-- The component of degree (n,1,1) of the scalar invariant. -/
 theorem traceTheorem {p q n : ℕ} (L : Kernel.Polynomial p q)

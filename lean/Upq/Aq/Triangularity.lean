@@ -81,10 +81,10 @@ theorem flag_exists (G : UnitaryPair p q) (hp : p = q+h) (hb : Bounded D r h)
     (ha : A.Presents D) : ∃ Y, Nonempty (LargeFlag G Y A r) := by
   have hγ := translate_antitone ha.2.1 r
   have hb' := hb.angular ha
-  obtain ⟨M,⟨F⟩,ho⟩ := A.flag_lowest G hp hγ hb' ha.2.2
-  obtain ⟨C,_,hr,_⟩ := F.picture (A := A)
+  obtain ⟨M,F,hpict,ho⟩ := A.flag_lowest G hp hγ hb' ha.2.2
+  obtain ⟨C,_,hr,_⟩ := id hpict
   obtain ⟨Z⟩ := UnitaryPair.some_quotient F.hc (Picture.occurs hr F.hc hγ)
-  exact ⟨Z.Y,⟨M,F,Z,rfl,hγ,ho,by simpa [hp] using hb'⟩⟩
+  exact ⟨Z.Y,⟨M,F,hpict,Z,rfl,hγ,ho,by simpa [hp] using hb'⟩⟩
 
 theorem prescribed (hi : Square q I) (hw : Cover p q I w k) (he : entries I = endpoints D)
     (hx : Produces G (I ++ [w]) D k) (ha : A.Presents D) :

@@ -1524,7 +1524,9 @@
     "LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.SmoothInducedCompactAction": "e7b57fb95a015c44808c79f9868a3c274c6ee3bf0b655a9a2e59b4e0fc2b1aaa",
     "LanglandsLean.RepresentationTheory.HarishChandra.Duality.Contragredient": "5dce46367253e569961a07693aa8adb88521b9e246cc7c9976da2c89a1b08f24",
     "LanglandsLean.RepresentationTheory.HarishChandra.Duality.DualSeparation": "e979cfd84ebe81addeafe6c3875d3572c2f3ab65fb446a5348aeb93b30c77972",
+    "LanglandsLean.RepresentationTheory.HarishChandra.Duality.DualSimplicity": "18c767492ab81a2a290a260587d62d884805ec6bf4610ed8d89fad9d493e7c48",
     "LanglandsLean.RepresentationTheory.HarishChandra.Duality.FinitePart": "e7bd5a30c685cd10bb6b9cfd4e8ef2ee16cc655703ac41191e9d5eeb7ef7e7be",
+    "LanglandsLean.RepresentationTheory.HarishChandra.Duality.SimpleSocle": "cc0bda2dc30ec8a253d20763bfb4193b84a9e71296ed58cb7de2aad7e9716246",
     "LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.Enveloping": "f6bd4462e65082be62c7438a601e67b6c6a9feacfeb58ef9720154a5637ea93a",
     "LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.EnvelopingLocalNilpotence": "d784b93533788c3267958bec3f06cb5713d30c9e4a53eaaaa05cf3d5e2940c2b",
     "LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.EnvelopingSymmetrization": "eed1e6923d469211e44be8cf0443acaa8c9c343ec5ecd9b96582ad05c7b13a36",
@@ -1532,6 +1534,8 @@
     "LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.EnvelopingTriangularProjection": "faad9d69b95989d35918a3f439bc9d705dc642bc3a81136ce68a3ca59ae495f3",
     "LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.Noetherian": "1647863d5b10a756698eb433519c8b5cc74470e20707d382f60ec9c9302d6a1a",
     "LanglandsLean.RepresentationTheory.HarishChandra.Finiteness.JointChains": "784f6fb55a31e8cf71ae8eb0e7d2631542334db958c3205e6e1901345a12df9c",
+    "LanglandsLean.RepresentationTheory.HarishChandra.Finiteness.LieGeneration": "35de992968f7b50bac35465c5a323f725991f1f55705dfbe6e800d0bba7d9201",
+    "LanglandsLean.RepresentationTheory.HarishChandra.Finiteness.SubmoduleLieGeneration": "e9dbcfb907e5e4255f258040aec4a79aa9ea82a79b99a5ca0f14a0018513be6e",
     "LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.CartanKillingProjection": "91d4519e89f069c85d4da2673407fc4f468f962c93d13561c0065a073133327e",
     "LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.CartanKillingWeyl": "5d948aee17ac0650321d81fa73bd13a509e86553e2e1fcd71ab7495b13bebc1a",
     "LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.HarishChandraProjection": "dc3b367ea127a85e731f4e3bdea3d3d9dbf9b83fafa337e4d67d57ea99faacf1",
@@ -1582,6 +1586,7 @@
     "LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.InfinitesimalCharacterLieEquiv": "bbf86fe5801a96c33b15ca94dfe16293e545c5fe05fbc510fa6c38bb173fb783",
     "LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.InfinitesimalCharacterOrbitSeparation": "77777c344f4ba8b040da62fea0733f02441d112da3f1038f67f16bc8a10e0123",
     "LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.InfinitesimalCharacters": "88477a7f53e0348b7b2662223a1aeca176c1021c888462fd1b5f2736bdb40c16",
+    "LanglandsLean.RepresentationTheory.HarishChandra.IntertwiningOperators.WeakIntegral": "c62b20ad67acde36a703516d1b580a3944e274639480677ae80fb9f69c1b34f2",
     "LanglandsLean.RepresentationTheory.HarishChandra.KTypes.ActualNormalizerMultiplicity": "4adbac8e0527defb925d5cb95de5317fbcf77d5970de2d113eb480d8696959b0",
     "LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactComponentMultiplicity": "fd3863fd6fb40177dee3437d0da8805abe335631ef4b50f09bfde835f64f94a0",
     "LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityIrreducibility": "ecda85e230666c16a0b0b8bd0df3b9a358bbee74fd6e99dd72e412b316571e4b",
@@ -2021,6 +2026,6 @@
   },
   "toolchain": "leanprover/lean4:v4.33.0",
   "manifest": "cea0474fd296d818434ab47a006d1815bc592a9559aac839281e5a6c0119bde2",
-  "audit": "e245f73c6d45920f9c703f8809686b8604297fd178d4dab86a0d93bbbd3913de",
-  "root": "541bb2d87f97bcd1ec169c1d95933a91087cf493a6165f3cfd5b25a055b18b57"
+  "audit": "41cb90309ed20b9d39db139fd6d6f462761cc490cbaf173e16d0b2d91ee9b938",
+  "root": "4e594b408fde6dae8758b6c7b2e36ecc9cb81100f7caf5fe199e58ca0c006dea"
 }

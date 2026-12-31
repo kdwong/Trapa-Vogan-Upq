@@ -1,4 +1,5 @@
-import Upq.Aq.NestedDeterminant
+import Upq.Aq.LeviIdentification
+import Upq.Aq.SingleRow
 
 /-! # Induction in stages for compatible parabolics -/
 noncomputable section
@@ -98,10 +99,23 @@ theorem mediocre {X : Representations.{0} G.pair} (h : Signature J p q) (ha : Ad
   obtain ⟨P,Z,hz,he⟩ := hi
   exact (trapa P Z h (admissible_iff_mediocre.mp ha) hz).2 he hn
 
-/-- Vogan, Proposition 6.3.6, pp. 351–353, right induction in stages. Concentration leaves
-one row of the spectral sequence. There is no range condition on the
-outer induction. -/
-axiom inductionInStages {P : Parabolic H A} {Q : Parabolic H B}
+/-- The spectral sequence for normalized right induction in stages
+(Vogan, Proposition 6.3.6). Each inner degree is tensored with the
+character on the unchanged blocks. -/
+axiom stageSequence {P : Parabolic H A} {Q : Parabolic H B}
+    {R : Parabolic G I} {k : Fin B.length} {u : Within Q.layout k p q}
+    (h : Compatible P Q R u) {Z : Representations.{0} P.pair} {W : Representations.{0} R.pair}
+    (hz : P.character Z) (hw : R.character W) :
+    ∃ E : E₂CohomologicalSpectralSequenceNat (Representations.{0} H.pair),
+      FirstQuadrant.Abuts E (fun n ↦
+        (P.N.rightInductionFunctor H.algebraic.preservesBracket n).obj Z) ∧
+      ∀ j : ℕ, ∃ V : Representations.{0} Q.pair,
+        Within.Product G Q u ((R.N.rightInductionFunctor G.algebraic.preservesBracket j).obj W) V ∧
+        ∀ i : ℕ, Nonempty ((E.page 2).X (i,j) ≅
+          (Q.N.rightInductionFunctor H.algebraic.preservesBracket i).obj V)
+
+/-- Concentration for the inner induction suffices in every outer range. -/
+theorem inductionInStages {P : Parabolic H A} {Q : Parabolic H B}
     {R : Parabolic G I} {k : Fin B.length} {u : Within Q.layout k p q}
     (h : Compatible P Q R u) {Z : Representations.{0} P.pair} {W : Representations.{0} R.pair}
     {X : Representations.{0} G.pair} {V : Representations.{0} Q.pair}
@@ -109,7 +123,18 @@ axiom inductionInStages {P : Parabolic H A} {Q : Parabolic H B}
     (he : Nonempty (X ≅ (R.N.rightInductionFunctor G.algebraic.preservesBracket R.N.degree).obj W))
     (hv : Within.Product G Q u X V) :
     Nonempty ((P.N.rightInductionFunctor H.algebraic.preservesBracket P.N.degree).obj Z ≅
-      (Q.N.rightInductionFunctor H.algebraic.preservesBracket Q.N.degree).obj V)
+      (Q.N.rightInductionFunctor H.algebraic.preservesBracket Q.N.degree).obj V) := by
+  obtain ⟨E,hs,hE⟩ := stageSequence h hz hw
+  have row : FirstQuadrant.OneRow E R.N.degree := by
+    intro i j hj
+    obtain ⟨L,hl,he⟩ := hE j
+    exact (Q.induction_isZero i (hl.isZero (hc j hj))).of_iso (he i).some
+  obtain ⟨L,hl,hL⟩ := hE R.N.degree
+  obtain ⟨f⟩ := hl.iso hv he.some.symm
+  obtain ⟨e⟩ := row.collapse hs Q.N.degree
+  rw [h.degree]
+  exact ⟨e ≪≫ (hL Q.N.degree).some ≪≫
+    (Q.N.rightInductionFunctor H.algebraic.preservesBracket Q.N.degree).mapIso f⟩
 
 end External
 end Upq.Aq
