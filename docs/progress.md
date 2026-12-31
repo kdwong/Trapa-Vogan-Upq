@@ -4,7 +4,7 @@ The source is the reviewed manuscript dated 14 December 2026. The proof of Theor
 
 ## Assumptions and references
 
-The [catalogue](knowledge/paper/admissions.md) has one entry for each of the 22 project axioms, with its [statement printed by Lean](../lean/verification/axiom-statements.txt). The [proved results](knowledge/paper/Justification.md#compact-representation-theorems) include the fifteen compact representation theorems and the compact multiplicity formula, all proved without project axioms. Adjacent flag exchange follows from the common compact picture and the existence of a flag. The [dependence of the main results](knowledge/paper/dependence.md) includes the role of the list criterion in each proof.
+The [catalogue](knowledge/paper/admissions.md) has one entry for each of the 22 project axioms, with its [statement printed by Lean](../lean/verification/axiom-statements.txt). The [proved results](../lean/verification/axiom-statements.txt#L174) include the fifteen compact representation theorems and the compact multiplicity formula, all proved without project axioms. The [dependence of the main results](knowledge/paper/dependence.md) includes the role of the list criterion in each proof.
 
 ## Proof simplification before the highest weight proofs
 

@@ -50,7 +50,7 @@ For a character of exponents $`e_i`$, the restored infinitesimal character of th
 ## X · Classical representation theory
 <!-- 82–118 | A | external -->
 
-Use Knapp–Vogan for the good range, weakly fair unitarity, induction in stages, the tensor identity and the compact Euler pairing. Use Trapa's vanishing and irreducibility theorem for characters in the mediocre range. For real infinitesimal character use the block parameters, the two induction descriptions and the partition of the parameters in Wong–Zhang. The compact character formulas and the tensor identity for normalized real induction are assumed in the specified normalizations. The one-box rule and the compact multiplicity formula for paired flags are proved in Lean.
+Use Knapp–Vogan for the good range, weakly fair unitarity, induction in stages, the tensor identity and the compact Euler pairing. Use Trapa's vanishing and irreducibility theorem for characters in the mediocre range. For real infinitesimal character use the block parameters, the two induction descriptions and the partition of the parameters in Wong–Zhang. The compact character formulas and the tensor identity for normalized real induction are assumed in the specified normalizations. The one-box rule and the compact multiplicity formula for the normalized principal series are proved in Lean.
 
 Both proofs assume the standard algebraic pair, the contraction theorem for vectors and covectors, and four results on principal series. The compact highest weight theorems are proved in Lean.
 
@@ -232,7 +232,7 @@ Record the multiset of positive real exponents with their compact characters and
 **Theorem 1.3.** Let $`X`$ be an irreducible Harish–Chandra module for $`U(p,q)`$ whose infinitesimal character belongs to $`\rho_{p+q}+\mathbb Z^{p+q}`$ up to permutation. Then $`X`$ is unitarizable if and only if there are a $`\theta`$-stable parabolic and a one-dimensional unitary character in the weakly fair range such that
 $$X\simeq A_{\mathfrak q}(\lambda).$$
 
-**Proof.** The weakly fair unitarity theorem proves the converse. For the forward direction, the compact case follows from the compact flag construction. Otherwise choose $`M`$ as in Lemma 30.1 and the exterior signature estimate. The enlarged module is irreducible and unitary in the good range. It has nonzero upper invariants and $`q+2p>2p`$. The scalar-row case gives a weakly fair presentation. Removing the exterior strings produces $`V`$ as above. Cancellation at this same $`M`$ gives $`X\simeq V`$, hence the required presentation. $`\square`$
+**Proof.** The weakly fair unitarity theorem proves the converse. For the forward direction, the compact case follows by cohomological induction from a Borel subalgebra. Otherwise choose $`M`$ as in Lemma 30.1 and the exterior signature estimate. The enlarged module is irreducible and unitary in the good range. It has nonzero upper invariants and $`q+2p>2p`$. The scalar-row case gives a weakly fair presentation. Removing the exterior strings produces $`V`$ as above. Cancellation at this same $`M`$ gives $`X\simeq V`$, hence the required presentation. $`\square`$
 
 **Corollary 1.4.** Under the hypotheses and normalization of Theorem 1.1, the first signature tests, unitarizability and a nonzero weakly fair character presentation are equivalent.
 

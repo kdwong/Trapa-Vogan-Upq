@@ -83,8 +83,9 @@ def catalogue():
 
 def check_dependencies(recorded, counts):
     with (REPORT / "theorems.tsv").open(encoding="utf-8-sig", newline="") as f:
-        table = {r["theorem"]: set(filter(None, r["assumptions"].split(", ")))
-                 for r in csv.DictReader(f, delimiter="\t")}
+        rows = list(csv.DictReader(f, delimiter="\t"))
+        modules = {r["theorem"]: r["module"] for r in rows}
+        table = {r["theorem"]: set(filter(None, r["assumptions"].split(", "))) for r in rows}
     printed = (REPORT / "dependencies.txt").read_text("utf-8-sig")
     for title, name in RESULTS.items():
         match = re.search(rf"^'{re.escape(name)}' depends on axioms: \[([^\]]*)\]", printed, re.M)
@@ -102,13 +103,10 @@ def check_dependencies(recorded, counts):
     require(set(recorded) == table["Upq.corollary14"] ==
             (table["Upq.theorem11"] | table["Upq.theorem13"]), "Check union of assumptions")
     require(all(name in table for name in PROVED.values()), "Missing former axiom as theorem")
-    proofs = (CATALOGUE.parent / "Justification.md").read_text("utf-8-sig")
     for num, name in PROVED.items():
-        match = re.search(r"\[" + chr(96) + re.escape(name) + chr(96) + r"\]\(([^#]+)#L(\d+)\)", proofs)
-        require(match, f"Missing theorem location for {name}")
-        source = (CATALOGUE.parent / match[1]).resolve()
-        decl = source.read_text("utf-8-sig").splitlines()[int(match[2])-1].split()
-        require(decl[0] == "theorem" and name.endswith("." + decl[1]), f"Check {name}")
+        source = ROOT.joinpath(*modules[name].split(".")).with_suffix(".lean")
+        decls = re.findall(r"^theorem\s+([\w.]+)", source.read_text("utf-8-sig"), re.M)
+        require(any(name.endswith("." + decl) for decl in decls), f"Check {name} in {source}")
         if num != 27:
             require(not table[name], f"Unexpected project assumptions for {name}")
     require(table[PROVED[27]] == {"Upq.External.flag", "Upq.External.compactModel"},

@@ -1,17 +1,7 @@
 # Logical dependence of the principal results
 
-The manuscript *First Signatures and Unitarity for U(p,q)* (14 December 2026)
-is the text being formalized. The [catalogue](admissions.md) uses its section
-numbers to locate arguments. The external bibliography lists other works.
-In particular, [Trapa’s 2001 paper](https://www.math.utah.edu/~ptrapa/newestaql.pdf)
-and [Knapp–Vogan’s 1995 book](https://www.math.stonybrook.edu/~aknapp/books/kv.html)
-are distinct from the manuscript.
-
-**Conclusion.** Neither principal theorem is used to prove the other.
-Both use the independently proved list assertion of Theorem 18.1.
-No circular use of a principal conclusion was found in the 22 assumptions.
-The results remain conditional on those assumptions, including the
-specializations distinguished in the catalogue.
+Theorems 1.1 and 1.3 both use Theorem 18.1 for lists. Neither uses the other.
+Corollary 1.4 combines the two equivalences.
 
 ## Which assumptions are used
 
@@ -20,28 +10,12 @@ They include hypotheses used through intermediate theorems.
 
 | Scope | Entries | Mathematical content |
 | --- | --- | --- |
-| Both theorems | 1, 3, 5, 7, 9, 10 | The standard pair, contractions of vectors and covectors, flag existence, tempered blocks, survival in quotients and the compact picture |
+| Both theorems | 1, 3, 5, 7, 9, 10 | The standard pair, contractions of vectors and covectors, existence of the [normalized principal series](admissions.md#5-existence-of-the-normalized-principal-series), tempered blocks, survival in quotients and the compact picture |
 | Theorem 1.1 only | 2, 4, 6, 8 | Traces of cycles, the oscillator representation, support of a compact type and continuous parameters |
 | Theorem 1.3 only | 11–22 | Cohomological induction, block parameters, Euler characters and tensor identities |
 
-All eight formulations of Theorem 1.3 have the same dependencies. Corollary 1.4 uses the union.
-The [highest weight results](Justification.md#compact-representation-theorems) and the
-[compact multiplicity formula](../../../lean/Upq/CompactReciprocity.lean#L63) use no project axioms.
-
-| Result | Earlier results used | Project axioms, counted transitively |
-| --- | --- | ---: |
-| [Theorem 18.1 for lists](../../../lean/Upq/ListCriterion.lean#L9) | [Compact criterion](../../../lean/Upq/ConcreteCriterion.lean#L22) and [deletion](../../../lean/Upq/ExtremeTests.lean#L76) | 6 |
-| [Theorem 1.1](../../../lean/Upq/Main.lean#L19) | Theorem 18.1 and the reduction to upper invariants | 10 |
-| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean#L54) | Theorem 18.1 in the separation argument, character induction and the rank reduction | 18 |
-| [Corollary 1.4](../../../lean/Upq.lean#L24) | Theorems 1.1 and 1.3 | 22 |
-
-The counts include declarations used in types, definitions and proofs.
-The [axiom report](../../../lean/verification/dependencies.txt) and
-[theorem dependencies](../../../lean/verification/theorems.tsv)
-record the assumptions. The relations between the theorems were checked
-separately by following references in their types and proof terms, including
-auxiliary declarations. A reference to the **statement** of a theorem as
-the conclusion of a reduction must be distinguished from invoking its proof.
+All eight formulations of Theorem 1.3 have the same [dependencies](../../../lean/verification/dependencies.txt).
+The [list criterion](../../../lean/Upq/ListCriterion.lean#L9) uses precisely the six shared assumptions.
 
 ## The converse in §19
 
@@ -54,8 +28,7 @@ Section 19 explains that Theorem 1.1 in all ranks would imply (26).
 Using that implication to supply (26) in §20 would be circular.
 The actual [proof of (26)](../../../lean/Upq/ConcreteCriterion.lean#L22)
 uses the argument by least length and [deletion of an extreme row](../../../lean/Upq/ExtremeTests.lean#L76).
-It uses neither principal theorem. Its project axioms are precisely
-entries 1, 3, 5, 7, 9 and 10.
+It uses neither principal theorem.
 
 For Theorem 1.1, the [reduction](../../../lean/Upq/Reduction.lean#L13)
 transports a negative square together with the first tests. In compact
@@ -127,14 +100,13 @@ The full index equality of Proposition 3.1 is unnecessary for this deduction.
 
 **Entries 6 and 8–10.** The [support assumption](../../../lean/Upq/Parabolic.lean#L129)
 precedes the [partial-sum inequalities](../../../lean/Upq/Parabolic.lean#L143).
-The flag assumptions supply the constituent and individual operators.
+Entries 8–9 identify the quotient containing the lowest type. Entry 10 supplies the intertwining operators.
 [Knapp–Stein, Proposition 7.1(i)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=30)
 concerns unnormalized intertwiners. Proposition 8.5(v) concerns normalized
 operators at imaginary parameters and cannot justify the real specialization.
 The [homogeneous coefficient identities](../../../lean/Upq/PlaneCoefficients.lean#L9)
 follow from [regular radial integrals and a common limiting scalar](../../../lean/Upq/FlagIntertwiners.lean#L70).
-[Adjacent flags](../../../lean/Upq/AdjacentFlags.lean#L77) are handled in that
-same compact picture. The [normalization](../../../lean/Upq/PlaneCoefficients.lean#L24)
+[Interchanging consecutive inducing factors](../../../lean/Upq/AdjacentFlags.lean#L77) uses the same compact picture. The [normalization](../../../lean/Upq/PlaneCoefficients.lean#L24)
 and [comparison of forms on the quotient](../../../lean/Upq/OppositionForm.lean)
 are proved separately.
 

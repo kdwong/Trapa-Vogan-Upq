@@ -39,7 +39,7 @@ The [catalogue of assumptions](docs/knowledge/paper/admissions.md) distinguishes
 published results from the additional identifications assumed in Lean.
 The [statements printed by Lean](lean/verification/axiom-statements.txt)
 include the implicit hypotheses. The 22 entries correspond one-to-one
-to these axioms. The [proved results](docs/knowledge/paper/Justification.md#compact-representation-theorems)
+to these axioms. The [proved results](lean/verification/axiom-statements.txt#L174)
 include all fifteen highest weight and compact representation statements
 of the original review. They use no project axioms. The proofs use
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632/TauCeti/Algebra/Lie/GeneralLinear),

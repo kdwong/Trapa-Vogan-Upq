@@ -1,21 +1,9 @@
 # Assumptions and references
 
-Each of the **22 project axioms** has one entry below, with a link to its
-declaration, its full statement printed by Lean and its external references.
-See the [dependence of the principal results](dependence.md#which-assumptions-are-used) for the hypotheses of each theorem.
-
-**Reference** identifies the published result. **Specialization** explains its
-application here. **Additional assumption** specifies what is required beyond
-the cited statement. The [mathematical justifications](Justification.md)
-use the same numbering as this catalogue.
-
-The manuscript *First Signatures and Unitarity for U(p,q)*, dated
-14 December 2026, supplies the numbering of the results being formalized.
-**Manuscript location** records where the corresponding material occurs in
-that text. It supplies no independent justification for an axiom.
-See [Logical dependence of the principal results](dependence.md) for the
-two directions of Theorem 1.3, the use of Theorem 18.1, and the scope of
-the assumptions in §§3, 5, 22 and 23.
+The 22 assumptions below are numbered as in the [justifications](Justification.md)
+and [logical dependencies](dependence.md#which-assumptions-are-used).
+Each entry links to the full Lean statement. Manuscript locations refer to
+*First Signatures and Unitarity for U(p,q)* (14 December 2026) and serve only to locate the argument.
 
 | Result | Project axioms used |
 | --- | ---: |
@@ -23,12 +11,8 @@ the assumptions in §§3, 5, 22 and 23.
 | [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), each of its eight forms | 18 |
 | [Corollary 1.4](../../../lean/Upq.lean) | 22 |
 
-Theorems 1.1 and 1.3 have 6 axioms in common. The corollary uses their union.
-The standard logical axioms `propext`, `Classical.choice`, and
-`Quot.sound` are outside these counts. The [actual types printed by Lean](../../../lean/verification/axiom-statements.txt) include the implicit section variables.
-The [Lean dependency report](../../../lean/verification/dependencies.txt)
-and the [theorem dependencies](../../../lean/verification/theorems.tsv)
-give the transitive dependencies.
+The two theorems share six assumptions. The [counts](../../../lean/verification/dependencies.txt)
+exclude the logical axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Contents
 
@@ -43,46 +27,31 @@ give the transitive dependencies.
 
 ## Compact groups and highest weights
 
-[The algebraic construction and proofs of Lemmas 1–2](Justification.md#compact-representations-and-invariant-theory).
-
 ### 1. The algebraic pair for $`U(p,q)`$
 
-For every pair of nonnegative integers $`p,q`$, there exists a
-[`UnitaryPair p q`](../../../lean/Upq/Statement.lean#L23). For example, the proof of
-[`exists_rank`](../../../lean/Upq/Realization.lean#L47) uses this assertion to choose a
-pair in a larger rank. No maximality condition occurs in the definition.
+For all nonnegative integers $`p,q`$, the [algebraic Harish–Chandra pair](../../../lean/Upq/Statement.lean#L23)
+with Lie algebra $`\mathfrak{gl}_{p+q}(\mathbb C)`$ and compact complexification
+$`\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$ exists in the stated coordinates.
 
 **Lean declaration.** [`Upq.External.standardPair`](../../../lean/Upq/StandardPair.lean#L9). [Printed type](../../../lean/verification/axiom-statements.txt#L1).
 
-**Reference.**
-For the classical matrix group, the block diagonal subgroup
-$`U(p)\times U(q)`$ is a maximal compact subgroup of $`U(p,q)`$.
-[Kobayashi, §2.3, p. 22](https://www.ms.u-tokyo.ac.jp/~toshi/texpdf/18-Memoirs92.pdf#page=26)
-states this identification for $`p,q\geq 1`$. See also
-[Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Proposition 7.19(a), p. 448](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=466)
-for the general reductive group theorem. The [matrix proof](Justification.md#maximal-compact-subgroup)
-also covers zero ranks.
+**Reference.** For the block diagonal maximal compact subgroup $`K=U(p)\times U(q)`$,
+see [Kobayashi, §2.3, p. 22](https://www.ms.u-tokyo.ac.jp/~toshi/texpdf/18-Memoirs92.pdf#page=26)
+and [Knapp, Proposition 7.19(a), p. 448](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=466).
+For the compact types see [Etingof, Theorem 25.17](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138)
+and [§27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=147).
 
-For the compact types, see [Etingof](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138),
-Theorem 25.17 and [§27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=147),
-on the classification of simple modules of the semisimple factors and the passage
-to general linear groups. [Wong–Zhang](https://arxiv.org/html/2401.15660v3), Theorem 2.3(a)–(b),
-identifies $`\lambda_a`$-data with compact types.
-
-**Additional assumption.** The [algebraic construction](Justification.md#algebraic-pair)
-requires an ABPTV presentation, the Hopf
-algebra of the compact complexification, block matrix coordinates and real involutions,
-a continuous separating family of real points, and simple comodules with the prescribed
-highest characters exhausting the compact types. The [FPP context](../../../lean/vendor/FPP/ClassicalFPP/ExternalUnitarySignatures.lean#L27)
-also contains tangent representations and an assignment of representations to block data, irreducible and
-Harish–Chandra for valid data. No bijection for this assignment is required. The compact
-group supplying real points need not itself be identified with $`U(p)\times U(q)`$.
+**Additional assumption.** The [algebraic construction](Justification.md#the-algebraic-pair) requires the ABPTV presentation, the real Hopf algebra,
+the block inclusions and involutions, a compact group of separating real points,
+and all simple compact types with their highest characters. The
+[FPP data](../../../lean/vendor/FPP/ClassicalFPP/ExternalUnitarySignatures.lean#L27)
+include both tangent actions and an irreducible Harish–Chandra module for each
+valid block datum. The identification of a given module by its datum is a
+separate assumption in [entry 15](#15-block-data-for-a-simple-module-of-real-infinitesimal-character).
 
 **Manuscript location.** §1, notation for the group and its compact types.
 
 ## Invariant theory
-
-[The two quiver specializations following Lemma 2](Justification.md#compact-representations-and-invariant-theory).
 
 ### 2. Traces of oriented cycles
 
@@ -221,39 +190,47 @@ The limit and sign transfer are proved separately.
 
 ## Normalized real parabolic induction
 
-[The proof for arbitrary flags and the closed chamber](Justification.md#the-ordinary-principal-series).
+### 5. Existence of the normalized principal series
 
-### 5. Existence of the normalized complete-flag module
+Let $`p\geq n\geq0`$ be integers. In $`\mathbb C^{p+n}`$ with the standard Hermitian form of signature $`(p,n)`$, pair each negative
+coordinate vector $`b_i`$ with a distinct positive coordinate vector $`a_i`$.
+Put $`x_i=(a_i+b_i)/\sqrt2`$ and $`y_i=(a_i-b_i)/\sqrt2`$.
+A permutation $`\sigma`$ of $`0,\ldots,n-1`$ determines the complete isotropic flag
 
-For every $`p\ge n`$, integral angular weight $`\gamma`$, real exponent vector
-$`\nu`$ and permutation $`\sigma`$, there exist a Harish–Chandra module, a
-choice of paired axes and an evaluation functional satisfying the
-[compact universal property](../../../lean/Upq/FlagCoordinates.lean#L40) and
-[parabolic differential](../../../lean/Upq/NormalizedFlag.lean#L19).
-No chamber condition is imposed.
+$$
+0=F_0\subset F_1\subset\cdots\subset F_n,\qquad
+F_j=\mathrm{span}_{\mathbb C}\{x_{\sigma(k)}:0\leq k<j\}.
+$$
+
+Thus $`F_j`$ has dimension $`j`$ and the form vanishes on $`F_j\times F_j`$.
+Let $`P_\sigma`$ be the subgroup of $`U(p,n)`$ preserving every $`F_j`$.
+
+For $`g\in P_\sigma`$ let $`z_{\sigma(j)}(g)`$ denote its scalar action on the line
+$`F_{j+1}/F_j`$. Given angular weights $`\gamma\in\mathbb Z^n`$ and real exponents
+$`\nu\in\mathbb R^n`$, write $`I_\sigma(\gamma,\nu)`$ for the Harish–Chandra module
+of the normalized principal series induced from the character
+
+$$
+\chi_{\gamma,\nu}(g)=\prod_{i=0}^{n-1}
+\left(\frac{z_i(g)}{|z_i(g)|}\right)^{\gamma_i}|z_i(g)|^{2\nu_i}.
+$$
+
+**Assumption.** For every algebraic pair of ranks $`p,n`$ and all $`\gamma,\nu,\sigma`$,
+there exists a [realization](../../../lean/Upq/NormalizedFlag.lean#L38) of this principal series.
+It consists of a choice of paired coordinates, a Harish–Chandra module and a functional
+representing evaluation at the identity. The functional satisfies
+[compact Frobenius reciprocity](../../../lean/Upq/FlagCoordinates.lean#L40)
+and the [differentiated transformation law](../../../lean/Upq/NormalizedFlag.lean#L19).
 
 **Lean declaration.** [`Upq.External.flag`](../../../lean/Upq/ParabolicParameters.lean#L40). [Printed type](../../../lean/verification/axiom-statements.txt#L24).
 
 **Reference.** [Vogan, Definition 4.1.11, Proposition 4.1.12 and (4.1.13)–(4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80)
 give normalized induction and compact restriction. Inversion changes right covariance
-into left covariance. For $`i=\sigma(j)`$ with $`j`$ numbered from zero, the
-$`x_i`$ and $`y_i`$ lines occupy opposite positions in the ordered flag.
-The half-sum of the nilradical roots has coefficients
-$`\pm(p+n-1-2j)/2`$ there. Adding the character differentials
-$`\gamma_i/2\pm\nu_i`$ gives the two diagonal entries used in Lean.
-[Wong–Zhang, §2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=7)
+to left covariance. [Wong–Zhang, §2.2, Method II](https://arxiv.org/pdf/2401.15660v3#page=7)
 specifies the character $`J_1(\gamma_i,2\nu_i)`$.
 
-**Additional assumption.** Existence with these coordinates for each
-[unitary pair](../../../lean/Upq/Statement.lean#L23). Identifying *every*
-[flag](../../../lean/Upq/NormalizedFlag.lean#L38) with the ordinary induced module is
-a further step in entries 7–10. For fixed axes, evaluation represents the
-same functor on finite-dimensional compact modules. One must assemble the
-resulting isomorphisms on finite submodules, then use the parabolic differential
-and compact equivariance to identify the full Lie actions. A change of axes
-also requires conjugation. [Evaluation on lower types](../../../lean/Upq/CompactFrobenius.lean)
-alone does not prove this uniqueness. The comparison of Lie actions requires
-matching ordered parameters. See the [principal series conventions](Justification.md#the-ordinary-principal-series).
+[Lemma 6](Justification.md#the-ordinary-principal-series) identifies every such
+realization with $`I_\sigma(\gamma,\nu)`$.
 
 **Manuscript location.** §§5.1–5.2.
 
@@ -304,11 +281,10 @@ are proved in Lean.
 
 ### 7. The irreducible tempered module at zero radial parameter
 
-For every [ordered block datum](../../../lean/Upq/UpperTrapezoids.lean#L20) with zero residual
-weight and dominant rows $`\tau=(B.\mathrm{top}\mid B.\mathrm{bottom})`$, every
-flag with the given angular labels and zero radial parameters is irreducible
-and has $`\tau`$ as a lowest compact type, in every order. The upper row need
-not vanish.
+For each [ordered block datum](../../../lean/Upq/UpperTrapezoids.lean#L20) with zero residual
+weight, let $`\gamma`$ be its angular labels and $`\tau`$ its two dominant rows.
+For every permutation $`\sigma`$, each realization of $`I_\sigma(\gamma,0)`$
+is irreducible and has $`\tau`$ as a lowest compact type. The upper row may be nonzero.
 
 **Lean declaration.** [`Upq.External.temperedBlocks`](../../../lean/Upq/ParabolicParameters.lean#L46). [Printed type](../../../lean/verification/axiom-statements.txt#L35).
 
@@ -318,8 +294,7 @@ The parity conditions here give rectangles and upper trapezoids only.
 Thus $`r=0`$, and Method II leaves a compact factor with trivial highest weight.
 
 **Additional assumption.** Agreement of the two block constructions, including
-the formula for $`\tau`$, and identification of each abstract flag with the
-tempered induction. [Construction from the narrower bounds](../../../lean/Upq/LowerType.lean#L47)
+the formula for $`\tau`$ and the identification with tempered induction. [Construction from the narrower bounds](../../../lean/Upq/LowerType.lean#L47)
 used in the application is proved separately.
 
 **Manuscript location.** §5.1 and the zero-parameter case in §5.4.
@@ -332,11 +307,10 @@ infinitesimal character $`\Lambda`$ containing each $`\gamma_i/2\pm\nu_i`$.
 [Parameters](../../../lean/Upq/ParabolicParameters.lean#L23) requires separate witnesses
 for these entries. It does not prescribe their joint multiplicities.
 
-For every $`w`$ preserving the [multiset](../../../lean/Upq/Translation.lean#L31) of
-pairs $`(\gamma_i,\nu_i)`$ upon replacing $`\nu_i`$ by $`w_i`$, every
-$`\sigma`$ with $`w\circ\sigma`$ weakly decreasing, and every corresponding
-flag, each simple quotient **containing** the specified type is isomorphic
-to the original module.
+Suppose that replacing $`\nu`$ by $`w`$ preserves the [multiset](../../../lean/Upq/Translation.lean#L31)
+of pairs $`(\gamma_i,\nu_i)`$ and $`w\circ\sigma`$ is weakly decreasing. In every
+realization of $`I_\sigma(\gamma,w)`$, each simple quotient **containing** the
+specified lowest type is isomorphic to the original module.
 
 **Lean declaration.** [`Upq.External.upperParameters`](../../../lean/Upq/ParabolicParameters.lean#L56). [Printed type](../../../lean/verification/axiom-statements.txt#L43).
 
@@ -351,19 +325,18 @@ module.
 **Additional assumption.** Recovering the indicated inducing data from this
 particular lowest type, translating the character to the matrix convention,
 and identifying the distinguished constituent for every permitted relabelling
-and abstract flag. Existence of a quotient and survival of the type are
+and realization. Existence of a quotient and survival of the type are
 separate assertions.
 
 **Manuscript location.** §5.1.
 
 ### 9. Survival of the lowest type in simple quotients
 
-Assume the [ordered blocks](../../../lean/Upq/UpperTrapezoids.lean#L20) of entry 7 with
-zero residual weight and prescribed rows $`\tau=(B.\mathrm{top}\mid B.\mathrm{bottom})`$.
-For two flags with the same angular labels and order, suppose the first
-has zero radial parameters, is irreducible and has lowest type $`\tau`$.
-If the second has nonnegative radial parameters weakly decreasing in that
-order, $`\tau`$ occurs in every simple quotient of the second.
+Fix the [block data](../../../lean/Upq/UpperTrapezoids.lean#L20) of entry 7 with angular labels
+$`\gamma`$, zero residual weight and prescribed lowest type $`\tau`$.
+Suppose a realization of $`I_\sigma(\gamma,0)`$ is irreducible with lowest type $`\tau`$.
+For every nonnegative $`\nu`$ with $`\nu\circ\sigma`$ weakly decreasing,
+every simple quotient of every realization of $`I_\sigma(\gamma,\nu)`$ contains $`\tau`$.
 
 **Lean declaration.** [`Upq.External.blockLowestInQuotient`](../../../lean/Upq/ParabolicParameters.lean#L66). [Printed type](../../../lean/verification/axiom-statements.txt#L46).
 
@@ -385,7 +358,7 @@ factor and uses [Sakellaridis, Theorem 10.5.2](https://math.jhu.edu/~sakellar/au
 on the coarser parabolic.
 See also the [induction in stages on p. 63](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=63).
 
-**Additional assumption.** Identification of the abstract block flags and
+**Additional assumption.** Identification of these principal series and
 of the selected lowest type throughout the closed chamber, including
 repeated and zero exponents. The assertion is restricted to these blocks.
 
@@ -393,10 +366,10 @@ repeated and zero exponents. The assertion is restricted to these blocks.
 
 ### 10. The compact picture and regular rank-one integrals
 
-Starting with any flag at the radii and order of an
-[order datum](../../../lean/Upq/OppositionWord.lean#L17), the angular labels being
-independent of that datum, one obtains a common compact picture with the
-given evaluation. The [realizations](../../../lean/Upq/FlagIntertwiners.lean#L94)
+Fix the exponents $`\nu`$ and permutation $`\sigma`$ specified by
+[the inducing data](../../../lean/Upq/OppositionWord.lean#L17). For any angular labels $`\gamma`$
+and any realization of $`I_\sigma(\gamma,\nu)`$, there is a common compact picture
+preserving the given evaluation. The [realizations](../../../lean/Upq/FlagIntertwiners.lean#L94)
 range over **all** real exponents and orders. The
 [opposite pairing and elementary intertwiners](../../../lean/Upq/FlagIntertwiners.lean#L113)
 refer to this same picture.
@@ -588,8 +561,9 @@ of Lemma 21.4.
 
 Suppose $`p=q+h`$, there are no parallelograms, every lower position is paired
 and the unmatched upper contents give $`\rho_h`$ for $`U(h)`$. The designated
-simple module occurs as a subquotient of every specified normalized flag
-induction with the prescribed angular and radial orders.
+simple module occurs as a subquotient of every realization of
+$`I_\sigma(\gamma,\nu)`$ with the prescribed multiset of pairs, weakly decreasing
+$`\gamma`$, nonnegative $`\nu_i`$ and weakly decreasing $`\nu\circ\sigma`$.
 
 **Lean declaration.** [`Upq.Aq.External.methodII`](../../../lean/Upq/Aq/LargeFlag.lean#L21). [Printed type](../../../lean/verification/axiom-statements.txt#L108).
 
@@ -602,7 +576,7 @@ tempered procedure (ii′) for a parallelogram.
 
 **Additional assumption.** Identification of the Method I constituent specified
 by [the labels](../../../lean/Upq/Aq/Parameters.lean#L27) with the lowest-type constituent
-of Method II in the [flag realization](../../../lean/Upq/NormalizedFlag.lean#L38), including
+of Method II in the [principal series](#5-existence-of-the-normalized-principal-series), including
 all allowed orders of equal exponents. The [constraints on unpaired entries](../../../lean/Upq/Aq/Saturation.lean)
 and the [passage from a subquotient to a quotient](../../../lean/Upq/Aq/LargeFlag.lean#L47)
 are proved separately.
@@ -903,9 +877,8 @@ identity for the positive exterior powers on residual Weyl numerators, the
 infinitesimal-character support and the implication from nonzero compact
 multiplicity to a nonzero covariant map. The last assertion is only one
 direction of reciprocity. Actual composition factors are required for
-**every abstract flag** when $`\lambda=0`$. No sign or ordering of the
-radial parameters is required here. As in entry 5, the abstract flag
-identification remains external.
+every realization of $`I_\sigma(\gamma,\nu)`$ when $`\lambda=0`$, with no sign
+or ordering restriction on $`\nu`$.
 
 The extension from alternating numerators is as in entry 20, now permuting
 only the residual slots. The [exterior realization](../../../lean/Upq/Aq/ExteriorTensor.lean#L72)

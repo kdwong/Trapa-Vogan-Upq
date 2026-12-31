@@ -7,7 +7,7 @@ The dependency reports were recomputed from the proof terms, disregarding
 previously stored Upq axiom lists. The [independent enumeration](../scripts/ProjectAxioms.lean)
 records the project assumptions of [6,981 named theorems](theorems.tsv).
 The [catalogue check](../scripts/check_admissions.py) verifies that the fifteen
-[compact representation theorems](../../docs/knowledge/paper/Justification.md#compact-representation-theorems)
+[compact representation theorems](axiom-statements.txt#L174)
 and the compact Frobenius multiplicity formula use no project axioms.
 The five new proofs have the same statements as the former axioms, up to renaming bound variables.
 

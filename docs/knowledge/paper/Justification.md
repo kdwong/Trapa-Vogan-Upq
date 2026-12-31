@@ -1,13 +1,12 @@
 # Deductions from the external theorems
 
-The numbers refer to the [22 assumptions](admissions.md). Each entry
-has a corresponding [statement printed by Lean](../../../lean/verification/axiom-statements.txt).
-The arguments below explain the specializations and conventions. A proof
-in mathematical prose leaves the formal status of an assumption unchanged.
+Entry numbers refer to the [catalogue of assumptions](admissions.md).
+The specializations of the invariant theorems are given in
+[entries 2 and 3](admissions.md#invariant-theory).
 
 | Entries | Argument |
 | --- | --- |
-| 1–3 | [Compact representations and invariant theory](#compact-representations-and-invariant-theory) |
+| 1 | [The algebraic pair](#the-algebraic-pair) |
 | 4 | [Oscillator representations and the integral](#oscillator-representations) |
 | 5–9, 16 | [Ordinary principal series, including chamber walls](#the-ordinary-principal-series) |
 | 10 | [Intertwining integrals](#intertwining-integrals) |
@@ -15,208 +14,34 @@ in mathematical prose leaves the formal status of an assumption unchanged.
 | 15–18 | [Block labels, orientations and separated induction](#the-block-labels) |
 | 19–22 | [Euler classes and finite characters](#euler-classes-and-finite-characters) |
 
-## Compact representations and invariant theory
+## The algebraic pair
 
-### Maximal compact subgroup
+**Lemma 1.** For $`J=\mathrm{diag}(I_p,-I_q)`$, the group
+$`G=\{g\in\mathrm{GL}_{p+q}(\mathbb C):g^*Jg=J\}`$ has maximal compact subgroup
+$`K=U(p)\times U(q)`$ embedded block diagonally.
 
-**Proposition.** Let $`p,q\geq 0`$ be integers, put $`J=\mathrm{diag}(I_p,-I_q)`$ and set
-$$
-G=U(p,q)=\{g\in\mathrm{GL}_{p+q}(\mathbb C):g^*Jg=J\}.
-$$
-The block diagonal subgroup $`K=U(p)\times U(q)`$ is a maximal compact subgroup of $`G`$.
+**Proof.** The unitary matrices in $`G`$ commute with $`J`$, so they form $`K`$.
+If $`K\subseteq H\subseteq G`$ with $`H`$ a compact subgroup, then $`g^*=Jg^{-1}J\in H`$
+for every $`g\in H`$. All integer powers of the positive definite matrix $`g^*g`$ lie in $`H`$ and are bounded, so its
+eigenvalues are all one. Thus $`g^*g=I`$ and $`H=K`$. $`\square`$
 
-**Proof.** If either rank is zero then $`G=K`$. Otherwise, a unitary matrix belongs
-to $`G`$ precisely when it commutes with $`J`$, equivalently when it preserves
-both eigenspaces of $`J`$. Thus $`G\cap U(p+q)=K`$, which is compact.
+**Lemma 2.** The complexification of $`K`$ is
+$`\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$, and its regular functions
+are determined by their restrictions to $`K`$.
 
-Suppose that $`H`$ is a compact subgroup of $`G`$ containing $`K`$. For every
-$`g\in H`$ we have $`g^*=Jg^{-1}J\in H`$ since $`J\in K`$. Consequently all
-integer powers of $`g^*g`$ belong to $`H`$ and are bounded. Each eigenvalue
-$`\lambda`$ of this positive definite Hermitian matrix is positive, and
-$`\lambda^m`$ is bounded for $`m\in\mathbb Z`$. Hence $`\lambda=1`$.
-The spectral theorem gives $`g^*g=I`$, so $`g\in K`$ and $`H=K`$. $`\square`$
+**Proof.** In each factor the matrix and its conjugate become independent
+matrices $`A,B`$ subject to $`B^tA=I`$. Elimination of $`B`$ gives the coordinate
+ring $`\mathbb C[A_{ij},\det(A)^{-1}]`$. The Lie algebra of the Zariski closure
+of $`K`$ contains the complex span of $`\mathfrak u(p)\oplus\mathfrak u(q)`$,
+which is the full Lie algebra. Connectedness gives the assertion.
+See [Jablonski, Lemma 4.18](https://math.ou.edu/~mjablonski/math/Jablonski-Thesis_main-04-10-2008.pdf#page=61). $`\square`$
 
-### Algebraic pair
-
-The preceding proposition concerns the classical matrix group. The
-[Lean assertion in entry 1](../../../lean/Upq/StandardPair.lean#L9) asks for the
-existence of the following algebraic data in every rank.
-
-**Construction for entry 1.** Put $`K=U(p)\times U(q)`$ and
-$`K_{\mathbb C}=\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$.
-Take the real algebraic group of unitary matrices in each factor. After
-complexification the matrix and its complex conjugate become independent
-matrices $`A,B`$ subject to $`B^t A=I`$. Eliminating $`B`$ gives the
-coordinate algebra $`\mathbb C[A_{ij},\det(A)^{-1}]`$. Matrix multiplication,
-identity and inverse give the coproduct, counit and antipode. The compact
-conjugation on complex points is $`A\mapsto(A^*)^{-1}`$.
-
-Use $`\mathfrak{gl}_{p+q}(\mathbb C)`$ with conjugation
-$`X\mapsto-JX^*J`$, where $`J=\mathrm{diag}(I_p,-I_q)`$.
-The block diagonal inclusion and conjugation by block diagonal matrices
-give the inclusion of the compact Lie algebra and the adjoint action.
-Differentiating the latter gives the commutator. For the tangent modules
-take the two off-diagonal matrix spaces with actions
-$`(A,B)\cdot T=ATB^{-1}`$ and $`(A,B)\cdot U=BUA^{-1}`$.
-
-The real points separate functions. Indeed, the Lie algebra of their
-complex Zariski closure contains $`\mathfrak u(p)\oplus\mathfrak u(q)`$
-and hence its full complex span. The ambient complex group is connected,
-so the closure is the whole group. See also
-[Jablonski, Lemma 4.18](https://math.ou.edu/~mjablonski/math/Jablonski-Thesis_main-04-10-2008.pdf#page=61).
-With the usual compact topology the matrix entries and inverse determinants
-are continuous. Choose the simple modules of the prescribed highest weights
-as in the next paragraph. The [auxiliary assignment](../../../lean/vendor/FPP/ClassicalFPP/ExternalUnitarySignatures.lean#L27)
-requires only an irreducible Harish–Chandra module at each valid datum.
-One can choose the usual constituent on the admissible combinatorial
-data and the trivial line elsewhere. Even the trivial line alone
-witnesses the two required predicates. The conditions
-relating a **specified** module to its datum occur separately in
-[entry 15](admissions.md#15-block-data-for-a-simple-module-of-real-infinitesimal-character).
-This observation concerns the logical strength of entry 1 alone.
-
-### Compact representation theorems
-
-**Lemma 1 (highest weight decomposition).** Let $`V`$ be a locally finite module
-for $`\mathfrak{gl}_p\oplus\mathfrak{gl}_q`$ spanned by integral simultaneous
-diagonal eigenvectors. For a dominant integral weight $`\mu`$, let $`L_\mu`$
-be the simple module with highest vector $`v_\mu`$. Write $`H_\mu(V)`$ for
-the vectors of weight $`\mu`$ killed by the strictly upper triangular
-matrices in the two factors. Evaluation on $`v_\mu`$ identifies the
-multiplicity space with $`H_\mu(V)`$, and there is a natural isomorphism
-
-$$
- V\simeq\bigoplus_\mu L_\mu\otimes H_\mu(V).
-$$
-
-**Proof.** A vector in a finite-dimensional stable subspace is a finite
-sum of weight vectors in the ambient space. Choose a diagonal element
-separating the finitely many weights in that expression. Interpolation
-in this element recovers each component inside the subspace. Thus the
-center acts semisimply there. On each central eigenspace apply
-[Etingof, Theorem 18.9](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=101)
-to the semisimple factors. The highest weight theorem,
-[Corollaries 25.9–25.13, Theorem 25.17 and §27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138),
-gives the simple modules and their one-dimensional highest lines.
-For a general linear factor one may translate an integral highest weight
-to a partition and undo the translation by a determinant power. A factor
-of rank zero has just the trivial type.
-
-Evaluation gives the stated isomorphism on each finite-dimensional
-submodule by Schur's lemma. These isomorphisms commute with inclusion.
-Taking the union proves the assertion. In particular projection onto a
-summand preserves every stable subspace and the expansion of every vector
-has finite support. On the multiplicity factor any nonzero vector can
-be sent to any prescribed vector by a linear endomorphism. A nonzero
-highest vector with trivial first row gives the required copy of the
-simple lower module, also inside any stable subspace containing it.
-Tensoring the decomposition by the defining module or its dual leaves
-the multiplicity factor unchanged. On a simple factor the one-box
-Pieri rule gives precisely the permissible additions, and adjunction
-gives the removals. See [Macdonald, I, §5, (5.16)–(5.17)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=84).
-
-For the single-row spaces with $`E_{ij}^*=E_{ji}`$ the orthogonal
-complement of a stable subspace is stable. A nonzero map from a simple
-summand has adjoint times itself a positive scalar and can be normalized
-to an isometry. Every other weight is obtained by subtracting positive
-roots, each of which has nonnegative initial partial sums. Finally
-a permutation matrix is the exponential of a skew-Hermitian matrix.
-Exponentiating the differential implements the same permutation of
-the matrix units isometrically by [Etingof, Theorem 7.5](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=46).
-$`\square`$
-
-**Lemma 2 (differential multiplicities and tensor products).** In any of the
-[specified coordinates](../../../lean/Upq/Statement.lean#L23), the comodule and
-compact Lie algebra notions of multiplicity agree. A lower-row
-intertwiner commutes with the action at every given compact point.
-For two simple compact types of highest weights $`\alpha,\beta`$, the
-constituent of highest weight $`\alpha+\beta`$ has multiplicity one.
-Each constituent of highest weight $`\gamma`$ satisfies
-$`\alpha_{\min}+\beta_i\leq\gamma_i\leq\alpha_i+\beta_{\max}`$,
-where the extrema are taken in the row containing $`i`$.
-
-**Proof.** On a vector with coaction $`\sum_i v_i\otimes a_i`$, choose
-the $`a_i`$ linearly independent. Coassociativity and the counit give a
-finite-dimensional subcomodule spanned by the $`v_i`$ containing the
-vector. The coordinate isomorphism identifies its action with an
-algebraic representation of $`K_{\mathbb C}`$. The tangent inclusion in
-the definition of the pair identifies its differential with the two rows
-of matrix units. The characters of the diagonal torus are integral.
-
-A differential intertwiner on a finite-dimensional domain has image in
-a finite-dimensional subcomodule, by applying the preceding construction
-to a basis and summing. It intertwines exponentials and hence all complex
-points by connectedness. Equality on points implies equality of coactions
-by separation. The same argument applies to invariant subspaces.
-Consequently the source compact type is simple for the differential and
-its given highest character differentiates to $`\mu`$. Lemma 1 identifies
-the sum of images with the submodule generated by $`H_\mu(V)`$ and
-identifies the space of comodule maps with that highest space. For a
-lower-row module, integrate each summand by its determinant-twisted
-polynomial representation. Evaluation at the lower component of the given
-point is unitary by the adjoint relations. This is one operator for all
-intertwiners.
-
-In a tensor product the highest weight $`\alpha+\beta`$ has a single
-line spanned by the tensor of the two highest vectors. For a constituent
-of weight $`\gamma`$, take a highest vector of the tensor product and
-a maximal first-factor weight among its nonzero components, in the
-positive root order. Each simple raising operator acting on this first
-factor kills that component, since cancellation would require a strictly
-larger first-factor weight. Thus this weight is $`\alpha`$ and
-$`\gamma-\alpha`$ is a weight of the second factor. Interchanging the
-factors gives the other assertion. Permuting coordinates in each row and
-using the first partial sum and the complementary partial sum bounds every
-coordinate of a weight between the extreme coordinates of its highest
-weight. Therefore $`\alpha_{\min}+\beta_i\leq\gamma_i\leq\alpha_i+\beta_{\max}`$
-in each nonempty row. This proves the two extremal inequalities.
-$`\square`$
-
-**Lean proofs.** The following proofs use no project axioms.
-The proofs adapt the arguments of Tau Ceti on
-[generation and uniqueness](https://github.com/TauCetiProject/TauCeti/blob/9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632/TauCeti/Algebra/Lie/GeneralLinear/Uniqueness.lean),
-[rank-one dominance](https://github.com/TauCetiProject/TauCeti/blob/9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632/TauCeti/Algebra/Lie/GeneralLinear/Existence.lean) and
-[the one-box rule](https://github.com/TauCetiProject/TauCeti/blob/9a5cc9ccf8e5dc29d6fd1e212de824ac8db53632/TauCeti/Algebra/Lie/GeneralLinear/Pieri.lean) to the matrix units of this project. The [quotient argument](../../../lean/Upq/CompactQuotient.lean)
-uses [Casimir eigenvalues](../../../lean/Upq/CompactSeparation.lean) to
-[lift highest vectors](../../../lean/Upq/CompactLifting.lean). Evaluation on a highest
-vector [identifies multiplicities](../../../lean/Upq/CompactEvaluation.lean).
-[Contraction of highest tensors](../../../lean/Upq/HighestTensor.lean) and the
-[coordinate bounds](../../../lean/Upq/CompactExtremes.lean) prove the tensor assertions. For the spectral formulation see [Fulton, §6.2, Proposition 5](https://arxiv.org/pdf/math/9908012#page=23) and [§1, inequality (2)](https://arxiv.org/pdf/math/9908012#page=3).
-
-| Assertion | Proof |
-| --- | --- |
-| Existence of a compact type | [`Upq.Angular.Space.External.simple`](../../../lean/Upq/CompactExistence.lean#L65) |
-| Dimension of the highest weight space | [`Upq.Angular.Space.External.highestLine`](../../../lean/Upq/TauCetiLower.lean#L121) |
-| Isometric inclusion of a highest weight type | [`Upq.Angular.Space.External.highestCopy`](../../../lean/Upq/TauCetiIsometry.lean#L21) |
-| Orthogonal decomposition of a compact module | [`Upq.Angular.Space.External.complete`](../../../lean/Upq/CompactDecomposition.lean#L78) |
-| Dominance of all weights of a simple module | [`Upq.Angular.Space.External.dominance`](../../../lean/Upq/TauCetiLower.lean#L87) |
-| One-box rules for the defining module and its dual | [`Upq.Angular.Space.External.pieri`](../../../lean/Upq/SinglePieri.lean#L149) |
-| Unitary implementation of a permutation of coordinates | [`Upq.Angular.Space.External.permutation`](../../../lean/Upq/CompactPermutation.lean#L103) |
-| Highest weight spaces for the compact differential | [`Upq.External.hcDifferential`](../../../lean/Upq/CompactTheory.lean#L11) |
-| Isotypic projections in locally finite compact modules | [`Upq.External.compactResolution`](../../../lean/Upq/CompactResolution.lean#L165) |
-| One-box multiplicities for the product compact group | [`Upq.External.compactPieri`](../../../lean/Upq/ProductPieri.lean#L41) |
-| Equivariant interpolation on a highest weight space | [`Upq.External.highestHom`](../../../lean/Upq/CompactInterpolation.lean#L157) |
-| A simple lower-row submodule | [`Upq.External.lowerCopy`](../../../lean/Upq/LowerMultiplicity.lean#L62) |
-| Multiplicity one of the Cartan summand | [`Upq.External.cartanProduct`](../../../lean/Upq/Schur.lean#L76) |
-| Extremal tensor-product inequalities | [`Upq.External.tensorWeyl`](../../../lean/Upq/Schur.lean#L92) |
-| Compatibility of the integrated lower action with intertwiners | [`Upq.External.integrateLower`](../../../lean/Upq/CompactIntegration.lean#L152) |
-
-### Invariant polynomials
-
-**Entries 2–3.** For a polynomial killed by the infinitesimal action
-of the matrix units, differentiation along $`\exp(tA)`$ at every point
-gives zero for each acting matrix $`A`$. The complex general linear
-groups are connected, so the polynomial is invariant. In
-[Craw–Yamagishi, Theorem 2.2](https://arxiv.org/pdf/2312.08527#page=5),
-a cycle in the two moving vertices becomes a trace with the two
-projections $`(I\pm J)/2`$ inserted. Distributing these projections gives
-the words of entry 2. With one moving vertex, first restrict to the
-invariant subspace where its loop is zero, as permitted by the deletion
-hypothesis. Every path between fixed endpoints is a product of the
-stationary loop and two-arrow excursions. Their entries are precisely
-those of $`D`$ and $`CB`$ in entry 3. Empty vertices contribute no
-positive-length paths through them. The [multidegree argument](../../../lean/Upq/GradedSpan.lean)
-is proved in Lean.
+For [entry 1](admissions.md#compact-groups-and-highest-weights), take the real structure
+$`X\mapsto-JX^*J`$ on $`\mathfrak{gl}_{p+q}(\mathbb C)`$. Block conjugation acts
+on the off-diagonal blocks, for $`(A,B)\in\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$, by $`T\mapsto ATB^{-1}`$ and $`U\mapsto BUA^{-1}`$.
+The compact types are the tensor products of the two highest weight modules.
+The trivial line suffices for the auxiliary assignment to block data in entry 1.
+Entry 15 relates the assigned representation to the specified module.
 
 ## Oscillator representations
 
@@ -295,7 +120,9 @@ Normalizing the compact maps on a unit highest vector removes the
 positive scalar from Schur's lemma. This gives the orthogonal embeddings
 required in [the Schur assertion](../../../lean/Upq/OscillatorResults.lean#L122).
 
-For the simple quotient use [Paul, Theorem 2.2(2), Lemma 2.5 and
+### Simple quotients
+
+See [Paul, Theorem 2.2(2), Lemma 2.5 and
 Theorem 2.11](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/067CC33C0E6A7CA220B464E50B7A65AA/S0008414X0000729Xa.pdf/first-occurrence-for-the-dual-pairs-up-q-ur-s.pdf#page=4).
 The source degree is the sum of absolute deviations from $`(a,b)`$.
 For each occurring source type of minimum degree split its two rows,
@@ -310,10 +137,6 @@ To transfer an infinitesimal character subtract the source twist,
 append $`\rho_{r+s-p-q}`$ and add the target twist to all entries.
 [The resulting coordinate equality](../../../lean/Upq/ThetaStage.lean#L18)
 is proved in Lean.
-
-### Simple quotients
-
-Use Howe's theorem on types of least polynomial degree, the explicit joint harmonics and Przebinda's infinitesimal-character correspondence as recorded in [Paul, Theorem 2.2(2), Lemma 2.5 and Theorem 2.11](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/067CC33C0E6A7CA220B464E50B7A65AA/S0008414X0000729Xa.pdf/first-occurrence-for-the-dual-pairs-up-q-ur-s.pdf#page=4). Before the twists, the character correspondence appends $`\rho_{r+s-N}`$. [The calculation with the two twists](../../../lean/Upq/ThetaStage.lean) identifies this expression with (18). Minimality of $`\tau`$ for the polynomial degree and minimality of $`\Phi\tau`$ for the shifted compact norm are separate conclusions of the Lean proof.
 
 ### Convergence for Hermitian sources
 
@@ -433,12 +256,13 @@ inside Lean remains separate from proving their consequences.
 
 ## The ordinary principal series
 
-**Lemma 6 (entries 5, 7–10 and 22).** Fix the labelled paired axes,
-the angular characters, the real exponents and the flag order. Any
-[module satisfying the flag conditions](../../../lean/Upq/NormalizedFlag.lean#L38)
-is isomorphic to the normalized induced Harish–Chandra module, by a
-unique compact intertwiner preserving evaluation. The intertwiner
-respects the full Lie algebra action.
+**Lemma 6 (uniqueness of the principal series).** Use the [coordinates of entry 5](admissions.md#5-existence-of-the-normalized-principal-series).
+Fix the paired vectors, the angular weights $`\gamma`$, the real exponents $`\nu`$
+and the permutation $`\sigma`$. Let $`T`$ be a Harish–Chandra module with a functional
+$`e`$ satisfying [compact Frobenius reciprocity](../../../lean/Upq/FlagCoordinates.lean#L40)
+and the [differentiated transformation law](../../../lean/Upq/NormalizedFlag.lean#L19).
+Then $`v\mapsto(k\mapsto e(kv))`$ is the unique isomorphism from $`T`$ to the
+compact realization of $`I_\sigma(\gamma,\nu)`$ preserving evaluation at the identity.
 
 **Proof.** Put $`K=U(p)\times U(n)`$, $`p\ge n`$, and
 $`K_M=U(p-n)\times U(1)^n`$. The character on the first factor
@@ -446,27 +270,26 @@ is trivial. On the circles it is $`\chi_\gamma(z)=\prod_i z_i^{\gamma_i}`$.
 Use left covariance and right translation. By
 [Vogan, Definition 4.1.11 through (4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80),
 restriction of normalized induction to $`K`$ gives the compact induction
-with evaluation at the identity. The two opposite isotropic lines of
-the pair in position $`j`$ (starting at zero) occupy places $`j`$
+with evaluation at the identity. For $`i=\sigma(j)`$, the lines spanned by
+$`x_i`$ and $`y_i`$ occupy positions $`j`$
 and $`p+n-1-j`$. The half-modulus contributes
 $`\pm(p+n-1-2j)/2`$. The character
 $`(z/|z|)^{\gamma_i}|z|^{2\nu_i}`$ contributes
 $`\gamma_i/2\pm\nu_i`$. Strictly upper blocks in the isotropic order
 act trivially on the evaluating line, and the residual compact action is trivial. These are precisely the seven differential conditions. Finite length
 for this choice of induction follows from [Vogan, Lemma 3.2](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf#page=8).
-This constructs the ordinary witness for entry 5.
 
-For an arbitrary flag let $`e`$ denote its evaluation. On a
-finite-dimensional compact submodule the Levi differential condition
+On a finite-dimensional compact submodule the Levi differential condition
 integrates to covariance by connectedness of $`K_M`$. Send $`v`$ to
 the function $`k\mapsto e(kv)`$. For each simple $`K`$-module $`W`$,
 composition with this map identifies the two spaces of maps from
 $`W`$ with $`\mathrm{Hom}_{K_M}(W,\chi_\gamma)`$, by
 [the universal property](../../../lean/Upq/FlagCoordinates.lean#L40)
-and compact Frobenius reciprocity. It is therefore an isomorphism by
-Lemma 1. Evaluation on every translate forces uniqueness.
+and compact Frobenius reciprocity. Since both modules are algebraic direct sums of simple
+$`K`$-modules by [complete reducibility](../../../lean/Upq/CompactResolution.lean#L165),
+the map is an isomorphism. Evaluation on every translate forces uniqueness.
 
-Write $`\mathfrak b`$ for the complexified real flag parabolic and
+Write $`\mathfrak b`$ for the complexified Lie algebra of $`P_\sigma`$ and
 $`\lambda`$ for the character differential including the half-modulus.
 The Iwasawa decomposition gives $`\mathfrak g=\mathfrak b+\mathfrak k`$.
 For $`Z\in\mathfrak g`$ and $`k\in K`$ write
@@ -487,11 +310,9 @@ when the axes change. $`\square`$
 
 **Compact Frobenius reciprocity.** Let $`L_\delta`$ be the simple lower compact
 module of highest weight $`\delta`$. For trivial residual compact type,
-the multiplicity of $`1\boxtimes L_\delta`$ in the flag module equals
+the multiplicity of $`1\boxtimes L_\delta`$ in $`I_\sigma(\gamma,\nu)`$ equals
 $`\dim L_\delta[\gamma]`$, where brackets denote the torus weight space.
-This follows from the compact universal property and the
-[highest weight results](#compact-representation-theorems). The proof
-in [`Upq.External.inducedMultiplicity`](../../../lean/Upq/CompactReciprocity.lean#L63) uses no project axioms.
+See the [proof by evaluation](../../../lean/Upq/CompactReciprocity.lean#L63).
 
 ### Support on restriction
 
@@ -575,7 +396,7 @@ Definition 6.3](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=33).
 The induction is independent of the choice of parabolic
 within the weakly dominant orders by [Adams–van Leeuwen–Trapa–Vogan,
 Theorem 9.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51).
-Lemma 6 now applies to **each** flag. The unique constituent containing
+Lemma 6 identifies every realization with this principal series. The unique constituent containing
 the distinguished lowest type gives the implication in entry 8.
 In entry 16 only occurrence as a subquotient is required. For the
 passage from cohomological to real induction see also
@@ -584,10 +405,10 @@ which transports the split character unchanged.
 
 ### Quotients on chamber walls
 
-**Lemma 7 (entry 9, including the walls).** Suppose the zero-parameter
-flag is irreducible with lowest type $`\tau`$. In a weakly decreasing
-order of nonnegative exponents every simple quotient of the flag
-contains $`\tau`$.
+**Lemma 7 (entry 9).** For the block data of entry 7 suppose that
+$`I_\sigma(\gamma,0)`$ is irreducible with lowest type $`\tau`$. If the
+exponents $`\nu_i`$ are nonnegative and $`\nu\circ\sigma`$ is weakly decreasing,
+every simple quotient of $`I_\sigma(\gamma,\nu)`$ contains $`\tau`$.
 
 **Proof.** Group equal strictly positive exponents into groups of sizes
 $`m_1,\ldots,m_k`$ with respective values $`t_1>\cdots>t_k>0`$.
@@ -636,8 +457,9 @@ closed and Zariski dense. A proper closed subgroup would admit a
 nonconstant continuous function on its coset space. By Peter–Weyl,
 averaging a sufficiently close finite sum of matrix coefficients over
 the subgroup would give a nonconstant invariant matrix coefficient.
-These coefficients extend algebraically to the complexification by
-Lemma 1, contradicting density. Thus Haar probability pushes forward
+Each coefficient extends to a regular function on the complexification
+by the [highest weight classification](admissions.md#compact-groups-and-highest-weights).
+Its constancy on the subgroup would therefore imply constancy everywhere. Thus Haar probability pushes forward
 to Haar probability. The integral is positive definite because the
 functions are continuous and Haar measure has full support. The
 opposite-parameter pairing follows by change of variables on the compact
@@ -714,7 +536,7 @@ since the action of any fixed Lie algebra element is affine in the
 induction parameter by Lemma 6 and takes a fixed finite collection of
 types into another finite collection. For the regular intertwining
 identity see [Knapp–Stein, Theorem 6.6 and Proposition 7.1](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=30).
-Induction in stages gives the operator on the whole flag. $`\square`$
+Induction in stages gives the operator on the full induced module. $`\square`$
 
 ### The last-axis integral
 
@@ -745,7 +567,8 @@ exactly the transitions at $`t`$ and $`-t`$ of
 Upper invariance selects the constant harmonic in every fiber. No
 general nonvanishing on that particular harmonic is required.
 
-**Exchange of adjacent flags.** The proof of [`Upq.External.adjacentFlags`](../../../lean/Upq/AdjacentFlags.lean#L77) uses a single operator in the common compact picture, with the existence of the flag supplied by entry 5 and the common realization by entry 10.
+[Interchanging two consecutive inducing factors](../../../lean/Upq/AdjacentFlags.lean#L77)
+uses one intertwiner in the common compact picture of entry 10.
 
 ## Normalization and the three ranges
 
@@ -758,7 +581,7 @@ $`\det\mathfrak u`$, coinduce from $`\mathfrak q`$ with the $`K_L`$-finite
 condition and take the $`j`$th right derived Zuckerman functor.
 These are [the operations used here](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockInduction.lean#L215).
 In matrix coordinates the compact subgroup is the block diagonal product
-on the two rows. Its representation category is identified by Lemma 2.
+on the two rows.
 Evaluation at the identity identifies the right adjoint to restriction
 with finite coinduction by the enveloping algebra adjunction. The right
 adjoint that restores $`K`$ is identified in the same way, by its
@@ -906,7 +729,7 @@ Any two such ordered orthonormal bases with the same Gram matrix differ
 by a block unitary map preserving both forms, hence by the compact Levi.
 The coinduction and compact adjunctions express the normalized principal
 series. Indeed evaluation at the identity first gives maps into the
-inducing line for the flag parabolic. Conversely a covariant functional
+inducing line for the stabilizer of the nested isotropic subspaces in this block. Conversely a covariant functional
 $`e`$ gives $`v\mapsto(k\mapsto e(kv))`$ as in Lemma 6. The same proof
 works with the two rows exchanged and a residual character. Thus the
 two adjunctions represent the same functor of the source module.
@@ -918,7 +741,7 @@ with the given lowest type in **both** constructions. The character on
 a complex factor of Method II is $`(z/|z|)^{2c}|z|^{2t}`$.
 [Salamanca-Riba–Vogan, Propositions 4.1–4.2 and Theorem 4.3](https://math.mit.edu/~dav/unitAMrev.pdf#page=23)
 give the passage to real induction with the same split character.
-For the residual compact factor and arbitrary flags in entry 16 see
+For the residual compact factor and all realizations of the principal series in entry 16 see
 [the calculation for entries 7–8](#the-ordinary-principal-series).
 
 ### Orientation and the two multisets
@@ -1189,7 +1012,7 @@ the residual entry contributes $`\lambda_j+(h-1-2j)/2`$.
 These are the original slots shifted by $`(1-p-q)/2`$, by
 [Vogan, Lemma 4.1.16](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82).
 For trivial residual weight Lemma 6 gives the composition factors
-for every flag. In general compact reciprocity maps a nonzero compact
+for every realization of the principal series. In general compact reciprocity maps a nonzero compact
 embedding to a nonzero covariant map by evaluation.
 
 Define the additive map on monomials as above, imposing strict dominance
@@ -1197,7 +1020,7 @@ only on the residual slots. The [tensor identity and filtration,
 Vogan, Lemma 4.5.2(a)–(b)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=112)
 multiply residual numerators by the character of the exterior power
 on all slots. The paired lines are separate one-dimensional factors and
-the residual character follows from the exterior Pieri rule of Lemma 1.
+the residual character follows from the [exterior Pieri rule](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=84) (Macdonald, I, §5, (5.17)).
 Finally, [the exterior operation](../../../lean/Upq/Aq/ExteriorTensor.lean#L80) is
 quantified universally here. Its value on every simple class for either
 specified sign is forced by the actual tensor product. The Lie algebra
