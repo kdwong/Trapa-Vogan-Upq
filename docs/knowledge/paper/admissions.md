@@ -12,38 +12,21 @@ The [justifications](Justification.md) distinguish the published theorems from t
 
 The two theorems share eight assumptions. The [counts](../../../lean/verification/dependencies.txt) exclude the three logical axioms of Lean.
 
+## I. The group and its maximal compact subgroup
+
 Throughout, let $`G=U(p,q)`$, $`K=U(p)\times U(q)`$ and $`N=p+q`$, with $`p,q\geq0`$.
 Write $`\mathfrak g=\mathfrak k\oplus\mathfrak p`$ for the complexified Cartan decomposition.
 Put $`\rho_n=((n-1)/2,(n-3)/2,\ldots,(1-n)/2)`$, with $`\rho_0`$ empty.
-All parabolic inductions are normalized.
-
-## I. The Harish–Chandra pair and principal series
-
-For $`p\geq q`$ put $`h=p-q`$. Let $`MAN_0`$ be a minimal parabolic subgroup
-with Levi subgroup $`(\mathbb C^\times)^q\times U(h)`$.
-For $`\gamma\in\mathbb Z^q`$, $`\nu\in\mathbb R^q`$ and the irreducible $`U(h)`$-module
-$`V_\kappa`$ of highest weight $`\kappa`$, write
-
-$$
- I(\gamma,\nu;\kappa)=
- \mathrm{Ind}_{MAN_0}^{G}
- \left(\prod_{i=1}^{q}
- \left(\frac{z_i}{|z_i|}\right)^{\gamma_i}|z_i|^{2\nu_i}
- \boxtimes V_\kappa\right),\qquad
- I(\gamma,\nu)=I(\gamma,\nu;0).
-$$
-
-Here $`z_i`$ acts on the $`i`$th successive isotropic line. The closed positive Weyl chamber
-is given by $`\nu_1\geq\cdots\geq\nu_q\geq0`$. A [lowest $`K`$-type](../../../lean/Upq/Statement.lean#L106)
-minimizes $`\|\mu+2\rho_K\|^2`$ among the occurring highest weights $`\mu`$, where $`\rho_K=(\rho_p,\rho_q)`$.
 
 ### 1. The Harish–Chandra pair of $`U(p,q)`$
 
 **Statement.** For all $`p,q\geq0`$, the group $`U(p,q)`$ admits the algebraic Harish–Chandra pair
-$$
- \left(\mathfrak{gl}_{p+q}(\mathbb C),
-       \mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)\right).
-$$
+
+```math
+\left(\mathfrak{gl}_{p+q}(\mathbb C),
+      \mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)\right).
+```
+
 The compact Lie algebra embeds block diagonally, and the complexified compact group $`K_{\mathbb C}`$ acts by conjugation.
 For $`J=\mathrm{diag}(I_p,-I_q)`$ the real structures are $`X\mapsto-JX^*J`$ and $`k\mapsto(k^*)^{-1}`$.
 The subgroup $`K`$ is Zariski dense in $`K_{\mathbb C}`$. Its irreducible types are parametrized by pairs of dominant integral weights.
@@ -55,6 +38,28 @@ The subgroup $`K`$ is Zariski dense in $`K_{\mathbb C}`$. Its irreducible types 
 - P. Etingof, [*Lie Groups and Lie Algebras*](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf), MIT OpenCourseWare 18.755 (2024), Theorem 25.17 and §27.3.
 
 **Lean.** [External assumption](../../../lean/Upq/StandardPair.lean#L9 "Upq.External.standardPair") · [Printed type](../../../lean/verification/axiom-statements.txt#L1) · [Justification](Justification.md#algebraic-hypotheses)
+
+## II. Principal series
+
+All parabolic inductions are normalized.
+
+For $`p\geq q`$ put $`h=p-q`$. Let $`MAN_0`$ be a minimal parabolic subgroup
+with Levi subgroup $`(\mathbb C^\times)^q\times U(h)`$.
+For $`\gamma\in\mathbb Z^q`$, $`\nu\in\mathbb R^q`$ and the irreducible $`U(h)`$-module
+$`V_\kappa`$ of highest weight $`\kappa`$, write
+
+```math
+I(\gamma,\nu;\kappa)=
+\mathrm{Ind}_{MAN_0}^{G}
+\left(\prod_{i=1}^{q}
+\left(\frac{z_i}{|z_i|}\right)^{\gamma_i}|z_i|^{2\nu_i}
+\boxtimes V_\kappa\right),\qquad
+I(\gamma,\nu)=I(\gamma,\nu;0).
+```
+
+Here $`z_i`$ acts on the $`i`$th successive isotropic line. The closed positive Weyl chamber
+is given by $`\nu_1\geq\cdots\geq\nu_q\geq0`$. A [lowest $`K`$-type](../../../lean/Upq/Statement.lean#L106)
+minimizes $`\|\mu+2\rho_K\|^2`$ among the occurring highest weights $`\mu`$, where $`\rho_K=(\rho_p,\rho_q)`$.
 
 ### 2. Lowest $`K`$-types of principal series
 
@@ -96,7 +101,7 @@ Choose the parabolic so that the exponent is weakly dominant.
 
 **Lean.** [Assumption (a) – Quasisplit Levi](../../../lean/Upq/Aq/ChangeChamber.lean#L24 "Upq.Aq.External.principalComparison") · [Printed type](../../../lean/verification/axiom-statements.txt#L7) · [Assumption (b) – Minimal parabolic](../../../lean/Upq/Aq/StandardRealization.lean#L26 "Upq.Aq.External.realComparison") · [Printed type](../../../lean/verification/axiom-statements.txt#L15) · [Justification](Justification.md#weyl-group-invariance)
 
-## II. Classification of irreducible Harish–Chandra modules
+## III. Classification of irreducible Harish–Chandra modules
 
 Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be a $`\theta`$-stable block parabolic with Levi subgroup $`L`$.
 Put $`S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$ and let $`\rho(\mathfrak u)`$ be half the sum of the roots in $`\mathfrak u`$.
@@ -138,16 +143,19 @@ irreducible Harish–Chandra modules $`X,Y`$ of the same group. Then $`X\simeq Y
 **Statement.** Suppose that $`p\geq q`$ and that $`D`$ is a standard parameter with maximally split Cartan subgroup.
 Identify the paired axes with the $`q`$ pairs of isotropic lines and the remaining axes with the compact factor $`U(h)`$,
 where $`h=p-q`$. Suppose that the negative standard parameter has differential
-$$
- \left(\left(\frac{\gamma_i}{2}+\nu_i,\frac{\gamma_i}{2}-\nu_i\right)_{i=1}^q,
-             \kappa+\rho_h\right)
-$$
+
+```math
+\left(\left(\frac{\gamma_i}{2}+\nu_i,\frac{\gamma_i}{2}-\nu_i\right)_{i=1}^q,
+            \kappa+\rho_h\right)
+```
+
 in these coordinates, and that the parabolic order and the two half-sum shifts agree on the
 [common refinement](Justification.md#real-induction-from-the-block-parameters).
 Then there is an isomorphism of Harish–Chandra modules
-$$
- A^-(D)\simeq I(\gamma,\nu;\kappa).
-$$
+
+```math
+A^-(D)\simeq I(\gamma,\nu;\kappa).
+```
 
 In the submodule order a pair of content $`c`$ and exponent $`t`$ gives $`\gamma_i=2c`$ and $`\nu_i=-t`$.
 The unpaired contents, in decreasing order, give $`\kappa+\rho_h`$.
@@ -161,7 +169,7 @@ The unpaired contents, in decreasing order, give $`\kappa+\rho_h`$.
 
 **Lean.** [External assumption](../../../lean/Upq/Aq/StandardRealization.lean#L19 "Upq.Aq.External.transferOfStandards") · [Printed type](../../../lean/verification/axiom-statements.txt#L42) · [Inducing characters and compact factor](../../../lean/Upq/Aq/MethodII.lean#L21 "Upq.Aq.External.realInduction") · [Trivial residual type](../../../lean/Upq/Aq/MethodII.lean#L49 "Upq.Aq.External.methodII") · [Justification](Justification.md#real-induction-from-the-block-parameters)
 
-## III. Cohomological induction
+## IV. Cohomological induction
 
 ### 6. Finite length and induction in stages
 
@@ -178,9 +186,10 @@ Suppose that the compact degrees satisfy $`S=S'+\sum_i S_i`$, with $`S'`$ the ou
 
 For any realizations of the inner standard modules, their exterior tensor product admits a realization
 as a module for $`L'`$ such that
-$$
- \mathcal R_{\mathfrak q'}^{S'}\left(\boxtimes_i A^-(D_i)\right)\simeq A^-(D).
-$$
+
+```math
+\mathcal R_{\mathfrak q'}^{S'}\left(\boxtimes_i A^-(D_i)\right)\simeq A^-(D).
+```
 
 **References.**
 
@@ -192,18 +201,22 @@ $$
 ### 7. The weakly good and good ranges
 
 **Statement.** (a) Let $`Z`$ be a finite-length module for the Levi subgroup with real infinitesimal character $`\Lambda_Z`$. Suppose that
-$$
- \langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle\geq0
- \qquad(\alpha\in\Delta(\mathfrak u)).
-$$
+
+```math
+\langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle\geq0
+\qquad(\alpha\in\Delta(\mathfrak u)).
+```
+
 Then $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$.
 
 (b) Let $`Z`$ be an irreducible Harish–Chandra module for the Levi subgroup.
 Suppose that $`\Lambda_Z+\rho(\mathfrak u)\in\rho_N+\mathbb Z^N`$ and
-$$
- \langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle>0
- \qquad(\alpha\in\Delta(\mathfrak u)).
-$$
+
+```math
+\langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle>0
+\qquad(\alpha\in\Delta(\mathfrak u)).
+```
+
 Then $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$, and $`\mathcal R_{\mathfrak q}^S(Z)`$
 is a nonzero irreducible Harish–Chandra module.
 If $`Z`$ is unitarizable, so is $`\mathcal R_{\mathfrak q}^S(Z)`$.
@@ -217,10 +230,12 @@ If $`Z`$ is unitarizable, so is $`\mathcal R_{\mathfrak q}^S(Z)`$.
 ### 8. Unitarity in the weakly fair range
 
 **Statement.** Let $`\mathbb C_\lambda`$ be a unitary determinant character of $`L`$. Suppose that
-$$
- \langle\lambda+\rho(\mathfrak u),\alpha^\vee\rangle\geq0
- \qquad(\alpha\in\Delta(\mathfrak u)).
-$$
+
+```math
+\langle\lambda+\rho(\mathfrak u),\alpha^\vee\rangle\geq0
+\qquad(\alpha\in\Delta(\mathfrak u)).
+```
+
 Then $`\mathcal R_{\mathfrak q}^S(\mathbb C_\lambda)`$ is either zero or unitarizable.
 
 **References.**
@@ -233,9 +248,11 @@ Then $`\mathcal R_{\mathfrak q}^S(\mathbb C_\lambda)`$ is either zero or unitari
 
 **Statement.** Let $`L=\prod_{i=1}^k U(p_i,q_i)`$, $`n_i=p_i+q_i>0`$ and $`Z=\boxtimes_i\det^{\lambda_i}`$, with $`\lambda_i\in\mathbb Z`$.
 Suppose that for every $`i<j`$,
-$$
- \lambda_i-\lambda_j\geq-\max(n_i,n_j)-\sum_{i<r<j}n_r.
-$$
+
+```math
+\lambda_i-\lambda_j\geq-\max(n_i,n_j)-\sum_{i<r<j}n_r.
+```
+
 Then $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$, and $`\mathcal R_{\mathfrak q}^S(Z)`$
 is either zero or an irreducible Harish–Chandra module.
 
@@ -246,7 +263,7 @@ is either zero or an irreducible Harish–Chandra module.
 
 **Lean.** [External assumption](../../../lean/Upq/Aq/Transitivity.lean#L40 "Upq.Aq.External.trapa") · [Printed type](../../../lean/verification/axiom-statements.txt#L88) · [Justification](Justification.md#mediocre-range)
 
-## IV. Generalized Blattner formula
+## V. Generalized Blattner formula
 
 Put $`K_L=K\cap L`$, $`U_c=\mathfrak u\cap\mathfrak k`$ and $`U_n=\mathfrak u\cap\mathfrak p`$.
 For an irreducible $`K`$-type $`F`$, let $`[Y:F]_K`$ denote its multiplicity in $`Y`$.
@@ -260,21 +277,25 @@ Write $`U_n`$ as a nonempty sum of distinct rectangular spaces $`A\otimes B^*`$ 
 Each nonzero rectangle occurs once. Zero-dimensional rectangles are allowed. Each row outside the exceptional factor meets at most one rectangle.
 Suppose that $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$ and that $`Y=\mathcal R_{\mathfrak q}^S(Z)`$ is Harish–Chandra.
 Then, for every irreducible $`K`$-type $`F`$,
-$$
+
+```math
 \begin{aligned}
  [Y:F]_K
   ={}&\Big\langle F|_{K_L}\otimes\bigwedge\nolimits_{-1}U_c^*,\\
      &\qquad Z|_{K_L}\otimes\det U_n\otimes\mathrm{Sym}(U_n)\Big\rangle_{K_L}.
 \end{aligned}
-$$
+```
 
 (b) Let $`Z`$ be a finite-dimensional Levi module with an integral diagonal eigenbasis. Put
-$$
- \mathcal E_{\mathfrak q}(Z)=\sum_j(-1)^{j+S}[\mathcal R_{\mathfrak q}^j(Z)].
-$$
+
+```math
+\mathcal E_{\mathfrak q}(Z)=\sum_j(-1)^{j+S}[\mathcal R_{\mathfrak q}^j(Z)].
+```
+
 Choose positive compact roots compatible with the block order. Write $`\Delta(U_n)`$ for the weights of $`U_n`$
 and $`[e^0]`$ for the constant term. Then, for every irreducible $`K`$-type $`F`$,
-$$
+
+```math
 \begin{aligned}
  |W_{K_L}|\,[\mathcal E_{\mathfrak q}(Z):F]_K
   ={}&[e^0]\,\mathrm{ch}(Z)\mathrm{ch}(F^*)\\
@@ -282,7 +303,8 @@ $$
        \prod_{\alpha\in\Delta_{K_L}^+}(1-e^{-\alpha})\\
      &\cdot\prod_{\beta\in\Delta(U_n)}\sum_{m\geq1} e^{m\beta}.
 \end{aligned}
-$$
+```
+
 The coordinates of $`\mathrm{ch}(Z)`$ may be assigned to the two compact rows in any order preserving block labels and row sizes.
 
 **References.**
@@ -292,7 +314,7 @@ The coordinates of $`\mathrm{ch}(Z)`$ may be assigned to the two compact rows in
 
 **Lean.** [Assumption (a) – Multiplicity](../../../lean/Upq/Aq/CompactEuler.lean#L447 "Upq.Aq.External.blattner") · [Printed type](../../../lean/verification/axiom-statements.txt#L97) · [Assumption (b) – Euler characteristic](../../../lean/Upq/Aq/CompactTests.lean#L116 "Upq.Aq.Pf.External.finiteBlattner") · [Printed type](../../../lean/verification/axiom-statements.txt#L116) · [Justification](Justification.md#euler-classes-and-finite-characters)
 
-## V. Theta correspondence
+## VI. Theta correspondence
 
 ### 11. The polynomial oscillator representation and theta correspondence
 
@@ -308,11 +330,11 @@ Suppose that the invariant form is positive definite on a specified lowest $`K`$
 4. For every irreducible Harish–Chandra quotient $`Y`$ of the algebraic theta lift
    $`(\overline X\otimes\mathcal P)_{\mathfrak g}`$, the infinitesimal characters satisfy
 
-$$
- \Lambda_Y-\frac{q-p}{2}\mathbf 1
- \ \sim\
- \left(\Lambda_X-\frac{a+b}{2}\mathbf 1,\ \rho_{r+s-N}\right),
-$$
+   ```math
+   \Lambda_Y-\frac{q-p}{2}\mathbf 1
+   \ \sim\
+   \left(\Lambda_X-\frac{a+b}{2}\mathbf 1,\ \rho_{r+s-N}\right),
+   ```
 
 where $`\sim`$ denotes equality up to permutation and the subscript $`\mathfrak g`$ denotes coinvariants for the diagonal action.
 

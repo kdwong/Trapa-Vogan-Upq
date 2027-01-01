@@ -150,15 +150,18 @@ The compact parameter $`\lambda_a`$ is constant on each individual block.
 $`\lambda_a-\rho(\mathfrak u')`$.
 For group sizes $`m,N,m`$, where $`N=p+q`$, the constants added to the doubled
 contents to recover the ambient parameter are
-$$
- N+m,\qquad 0,\qquad -(N+m).
-$$
+
+```math
+N+m,\qquad 0,\qquad -(N+m).
+```
 
 **Proof.** Since $`\mathfrak u=\mathfrak u'\oplus(\mathfrak u\cap\mathfrak l')`$,
 the two shifts satisfy
-$$
- \rho(\mathfrak u)=\rho(\mathfrak u')+\rho(\mathfrak u\cap\mathfrak l').
-$$
+
+```math
+\rho(\mathfrak u)=\rho(\mathfrak u')+\rho(\mathfrak u\cap\mathfrak l').
+```
+
 Within the grouped Levi one adds only the second summand to the initial compact differential.
 The change from the ambient parameter to the grouped parameter is therefore
 $`-\rho(\mathfrak u')`$. Each coordinate contributes once for every later coordinate
@@ -171,10 +174,12 @@ This gives the displayed values of $`2\rho(\mathfrak u')`$. See the
 [Wong–Zhang, §2.3](https://arxiv.org/pdf/2401.15660v3#page=8)
 is the shift for induction *within* the grouped Levi subgroup.
 For four singleton blocks grouped into sizes $`1,2,1`$, one obtains
-$$
- 2\rho(\mathfrak u)=(3,1,-1,-3),\qquad
- 2\rho(\mathfrak u')=(3,0,0,-3).
-$$
+
+```math
+2\rho(\mathfrak u)=(3,1,-1,-3),\qquad
+2\rho(\mathfrak u')=(3,0,0,-3).
+```
+
 Their difference is nonconstant on the middle group. The
 [recovery of the ambient parameter](../../../lean/Upq/Aq/RestoreLabels.lean#L117)
 uses the three constants of the lemma.

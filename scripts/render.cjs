@@ -9,13 +9,19 @@ const result=second?'Theorem 1.3':'Theorem 1.1';
 const source=read(file('Blueprint.md')).replace(/\r/g,'');
 const states=JSON.parse(read(file('verification.json')));
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const math=s=>s.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*?\$)/g).map((t,i)=>{
-  if(!(i%2))return esc(t).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
-  let n=t.startsWith('$$')?2:1;
-  const formula = t.slice(n, -n).replace(/^`|`$/g, '');
-  return katex.renderToString(formula,{displayMode:n==2,throwOnError:true,strict:'error'})
+const tex=(formula,displayMode)=>katex.renderToString(formula,{
+  displayMode,throwOnError:true,strict:'error'
+});
+const math=s=>s.split(/(\$[^$\n]*?\$)/g).map((t,i)=>{
+  if(!(i%2))return esc(t).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>");
+  return tex(t.slice(1,-1).replace(/^`|`$/g,''),false);
 }).join('');
-const prose=s=>s.trim().split(/\n\n+/).map(p=>'<p>'+math(p)+'</p>').join('\n');
+const prose=s=>s.trim().split(/\n\n+/).map(p=>{
+  const block=p.match(/^```math\n([\s\S]+)\n```$/);
+  if(block)return tex(block[1],true);
+  if(/```/.test(p))throw Error("Unrecognized math block: "+p.slice(0,100));
+  return '<p>'+math(p)+'</p>';
+}).join('\n');
 const [intro,...items]=source.split(/^## /m);
 const entries=items.map(i=>{
   let a=i.match(/^(\w+) · (.*?)\n<!-- (.*?) \| *(.*?) *\| (\w+) -->\n+([\s\S]*)$/);

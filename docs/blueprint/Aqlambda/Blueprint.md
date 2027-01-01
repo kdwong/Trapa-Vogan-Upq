@@ -10,15 +10,23 @@ The graph records the mathematical dependencies of the assertions stated here. S
 Let $`N=p+q`$, $`K=U(p)\times U(q)`$ and $`\rho_n=((n+1-2i)/2)_{i=1}^n`$. Put $`\mathfrak g=\mathfrak{gl}_N(\mathbb C)`$ and $`K_{\mathbb C}=\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$, acting by block diagonal conjugation on $`\mathfrak g`$.
 
 **Definition.** Let $`\iota:\mathfrak k=\mathrm{Lie}(K_{\mathbb C})\hookrightarrow\mathfrak g`$ be the block diagonal inclusion. A $`(\mathfrak g,K)`$-module in the sense of ABPTV is a complex vector space $`X`$ with a rational action $`\pi`$ of $`K_{\mathbb C}`$ and a complex Lie algebra action $`\sigma`$ of $`\mathfrak g`$ satisfying
-$d\pi(D)=\sigma(\iota D),\qquad
- \pi(k)\sigma(Y)=\sigma(\mathrm{Ad}(k)Y)\pi(k)$
+
+```math
+d\pi(D)=\sigma(\iota D),\qquad
+ \pi(k)\sigma(Y)=\sigma(\mathrm{Ad}(k)Y)\pi(k)
+```
+
 for all $`D\in\mathfrak k`$, $`k\in K_{\mathbb C}`$ and $`Y\in\mathfrak g`$. A morphism intertwines both actions. The module is irreducible if it is nonzero and has no nonzero proper subspace stable under both actions. It is a Harish–Chandra module if it is finitely generated over $`U(\mathfrak g)`$ and $`\dim_{\mathbb C}\mathrm{Hom}_{K_{\mathbb C}}(V,X)<\infty`$ for every irreducible rational $`K_{\mathbb C}`$-module $`V`$.
 
 The infinitesimal character is specified by the action of the center on a Verma module of highest weight $`\Lambda-\rho_N`$. We require $`\Lambda\in\rho_N+\mathbb Z^N`$ up to permutation. Record the multiset $`L`$ of integral labels $`\Lambda_j+(N-1)/2`$, counting every repetition.
 
 A column $`i`$ consists of a signature $`(r_i,s_i)`$ of size $`n_i=r_i+s_i>0`$ and an integer interval $`[l_i,l_i+n_i-1]`$. For an ordered list $`J`$ of signature $`(p,q)`$ put
-$$e_i=l_i-\sum_{j>i} n_j,\qquad
-g_i=e_i+\tfrac12\left(\sum_{j>i}n_j-\sum_{j<i}n_j\right).$$
+
+```math
+e_i=l_i-\sum_{j>i} n_j,\qquad
+g_i=e_i+\tfrac12\left(\sum_{j>i}n_j-\sum_{j<i}n_j\right).
+```
+
 The corresponding string is $`g_i+\rho_{n_i}`$. Its integral labels are exactly the entries of column $`i`$.
 
 A **presentation** of $`X`$ requires $`X\ne0`$, such a list with $`g_i`$ weakly decreasing, and an isomorphism to the middle degree induction of the character $`\boxtimes_i\det^{e_i}`$ from the indicated Levi subgroup.
@@ -27,15 +35,23 @@ A **presentation** of $`X`$ requires $`X\ne0`$, such a list with $`g_i`$ weakly 
 <!-- 83–84, 87 | A | definitions -->
 
 Let $`\theta`$ be conjugation by $`\mathrm{diag}(I_p,-I_q)`$. For a $`\theta`$-stable parabolic $`\mathfrak q=\mathfrak l+\mathfrak u`$ write $`K_L=K\cap L_{\mathbb R}`$ for the compact subgroup of the real Levi subgroup $`L_{\mathbb R}`$. Let $`\det\mathfrak u=\bigwedge^{\dim\mathfrak u}\mathfrak u`$ for the adjoint action. In the normalization of FPP, inflate an $`(\mathfrak l,K_L)`$-module $`Z`$ along the projection $`\mathfrak q\to\mathfrak l`$ and put
-$$I(Z)=\mathrm{Hom}_{U(\mathfrak q)}
-  (U(\mathfrak g),Z\otimes\det\mathfrak u)_{K_L\text{-finite}}.$$
+
+```math
+I(Z)=\mathrm{Hom}_{U(\mathfrak q)}
+  (U(\mathfrak g),Z\otimes\det\mathfrak u)_{K_L\text{-finite}}.
+```
+
 Here one takes the rational $`K_L`$-finite part. The Zuckerman functor $`\Gamma_{K_L}^{K}`$ is right adjoint to restriction from $`(\mathfrak g,K)`$ to $`(\mathfrak g,K_L)`$. Its right derived functors give $`\mathcal R_{\mathfrak q}^j(Z)=R^j\Gamma_{K_L}^{K}(I(Z))`$. We write $`S=\dim(\mathfrak u\cap\mathfrak k)`$, and use $`\mathcal R_{\mathfrak q}^S`$ throughout.
 
 ## U · The parabolic, its compact degree and the central character
 <!-- 83–84, 87 | N | internal -->
 
 **Proposition.** Each ordered signature determines a block upper triangular parabolic with the specified projection onto its block diagonal. The nilradical is the sum of the earlier-to-later root spaces in the order $`E_{ab}`$ with block index of $`a`$ strictly smaller than that of $`b`$. The compact degree is
-$$S=\sum_{i<j}(r_i r_j+s_i s_j).$$
+
+```math
+S=\sum_{i<j}(r_i r_j+s_i s_j).
+```
+
 For a character of exponents $`e_i`$, the restored infinitesimal character of the derived module is the union of the strings $`g_i+\rho_{n_i}`$.
 
 **Proof.** Use separate orderings on the two compact rows. The compact Levi is defined by vanishing of the off-block matrix entries. Restriction to the compact Levi is surjective on coordinate rings, so the tangent map is injective. Let $`D`$ be the diagonal matrix whose entry on block $`i`$ is $`i`$. The compact Levi is the centralizer of $`D`$ in $`K_{\mathbb C}`$, since the $`(a,b)`$-entry of the commutator with $`D`$ is the difference of the corresponding block indices times the $`(a,b)`$-entry of the matrix. The centralizer is connected, being the product of the general linear groups of the two row spaces of each block. Its compact real form is Zariski dense, and averaging over that form gives complete reducibility. Differentiating conjugation in the faithful defining representation gives equivariance of the restricted tangent inclusion. The Levi and parabolic subalgebras are stable under this action and contain its tangent image. Thus all three pairs are algebraic Harish–Chandra pairs in the sense of ABPTV. Block projection and inclusion respect their adjoint actions. Conjugation by the Cartan involution preserves the parabolic, and real conjugation exchanges opposite radicals. Counting compact matrix units gives $`S`$. The determinant differential has coefficient $`\sum_{j>i}n_j-\sum_{j<i}n_j`$ on the trace of block $`i`$. Central projection for normalized coinduction and the half-sum shift give the asserted strings. The parameter is unique up to permutation on a nonzero module. $`\square`$
@@ -65,7 +81,11 @@ Both principal theorems use the standard algebraic pair, normalized real inducti
 <!-- 83–84, 87–91, 117–118 | V M X | internal -->
 
 Call the ordered columns **admissible** if $`2(g_i-g_j)\ge -|n_i-n_j|`$ for $`i<j`$. Equivalently
-$$e_i-e_j\ge-\max(n_i,n_j)-\sum_{i<k<j}n_k.$$
+
+```math
+e_i-e_j\ge-\max(n_i,n_j)-\sum_{i<k<j}n_k.
+```
+
 Thus a weakly fair list is admissible, and an admissible list satisfies the mediocre range inequalities.
 
 **Proposition.** A consecutive admissible segment can be induced first, with its central shift removed. The result can then be induced with the other blocks in their original order.
@@ -85,7 +105,10 @@ The proof uses the polynomial identities on $`W_T`$, the quotient by the radical
 <!-- 82–84 | F | internal -->
 
 Write $`W(Y)=Y^{U(p)}`$, $`c=(p-q+1)/2`$ and denote the matrix of Lie algebra generators by $`\left(\begin{smallmatrix}A_0&R\\S&D_0\end{smallmatrix}\right)`$. On $`(\mathbb C^q)^*\otimes W(Y)`$ put
-$$P_Y(z)=(c-z)(c-z-p)I+(c-z)D_0-SR.$$
+
+```math
+P_Y(z)=(c-z)(c-z-p)I+(c-z)D_0-SR.
+```
 
 **Lemma.** For an irreducible module with $`W(Y)\ne0`$, the coefficient action of $`D_0`$ and $`P_Y`$ is simple. An isomorphism of two such spaces intertwining these operators at the same argument determines an isomorphism of the original modules.
 
@@ -95,7 +118,11 @@ $$P_Y(z)=(c-z)(c-z-p)I+(c-z)D_0-SR.$$
 <!-- 84–86 | I V M X | internal -->
 
 **Proposition.** Suppose $`p\le q`$, $`p+q>0`$ and $`X`$ is simple, unitarizable and of shifted integral character. If $`W(X)\ne0`$, there is a positive list $`T`$ of $`q`$ pairs representing its polynomial action. In integral labels its endpoints form the multiset
-$$\{a-p:a\in L\}\ \sqcup\ \{0,\ldots,q-p-1\}.$$
+
+```math
+\{a-p:a\in L\}\ \sqcup\ \{0,\ldots,q-p-1\}.
+```
+
 Adding $`c=(p-q+1)/2`$ restores the actual endpoints.
 
 **Proof.** Adjoin two upper compact factors of size $`m`$ with exponents $`-q,q`$. In the relative complex the minimum central grade of the normalized coinduced module meets the maximum exterior grade in the compact middle degree only. Put $`V=Z\otimes\det\mathfrak u`$. The parabolic Poincaré–Birkhoff–Witt decomposition gives a $`\mathfrak q`$-equivariant map $`U(\mathfrak g)\otimes_{U(\mathfrak l)}V\to V`$ carrying $`1\otimes v`$ to $`v`$. By the adjunction for rational coinduction, its transpose, restricted to $`1\otimes V`$, gives a Levi-equivariant section of evaluation at $`1`$. The grade bound makes evaluation injective on the extremal subspace. The lower action and the operator $`SR`$ descend with the correction required by the change in $`c`$. Thus the original polynomial is preserved at the same argument.
@@ -187,23 +214,38 @@ For columns $`A`$ set $`e(A)=\sum_{i\in A}(r_i-s_i)`$. Say that no pair crosses 
 **Theorem.** Suppose $`0<p`$ and $`2p<q`$. If an irreducible Harish–Chandra module of shifted integral character is unitarizable and has nonzero upper invariants, it admits a weakly fair presentation.
 
 **Proof.** Use the positive list of the upper enlargement. Let $`r,s`$ count the unused pairs in the forward chain starting at $`0`$ and the reverse chain ending at $`q-p-1`$. Both are at most $`p`$. If $`r=p`$ or $`s=p`$, prescribe the single interval $`[0,q-p-1]`$, using reflection if necessary. Otherwise the mixed inequality permits the simultaneous return of
-$$[0,q-r-1],\qquad [s-p,q-p-1].$$
+
+```math
+[0,q-r-1],\qquad [s-p,q-p-1].
+```
+
 Separate the specified column or columns, return to the original rank, and sort by the centers. The resulting nonzero weakly fair module represents the same list. Recognition identifies it with the given module. $`\square`$
 
 ## J · The two exterior lower factors
 <!-- 115–116 | O M X | internal -->
 
 Let $`p,q>0`$, $`a=p`$, and let $`X`$ be an irreducible Harish–Chandra module for $`U(p,q)`$ with shifted integral infinitesimal character. In $`U(p,q+2a)`$ induce $`\det^M\boxtimes X\boxtimes\det^{-M}`$ from $`U(0,a)\times U(p,q)\times U(0,a)`$ in compact middle degree. Denote the result by $`J_M(X)`$. Its infinitesimal character is
-$$E_M\sqcup\Lambda(X)\sqcup(-E_M),\qquad E_M=M+(p+q+a)/2+\rho_a.$$
+
+```math
+E_M\sqcup\Lambda(X)\sqcup(-E_M),\qquad E_M=M+(p+q+a)/2+\rho_a.
+```
+
 In integral labels these three parts are $`[M+N+a,M+N+2a-1]`$, $`L+a`$ and $`[-M,-M+a-1]`$. Thus both gaps exceed one, giving the good range, if
-$$M>0,\qquad -M<l<M+N-1\quad(l\in L).$$
+
+```math
+M>0,\qquad -M<l<M+N-1\quad(l\in L).
+```
 
 **Lemma.** For every integer $`M`$, the inducing module $`Z=\det^M\boxtimes X\boxtimes\det^{-M}`$ is an irreducible Harish–Chandra module for the Levi pair.
 
 **Proof.** Identify the space of $`Z`$ with that of $`X`$ by choosing nonzero vectors in the two determinant lines. The projection of the Levi algebra onto the middle block is surjective, and the two exterior blocks act by scalars. Every Levi-stable subspace is therefore stable under the Lie algebra of the middle block. Since its compact complexification is connected, the irreducibility of $`X`$ gives the dichotomy $`0`$ or $`Z`$. The submodule generated by a nonzero vector is thus all of $`Z`$, which proves finite generation. For any finite-dimensional rational representation $`V`$ of the compact Levi, restriction of equivariance to the middle compact factor embeds the compact Levi homomorphisms from $`V`$ to $`Z`$ into $`\mathrm{Hom}_{K_{\mathbb C}}(V|_{K_{\mathbb C}},X)`$. The latter is finite dimensional by admissibility of $`X`$ and complete reducibility of $`V|_{K_{\mathbb C}}`$. $`\square`$
 
 **Lemma 30.1.** For every dominant integral weight $`(\alpha\mid\beta)`$ and all sufficiently large integers $`M`$,
-$$[J_M(X):(\alpha\mid(M+p)^a,\beta,(-M-p)^a)]=[X:(\alpha\mid\beta)].$$
+
+```math
+[J_M(X):(\alpha\mid(M+p)^a,\beta,(-M-p)^a)]=[X:(\alpha\mid\beta)].
+```
+
 Also $`J_M(X)^{U(p)}\ne0`$ for all sufficiently large $`M`$.
 
 **Proof.** The Cauchy decomposition for the two noncompact rectangular spaces forces the first exterior weights to be at least $`M+p`$ and the last to be at most $`-M-p`$. In the shifted compact alternation only the identity permutation can satisfy these inequalities and Levi dominance. For the displayed weight the partitions vanish and the two Schur factors are trivial, proving the equality. Starting instead with one occurring compact type of $`X`$, use the positive and negative parts of its upper weight for the two partitions. The Cartan summand gives an occurrence with trivial upper row. $`\square`$
@@ -212,11 +254,19 @@ Also $`J_M(X)^{U(p)}\ne0`$ for all sufficiently large $`M`$.
 <!-- 117–118 | J O M | internal -->
 
 **Proposition.** In the setting of Lemma 30.1 choose one occurring type $`(\alpha\mid\beta)`$ of $`X`$. In addition to the two gap inequalities assume
-$$|\alpha_i|\le b,\qquad |\beta_j|\le M+p,\qquad b+p+p(q+3p)<M$$
+
+```math
+|\alpha_i|\le b,\qquad |\beta_j|\le M+p,\qquad b+p+p(q+3p)<M
+```
+
 for some $`b\ge0`$ and all $`i,j`$. A weakly fair presentation of $`J_M(X)`$ gives a nonzero weakly fair module $`V`$ in the original pair with infinitesimal character $`\Lambda(X)`$ and $`J_M(V)\simeq J_M(X)`$.
 
 **Proof.** The two gaps divide the strings of the presentation into three families. Weak decrease of the centers places the families in the prescribed order. Apply the central inequalities for the enlarged type of Lemma 30.1 at each exterior cut. The sums in the two outer families must be at least $`aM`$ and at most $`-aM`$, respectively. After shifted permutation, each upper entry has absolute value at most $`b+p`$ and each lower entry at most $`M+q+3p`$. If an outer family contained $`u\ge1`$ upper entries, the absolute value of its sum would be bounded by
-$$u(b+p)+(p-u)(M+q+3p)<pM,$$
+
+```math
+u(b+p)+(p-u)(M+q+3p)<pM,
+```
+
 a contradiction since $`a=p`$. Both outer families are therefore entirely lower. Compact merging and induction in stages give the exterior determinant characters and the middle induction. Nonvanishing of the original induction forces that of the middle one. $`\square`$
 
 ## K · Recovering the original module
@@ -234,7 +284,10 @@ Record the multiset of positive real exponents with their compact characters and
 <!-- 3, 117–118 | L K S X | target -->
 
 **Theorem 1.3.** Let $`X`$ be an irreducible Harish–Chandra module for $`U(p,q)`$ whose infinitesimal character belongs to $`\rho_{p+q}+\mathbb Z^{p+q}`$ up to permutation. Then $`X`$ is unitarizable if and only if there are a $`\theta`$-stable parabolic and a one-dimensional unitary character in the weakly fair range such that
-$$X\simeq A_{\mathfrak q}(\lambda).$$
+
+```math
+X\simeq A_{\mathfrak q}(\lambda).
+```
 
 **Proof.** The weakly fair unitarity theorem proves the converse. For the forward direction, the compact case follows by cohomological induction from a Borel subalgebra. Otherwise choose $`M`$ as in Lemma 30.1 and the exterior signature estimate. The enlarged module is irreducible and unitary in the good range. It has nonzero upper invariants and $`q+2p>2p`$. The scalar-row case gives a weakly fair presentation. Removing the exterior strings produces $`V`$ as above. Cancellation at this same $`M`$ gives $`X\simeq V`$, hence the required presentation. $`\square`$
 

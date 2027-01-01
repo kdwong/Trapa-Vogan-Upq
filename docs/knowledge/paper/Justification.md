@@ -76,10 +76,10 @@ coordinate vector $`b_i`$ with a distinct positive coordinate vector $`a_i`$.
 Put $`x_i=(a_i+b_i)/\sqrt2`$ and $`y_i=(a_i-b_i)/\sqrt2`$.
 A permutation $`\sigma`$ of $`0,\ldots,n-1`$ determines the following nested isotropic subspaces
 
-$$
+```math
 0=F_0\subset F_1\subset\cdots\subset F_n,\qquad
 F_j=\mathrm{span}_{\mathbb C}\{x_{\sigma(k)}:0\leq k<j\}.
-$$
+```
 
 Thus $`F_j`$ has dimension $`j`$ and the form vanishes on $`F_j\times F_j`$.
 Let $`P_\sigma`$ be the subgroup of $`U(p,n)`$ preserving every $`F_j`$.
@@ -89,10 +89,10 @@ $`F_{j+1}/F_j`$. Given angular weights $`\gamma\in\mathbb Z^n`$ and real exponen
 $`\nu\in\mathbb R^n`$, write $`I_\sigma(\gamma,\nu)`$ for the Harish–Chandra module
 of the normalized principal series induced from the character
 
-$$
+```math
 \chi_{\gamma,\nu}(g)=\prod_{i=0}^{n-1}
 \left(\frac{z_i(g)}{|z_i(g)|}\right)^{\gamma_i}|z_i(g)|^{2\nu_i}.
-$$
+```
 
 Here $`n`$ denotes the smaller rank $`q`$ in the [catalogue](admissions.md). We also allow an irreducible residual $`U(p-n)`$-module $`L`$. All compact rows are ordered by the standard upper triangular subgroups.
 
@@ -108,25 +108,31 @@ translation at the identity. For the pair in position $`j`$, numbered from zero,
 the restricted roots $`e_i\pm e_l, e_i, 2e_i`$ have multiplicities $`2,2(p-n),1`$.
 The half-modulus has radial exponent $`p+n-1-2j`$.
 The resulting two [diagonal coefficients](../../../lean/Upq/Aq/PrincipalAction.lean#L20) are
-$$
- \frac{\gamma_{\sigma(j)}}2\ \pm\
- \left(\nu_{\sigma(j)}+\frac{p+n-1-2j}{2}\right).
-$$
+
+```math
+\frac{\gamma_{\sigma(j)}}2\ \pm\
+\left(\nu_{\sigma(j)}+\frac{p+n-1-2j}{2}\right).
+```
+
 The nilradical acts trivially on the fiber and the residual block acts through $`L`$.
 For $`K_M=U(1)^n\times U(p-n)`$, restriction to $`K`$ and compact Frobenius
 reciprocity identify the maps from each finite-dimensional rational $`K`$-module $`W`$ with
-$$
- \mathrm{Hom}_{K_M}\bigl(W,\chi_\gamma\otimes L\bigr).
-$$
+
+```math
+\mathrm{Hom}_{K_M}\bigl(W,\chi_\gamma\otimes L\bigr).
+```
+
 The differentiated condition on this compact Levi is equivalent to group equivariance
 by connectedness. Conversely the stated extension and uniqueness of every such map
 identify all compact isotypic components with those of the compact picture.
 For $`Z\in\mathfrak g`$ and $`k\in K`$, write $`\mathrm{Ad}(k)Z=B+C`$ with
 $`B\in\mathfrak p_\sigma`$, the inducing parabolic algebra, and $`C\in\mathfrak k`$.
 This is possible by the Iwasawa decomposition. Evaluation $`e`$ satisfies
-$$
- e(kZv)=d(\chi_{\gamma,\nu}\otimes L\,\delta_{P_\sigma}^{1/2})(B)e(kv)+e(Ckv).
-$$
+
+```math
+e(kZv)=d(\chi_{\gamma,\nu}\otimes L\,\delta_{P_\sigma}^{1/2})(B)e(kv)+e(Ckv).
+```
+
 Covariance on the intersection makes the expression independent of the splitting.
 Thus the compact identification respects the Lie action. Compare
 [Vogan, Lemma 4.1.5 and (4.1.13)–(4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=81).
@@ -206,9 +212,11 @@ By [Proposition 6.6(1)–(2)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#pa
 and independence of the restriction to $`K`$, the lowest types of $`U`$ form the set $`L(\Lambda)`$.
 Write $`L(\Lambda)=\{\mu_1,\ldots,\mu_r\}`$. The [identity following Theorem 21.2, p. 149](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=149)
 gives, in the Grothendieck group,
-$$
- [I(\Lambda,0)]=\sum_{i=1}^r[I(\Lambda_i,0)],
-$$
+
+```math
+[I(\Lambda,0)]=\sum_{i=1}^r[I(\Lambda_i,0)],
+```
+
 where $`\Lambda_i`$ is the final discrete parameter corresponding to $`\mu_i`$.
 By [Proposition 6.6(3)–(4)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=36)
 each summand is irreducible and has $`\mu_i`$ as its unique lowest type.
@@ -338,10 +346,12 @@ $`L=\prod_k U(r_k,s_k)`$, a maximally split Cartan $`TA`$ of $`L`$, an integral
 character of $`T`$, real split differentials and a fine compact type as follows.
 List the nonempty factors in order of **increasing** compact parameter, so
 each compact row reads the indices in reverse order. Set $`n_k=r_k+s_k`$ and put
-$$
- d_k=\sum_{j<k}n_j-\sum_{j>k}n_j,\quad
- z_k=\tfrac12(a_k+b_k),\qquad c_k=z_k+\tfrac12 d_k .
-$$
+
+```math
+d_k=\sum_{j<k}n_j-\sum_{j>k}n_j,\quad
+z_k=\tfrac12(a_k+b_k),\qquad c_k=z_k+\tfrac12 d_k .
+```
+
 Here $`a_k,b_k`$ are integers. A paired circle has weight $`a_k+b_k`$.
 On an unpaired upper or lower axis the weight is $`a_k`$ or $`b_k`$ respectively
 and equals $`z_k`$. Thus $`a_k=b_k`$ on an unequal factor. The matrix algebra
@@ -392,9 +402,11 @@ same signature form differ by a compact transformation of the factor. Write $`v_
 negatives in reverse order at the end, and zero on a residual axis. The
 [character of the inducing line](../../../lean/Upq/Aq/ThetaInduction.lean#L46)
 has diagonal differential
-$$
- z_k\mathbf 1 \ \pm v_k+\rho_{n_k}.
-$$
+
+```math
+z_k\mathbf 1 \ \pm v_k+\rho_{n_k}.
+```
+
 The minus sign is Vogan's submodule choice. The two diagonal entries of
 a pair sum to $`2z_k`$. Their difference includes the half-modulus of Lemma 3.
 Interchanging the two signature rows handles a larger lower row. Evaluation
@@ -486,10 +498,12 @@ Suppose every lower position is paired and $`h=p-q`$. The
 [real-induction theorem](../../../lean/Upq/Aq/MethodII.lean#L21) allows
 parallelograms and a nontrivial residual compact factor. For each pair at
 content $`c`$ and exponent $`t`$, define
-$$
- \gamma_i=2c,\qquad b_i=2t,\qquad
- \chi_i(z)=(z/|z|)^{\gamma_i}|z|^{b_i}.
-$$
+
+```math
+\gamma_i=2c,\qquad b_i=2t,\qquad
+\chi_i(z)=(z/|z|)^{\gamma_i}|z|^{b_i}.
+```
+
 This is $`J_1(2c;2t)`$ in [Wong–Zhang, §2.2](https://arxiv.org/pdf/2401.15660v3#page=7).
 If $`c'_1>\cdots>c'_h`$ are the unpaired contents, put
 $`\kappa_j=c'_j-(\rho_h)_j`$. The compact factor is the simple $`U(h)`$-type
@@ -513,10 +527,12 @@ space as a single position. The differential $`\Gamma`$ has entries
 $`(\gamma_i+w_i)/2,(\gamma_i-w_i)/2`$ on the ordered pair and
 $`\kappa_j+(\rho_h)_j`$ on each residual axis. The residual entries strictly decrease.
 The [order condition](../../../lean/Upq/Aq/CuspidalParameter.lean#L22) is
-$$
- \Gamma_i>\Gamma_j,\quad\Gamma_{\theta i}\leq\Gamma_{\theta j}
- \quad\Longrightarrow\quad \ell(j)<\ell(i).
-$$
+
+```math
+\Gamma_i>\Gamma_j,\quad\Gamma_{\theta i}\leq\Gamma_{\theta j}
+\quad\Longrightarrow\quad \ell(j)<\ell(i).
+```
+
 The reversal of the last inequality relative to (9.1d) is required because
 the submodule realization uses the opposite parabolic. The comparison imposes
 this implication for all positive differences. Equation (9.1d) needs only integral ones.
@@ -548,9 +564,11 @@ this implication for all positive differences. Equation (9.1d) needs only integr
    subtract half the radical trace as in (9.3d)–(e). Denote the full and
    inner refined traces on an axis by $`d_{\mathrm{ref}}`$ and $`d_{\mathrm{in}}`$.
    Lean proves the [identity](../../../lean/Upq/Aq/RefinedRoots.lean#L41)
-   $$
+
+   ```math
    \Gamma-\tfrac12 d_{\mathrm{ref}}=\Gamma_L-\tfrac12 d_{\mathrm{in}}.
-   $$
+   ```
+
    The adjusted sums on a pair are $`a_k+b_k-d_{\mathrm{in}}`$, the differences
    are $`w_i`$, and a fixed upper axis has weight $`a_k-\min(r_k,s_k)`$.
    The compact tori are connected, so the integral weights identify the
@@ -560,9 +578,11 @@ this implication for all positive differences. Equation (9.1d) needs only integr
    of the full radical is the product of the two determinant twists.
    [Vogan, Corollary 6.3.10](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=189) composes the right inductions.
    The equality of degrees is
-   $$
+
+   ```math
    \binom p2+\binom q2=S+\sum_k\left(\binom{r_k}2+\binom{s_k}2\right).
-   $$
+   ```
+
    [Theorems 9.2 and 9.4](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51) now identify the result with
    real induction. Their comparison uses [Knapp–Vogan, Theorem 11.129](https://doi.org/10.1515/9781400883936),
    Chapter XI, pp. 708–710, for the corresponding Borels. Theorem 11.129
@@ -605,9 +625,11 @@ degrees and $`S_i`$ the inner compact degrees. Assume $`S=S'+\sum_i S_i`$.
 For **every** realization $`Y_i`$ of each full negative inner standard module
 there must exist an outer coefficient $`W`$ realizing their algebraic tensor
 product and a full negative standard module $`A`$ for $`G`$ with
-$$
- \mathcal R_{\mathfrak q'}^{S'}W\simeq A .
-$$
+
+```math
+\mathcal R_{\mathfrak q'}^{S'}W\simeq A .
+```
+
 The [tensor identification](../../../lean/Upq/Aq/ProductSubquotient.lean#L14)
 intertwines the matrix units of each factor. Connectedness of the compact
 Levi identifies the rational compact actions. This is the entire
@@ -702,11 +724,13 @@ When the outer induction is irreducible the selected simple subquotient is isomo
 coefficient $`W`$ of finite length for the actions of the matrix units,
 suppose the center of each factor's enveloping algebra acts by a single real infinitesimal character
 $`\Lambda_i`$. Require
-$$
- (\Lambda_i)_a+\rho(\mathfrak u')_i\ \ge\
- (\Lambda_j)_b+\rho(\mathfrak u')_j
- \qquad(i<j,\ \text{all }a,b).
-$$
+
+```math
+(\Lambda_i)_a+\rho(\mathfrak u')_i\ \ge\
+(\Lambda_j)_b+\rho(\mathfrak u')_j
+\qquad(i<j,\ \text{all }a,b).
+```
+
 Then $`\mathcal R^k_{\mathfrak q'} W=0`$ for $`k\ne S'`$.
 This is [Knapp–Vogan, Definition 0.49 and Theorem 0.50(a)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=31).
 The [length condition](../../../lean/Upq/Aq/FactorCentral.lean#L71)
@@ -766,10 +790,10 @@ Here one must transfer vanishing in **each** degree from left induction
 $`\mathcal L_j`$ to right induction. Write $`h`$ for the compact-finite
 Hermitian dual. For the unitary line $`Z`$, $`Z^h\simeq Z`$ and
 
-$$
- \mathcal R^j Z \simeq \mathcal R^j(Z^h)\simeq(\mathcal L_j Z)^h
- \qquad(0\le j\le 2S)
-$$
+```math
+\mathcal R^j Z \simeq \mathcal R^j(Z^h)\simeq(\mathcal L_j Z)^h
+\qquad(0\le j\le 2S)
+```
 
 by [Knapp–Vogan, Proposition 0.43(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=25)
 and [Theorems 0.44(b) and 0.46(b)](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=26).
@@ -789,10 +813,10 @@ multiplicities. Write $`K_L=K\cap L`$, $`U_c=\mathfrak u\cap\mathfrak k`$
 and $`U_n=\mathfrak u\cap\mathfrak p`$. In entry 10 use the single
 convention
 
-$$
- \mathcal E_{\mathfrak q}(Z)=
- \sum_{j=0}^{2S}(-1)^{j+S}[\mathcal R^j_{\mathfrak q} Z].
-$$
+```math
+\mathcal E_{\mathfrak q}(Z)=
+\sum_{j=0}^{2S}(-1)^{j+S}[\mathcal R^j_{\mathfrak q} Z].
+```
 
 For finite-dimensional $`Z`$ the [relative complex](../../../lean/Upq/Aq/BoundedInduction.lean)
 bounds the degree and the [existence theorem](#existence-of-the-parameters) from entries 3(a), 4(a) and 6(a) gives [finitely many possible lowest compact types](../../../lean/Upq/Aq/FiniteTests.lean)
@@ -805,12 +829,12 @@ concentration reduces the sum to the given Harish–Chandra module.
 **Lemma 5 (entry 10).** For a Harish–Chandra coefficient and a simple compact test $`F`$ the
 multiplicity of $`F`$ in $`\mathcal E_{\mathfrak q}(Z)`$ equals
 
-$$
- \left\langle
- F|_{K_L}\otimes\sum_i(-1)^i\bigwedge^i U_c^*,\
- Z|_{K_L}\otimes\det U_n\otimes\mathrm{Sym} U_n
- \right\rangle_{K_L},
-$$
+```math
+\left\langle
+F|_{K_L}\otimes\sum_i(-1)^i\bigwedge^i U_c^*,\
+Z|_{K_L}\otimes\det U_n\otimes\mathrm{Sym} U_n
+\right\rangle_{K_L},
+```
 
 where the bracket denotes the additive extension of the dimension of the
 space of compact intertwiners from the first argument to the second.
@@ -826,7 +850,7 @@ multiplicity in degree $`S`$. $`\square`$
 
 ### Compact multiplicity pairing
 
-**Entry 10(a).** Use the [compact root spaces and Euler class](admissions.md#iv-generalized-blattner-formula).
+**Entry 10(a).** Use the [compact root spaces and Euler class](admissions.md#v-generalized-blattner-formula).
 
 Suppose $`\mathcal R_{\mathfrak q}^\bullet Z`$ is concentrated and
 $`Y\simeq\mathcal R_{\mathfrak q}^{S}Z`$ is Harish–Chandra. The
@@ -841,11 +865,11 @@ block meets at most one rectangle.
 For each simple compact type $`F`$ there is a [finite expansion](../../../lean/Upq/Aq/Blattner.lean#L160)
 in irreducible compact Levi characters $`\chi_i`$ with integral coefficients $`c_i`$ such that
 
-$$
- \mathrm{ch}(F|_{K_L})\sum_j(-1)^j\mathrm{ch}(\bigwedge^j U_c^*)
-   =\sum_i c_i\chi_i,\qquad
- [Y:F]_K=\sum_i c_i m_i .
-$$
+```math
+\mathrm{ch}(F|_{K_L})\sum_j(-1)^j\mathrm{ch}(\bigwedge^j U_c^*)
+  =\sum_i c_i\chi_i,\qquad
+[Y:F]_K=\sum_i c_i m_i .
+```
 
 Here $`[Y:F]_K`$ denotes compact multiplicity. The [multiplicity](../../../lean/Upq/Aq/CompactEuler.lean#L287)
 $`m_i`$ of $`\chi_i`$ in $`Z|_{K_L}\otimes\det U_n\otimes\mathrm{Sym}\,U_n`$
@@ -876,10 +900,10 @@ $`\Phi(U_c)`$ is the set of roots of the compact nilradical.
 By [Weyl integration, Conrad–Landesman, Theorem 15.3](https://math.stanford.edu/~conrad/210CPage/handouts/lie_groups_notes.pdf#page=66),
 the compact Levi contributes
 
-$$
- \frac{1}{|W_{K_L}|}
- \prod_{\alpha\in\Delta_{K_L}^+}(1-e^\alpha)(1-e^{-\alpha}).
-$$
+```math
+\frac{1}{|W_{K_L}|}
+\prod_{\alpha\in\Delta_{K_L}^+}(1-e^\alpha)(1-e^{-\alpha}).
+```
 
 The disjoint union of $`\Phi(U_c)`$ and $`\Delta_{K_L}^+`$ is $`\Delta_K^+`$.
 For each weight $`\beta`$ of $`U_n`$, the determinant times the symmetric
@@ -909,7 +933,7 @@ identity includes this specialization of Weyl integration.
 
 ## Oscillator representations
 
-[Entry 11](admissions.md#v-theta-correspondence) concerns [each irreducible Hermitian source](../../../lean/Upq/Datum.lean#L11)
+[Entry 11](admissions.md#vi-theta-correspondence) concerns [each irreducible Hermitian source](../../../lean/Upq/Datum.lean#L11)
 with its chosen invariant form. The quantifiers separate the measure, a globalization of this source,
 and the polynomial realization at each target signature. The assertion about infinitesimal
 characters concerns every simple quotient of the coinvariants at that same signature.
@@ -923,10 +947,10 @@ The assumption is that the [image measure](../../../lean/Upq/CartanFormula.lean#
 under $`(t,k_1,k_2)\mapsto k_1a(t)k_2`$, with probability Haar measures on both copies of $`K`$
 and the following [density](../../../lean/Upq/CartanJacobian.lean#L19) on all of $`\mathbb R^d`$, is left Haar.
 
-$$
+```math
 \prod_i |\sinh 2t_i|\,|\sinh t_i|^{2h}
 \prod_{i<j}|\sinh(t_i-t_j)\sinh(t_i+t_j)|^2\,dt .
-$$
+```
 
 **Justification.** [Knapp, Theorem 7.39](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=477)
 gives the decomposition and its regular fibers. Divide the two compact variables by
@@ -947,9 +971,11 @@ Lean proves [inversion and right invariance](../../../lean/Upq/CartanFormula.lea
 The [required action](../../../lean/Upq/OscillatorGlobalization.lean#L20) is on a locally convex
 complex space $`E`$. It is continuous on each orbit. For each continuous seminorm $`p_0`$
 there are a continuous seminorm $`q_0`$ and $`m\in\mathbb N`$ with
-$$
- p_0(\pi(g)v)\le (1+\mathrm{tr}(g^*g))^m q_0(v).
-$$
+
+```math
+p_0(\pi(g)v)\le (1+\mathrm{tr}(g^*g))^m q_0(v).
+```
+
 The injection $`X\hookrightarrow E`$ intertwines differentiation at zero on every
 real one-parameter subgroup, after application of any continuous linear functional.
 The original form extends to a jointly continuous invariant Hermitian form on $`E`$.
@@ -971,21 +997,25 @@ the given form, and Hermitian symmetry follows by density.
 
 Give source indices $`i`$ and target indices $`j`$ the signs of their respective rows.
 On $`\mathcal P=\mathbb C[x_{ij}]`$ write $`\partial_{ij}=\partial/\partial x_{ij}`$ and put
-$$
- (C_{ij},B_{ij})=
- \begin{cases}
- (x_{ij},\partial_{ij})&\text{for equal signs},\\
- (-\partial_{ij},x_{ij})&\text{for opposite signs}.
- \end{cases}
-$$
+
+```math
+(C_{ij},B_{ij})=
+\begin{cases}
+(x_{ij},\partial_{ij})&\text{for equal signs},\\
+(-\partial_{ij},x_{ij})&\text{for opposite signs}.
+\end{cases}
+```
+
 The [two Lie actions](../../../lean/Upq/OscillatorQuotient.lean#L18) must commute on this
 same space. The [compact operators](../../../lean/Upq/OscillatorPolynomial.lean#L23)
 and [noncompact operators](../../../lean/Upq/OscillatorGeneration.lean#L24) together require
-$$
- E_{ik}^{G}=\sum_j C_{ij} B_{kj}+\delta_{ik}(s+a),\qquad
- E_{jl}^{G'}=\sum_i C_{ij} B_{il}+\delta_{jl}q ,
- \quad G'=U(r,s).
-$$
+
+```math
+E_{ik}^{G}=\sum_j C_{ij} B_{kj}+\delta_{ik}(s+a),\qquad
+E_{jl}^{G'}=\sum_i C_{ij} B_{il}+\delta_{jl}q ,
+\quad G'=U(r,s).
+```
+
 Each action must have a rational action of its complexified compact subgroup
 compatible with the differential and the adjoint action. The target algebraic pair
 is chosen as part of the realization.
