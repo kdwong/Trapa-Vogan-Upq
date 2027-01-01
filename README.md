@@ -61,9 +61,7 @@ is constructed from the block classification. The [tensor identity for real
 induction](lean/Upq/Aq/RealEuler.lean) uses the compact picture of the principal series.
 
 The [verification record](lean/verification/README.md) gives the scope of the
-Lean checks. The [source comparison](lean/verification/reduction.md)
-compares the 26 December 2026 proofs with those preceding the highest weight proofs and accounts separately for the
-earlier arguments on compact forms and principal symbols.
+Lean checks.
 
 ## Build
 

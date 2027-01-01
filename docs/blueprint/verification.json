@@ -20,7 +20,7 @@
         "External hypotheses of Theorem 1.1"
       ],
       [
-        "../../lean/verification/reduction.md",
+        "../progress.md#algebraic-modules-and-cohomological-induction",
         "Use of the ABPTV and FPP results"
       ]
     ]

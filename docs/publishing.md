@@ -32,6 +32,4 @@ npm install --no-save --package-lock=false katex@0.19.1
 node scripts/render.cjs
 ```
 
-The source Markdown and resulting HTML are both included. The
-[verification record](../lean/verification/README.md) describes the archived
-proof comparison and its baseline files.
+The source Markdown and resulting HTML are both included.

@@ -30,4 +30,4 @@ The [dependency report](../../lean/verification/dependencies.txt) records 9 proj
 
 The [kernel replay](../../lean/verification/replay.txt) checked 22,918 declarations in [1,678 project modules](../../lean/verification/verified.json) and 9,153 library declarations used in their proofs. No checked declaration refers to an omitted declaration.
 
-The [build instructions](../publishing.md) give the Lake commands and list the included dependency sources. The [comparison](../../lean/verification/reduction.md) records the archived baselines and the scope of the reduction.
+The [build instructions](../publishing.md) give the Lake commands and list the included dependency sources.

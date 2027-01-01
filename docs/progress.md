@@ -15,12 +15,6 @@ The [catalogue](knowledge/paper/admissions.md) groups 17 assumptions under 11 ma
 - The [Euler class](../lean/Upq/Aq/EulerOperation.lean) is well defined for finite-dimensional inducing characters. Its construction uses [finite length](../lean/Upq/Aq/EulerFinite.lean), [additivity](../lean/Upq/Aq/DerivedClasses.lean) and [invariance under compact conjugation](../lean/Upq/Aq/InductionConjugacy.lean).
 - The two [Blattner formulas](knowledge/paper/admissions.md#iv-generalized-blattner-formula) remain assumptions. The [rectangular Cauchy decomposition](../lean/Upq/Aq/RectangularCauchy.lean), [Weyl character formula](../lean/Upq/Aq/WeylCharacter.lean) and [constant-term calculation](../lean/Upq/Aq/BlattnerFormula.lean) are proved in Lean.
 
-## Proof simplification before the highest weight proofs
-
-The [comparison with 26 December](../lean/verification/reduction.md) covers the earlier 1,144 project sources. There are 8,242 fewer lines overall and 3,154 fewer lines of theorem and lemma proofs. These totals include the subsequent proofs of consequences of the external inputs. The earlier comparison of the change of foundations is recorded separately.
-
-In the [fixed selection](../lean/verification/selection.txt) of 187 paths, the total fell from 29,155 to 23,476 lines. The corresponding theorem and lemma proofs fell from 12,296 to 9,980 nonempty lines. The [search at that date](../lean/verification/reduction.tsv) includes 186 files with 23,780 lines.
-
 ## Algebraic modules and cohomological induction
 
 Let $`\mathfrak g=\mathfrak{gl}_{p+q}(\mathbb C)`$ and $`K_{\mathbb C}=\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$. The [ambient algebraic pair](../lean/Upq/Statement.lean) uses the [ABPTV definitions](../lean/vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Modules/HarishChandraModules.lean#L220) of a Harish–Chandra pair, a $`(\mathfrak g,K)`$-module and a Harish–Chandra module. For a rational $`K_{\mathbb C}`$-action $`\pi`$ and Lie action $`\sigma`$ the compatibility conditions are covariance under $`K_{\mathbb C}`$ and $`d\pi=\sigma\circ\iota`$, where $`\iota`$ is the block diagonal inclusion. The Harish–Chandra condition requires finite generation over $`U(\mathfrak g)`$ and finite multiplicities for the entire compact group.
