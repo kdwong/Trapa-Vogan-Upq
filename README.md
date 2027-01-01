@@ -7,7 +7,6 @@ cohomological induction for $`U(p,q)`$. The numbering follows the
 
 [Paper blueprint](Trapa-Vogan-Upq.md) · [Progress](progress.html) ·
 [Assumptions and references](docs/knowledge/paper/admissions.md) ·
-[Deductions from the external theorems](docs/knowledge/paper/Justification.md) ·
 [Statement catalogue](MAIN_THEOREM_PRESERVATION.md) ·
 [Local reading and build instructions](docs/publishing.md)
 
@@ -36,8 +35,7 @@ library modules used in verification.
 | Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 17 |
 
 The [eleven entries](docs/knowledge/paper/admissions.md) state the seventeen
-assumptions and give their references. The [justifications](docs/knowledge/paper/Justification.md)
-specify which conclusions require further identifications.
+assumptions and give their references.
 The [printed statements](lean/verification/axiom-statements.txt) and
 [dependency table](docs/knowledge/paper/dependence.md) give the exact hypotheses.
 The two theorems share eight assumptions. The oscillator representation enters
