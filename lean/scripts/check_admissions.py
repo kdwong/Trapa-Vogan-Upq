@@ -97,7 +97,7 @@ CONSTRUCTIONS = {
     "Upq.Aq.Pf.External.leviCharacters": {"Upq.Aq.External.classification", "Upq.Aq.External.trapa"},
 }
 REPLACEMENTS = [*UNCONDITIONAL, *EXPECTED, *CONSTRUCTIONS]
-LINK = re.compile(r"\*\*Lean declaration\.\*\* \[\x60([\w.]+)\x60\]\(([^#]+)#L(\d+)\)")
+LINK = re.compile(r"\*\*Lean\.\*\* \[External assumption\]\(([^#]+)#L(\d+) \x22([\w.]+)\x22\)")
 
 
 def require(ok, message):
@@ -108,26 +108,43 @@ def require(ok, message):
 def catalogue():
     text = CATALOGUE.read_text("utf-8-sig")
     sections = re.split(r"^### (\d+)\. ", text, flags=re.M)
-    labels = ["Assumption", "Lean declaration", "Justification"]
+    notes = CATALOGUE.with_name("Justification.md").read_text("utf-8-sig")
+    justifications = {h.lower().replace(" ", "-") for h in re.findall(r"^##+ (.+)$", notes, re.M)}
+    labels = ["Statement", "References", "Lean"]
     require(list(map(int, sections[1::2])) == list(range(1, 1 + len(sections[1::2]))), "Entry numbering changed")
     recorded = {}
     counts = dict(re.findall(r"^\| \[([^]]+)\]\([^)]*\)[^|]*\| (\d+) \|$", sections[0], re.M))
-    for key, body in zip(sections[1::2], sections[2::2]):
-        num = int(key)
-        body = body.partition("\n## ")[0]
+
+    def assumptions():
+        for key, body in zip(sections[1::2], sections[2::2]):
+            body = body.partition("\n## ")[0]
+            parts = re.split(r"^#### \(([a-z])\) ", body, flags=re.M)
+            if len(parts) == 1:
+                yield key, body
+            else:
+                require(parts[1::2] == ["a", "b"], f"Check subheadings in entry {key}")
+                for part, statement in zip(parts[1::2], parts[2::2]):
+                    yield f"{key}({part})", statement
+
+    for num, body in assumptions():
         fields = re.split(r"^\*\*([^*\n]+)\.\*\*", body, flags=re.M)
         require(fields[1::2] == labels, f"Expected {labels} in order in entry {num}")
         parts = dict(zip(labels, fields[2::2]))
         for label, value in parts.items():
             require(value.strip(), f"Empty {label} in entry {num}")
-        require(re.search(r"\]\(https://", parts["Justification"]), f"Missing external source in entry {num}")
-        require("[Printed type](" in parts["Lean declaration"], f"Missing printed type in entry {num}")
+        require(re.search(r"\]\(https://", parts["References"]), f"Missing external source in entry {num}")
+        require("[Printed type](" in parts["Lean"], f"Missing printed type in entry {num}")
         refs = list(LINK.finditer(body))
         require(len(refs) == 1, f"Expected one axiom for entry {num}")
         link = refs[0]
-        name, file, line = link.groups()
+        file, line, name = link.groups()
+        citations = parts["References"].strip().splitlines()
+        require(all(re.fullmatch(r"- .+, \[\*.+\*\]\(https://[^)]+\), .+\(\d{4}\).+\.", c)
+                    for c in citations), f"Check bibliographic details in entry {num}")
+        target = re.search(r"\[Justification\]\(Justification.md#([a-z0-9-]+)\)", parts["Lean"])
+        require(target and target[1] in justifications, f"Check justification for entry {num}")
         source = (CATALOGUE.parent / file).resolve()
-        require(source.is_relative_to(ROOT / "Upq"), f"Check path for {name}")
+        require(source.is_relative_to(ROOT / "Upq"), f"Check path for entry {num}")
         decl = source.read_text("utf-8-sig").splitlines()[int(line)-1].split()
         require(decl[0] == "axiom" and name.endswith("." + decl[1]), f"{name} at {file}:{line}")
         require(name not in recorded, f"Repeated declaration {name}")
@@ -169,7 +186,7 @@ def check_dependencies(recorded, counts):
             print(name, "uses no project axioms")
             continue
         print(name, "uses entries", ", ".join(
-            str(recorded[a]) for a in sorted(table[name], key=recorded.get)))
+            recorded[a] for a in recorded if a in table[name]))
 
 
 def write_statements(recorded):

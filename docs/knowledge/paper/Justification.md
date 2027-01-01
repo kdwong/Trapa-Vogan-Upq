@@ -6,11 +6,11 @@ Entry numbers refer to the [catalogue of assumptions](admissions.md).
 | --- | --- |
 | 1 | [The algebraic pair](#the-algebraic-pair) |
 | 2 | [Oscillator representations and the integral](#oscillator-representations) |
-| 3–4, 10 | [Ordinary principal series, including chamber walls](#the-ordinary-principal-series) |
+| 3–4, 9 | [Ordinary principal series, including chamber walls](#the-ordinary-principal-series) |
 | 3 | [Intertwining integrals](#intertwining-integrals) |
 | 5–7 | [Normalization and the three ranges](#normalization-and-the-three-ranges) |
-| 8–11 | [Block labels, orientations and separated induction](#the-block-labels) |
-| 12–13 | [Euler classes and compact multiplicities](#euler-classes-and-finite-characters) |
+| 8–10 | [Block labels, orientations and separated induction](#the-block-labels) |
+| 11–12 | [Euler classes and compact multiplicities](#euler-classes-and-finite-characters) |
 
 ## The algebraic pair
 
@@ -41,6 +41,23 @@ The compact types are the tensor products of the two highest weight modules.
 The trivial line suffices for the auxiliary assignment to block data in entry 1.
 Entry 8 assigns block data to a given module by its lowest type and occurrence
 in an induced series.
+
+### Algebraic hypotheses
+
+For all integers $`p,q\geq0`$ there exists an [algebraic Harish–Chandra pair](../../../lean/Upq/Statement.lean#L23)
+for $`U(p,q)`$ in the ABPTV and FPP coordinates. Its Lie algebra is
+$`\mathfrak{gl}_{p+q}(\mathbb C)`$ and its complexified compact group is
+$`\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)`$. The data include the
+real coordinate Hopf algebra, block inclusions, involutions, a compact group of
+real points separating regular functions, all simple compact types with their highest
+weights and two rational actions on $`\mathbb C^{pq}`$. The [assignment to block data](../../../lean/vendor/FPP/ClassicalFPP/ExternalUnitarySignatures.lean#L27)
+must give an irreducible Harish–Chandra module for each valid datum.
+
+The block diagonal subgroup $`K=U(p)\times U(q)`$ is maximal compact
+by [Kobayashi, §2.3, p. 22](https://www.ms.u-tokyo.ac.jp/~toshi/texpdf/18-Memoirs92.pdf#page=26) and [Knapp, Proposition 7.19(a), p. 448](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=466). [Lemmas 1–2](#the-algebraic-pair) also give its complexification and separation by real
+points. The compact types follow from [Etingof, Theorem 25.17](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=138) and [§27.3](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=147). The off-diagonal blocks
+give the two rational actions. The trivial module suffices for the
+auxiliary assignment. [Entry 8](admissions.md#8-classification-of-irreducible-harish-chandra-modules-with-real-infinitesimal-character) relates the block data to a prescribed module.
 
 ## Oscillator representations
 
@@ -247,6 +264,80 @@ Its sum is one by the geometric series. This also covers $`t_i=0`$.
 Inclusion preserves old compact matrix units and degrees, and the new
 diagonal entries act by their vacuum weights. $`\square`$
 
+### Oscillator hypotheses
+
+Let $`(X,H_X)`$ be as in [entry 2](admissions.md#ordinary-theta-correspondence).
+Write $`\rho_k=((k-1)/2,(k-3)/2,\ldots,(1-k)/2)`$, with $`\rho_0`$ empty.
+
+Fix the source $`(X,H_X)`$ for $`U(p,q)`$ with $`p,q>0`$ and
+integers $`a,b`$. Put $`d=\min(p,q)`$. There exist a locally finite measure
+$`\mu`$ on $`\mathbb R^d`$ positive on every nonempty open set, an integer
+$`N\geq0`$ and a single family of [realizations](../../../lean/Upq/Oscillator.lean#L19)
+for all $`r,s\geq p+q`$ with $`r-s=a-b`$.
+
+At each rank the data are a [graded compact module](../../../lean/Upq/FockDegrees.lean#L15)
+$`P`$ with a sesquilinear form $`m`$, a module $`T`$ for $`U(r,s)`$, a linear
+map $`\pi:P\to T`$ and real functions $`C(x,y;\cdot)`$ on $`\mathbb R^d`$
+for $`x,y\in P`$. For a compact weight $`\eta`$ let $`P_\eta^0`$ denote the
+[highest weight space](../../../lean/Upq/FockDegrees.lean#L33) of weight $`\eta`$ in
+degree $`\sum_i|\eta_i-v_i|`$, where $`v=(0^r,(q-p)^s)`$ is the vacuum weight.
+
+1. **Orthogonal decomposition.** Take any [two dominant source weights](../../../lean/Upq/Shapes.lean#L13),
+   the first nonnegative and the second nonpositive. For their
+   [target weight](../../../lean/Upq/Shapes.lean#L30) $`\eta`$, the space $`P_\eta^0`$
+   is the [orthogonal direct sum](../../../lean/Upq/OscillatorResults.lean#L122) of the
+   highest weight spaces of $`X`$ with the [multiplicities](../../../lean/Upq/Schur.lean#L109)
+   in the tensor product of the two compact types, the first shifted by $`(a,b)`$.
+   Each summand map $`j`$ is conjugate-linear with $`m(jy,jx)=H_X(x,y)`$.
+2. **Evaluation.** The module $`T`$ is Harish–Chandra. If $`P_\eta^0\ne0`$,
+   then $`\eta`$ is a target weight as in (1). For every dominant $`\eta`$,
+   the restriction of $`\pi`$ maps $`P_\eta^0`$ into the highest weight space
+   of $`T`$ of weight $`\eta`$. The [dual of this map](../../../lean/Upq/SeeSaw.lean#L25)
+   is injective.
+3. **Simple quotients.** [Every simple quotient](../../../lean/Upq/Oscillator.lean#L51)
+   of $`T`$ contains the target type attached to each occurring source type
+   of [minimum degree](../../../lean/Upq/Degree.lean#L21) relative to $`(a,b)`$.
+   The two weights in (1) are then the [positive and negative parts](../../../lean/Upq/Shapes.lean#L69)
+   after subtracting $`(a,b)`$ from the two rows.
+   For every real infinitesimal character $`\Lambda`$ of $`X`$, each such quotient
+   has [infinitesimal character](../../../lean/Upq/ThetaStage.lean#L18)
+   $`\bigl(\Lambda-(a+b)/2,\rho_{r+s-p-q}\bigr)+(q-p)/2`$,
+   with scalar shifts applied coordinatewise.
+4. **Two new columns.** There is a [degree-preserving inclusion](../../../lean/Upq/FockDegrees.lean#L58)
+   $`J:P\to P'`$ at ranks $`(r+1,s+1)`$ preserving the old compact actions
+   with new diagonal weights $`0,q-p`$. For each $`t\in\mathbb R^d`$ there are
+   [real sequences](../../../lean/Upq/OscillatorResults.lean#L97) $`u_i(k)`$, $`1\leq i\leq d`$,
+   with $`\sum_{k\geq0}u_i(k)=1`$ and $`u_i(k+1)=u_i(k)\tanh^2(t_i)`$.
+   For all $`x,y\in P`$, $`C'(Jx,Jy;t)=(\prod_i u_i(0))C(x,y;t)`$.
+5. **Integral pairing.** For $`r+s\geq N`$, every $`C(x,y;\cdot)`$ is
+   $`\mu`$-integrable, continuous at zero and equal there to $`\mathrm{Re}\,m(x,y)`$.
+   There exist a [surjection of target modules](../../../lean/Upq/OscillatorResults.lean#L158)
+   $`Q:B\to T`$, a linear map $`\iota:P\to B`$, an action $`\rho`$ of the
+   complexified source Lie algebra $`\mathfrak g`$ on $`B`$ and a target-invariant
+   Hermitian form $`H`$ on $`B`$. They satisfy $`Q\iota=\pi`$ and
+   $`\ker Q\subseteq\mathrm{span}_{\mathbb C}\{\rho(Z)v:Z\in\mathfrak g,\ v\in B\}`$.
+   For all $`Z\in\mathfrak g`$, $`v,w\in B`$ and $`x,y\in P`$,
+   $`H(\rho(Z)v,w)=0`$ and $`\mathrm{Re}\,H(\iota x,\iota y)=\int C(x,y;t)\,d\mu(t)`$.
+
+For the polynomial oscillator representation $`\mathcal P`$ of
+[Folland](https://press.princeton.edu/books/ebook/9781400882427/harmonic-analysis-in-phase-space-pdf), Chapter 4, [Lemma 3](#harmonic-evaluation) takes $`B=\mathcal P\otimes X^\vee`$, $`P=B^{U(p)\times U(q)}`$
+and $`Q`$ the quotient by the infinitesimal action. In this realization the inclusion in (5) holds with equality. For (2), put $`\pi=Q|_P`$. The dual of the restriction of $`\pi`$
+to $`P_\eta^0`$ is identified with restriction to the harmonic generators in the compact spectrum calculation
+of [Loke–Ma, §1 and Proposition 2.1, (7)–(9)](https://arxiv.org/pdf/1302.1031#page=7). Lean uses [injectivity of the dual map](../../../lean/Upq/SeeSaw.lean#L32) to obtain surjectivity
+on highest weight spaces. For the joint harmonics in (1) and the two
+quotient assertions in (3), see [Paul](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/067CC33C0E6A7CA220B464E50B7A65AA/S0008414X0000729Xa.pdf/first-occurrence-for-the-dual-pairs-up-q-ur-s.pdf#page=4), Lemma 2.5 and Theorems 2.2(2) and 2.11.
+
+For (4), [Lemma 5](#adding-opposite-columns) computes the coefficient of the two new columns using
+the vacuum coefficient in [Weedbrook et al., (40)–(41)](https://arxiv.org/pdf/1110.3234#page=8) and [He, (1) and the Cartan determinant calculation on p. 11](https://www.math.lsu.edu/~hongyu/pub/fun_thetaf.pdf#page=11). Lean derives the [factor](../../../lean/Upq/OscillatorResults.lean#L53)
+$`\prod_i\cosh(t_i)^{-2}`$ from the recurrence.
+
+For (5), [Lemma 4](#convergence-for-hermitian-sources) verifies the convergence condition of [Sun–Zhu](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/08/ICM2022-Sun-and-Zhu.pdf#page=5), Definition 2.2,
+with one threshold and measure for all sufficiently large ranks, even
+when $`X`$ is nonunitary. Equations (2.1)–(2.2) give the integral pairing.
+Equation (2.3) takes the quotient by its left kernel. Here Lean [descends the form](../../../lean/Upq/OscillatorResults.lean#L170) to
+$`B/\ker Q`$ using only $`\ker Q\subseteq\mathrm{rad}\,H`$.
+The [orthogonal sum](../../../lean/Upq/OscillatorResults.lean#L129), vacuum factor and [common finite measure](../../../lean/Upq/OscillatorResults.lean#L203) then give the [limit of forms](../../../lean/Upq/OscillatorLimit.lean#L57) and [transfer of signs](../../../lean/Upq/StableSigns.lean#L28) in Lean.
+
 ## The ordinary principal series
 
 **Lemma 6 (uniqueness of the principal series).** Use the [coordinates of entry 3](admissions.md#3-the-compact-picture-and-elementary-intertwining-operators).
@@ -301,7 +392,67 @@ conjugate by an upper permutation matrix. This proves the assertion
 with the labelled axes held fixed, and gives the corresponding transport
 when the axes change. $`\square`$
 
+### Principal series hypotheses
+
+Use the [notation for normalized induction](admissions.md#normalized-real-parabolic-induction).
+
+For all $`p\geq n\geq0`$ and every $`\gamma`$ there are
+paired coordinates, a [common compact representation](../../../lean/Upq/InductionSpace.lean)
+with evaluation $`e`$ and a positive definite Hermitian form. All $`I_\sigma(\gamma,\nu)`$
+are Harish–Chandra modules on this space. The form is the
+[compact average](../../../lean/Upq/CompactIntegral.lean#L19) of $`\overline{e(kx)}e(ky)`$
+for a probability measure. It is invariant under the compact action and
+pairs the actions at $`\nu`$ and $`-\nu`$ contragrediently.
+
+Put $`K=U(p)\times U(n)`$, $`K_M=K\cap P_\sigma`$ and
+$`\chi_\gamma=\chi_{\gamma,\nu}|_{K_M}`$. Write $`\mathfrak k,\mathfrak k_M`$
+for the complexified Lie algebras of $`K,K_M`$.
+
+1. The functional $`e`$ transforms under $`\mathfrak k_M`$ by $`d\chi_\gamma`$.
+   For every finite-dimensional $`\mathfrak k`$-module $`W`$ spanned by
+   [integral weight vectors](../../../lean/Upq/CompactDifferential.lean#L23),
+   [composition with $`e`$](../../../lean/Upq/FlagCoordinates.lean#L40) gives a bijection
+   $`\mathrm{Hom}_{\mathfrak k}(W,I_\sigma(\gamma,\nu))\simeq\mathrm{Hom}_{\mathfrak k_M}(W,\mathbb C_{d\chi_\gamma})`$.
+2. For all $`v\in I_\sigma(\gamma,\nu)`$ and $`Z`$ in the complexified Lie algebra of $`P_\sigma`$,
+   $`e(Zv)=d(\chi_{\gamma,\nu}\delta_{P_\sigma}^{1/2})(Z)e(v)`$,
+   where $`\delta_{P_\sigma}`$ is the parabolic modulus.
+   In [matrix coordinates](../../../lean/Upq/NormalizedFlag.lean#L19) the diagonal scalars on
+   $`x_i,y_i`$ for $`i=\sigma(j)`$ are $`\gamma_i/2\pm(\nu_i+(p+n-1-2j)/2)`$,
+   respectively. The nilradical and residual compact Lie algebra act trivially
+   on the one-dimensional space on which the character acts.
+3. There is a [Lie algebra intertwiner](../../../lean/Upq/FlagIntertwiners.lean#L101) changing the sign of a last exponent $`t\geq0`$. It acts on the $`U(p)`$-fixed
+   vectors by the [constant harmonic scalar](../../../lean/Upq/InducedActions.lean#L34)
+   of a nonzero family satisfying the [two harmonic transitions](../../../lean/Upq/HarmonicTransition.lean#L27).
+4. For adjacent exponents with difference $`t\geq0`$, there is a Lie algebra intertwiner interchanging the factors.
+   For either choice of labelling put $`d=|\gamma_i-\gamma_j|`$ and let
+   $`I_l`$ be the [radial integral](../../../lean/Upq/FlagIntertwiners.lean#L19).
+   There exist $`z_k>0`$ tending to $`t`$ and scalars $`c_k`$ such that
+   [simultaneously for all $`l`$](../../../lean/Upq/FlagIntertwiners.lean#L57),
+   $`c_k I_l(z_k)\to u_l`$, with some $`u_l\ne0`$. If evaluation on a
+   [compact summand](../../../lean/Upq/CompactPicture.lean#L27) is represented by a
+   weight vector of weight $`\gamma`$ with [eigenvalue](../../../lean/Upq/WeightSpectrum.lean#L11)
+   $`l(d+l+1)`$ for $`E^*E`$, where $`E`$ is the [raising matrix unit](../../../lean/Upq/Exchange.lean#L48),
+   then the intertwiner multiplies that evaluation by $`u_l`$.
+
+Restriction to the compact group and induction in stages
+give this realization by [Vogan, Proposition 4.1.12 and (4.1.13)–(4.1.15)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=80)
+and [Proposition 4.1.18](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=82).
+[Lemma 6](#the-ordinary-principal-series) verifies the two evaluation laws and the normalization. For the unnormalized operators, [Knapp–Stein](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27), Theorem 4.2(iii),
+(6.3), (6.6), Theorem 6.6 and Proposition 7.1(i), (iii)–(iv), give the
+convergent integral, continuation, intertwining, change of axes and adjoints.
+The [last-axis calculation](#the-last-axis-integral) uses the harmonic transitions of [Howe–Tan](https://arxiv.org/abs/math/9301214), §4, Lemma 4.1.
+For the $`\mathrm{SL}_2(\mathbb C)`$ integral of [Garrett](https://www-users.cse.umn.edu/~garrett/m/v/intertwinings_SL2C.pdf#page=3), §2, [Lemma 8](#the-two-axis-integral) takes
+$`z_k=t+1/(k+1)`$ and $`c_k=z_k+d/2`$ simultaneously for all strings.
+Lean [obtains each individual realization](../../../lean/Upq/FlagIntertwiners.lean#L160), proves the [gamma recurrence](../../../lean/Upq/FlagIntertwiners.lean#L34) and [passes to the limit](../../../lean/Upq/FlagIntertwiners.lean#L62) before composing the operators.
+
 ### Quotients on chamber walls
+
+For a finite-length Harish–Chandra module $`I`$, generation by its lowest
+$`K`$-types is equivalent to the assertion that every irreducible quotient contains
+one of these types. Indeed, if the submodule generated by the lowest types is
+proper, the quotient by it has an irreducible quotient containing none of them,
+by exactness of the compact isotypic projections. Conversely, a surjection
+which kills every generating type must vanish.
 
 **Lemma 7 (entry 4).** For any angular weights $`\gamma`$, suppose $`\nu_i\geq0`$
 for every $`i`$ and $`\nu\circ\sigma`$ is weakly decreasing. Then the highest
@@ -485,7 +636,7 @@ uses one intertwiner in the common compact picture of entry 3.
 
 ## Normalization and the three ranges
 
-**Convention for entries 5–13.** Let $`\mathfrak q=\mathfrak l+\mathfrak u`$
+**Convention for entries 5–12.** Let $`\mathfrak q=\mathfrak l+\mathfrak u`$
 be the block upper triangular parabolic and put $`K_L=K\cap L`$,
 $`S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$.
 Write $`\mathcal R^j_{\mathfrak q}Z`$ for normalized right induction.
@@ -572,7 +723,7 @@ Part (b) transfers the unitarity assertion to the right functor.
 
 ## The block labels
 
-**Definitions for entries 8–11.** Write $`N=p+q`$. A datum $`D`$ for
+**Definitions for entries 8–10.** Write $`N=p+q`$. A datum $`D`$ for
 $`U(p,q)`$ is a multiset of blocks with distinct contents, ordered when
 needed by decreasing content. In the
 [ordered FPP datum](../../../lean/vendor/FPP/ClassicalFPP/UnitaryBlockData.lean#L137)
@@ -650,7 +801,7 @@ Lemma 6 applies to every realization.
 
 ### Orientation and the two multisets
 
-**Lemma 10 (entry 10).** Let $`D,E`$ label simple Harish–Chandra
+**Lemma 10 (entry 8(b)).** Let $`D,E`$ label simple Harish–Chandra
 modules $`X,V`$ of the same group. Let $`P(D)`$ record each pair
 $`(2c,t)`$ with $`t>0`$, counted with multiplicity. Let $`T(D)`$ delete
 one place in each row for each recorded pair, retain the other entries
@@ -688,7 +839,9 @@ changes whether the orientation is remembered.
 
 ### Restoring the three parts
 
-**Lemma 11 (entry 11).** Let $`N,m>0`$ and let $`X`$ be a simple Harish–Chandra module with labels $`D`$
+See the [calculation of the outer half-sum](dependence.md#the-shift-in-entry-10) for the distinction between the two shifts in Wong–Zhang, §2.3.
+
+**Lemma 11 (entry 10).** Let $`N,m>0`$ and let $`X`$ be a simple Harish–Chandra module with labels $`D`$
 and coordinates $`x+(1-N)/2`$ for $`x`$ in an integral multiset $`L`$.
 Suppose $`M>0`$ is integral and $`-M<x<M+N-1`$ for all $`x\in L`$.
 Take the ordered Levi $`U(0,m)\times U(p,q)\times U(0,m)`$ in
@@ -752,7 +905,7 @@ itself gives the requested simple subquotient. $`\square`$
 Write $`[A]`$ for the class of a finite-length module in the free
 abelian group on simple isomorphism classes, with composition
 multiplicities. Write $`K_L=K\cap L`$, $`U_c=\mathfrak u\cap\mathfrak k`$
-and $`U_n=\mathfrak u\cap\mathfrak p`$. In entries 12–13 use the single
+and $`U_n=\mathfrak u\cap\mathfrak p`$. In entries 11–12 use the single
 convention
 
 $$
@@ -761,15 +914,15 @@ $$
 $$
 
 For finite-dimensional $`Z`$ the [relative complex](../../../lean/Upq/Aq/BoundedInduction.lean)
-bounds the degree and [entry 8](admissions.md#8-block-data-for-a-simple-module-of-real-infinitesimal-character)
+bounds the degree and [entry 8](admissions.md#8-classification-of-irreducible-harish-chandra-modules-with-real-infinitesimal-character)
 gives [finitely many possible lowest compact types](../../../lean/Upq/Aq/FiniteTests.lean)
 at each integral infinitesimal character. [Exactness of compact multiplicities](../../../lean/Upq/Aq/SpectralLength.lean)
 therefore bounds the length of each admissible module with that character.
 [Additivity](../../../lean/Upq/Aq/InductionExact.lean) gives the result for all
-finite-dimensional coefficients. In entry 12 the hypothesis of
+finite-dimensional coefficients. In entry 11 the hypothesis of
 concentration reduces the sum to the given Harish–Chandra module.
 
-**Lemma 12 (entries 12 and 13).** For a finite simple compact test $`F`$ the
+**Lemma 12 (entries 11 and 12).** For a finite simple compact test $`F`$ the
 multiplicity of $`F`$ in $`\mathcal E_{\mathfrak q}(Z)`$ equals
 
 $$
@@ -789,7 +942,7 @@ determinant on the coefficient. The signs agree since
 $`(-1)^{S-j}=(-1)^{S+j}`$. Concentration gives the ordinary
 multiplicity in degree $`S`$. $`\square`$
 
-For entry 12, a mixed rectangle from a later compact row $`B`$ to an
+For entry 11, a mixed rectangle from a later compact row $`B`$ to an
 earlier row $`A`$ is $`A\otimes B^*`$. In the symmetric algebra first decompose
 under the two groups separately, with multiplicities the dimensions of
 the joint highest weight spaces in the matrix polynomial algebra.
@@ -798,13 +951,48 @@ $`\dim B`$ to each coordinate on $`A`$ and $`-\dim A`$ to each coordinate on $`B
 On a row outside the distinguished block, at most one nonconstant
 factor occurs. On the distinguished block tensor adjunction moves
 the finite-dimensional factors to the test. This gives exactly
-[the multiplicity in entry 12](../../../lean/Upq/Aq/CompactEuler.lean#L287).
+[the multiplicity in entry 11](../../../lean/Upq/Aq/CompactEuler.lean#L287).
 The [diagonal pairing of partitions](../../../lean/Upq/Aq/RectangularCauchy.lean#L64)
 and the [finite sum](../../../lean/Upq/Aq/CompactEuler.lean#L351) are proved in Lean.
 
+### Compact multiplicity pairing
+
+Use the [compact root spaces and Euler class](admissions.md#euler-classes-and-compact-multiplicities).
+
+Suppose $`\mathcal R_P^\bullet Z`$ is concentrated and
+$`Y\simeq\mathcal R_P^{S_P}Z`$ is Harish–Chandra. The
+[coefficient](../../../lean/Upq/Aq/CompactEuler.lean#L125) $`Z`$ is a determinant line,
+possibly tensored with a Harish–Chandra module on one distinguished block.
+Write $`U_n`$ as a [nonempty family of rectangles](../../../lean/Upq/Aq/CompactEuler.lean#L211)
+$`A\otimes B^*`$, with $`A`$ and $`B`$ the earlier and later compact rows of
+opposite signs in different blocks. Include every nonzero rectangle once.
+Zero-dimensional rectangles are allowed. Each row outside the distinguished
+block meets at most one rectangle.
+
+For each simple compact type $`F`$ there is a [finite expansion](../../../lean/Upq/Aq/Blattner.lean#L160)
+in irreducible compact Levi characters $`\chi_i`$ with integral coefficients $`c_i`$ such that
+
+$$
+ \mathrm{ch}(F|_{K_L})\sum_j(-1)^j\mathrm{ch}(\bigwedge^j U_c^*)
+   =\sum_i c_i\chi_i,\qquad
+ [Y:F]_K=\sum_i c_i m_i .
+$$
+
+Here $`[Y:F]_K`$ denotes compact multiplicity. The [multiplicity](../../../lean/Upq/Aq/CompactEuler.lean#L287)
+$`m_i`$ of $`\chi_i`$ in $`Z|_{K_L}\otimes\det U_n\otimes\mathrm{Sym}\,U_n`$
+uses the dimensions of the joint highest weight spaces in each matrix
+polynomial algebra. The two highest weights are summed independently.
+
+[Vogan, Theorem 6.3.12, pp. 357–358](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190)
+applies to finite-length inducing modules. [Lemma 12](#euler-classes-and-finite-characters)
+identifies the compact cochain pairing and the sign in degree $`S_P`$.
+Lean proves the [Cauchy decomposition](../../../lean/Upq/Aq/RectangularCauchy.lean#L64),
+[finite support](../../../lean/Upq/Aq/CompactEuler.lean#L351) and the [two-rectangle formula](../../../lean/Upq/Aq/CompactEuler.lean#L474).
+The distinguished block may be infinite-dimensional.
+
 ### The compact formula
 
-**Entry 13.** Apply Lemma 12 to a finite-dimensional $`Z`$. For a
+**Entry 12.** Apply Lemma 12 to a finite-dimensional $`Z`$. For a
 compact test $`F`$, the dual of the first argument contributes
 $`\mathrm{ch}(F^*)\prod_{\alpha\in\Phi(U_c)}(1-e^\alpha)`$, where
 $`\Phi(U_c)`$ is the set of roots of the compact nilradical.

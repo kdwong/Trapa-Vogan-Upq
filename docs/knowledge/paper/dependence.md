@@ -10,9 +10,9 @@ They include hypotheses used through intermediate theorems.
 
 | Scope | Entries | Mathematical content |
 | --- | --- | --- |
-| Both theorems | 1, 3, 4, 8, 9 | The algebraic pair, compact picture, generation by lowest types, block classification and real induction |
+| Both theorems | 1, 3, 4, 8(a), 9 | The algebraic pair, compact picture, generation by lowest types, existence of block parameters and real induction |
 | Theorem 1.1 only | 2 | Oscillator representations and the invariant integral |
-| Theorem 1.3 only | 5–7, 10–13 | Cohomological induction, recovery of block parameters and Euler multiplicities |
+| Theorem 1.3 only | 5–7, 8(b), 10–12 | Cohomological induction, uniqueness and recovery of block parameters and Euler multiplicities |
 
 All eight formulations of Theorem 1.3 have the same [dependencies](../../../lean/verification/dependencies.txt).
 The [list criterion](../../../lean/Upq/ListCriterion.lean#L9) uses entries 1, 3 and 4.
@@ -120,14 +120,14 @@ follow from [regular radial integrals and a common limiting scalar](../../../lea
 and [comparison of forms on the quotient](../../../lean/Upq/OppositionForm.lean)
 are proved separately.
 
-**Entries 12 and 13.** Both use [Vogan, Theorem 6.3.12](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190).
-Entry 12 permits an infinite-dimensional coefficient on one Levi block and
-assumes concentration. Entry 13 permits arbitrary finite-dimensional coefficients
+**Entries 11 and 12.** Both use [Vogan, Theorem 6.3.12](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190).
+Entry 11 permits an infinite-dimensional coefficient on one Levi block and
+assumes concentration. Entry 12 permits arbitrary finite-dimensional coefficients
 in every range. The [Cauchy identity](../../../lean/Upq/Aq/RectangularCauchy.lean),
 [compact alternation](../../../lean/Upq/Aq/Blattner.lean) and
 [stable multiplicities](../../../lean/Upq/Aq/StableMultiplicity.lean) are deductions.
 
-## The shift in entry 11
+## The shift in entry 10
 
 Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be the parabolic for the individual
 blocks in decreasing order of content. Let
@@ -156,7 +156,7 @@ and with sign $`-1`$ for every earlier coordinate outside its group.
 Consequently $`2\rho(\mathfrak u')`$ has the stated values.
 This is the [root count](../../../lean/Upq/Aq/WeaklyFair.lean#L42)
 for the [three groups](../../../lean/Upq/Aq/Extension.lean#L15)
-used in [entry 11](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
+used in [entry 10](../../../lean/Upq/Aq/Recovery.lean#L25). $`\square`$
 
 **Remark.** The sentence after (7) in [Wong–Zhang, §2.3](https://arxiv.org/pdf/2401.15660v3#page=8)
 uses $`\rho(\mathfrak u)-\rho(\mathfrak u')`$. By (2.3f) of
@@ -174,7 +174,7 @@ affects the citation. The [restoration in Lean](../../../lean/Upq/Aq/RestoreLabe
 uses the three constants of the lemma.
 
 **Scope.** Theorem 2.13(b) identifies a distinguished subquotient in
-the left induction by its lowest compact types. Entry 11 also identifies
+the left induction by its lowest compact types. Entry 10 also identifies
 its full parameter in the right induction used here. This includes the
 continuous parameters and the orientations of the residual tempered
 blocks. The identification remains an assumption in Lean.
@@ -182,7 +182,7 @@ blocks. The identification remains an assumption in Lean.
 using exactness in the outer good range and the induction-in-stages
 spectral sequence for the full principal series. Its only direct
 application is [extension of the labels](../../../lean/Upq/Aq/Recovery.lean#L37)
-in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 11.
+in the proof of Theorem 1.3. Theorem 1.1 is independent of entry 10.
 
 ## The two induction formulas
 
@@ -194,7 +194,7 @@ The [long exact sequence](../../../lean/Upq/Aq/DerivedClasses.lean),
 [filtration](../../../lean/Upq/Aq/ParabolicFiltration.lean) and
 [derived projection formula](../../../lean/vendor/FPP/ClassicalFPP/ZuckermanTensorProjection.lean#L93)
 give the [tensor identity](../../../lean/Upq/Aq/LeviTensor.lean#L367).
-Entry 13 gives the [compact multiplicities](../../../lean/Upq/Aq/BlattnerFormula.lean).
+Entry 12 gives the [compact multiplicities](../../../lean/Upq/Aq/BlattnerFormula.lean).
 The [Weyl character formula](../../../lean/Upq/Aq/WeylCharacter.lean) and
 [stabilization](../../../lean/Upq/Aq/RootPartition.lean) are proved independently.
 
