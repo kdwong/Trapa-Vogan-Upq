@@ -23,8 +23,8 @@ The infinitesimal character is specified by the action of the center on a Verma 
 A column $`i`$ consists of a signature $`(r_i,s_i)`$ of size $`n_i=r_i+s_i>0`$ and an integer interval $`[l_i,l_i+n_i-1]`$. For an ordered list $`J`$ of signature $`(p,q)`$ put
 
 ```math
-e_i=l_i-\sum_{j>i} n_j,\qquad
-g_i=e_i+\tfrac12\left(\sum_{j>i}n_j-\sum_{j<i}n_j\right).
+e_i=l_i-\sum_{j\gt i} n_j,\qquad
+g_i=e_i+\tfrac12\left(\sum_{j\gt i}n_j-\sum_{j\lt i}n_j\right).
 ```
 
 The corresponding string is $`g_i+\rho_{n_i}`$. Its integral labels are exactly the entries of column $`i`$.
@@ -49,7 +49,7 @@ Here one takes the rational $`K_L`$-finite part. The Zuckerman functor $`\Gamma_
 **Proposition.** Each ordered signature determines a block upper triangular parabolic with the specified projection onto its block diagonal. The nilradical is the sum of the earlier-to-later root spaces in the order $`E_{ab}`$ with block index of $`a`$ strictly smaller than that of $`b`$. The compact degree is
 
 ```math
-S=\sum_{i<j}(r_i r_j+s_i s_j).
+S=\sum_{i\lt j}(r_i r_j+s_i s_j).
 ```
 
 For a character of exponents $`e_i`$, the restored infinitesimal character of the derived module is the union of the strings $`g_i+\rho_{n_i}`$.
@@ -83,7 +83,7 @@ Both principal theorems use the standard algebraic pair, normalized real inducti
 Call the ordered columns **admissible** if $`2(g_i-g_j)\ge -|n_i-n_j|`$ for $`i<j`$. Equivalently
 
 ```math
-e_i-e_j\ge-\max(n_i,n_j)-\sum_{i<k<j}n_k.
+e_i-e_j\ge-\max(n_i,n_j)-\sum_{i\lt k\lt j}n_k.
 ```
 
 Thus a weakly fair list is admissible, and an admissible list satisfies the mediocre range inequalities.
@@ -233,7 +233,7 @@ E_M\sqcup\Lambda(X)\sqcup(-E_M),\qquad E_M=M+(p+q+a)/2+\rho_a.
 In integral labels these three parts are $`[M+N+a,M+N+2a-1]`$, $`L+a`$ and $`[-M,-M+a-1]`$. Thus both gaps exceed one, giving the good range, if
 
 ```math
-M>0,\qquad -M<l<M+N-1\quad(l\in L).
+M\gt 0,\qquad -M\lt l\lt M+N-1\quad(l\in L).
 ```
 
 **Lemma.** For every integer $`M`$, the inducing module $`Z=\det^M\boxtimes X\boxtimes\det^{-M}`$ is an irreducible Harish–Chandra module for the Levi pair.
@@ -256,7 +256,7 @@ Also $`J_M(X)^{U(p)}\ne0`$ for all sufficiently large $`M`$.
 **Proposition.** In the setting of Lemma 30.1 choose one occurring type $`(\alpha\mid\beta)`$ of $`X`$. In addition to the two gap inequalities assume
 
 ```math
-|\alpha_i|\le b,\qquad |\beta_j|\le M+p,\qquad b+p+p(q+3p)<M
+|\alpha_i|\le b,\qquad |\beta_j|\le M+p,\qquad b+p+p(q+3p)\lt M
 ```
 
 for some $`b\ge0`$ and all $`i,j`$. A weakly fair presentation of $`J_M(X)`$ gives a nonzero weakly fair module $`V`$ in the original pair with infinitesimal character $`\Lambda(X)`$ and $`J_M(V)\simeq J_M(X)`$.
@@ -264,7 +264,7 @@ for some $`b\ge0`$ and all $`i,j`$. A weakly fair presentation of $`J_M(X)`$ giv
 **Proof.** The two gaps divide the strings of the presentation into three families. Weak decrease of the centers places the families in the prescribed order. Apply the central inequalities for the enlarged type of Lemma 30.1 at each exterior cut. The sums in the two outer families must be at least $`aM`$ and at most $`-aM`$, respectively. After shifted permutation, each upper entry has absolute value at most $`b+p`$ and each lower entry at most $`M+q+3p`$. If an outer family contained $`u\ge1`$ upper entries, the absolute value of its sum would be bounded by
 
 ```math
-u(b+p)+(p-u)(M+q+3p)<pM,
+u(b+p)+(p-u)(M+q+3p)\lt pM,
 ```
 
 a contradiction since $`a=p`$. Both outer families are therefore entirely lower. Compact merging and induction in stages give the exterior determinant characters and the middle induction. Nonvanishing of the original induction forces that of the middle one. $`\square`$

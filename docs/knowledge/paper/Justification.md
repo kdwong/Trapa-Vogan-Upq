@@ -78,7 +78,7 @@ A permutation $`\sigma`$ of $`0,\ldots,n-1`$ determines the following nested iso
 
 ```math
 0=F_0\subset F_1\subset\cdots\subset F_n,\qquad
-F_j=\mathrm{span}_{\mathbb C}\{x_{\sigma(k)}:0\leq k<j\}.
+F_j=\mathrm{span}_{\mathbb C}\{x_{\sigma(k)}:0\leq k\lt j\}.
 ```
 
 Thus $`F_j`$ has dimension $`j`$ and the form vanishes on $`F_j\times F_j`$.
@@ -348,7 +348,7 @@ List the nonempty factors in order of **increasing** compact parameter, so
 each compact row reads the indices in reverse order. Set $`n_k=r_k+s_k`$ and put
 
 ```math
-d_k=\sum_{j<k}n_j-\sum_{j>k}n_j,\quad
+d_k=\sum_{j\lt k}n_j-\sum_{j\gt k}n_j,\quad
 z_k=\tfrac12(a_k+b_k),\qquad c_k=z_k+\tfrac12 d_k .
 ```
 
@@ -529,8 +529,8 @@ $`\kappa_j+(\rho_h)_j`$ on each residual axis. The residual entries strictly dec
 The [order condition](../../../lean/Upq/Aq/CuspidalParameter.lean#L22) is
 
 ```math
-\Gamma_i>\Gamma_j,\quad\Gamma_{\theta i}\leq\Gamma_{\theta j}
-\quad\Longrightarrow\quad \ell(j)<\ell(i).
+\Gamma_i\gt \Gamma_j,\quad\Gamma_{\theta i}\leq\Gamma_{\theta j}
+\quad\Longrightarrow\quad \ell(j)\lt \ell(i).
 ```
 
 The reversal of the last inequality relative to (9.1d) is required because
@@ -539,54 +539,57 @@ this implication for all positive differences. Equation (9.1d) needs only integr
 
 **Comparison of the two constructions.**
 
-1. [Vogan, Proposition 6.6.2(a)–(c)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=217) gives the continuous
-   parameter and the compact character $`\delta\otimes\det(\mathfrak u\cap\mathfrak p)`$
-   on the compact Cartan. On the paired lines the two noncompact shifts add to
-   $`d_k`$. The angular weight is $`a_k+b_k+d_k=2c_k`$. On the residual axes the
-   imaginary roots belong to the compact group $`U(h)`$, so the differential
-   of its ordinary highest weight is the imaginary parameter minus $`\rho_h`$.
-   This explains both the [angular character and the residual weights](../../../lean/Upq/Aq/CuspidalWeight.lean#L16).
-2. The Levi in [Adams–van Leeuwen–Trapa–Vogan, (9.3a)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=52) is
-   $`Z_G(T^0)=U(1,1)^q\times U(1)^h`$. The original quasisplit Levi may properly contain this centralizer.
-   Refine each factor into the two-dimensional weight spaces of the paired
-   circles and the one-dimensional spaces of the remaining circles.
-   Use [Theorem 9.4](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=54) in each original factor and again in $`G`$,
-   always in its right-derived, submodule form. On the original factor the
-   imaginary root system is empty. On $`G`$ the unpaired entries have strictly
-   decreasing imaginary parameter and determine the compact positive roots.
-   The [order of the refined blocks](../../../lean/Upq/Aq/SplitRoots.lean#L39)
-   satisfies (9.3b) in both applications. In fact the inequalities are
-   verified even for positive nonintegral differences. The opposite minimal
-   parabolics satisfy (9.1d) and (9.3g). Hence the negative sign uses
-   [(9.3i)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=53), including zeros.
-3. Write $`\Gamma`$ for the differential on the ambient Cartan and $`\Gamma_L`$
-   for the differential inside the original Levi. On the common refinement
-   subtract half the radical trace as in (9.3d)–(e). Denote the full and
-   inner refined traces on an axis by $`d_{\mathrm{ref}}`$ and $`d_{\mathrm{in}}`$.
-   Lean proves the [identity](../../../lean/Upq/Aq/RefinedRoots.lean#L41)
+**1.** [Vogan, Proposition 6.6.2(a)–(c)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=217) gives the continuous
+parameter and the compact character $`\delta\otimes\det(\mathfrak u\cap\mathfrak p)`$
+on the compact Cartan. On the paired lines the two noncompact shifts add to
+$`d_k`$. The angular weight is $`a_k+b_k+d_k=2c_k`$. On the residual axes the
+imaginary roots belong to the compact group $`U(h)`$, so the differential
+of its ordinary highest weight is the imaginary parameter minus $`\rho_h`$.
+This explains both the [angular character and the residual weights](../../../lean/Upq/Aq/CuspidalWeight.lean#L16).
 
-   ```math
-   \Gamma-\tfrac12 d_{\mathrm{ref}}=\Gamma_L-\tfrac12 d_{\mathrm{in}}.
-   ```
+**2.** The Levi in [Adams–van Leeuwen–Trapa–Vogan, (9.3a)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=52) is
+$`Z_G(T^0)=U(1,1)^q\times U(1)^h`$. The original quasisplit Levi may properly contain this centralizer.
+Refine each factor into the two-dimensional weight spaces of the paired
+circles and the one-dimensional spaces of the remaining circles.
+Use [Theorem 9.4](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=54) in each original factor and again in $`G`$,
+always in its right-derived, submodule form. On the original factor the
+imaginary root system is empty. On $`G`$ the unpaired entries have strictly
+decreasing imaginary parameter and determine the compact positive roots.
+The [order of the refined blocks](../../../lean/Upq/Aq/SplitRoots.lean#L39)
+satisfies (9.3b) in both applications. In fact the inequalities are
+verified even for positive nonintegral differences. The opposite minimal
+parabolics satisfy (9.1d) and (9.3g). Hence the negative sign uses
+[(9.3i)](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=53), including zeros.
 
-   The adjusted sums on a pair are $`a_k+b_k-d_{\mathrm{in}}`$, the differences
-   are $`w_i`$, and a fixed upper axis has weight $`a_k-\min(r_k,s_k)`$.
-   The compact tori are connected, so the integral weights identify the
-   characters. The common split torus is a product of positive real lines.
-   The difference on each pair therefore determines its full radial character.
-4. The inner inductions are concentrated by Theorem 9.4. The determinant
-   of the full radical is the product of the two determinant twists.
-   [Vogan, Corollary 6.3.10](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=189) composes the right inductions.
-   The equality of degrees is
+**3.** Write $`\Gamma`$ for the differential on the ambient Cartan and $`\Gamma_L`$
+for the differential inside the original Levi. On the common refinement
+subtract half the radical trace as in (9.3d)–(e). Denote the full and
+inner refined traces on an axis by $`d_{\mathrm{ref}}`$ and $`d_{\mathrm{in}}`$.
+Lean proves the [identity](../../../lean/Upq/Aq/RefinedRoots.lean#L41)
 
-   ```math
-   \binom p2+\binom q2=S+\sum_k\left(\binom{r_k}2+\binom{s_k}2\right).
-   ```
+```math
+\Gamma-\tfrac12 d_{\mathrm{ref}}=\Gamma_L-\tfrac12 d_{\mathrm{in}}.
+```
 
-   [Theorems 9.2 and 9.4](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51) now identify the result with
-   real induction. Their comparison uses [Knapp–Vogan, Theorem 11.129](https://doi.org/10.1515/9781400883936),
-   Chapter XI, pp. 708–710, for the corresponding Borels. Theorem 11.129
-   alone does not identify the larger quasisplit Levi or its rational realization.
+The adjusted sums on a pair are $`a_k+b_k-d_{\mathrm{in}}`$, the differences
+are $`w_i`$, and a fixed upper axis has weight $`a_k-\min(r_k,s_k)`$.
+The compact tori are connected, so the integral weights identify the
+characters. The common split torus is a product of positive real lines.
+The difference on each pair therefore determines its full radial character.
+
+**4.** The inner inductions are concentrated by Theorem 9.4. The determinant
+of the full radical is the product of the two determinant twists.
+[Vogan, Corollary 6.3.10](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=189) composes the right inductions.
+The equality of degrees is
+
+```math
+\binom p2+\binom q2=S+\sum_k\left(\binom{r_k}2+\binom{s_k}2\right).
+```
+
+[Theorems 9.2 and 9.4](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51) now identify the result with
+real induction. Their comparison uses [Knapp–Vogan, Theorem 11.129](https://doi.org/10.1515/9781400883936),
+Chapter XI, pp. 708–710, for the corresponding Borels. Theorem 11.129
+alone does not identify the larger quasisplit Levi or its rational realization.
 
 For the passage from the negative to the positive real principal series, one also uses [entry 3(b)](#weyl-group-invariance).
 
@@ -728,7 +731,7 @@ $`\Lambda_i`$. Require
 ```math
 (\Lambda_i)_a+\rho(\mathfrak u')_i\ \ge\
 (\Lambda_j)_b+\rho(\mathfrak u')_j
-\qquad(i<j,\ \text{all }a,b).
+\qquad(i\lt j,\ \text{all }a,b).
 ```
 
 Then $`\mathcal R^k_{\mathfrak q'} W=0`$ for $`k\ne S'`$.
@@ -949,7 +952,7 @@ and the following [density](../../../lean/Upq/CartanJacobian.lean#L19) on all of
 
 ```math
 \prod_i |\sinh 2t_i|\,|\sinh t_i|^{2h}
-\prod_{i<j}|\sinh(t_i-t_j)\sinh(t_i+t_j)|^2\,dt .
+\prod_{i\lt j}|\sinh(t_i-t_j)\sinh(t_i+t_j)|^2\,dt .
 ```
 
 **Justification.** [Knapp, Theorem 7.39](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=477)

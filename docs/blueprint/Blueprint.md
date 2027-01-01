@@ -28,8 +28,8 @@ Write $`\rho_d=((d+1-2i)/2)_{i=1}^{d}`$ and $`\rho_K=(\rho_p\mid\rho_q)`$. A wei
 ```math
 \begin{aligned}
 \mathcal F(\tau)={}&\{\tau\pm(e_i-f_j):1\leq i\leq p,\ 1\leq j\leq q\}\\
- &{}\cup\{\tau+e_i-e_k:1\leq i<k\leq p\}\\
- &{}\cup\{\tau+f_j-f_l:1\leq j<l\leq q\}.
+ &{}\cup\{\tau+e_i-e_k:1\leq i\lt k\leq p\}\\
+ &{}\cup\{\tau+f_j-f_l:1\leq j\lt l\leq q\}.
 \end{aligned}
 ```
 
@@ -270,7 +270,7 @@ Put $`n=m-1`$. For a compact module $`V`$, contraction with the volume tensor id
 Choose a common signed order starting with $`j`$. Let $`X,Y`$ be the normalized comparison maps of the two lists to these signed orders. In the inverse of the upper triangle the last substitution is at $`j`$. Hence $`XF(s)`$ is supported at $`j`$. On a highest vector $`w`$ of weight $`\gamma`$ in $`\mathbb C^m\otimes L`$, with $`L`$ simple of highest weight $`\gamma-e_j`$, clear the denominators in (36). The greatest-component lemma and the factor at $`j`$ leave just the coefficient
 
 ```math
-\mu=\prod_{i<j}(s-1-u_i)(s-1-v_i)\prod_{i>j}(s-u_i)(s-v_i).
+\mu=\prod_{i\lt j}(s-1-u_i)(s-1-v_i)\prod_{i\gt j}(s-u_i)(s-v_i).
 ```
 
 The endpoint exclusions imply $`\mu\ne0`$. The preceding positivity and the nonzero $`j`$-component give $`\mu>0`$. Normalization on the highest line gives $`XF(s)w=\mu e_j\otimes w_j`$.
@@ -457,7 +457,7 @@ on the old quotient. Pairing with $`q`$ gives $`q=0`$ and hence $`p=0`$. The ker
 **Lemma.** Suppose $`\mathcal D`$ is obtained from $`\mathcal R`$ by adjoining the $`g`$ rows $`\{a+i,b-a-i\}`$ for $`0\le i<g`$. Assume
 
 ```math
-a+w-1\le b,\qquad w<a+g,\qquad P_{\mathcal D}(a)\succeq0,\qquad
+a+w-1\le b,\qquad w\lt a+g,\qquad P_{\mathcal D}(a)\succeq0,\qquad
 \mathcal R\text{ positive},\qquad Q_{\mathcal R}(1-w)\succeq0.
 ```
 

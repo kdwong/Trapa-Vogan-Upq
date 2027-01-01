@@ -213,7 +213,7 @@ Then $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$.
 Suppose that $`\Lambda_Z+\rho(\mathfrak u)\in\rho_N+\mathbb Z^N`$ and
 
 ```math
-\langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle>0
+\langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle\gt 0
 \qquad(\alpha\in\Delta(\mathfrak u)).
 ```
 
@@ -250,7 +250,7 @@ Then $`\mathcal R_{\mathfrak q}^S(\mathbb C_\lambda)`$ is either zero or unitari
 Suppose that for every $`i<j`$,
 
 ```math
-\lambda_i-\lambda_j\geq-\max(n_i,n_j)-\sum_{i<r<j}n_r.
+\lambda_i-\lambda_j\geq-\max(n_i,n_j)-\sum_{i\lt r\lt j}n_r.
 ```
 
 Then $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$, and $`\mathcal R_{\mathfrak q}^S(Z)`$
@@ -330,11 +330,11 @@ Suppose that the invariant form is positive definite on a specified lowest $`K`$
 4. For every irreducible Harish–Chandra quotient $`Y`$ of the algebraic theta lift
    $`(\overline X\otimes\mathcal P)_{\mathfrak g}`$, the infinitesimal characters satisfy
 
-   ```math
-   \Lambda_Y-\frac{q-p}{2}\mathbf 1
-   \ \sim\
-   \left(\Lambda_X-\frac{a+b}{2}\mathbf 1,\ \rho_{r+s-N}\right),
-   ```
+```math
+\Lambda_Y-\frac{q-p}{2}\mathbf 1
+\ \sim\
+\left(\Lambda_X-\frac{a+b}{2}\mathbf 1,\ \rho_{r+s-N}\right),
+```
 
 where $`\sim`$ denotes equality up to permutation and the subscript $`\mathfrak g`$ denotes coinvariants for the diagonal action.
 
