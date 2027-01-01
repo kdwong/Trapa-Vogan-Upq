@@ -1,4 +1,6 @@
-import Upq.Aq.RealSeries
+import Upq.Aq.RealFunctor
+import Upq.GeneralCompact
+import Upq.SimpleQuotient
 
 /-! # Induction of a quotient of the inducing representation -/
 
@@ -6,7 +8,7 @@ noncomputable section
 open ClassicalFPP CategoryTheory Finset Equiv
 open scoped Classical TensorProduct
 namespace Upq.Aq.Pf.Isotropic
-open Angular CompactWeights WeylTensor
+open Angular
 variable {p q h : ℕ} {G : UnitaryPair p q} {σ : Perm (Fin q)}
   {x : AllSlots q h → ℤ} {T : Representations.{0} G.pair}
 

@@ -1,4 +1,5 @@
 import Upq.Aq.InducedQuotient
+import Upq.Aq.RealSeries
 
 /-! # Detection of inducing types by regular coefficients -/
 

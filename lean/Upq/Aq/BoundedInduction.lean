@@ -2,7 +2,7 @@ import Upq.Aq.SpectralLength
 import Upq.Aq.EulerSum
 import Upq.Aq.Minimum
 import Upq.Aq.CompactMultiplicity
-import Mathlib.LinearAlgebra.ExteriorPower.Basis
+import Upq.Aq.StageBound
 
 /-! # Finite length and the cohomological bound for parabolic induction -/
 
@@ -39,17 +39,8 @@ theorem induction_bound {X : Representations.{0} G.pair} {μ : Dominant p q}
     {j : ℕ} (e : X ≅ (P.N.rightInductionFunctor G.algebraic.preservesBracket j).obj Z)
     (ho : G.Occurs X μ) :
     j ≤ Module.finrank ℂ (Rows.compactLie G ⧸ P.compactLevi.toSubmodule) := by
-  let := Parabolic.compact_finite G
-  obtain ⟨W,_,f,hf,_⟩ := P.cochain e ho
-  by_contra! h
-  have h0 : Subsingleton (↥(⋀[ℂ]^j (Rows.compactLie G ⧸ P.compactLevi.toSubmodule))) := by
-    rw [← not_nontrivial_iff_subsingleton,← Module.finrank_pos_iff (R := ℂ),
-      exteriorPower.finrank_eq,Nat.choose_eq_zero_of_lt h]
-    exact lt_irrefl _
-  apply hf
-  apply TensorProduct.ext'
-  intro x y
-  rw [h0.elim x 0,TensorProduct.zero_tmul,map_zero,map_zero]
+  exact CompactRelative.induction_bound (G := G) P.N.stage
+    (U := P.N.normalizedInflationFunctor.obj Z) e ho
 
 theorem has_euler_of_spectrum (hz : FiniteDimensional ℂ Z.V) (s : ℂ)
     (hs : ∀ z, P.normalized Z P.grading z = s • z) (L : Multiset ℤ)

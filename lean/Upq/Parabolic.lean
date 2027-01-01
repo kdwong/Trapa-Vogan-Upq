@@ -1,5 +1,5 @@
 import Upq.Aq.BlockOrder
-import Upq.Aq.BlockWitness
+import Upq.Aq.ThetaClassification
 import Upq.SegmentChoice
 
 /-! # Initial unions of blocks for a specified lowest compact type -/

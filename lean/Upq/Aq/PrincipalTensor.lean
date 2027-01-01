@@ -112,7 +112,7 @@ structure Induction (G : UnitaryPair p q) (π : Projectors G) where
 namespace Induction
 variable (F : Induction G π)
 
-def ordinary : Principal G := fun A w k f ↦ F.ind w.r A.σ (coords k f (input A w))
+def ordinary : Upq.Aq.Pf.Principal G := fun A w k f ↦ F.ind w.r A.σ (coords k f (input A w))
 
 def value (σ : Perm (Fin q)) (x : AllSlots q h → ℤ) :=
   if Antitone (remaining p x) then F.ind h σ x else 0

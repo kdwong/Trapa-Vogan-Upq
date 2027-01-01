@@ -146,6 +146,10 @@
         "Lemma 2.2"
       ],
       [
+        "../../lean/Upq/Aq/ThetaClassification.lean",
+        "Existence of block parameters"
+      ],
+      [
         "../../lean/Upq/Aq/BlockStage.lean",
         "Relative cochains"
       ],
@@ -235,7 +239,7 @@
   },
   "E": {
     "state": "partial",
-    "details": "The proof uses external stable range reciprocity to deduce (15) and the ordinary correspondence on simple quotients to compute the lattice there. Minimality in degree, multiplicity one, (17) and minimality for the shifted norm are proved. No assertion on the center of the entire possibly reducible lift is needed.",
+    "details": "Evaluation on the joint highest weight spaces and the compact decomposition give (15). The proof uses the infinitesimal character of simple quotients in entry 11. It proves minimality in degree, multiplicity one, (17) and minimality for the shifted norm.",
     "links": [
       [
         "../../lean/Upq/Degree.lean",
@@ -266,11 +270,23 @@
         "Lowest type"
       ],
       [
-        "../../lean/Upq/OscillatorResults.lean",
-        "External results"
+        "../../lean/Upq/OscillatorSpectrum.lean",
+        "Evaluation on highest weight spaces"
       ],
       [
-        "../knowledge/paper/admissions.md#ordinary-theta-correspondence",
+        "../../lean/Upq/OscillatorMinimum.lean",
+        "Least polynomial degree"
+      ],
+      [
+        "../../lean/Upq/OrdinaryOscillator.lean",
+        "Ordinary pairing"
+      ],
+      [
+        "../../lean/Upq/OscillatorResults.lean",
+        "Ordinary realizations and the common measure"
+      ],
+      [
+        "../knowledge/paper/admissions.md#v-theta-correspondence",
         "Oscillator hypotheses"
       ]
     ]
@@ -372,6 +388,18 @@
         "Bounded lowest types"
       ],
       [
+        "../../lean/Upq/Aq/MethodII.lean",
+        "Real induction and the compact residual factor"
+      ],
+      [
+        "../../lean/Upq/ParabolicParameters.lean",
+        "Generation on the closed chamber"
+      ],
+      [
+        "../../lean/Upq/FlagIntertwiners.lean",
+        "Compact realization and elementary operators"
+      ],
+      [
         "../../lean/Upq/Aq/BoundedLowest.lean",
         "Bounds on the block contents"
       ],
@@ -432,7 +460,7 @@
         "The radical"
       ],
       [
-        "../knowledge/paper/admissions.md#normalized-real-parabolic-induction",
+        "../knowledge/paper/Justification.md#principal-series-hypotheses",
         "Principal series hypotheses"
       ]
     ]

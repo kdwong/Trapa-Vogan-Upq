@@ -16,7 +16,7 @@ The [logical dependence of the two proofs](../knowledge/paper/dependence.md) dif
 
 The [general reduction](../../lean/Upq/Aq/Reduction.lean) treats the compact case separately. At positive ranks it suffices to prove the assertion when $`2p<q`$ and the space of $`U(p)`$-invariants is nonzero. In this range the [rank inequalities](../../lean/Upq/Aq/RankSigns.lean), [prescribed intervals](../../lean/Upq/Aq/Prescription.lean) and [identification by compact multiplicities](../../lean/Upq/Aq/CompactTests.lean) yield the [required presentation](../../lean/Upq/Aq/OriginalRank.lean).
 
-For general $`p,q>0`$ the enlargement of [Lemma 30.1](../../lean/Upq/Aq/StableMultiplicity.lean#L141) supplies both a type with trivial upper row and the type retaining the original multiplicity in (138). The first gives the presentation at the larger rank. The second [determines the exterior signatures](../../lean/Upq/Aq/Retraction.lean#L56). The proof [cancels the two common exterior factors](../../lean/Upq/Aq/Recovery.lean#L52) in the Langlands parameters at one sufficiently large exponent. It needs this assertion only for irreducible enlargements with a common shifted integral middle character. The more general assertion of Lemma 30.2 is unnecessary.
+For general $`p,q>0`$ the enlargement of [Lemma 30.1](../../lean/Upq/Aq/StableMultiplicity.lean#L141) supplies both a type with trivial upper row and the type retaining the original multiplicity in (138). The first gives the presentation at the larger rank. The second [determines the exterior signatures](../../lean/Upq/Aq/Retraction.lean#L56). For the enlarged module, [induction in stages for full standard modules](../knowledge/paper/Justification.md#finite-length-and-induction-in-stages) is an external premise. The [proof of the constituent identification](../../lean/Upq/Aq/InductionByStages.lean#L18) uses [occurrence of the shifted compact type](../../lean/Upq/Aq/ShiftedOccurrence.lean#L34). The proof [cancels the two common exterior factors](../../lean/Upq/Aq/Recovery.lean#L74) in the Langlands parameters at one sufficiently large exponent. It needs this assertion only for irreducible enlargements with a common shifted integral middle character. The more general assertion of Lemma 30.2 is unnecessary.
 
 ## The crossing case of Theorem 1.1
 
@@ -26,8 +26,8 @@ This supplies the final hypothesis of [the compact criterion](../../lean/Upq/Con
 
 ## Verification
 
-The [dependency report](../../lean/verification/dependencies.txt) records 6 project axioms for Theorem 1.1 and 12 for each of the eight forms of Theorem 1.3. The [five common hypotheses](../knowledge/paper/dependence.md#which-assumptions-are-used) give a union of 13 axioms for Corollary 1.4. The only other axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [dependency report](../../lean/verification/dependencies.txt) records 9 project axioms for Theorem 1.1 and 16 for each of the eight forms of Theorem 1.3. The [eight common hypotheses](../knowledge/paper/dependence.md#which-assumptions-are-used) give a union of 17 axioms for Corollary 1.4. The only other axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-The [kernel replay](../../lean/verification/replay.txt) checked 18,845 declarations in [1,333 project modules](../../lean/verification/verified.json) and 8,917 library declarations used in their proofs. No checked declaration refers to an omitted declaration.
+The [kernel replay](../../lean/verification/replay.txt) checked 22,918 declarations in [1,678 project modules](../../lean/verification/verified.json) and 9,153 library declarations used in their proofs. No checked declaration refers to an omitted declaration.
 
 The [build instructions](../publishing.md) give the Lake commands and list the included dependency sources. The [comparison](../../lean/verification/reduction.md) records the archived baselines and the scope of the reduction.

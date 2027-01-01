@@ -1,7 +1,7 @@
 import ClassicalFPP.SectionTenAdditive
 import ClassicalFPP.ZuckermanTensorProjection
 import Upq.Aq.NumeratorSymmetry
-import Upq.Aq.DerivedClasses
+import Upq.Aq.EulerAdditive
 import Upq.Aq.ExteriorOperation
 import Upq.Aq.LeviSpectrum
 import Upq.Aq.EulerSpectrum
@@ -193,30 +193,6 @@ theorem project_euler (Z : Representations.{0} P.pair)
 abbrev cohomology (X : Representations.{0} P.N.ambientPair) (j : ℕ) :=
   (derived P j).obj X
 
-/-- The bounded long exact sequence on composition factors. D j is the
-class of the image of the connecting map into degree j of the submodule.
-There is no incoming map at degree zero. -/
-theorem longExact {X Y Z : Representations.{0} P.N.ambientPair}
-    (i : Y ⟶ X) (f : X ⟶ Z)
-    (hi : Function.Injective (linearMap i)) (hf : Function.Surjective (linearMap f))
-    (he : LinearMap.range (linearMap i) = LinearMap.ker (linearMap f))
-    (A C : ℕ → Virtual G) (n : ℕ)
-    (hA : ∀ j, Series G (cohomology P X j) (A j))
-    (hC : ∀ j, Series G (cohomology P Z j) (C j))
-    (ha : ∀ j > n, Subsingleton (cohomology P X j).V)
-    (hc : ∀ j > n, Subsingleton (cohomology P Z j).V) :
-    Connecting (cohomology P Y) A C n := by
-  let S := ShortComplex.mk i f (by
-    apply hom_ext
-    rw [linearMap_comp,linearMap_zero,← LinearMap.range_le_ker_iff,he])
-  have hs : S.ShortExact := {
-    exact := (shortComplex_exact_iff_range S).mpr he
-    mono_f := mono_of_injective i hi
-    epi_g := epi_of_surjective f hf }
-  let _ := enoughInjectives P.N.ambient_bracket
-  exact derived_classes (zuckermanFunctor (Q := P.N.ambientPair) G.algebraic.preservesBracket
-    P.N.compact.coordinate.toCoalgHom.toLinearMap) S hs A C n hA hC ha hc
-
 /-- Additivity of the centered Euler characteristic. -/
 theorem euler_exact
     {X Y Z : Representations.{0} P.N.ambientPair} (i : Y ⟶ X) (f : X ⟶ Z)
@@ -225,36 +201,16 @@ theorem euler_exact
     {U V : Virtual G} (hU : EulerClass G (cohomology P X) P.N.degree U)
     (hV : EulerClass G (cohomology P Z) P.N.degree V) :
     EulerClass G (cohomology P Y) P.N.degree (U - V) := by
-  obtain ⟨m,hm,A,hA,ha,rfl⟩ := hU
-  obtain ⟨n,hn,C,hC,hc,rfl⟩ := hV
-  let k := max m n
-  obtain ⟨B,D,hB,hb,h₀,hd,hD⟩ := longExact P i f hi hf he A C k hA hC
-    (fun j hj ↦ ha j (by omega)) (fun j hj ↦ hc j (by omega))
-  let s := fun j : ℕ ↦ (-1 : ℤ)^(j+P.N.degree)
-  have cancel (t : ℕ) :
-      ∑ j ∈ range t, s j • (D j + D (j+1)) = -(s t • D t) := by
-    induction t with
-    | zero => simp [h₀]
-    | succ t ih =>
-      rw [sum_range_succ,ih,smul_add,neg_add_cancel_left]
-      simp only [s,show t+1+P.N.degree = t+P.N.degree+1 by omega,pow_succ,mul_neg_one,
-        neg_smul,neg_neg]
-  have extend (L : ℕ → Virtual G) (m : ℕ) (hle : m ≤ k)
-      (hz : ∀ j > m, L j = 0) :
-      ∑ j ∈ range (m+1), s j • L j = ∑ j ∈ range (k+2), s j • L j := by
-    apply sum_subset (range_mono (by omega))
-    intro j _ hj
-    rw [hz _ (by rw [mem_range] at hj; omega),smul_zero]
-  refine ⟨k+1,by omega,B,hB,hb,?_⟩
-  change (∑ j ∈ range (m+1), s j • A j) - (∑ j ∈ range (n+1), s j • C j) = _
-  rw [extend A m (by omega) (fun j hj ↦ (hA j).trivial (ha j hj)),
-    extend C n (by omega) (fun j hj ↦ (hC j).trivial (hc j hj)),sub_eq_iff_eq_add]
-  have ht := cancel (k+2)
-  rw [hd,smul_zero,neg_zero] at ht
-  rw [← add_zero (∑ j ∈ range (k+2), s j • A j),← ht,← sum_add_distrib,← sum_add_distrib]
-  apply sum_congr rfl
-  intro j _
-  rw [← smul_add,← smul_add,← add_assoc,← hD]
+  let S := ShortComplex.mk i f (by
+    apply hom_ext
+    rw [linearMap_comp,linearMap_zero,← LinearMap.range_le_ker_iff,he])
+  have hs : S.ShortExact := {
+    exact := (shortComplex_exact_iff_range S).mpr he
+    mono_f := mono_of_injective i hi
+    epi_g := epi_of_surjective f hf }
+  let _ := enoughInjectives P.N.ambient_bracket
+  exact EulerClass.exact (zuckermanFunctor (Q := P.N.ambientPair) G.algebraic.preservesBracket
+    P.N.compact.coordinate.toCoalgHom.toLinearMap) (S := S) hs hU hV
 
 /-- Euler induction on a filtered module is the sum of its values on the
 successive quotients. The order of the filtration is immaterial. -/

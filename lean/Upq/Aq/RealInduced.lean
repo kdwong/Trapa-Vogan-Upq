@@ -1,6 +1,5 @@
 import Upq.Aq.CompactExtension
 import Upq.Aq.IsotropicRoots
-import Upq.Aq.RealQuotient
 
 /-! # Principal induction characterized by evaluation at the identity -/
 
@@ -8,7 +7,7 @@ noncomputable section
 open ClassicalFPP CategoryTheory Finset Equiv
 open scoped Classical TensorProduct
 namespace Upq.Aq.Pf.Isotropic
-open Angular CompactWeights WeylTensor
+open Angular
 variable {p q h : ℕ} {G : UnitaryPair p q} {σ : Perm (Fin q)}
   {x : AllSlots q h → ℤ} {T : Representations.{0} G.pair}
 
@@ -60,18 +59,20 @@ namespace Induced
 variable (H : Induced a σ D M)
 
 set_option maxHeartbeats 600000 in
-theorem levi : LeviMap a (G.units M) D H.ev := by
+theorem levi_of_covariant {g : M.V →ₗ[ℂ] V} (hg : Fibre.Map σ (a.units G M) D g) : LeviMap a (G.units M) D g := by
   constructor
   · intro i w
-    change H.ev (M.action (Axial.E G (a.upper i) (a.upper i)) w +
+    change g (M.action (Axial.E G (a.upper i) (a.upper i)) w +
       M.action (Axial.E G (.inr i) (.inr i)) w) = _
     rw [← LinearMap.add_apply,← map_add,a.paired_axis,map_add,LinearMap.add_apply,map_add]
-    exact congrArg₂ (· + ·) (H.covariant (pos i) (pos i) le_rfl w)
-      (H.covariant (neg i) (neg i) le_rfl w)
+    exact congrArg₂ (· + ·) (hg (pos i) (pos i) le_rfl w)
+      (hg (neg i) (neg i) le_rfl w)
   intro i j w
-  change H.ev (M.action (Axial.E G (a.extra i) (a.extra j)) w) = _
+  change g (M.action (Axial.E G (a.extra i) (a.extra j)) w) = _
   rw [← a.extra_extra]
-  exact H.covariant (rest i) (rest j) le_rfl w
+  exact hg (rest i) (rest j) le_rfl w
+
+theorem levi : LeviMap a (G.units M) D H.ev := levi_of_covariant H.covariant
 
 theorem lift (he : Compact.Rational E) (f : W →ₗ[ℂ] V) (hf : LeviMap a E D f) :
     ∃! S : W →ₗ[ℂ] M.V, Compact.Intertwines E (G.units M) S ∧ H.ev.comp S = f := by

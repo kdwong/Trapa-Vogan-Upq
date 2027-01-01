@@ -1,8 +1,44 @@
-import Upq.Aq.RealFibre
+import Upq.Aq.RealAxes
+import Upq.CompactExtremes
 
 /-! # Compatibility of compact intertwiners on finite-dimensional submodules -/
 
 noncomputable section
+namespace Upq.Aq.Pf.Isotropic.Fibre
+variable {V : Type} [AddCommGroup V] [Module ℂ V]
+
+theorem integral_subspace {ι : Type} (d : ι → Module.End ℂ V)
+    {S : Submodule ℂ V} (hs : ∀ i v, v ∈ S → d i v ∈ S)
+    (hd : ∀ v, v ∈ Submodule.span ℂ {u | ∃ b : ι → ℤ, ∀ i, d i u = (b i:ℂ) • u})
+    (v : S) (R : Submodule ℂ S)
+    (hr : ∀ y : S, ∀ b : ι → ℤ, (∀ i, d i y.val = (b i:ℂ) • y.val) → y ∈ R) : v ∈ R := by
+  let W := R.map S.subtype
+  suffices v.val ∈ W by
+    obtain ⟨w,hw,he⟩ := this
+    exact (Subtype.ext he : w = v) ▸ hw
+  by_contra hn
+  obtain ⟨a,y,hy,hny,h⟩ := Compact.Split.separate d
+    hs
+    (fun w hw ↦ by obtain ⟨b,hb⟩ := hw; exact ⟨fun i ↦ (b i:ℂ),hb⟩)
+    (hd v.val) v.property hn
+  have he : ∀ i, d i y = a i • y := Compact.Split.mem_eig.mp
+    (Submodule.span_le.mpr (fun z hz ↦ Compact.Split.mem_eig.mpr hz.2) h)
+  have h₀ : ∃ z, z ≠ 0 ∧ (∃ b : ι → ℤ, ∀ i, d i z = (b i:ℂ) • z) ∧ ∀ i, d i z = a i • z := by
+    by_contra hh
+    apply hny
+    refine Submodule.span_le.mpr ?_ h
+    rintro z ⟨hz,he⟩
+    by_cases hn : z = 0
+    · exact hn.symm ▸ W.zero_mem
+    exact False.elim (hh ⟨z,hn,hz,he⟩)
+  obtain ⟨z,hz,⟨b,hb⟩,he'⟩ := h₀
+  refine hny ⟨⟨y,hy⟩,hr _ b ?_,rfl⟩
+  intro i
+  change d i y = _
+  rw [he i,smul_left_injective ℂ hz ((he' i).symm.trans (hb i))]
+
+end Upq.Aq.Pf.Isotropic.Fibre
+
 namespace Upq.Compact
 open scoped Classical
 variable {p q : ℕ} {V U W : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup U] [Module ℂ U]

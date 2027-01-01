@@ -1,4 +1,5 @@
 import Upq.Aq.RealWeights
+import Upq.Aq.CompactExtension
 
 /-! # Weights and invariant subspaces of the inducing fibre -/
 
@@ -12,9 +13,6 @@ variable {p q h : ℕ} {G : UnitaryPair p q} {σ : Perm (Fin q)}
 
 variable {V U W : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup U] [Module ℂ U]
   [AddCommGroup W] [Module ℂ W]
-
-abbrev Units (q h : ℕ) (V : Type) [AddCommGroup V] [Module ℂ V] :=
-  AllSlots q h → AllSlots q h → Module.End ℂ V
 
 namespace Fibre
 variable {D : Units q h V}
@@ -56,36 +54,6 @@ theorem restrict_weight {S : Submodule ℂ V} (hs : Stable σ D S) {v : S} :
     rw [← restrict_apply hs (le_refl _) v,hw i]; rfl
   intro hw i
   exact Subtype.ext ((restrict_apply hs le_rfl v).trans (hw i))
-
-theorem integral_subspace {ι : Type} (d : ι → Module.End ℂ V)
-    {S : Submodule ℂ V} (hs : ∀ i v, v ∈ S → d i v ∈ S)
-    (hd : ∀ v, v ∈ Submodule.span ℂ {u | ∃ b : ι → ℤ, ∀ i, d i u = (b i:ℂ) • u})
-    (v : S) (R : Submodule ℂ S)
-    (hr : ∀ y : S, ∀ b : ι → ℤ, (∀ i, d i y.val = (b i:ℂ) • y.val) → y ∈ R) : v ∈ R := by
-  let W := R.map S.subtype
-  suffices v.val ∈ W by
-    obtain ⟨w,hw,he⟩ := this
-    exact (Subtype.ext he : w = v) ▸ hw
-  by_contra hn
-  obtain ⟨a,y,hy,hny,h⟩ := Compact.Split.separate d
-    hs
-    (fun w hw ↦ by obtain ⟨b,hb⟩ := hw; exact ⟨fun i ↦ (b i:ℂ),hb⟩)
-    (hd v.val) v.property hn
-  have he : ∀ i, d i y = a i • y := Compact.Split.mem_eig.mp
-    (Submodule.span_le.mpr (fun z hz ↦ Compact.Split.mem_eig.mpr hz.2) h)
-  have h₀ : ∃ z, z ≠ 0 ∧ (∃ b : ι → ℤ, ∀ i, d i z = (b i:ℂ) • z) ∧ ∀ i, d i z = a i • z := by
-    by_contra hh
-    apply hny
-    refine Submodule.span_le.mpr ?_ h
-    rintro z ⟨hz,he⟩
-    by_cases hn : z = 0
-    · exact hn.symm ▸ W.zero_mem
-    exact False.elim (hh ⟨z,hn,hz,he⟩)
-  obtain ⟨z,hz,⟨b,hb⟩,he'⟩ := h₀
-  refine hny ⟨⟨y,hy⟩,hr _ b ?_,rfl⟩
-  intro i
-  change d i y = _
-  rw [he i,smul_left_injective ℂ hz ((he' i).symm.trans (hb i))]
 
 theorem Integral.restrict {S : Submodule ℂ V} (hd : Integral σ D) (hs : Stable σ D S) :
     Integral σ (Fibre.restrict hs) := by

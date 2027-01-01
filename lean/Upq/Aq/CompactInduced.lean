@@ -1,7 +1,7 @@
 import AlgebraicFPP.HighestGradeExterior
 import AlgebraicFPP.ConnectedLieMap
 import Upq.Aq.CompactMaximum
-import Upq.Aq.ExteriorSpectrum
+import Upq.Aq.ExteriorVolume
 import Upq.Aq.OneDegree
 
 /-! # The determinant of the positive root spaces in the compact case -/
@@ -137,19 +137,6 @@ theorem rad_action (hk : p = 0 ∨ q = 0) (x : P.compactLevi) (v : P.N.radical.V
   let a : compactLie G := ⟨P.N.radicalEmbedding v,compact_all hk _⟩
   change P.compactLevi.toSubmodule.mkQ _ = P.compactLevi.toSubmodule.mkQ ⁅x.val,a⁆
   exact congrArg P.compactLevi.toSubmodule.mkQ (Subtype.ext (P.N.radical_action _ v))
-
-private theorem volume_of_injection {U W α : Type} [AddCommGroup U] [Module ℂ U]
-    [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ U] {d : ℕ} (hd : d = Module.finrank ℂ U)
-    {f : U →ₗ[ℂ] W} (hf : Function.Injective f) (D : α → Module.End ℂ U) (E : α → Module.End ℂ W)
-    (he : ∀ x v, f (D x v) = E x (f v)) (c : α → ℂ) (hc : ∀ x, c x = LinearMap.trace ℂ U (D x)) :
-    ∃ a : ⋀[ℂ]^d W, a ≠ 0 ∧ ∀ x, exteriorAction (E x) d a = c x • a := by
-  subst d
-  let d := Module.finrank ℂ U
-  have : Nontrivial (↥(⋀[ℂ]^d U)) :=
-    Module.nontrivial_of_finrank_eq_succ (R := ℂ) (n := 0) (by rw [exteriorPower.finrank_eq,Nat.choose_self])
-  obtain ⟨v,hv⟩ := exists_ne (0 : ↥(⋀[ℂ]^d U))
-  refine ⟨exteriorPower.map d f v, (map_ne_zero_iff _ (exteriorPower.map_injective_field hf)).mpr hv, fun x ↦ ?_⟩
-  rw [hc,← exteriorAction_natural f (D x) (E x) (he x),topExteriorAction_eq_trace,map_smul]
 
 theorem volume (hk : p = 0 ∨ q = 0) :
     ∃ a : ⋀[ℂ]^P.N.degree (𝔳), a ≠ 0 ∧

@@ -6,6 +6,8 @@
   "additional_revisions": {
     "a154e110e38b134a0390572b1a9e6cd74979d71c": [
       "ClassicalFPP.DerivedZuckermanStages",
+      "ClassicalFPP.SectionFourUnitaryBlockContent",
+      "ClassicalFPP.SectionFourUnitaryBlockProgressionContent",
       "ClassicalFPP.SectionFourZuckermanStages"
     ]
   }

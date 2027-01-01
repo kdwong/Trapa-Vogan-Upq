@@ -6,7 +6,7 @@ cohomological induction for $`U(p,q)`$. The numbering follows the
 1.3** and **Corollary 1.4**.
 
 [Paper blueprint](Trapa-Vogan-Upq.md) · [Progress](progress.html) ·
-[Admitted results and references](docs/knowledge/paper/admissions.md) ·
+[Assumptions and references](docs/knowledge/paper/admissions.md) ·
 [Deductions from the external theorems](docs/knowledge/paper/Justification.md) ·
 [Statement catalogue](MAIN_THEOREM_PRESERVATION.md) ·
 [Local reading and build instructions](docs/publishing.md)
@@ -31,16 +31,23 @@ library modules used in verification.
 
 | Result | Lean declaration | Project axioms |
 | --- | --- | ---: |
-| Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 6 |
-| Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 12 |
-| Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 13 |
+| Theorem 1.1 | [Upq.theorem11](lean/Upq/Main.lean) | 9 |
+| Theorem 1.3 | [Upq.theorem13](lean/Upq/Aq/Main.lean) | 16 |
+| Corollary 1.4 | [Upq.corollary14](lean/Upq.lean) | 17 |
 
-The [catalogue](docs/knowledge/paper/admissions.md) states each of the 13 assumptions
-and gives the reference and the mathematical justification for its use.
-Compare the [statements printed by Lean](lean/verification/axiom-statements.txt)
-and the [dependencies of each theorem](docs/knowledge/paper/dependence.md).
-Theorems 1.1 and 1.3 share five assumptions. Only Theorem 1.1 uses the
-oscillator representation and its invariant integral.
+The [eleven entries](docs/knowledge/paper/admissions.md) state the seventeen
+assumptions and give their references. The [justifications](docs/knowledge/paper/Justification.md)
+specify which conclusions require further identifications.
+The [printed statements](lean/verification/axiom-statements.txt) and
+[dependency table](docs/knowledge/paper/dependence.md) give the exact hypotheses.
+The two theorems share eight assumptions. The oscillator representation enters
+only the proof of Theorem 1.1 and the resulting corollary.
+
+The [existence of block parameters](lean/Upq/Aq/ThetaClassification.lean#L58),
+[real induction with compact residual factor](lean/Upq/Aq/MethodII.lean#L21) and
+[induction of the designated constituent](lean/Upq/Aq/InductionByStages.lean#L18)
+are proved in Lean from the stated assumptions. Two isomorphisms of full standard
+modules remain external, in entries 5 and 6(b).
 
 The [trace theorem](lean/Upq/TraceTheorem.lean) and the
 [contraction theorem](lean/Upq/VectorCovectors.lean) follow from

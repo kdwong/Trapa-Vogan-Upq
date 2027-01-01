@@ -65,7 +65,7 @@ Let $`\varepsilon_1,\ldots,\varepsilon_N`$ be the concatenated coordinate vector
 ## C · The partial sum inequality
 <!-- 5, 7–9 | B X1 | internal -->
 
-Put $`S=S(k,t)=\{1,\ldots,k\}\cup\{p+1,\ldots,p+t\}`$ and $`\mu(S)=\sum_{i\in S}\mu_i`$. The $`\lambda_a`$-datum groups the coordinates of a lowest type into the blocks of Wong–Zhang, Theorem 2.3 and Definition 2.5, in decreasing order of content.
+Put $`S=S(k,t)=\{1,\ldots,k\}\cup\{p+1,\ldots,p+t\}`$ and $`\mu(S)=\sum_{i\in S}\mu_i`$. The $`\lambda_a`$-datum groups the coordinates of a lowest type into blocks in the notation of Wong–Zhang, Definitions 2.1, 2.2 and 2.5, in decreasing order of content.
 
 **Lemma 2.2.** For an initial union $`S`$ of blocks, every occurring $`\lambda`$ satisfies $`\lambda(S)\geq\tau(S)`$. If $`\alpha_1=\cdots=\alpha_k>\alpha_{k+1}`$, take the blocks before the one containing $`\alpha_{k+1}`$. For $`t<q`$ the first remaining lower shifted coordinate is at most the first remaining upper shifted coordinate plus one.
 
@@ -92,7 +92,7 @@ Here $`S`$ with a partition subscript denotes the Schur functor. Let $`\mathcal 
 
 **Argument in the manuscript.** The inequality (14) bounds the least degree. Cauchy decomposition and elimination of contractions give the surjection in that degree. Compare shifted norms by (17) and compute the center on the two commuting Lie actions as in Section 3.4.
 
-**Variant for Theorem 1.1.** The stable range see-saw of Loke and Ma, Proposition 2.1, identifies the dual of the natural map on harmonics by Frobenius reciprocity. This proves (15) directly. On a simple quotient use Howe's theorem for types of least polynomial degree and Przebinda's character correspondence. Thus one only needs the infinitesimal character of the simple quotient.
+**Argument for Theorem 1.1.** The joint highest weight spaces in the polynomial realization give the compact multiplicities. Evaluation on these spaces and orthogonality give the surjection in (15). The minimum-degree assertion is applied to a simple quotient, as is Przebinda’s infinitesimal-character correspondence. No assertion about the action of the center on the whole lift is needed.
 
 ## F · The limiting Hermitian form
 <!-- 13–14 | E N X2 | internal -->
@@ -421,17 +421,17 @@ modulo the old radical. Pair with $`Wq`$. The three terms have nonnegative real 
 ## X1 · Compact groups and parabolic induction
 <!-- 5–9, 19 | | external -->
 
-The classification of modules of real infinitesimal character gives the block datum and the realization by cohomological induction used in Lemma 2.2. The weight inequalities follow from the relative cochains. For Lemma 2.1, Schur–Weyl duality gives the trace generators by writing permutations as products of disjoint cycles. The same argument with vectors and covectors gives the contractions used in Lemma 6.2. Both invariant-theoretic assertions are proved in Lean.
+For a module of real infinitesimal character use the standard submodule with its translated fine type. Comparison of the two chambers on the Levi and finite length of derived induction give the block description. The weight inequalities follow from relative cochains. For Lemma 2.1, Schur–Weyl duality gives the trace generators by writing permutations as products of disjoint cycles. The same argument with vectors and covectors gives the contractions in Lemma 6.2.
 
 ## X2 · Oscillator representation and globalization
 <!-- 10–14 | | external -->
 
-Use the oscillator representation and its infinitesimal action as in [Fo89], the globalization theorem for Harish–Chandra modules [BK14], and the moderate growth estimates of [Wa92]. The limit of forms in Lemma 3.4 and the assertion about the radical in Proposition 3.1 require separate proofs.
+Assume the Cartan integration formula, the globalization with its continuous invariant form, the commuting polynomial actions with the specified twists and Przebinda’s infinitesimal-character correspondence on simple quotients. The proof establishes convergence in sufficiently large rank, descent of the invariant pairing to the coinvariants and compatibility when two opposite columns are added.
 
 ## X3 · Standard intertwining operators
 <!-- 20–23 | | external -->
 
-The compact picture supplies normalized principal series, evaluation at the identity and the elementary intertwining operators. For parameters in the closed positive chamber the lowest compact types generate the standard module. The calculation of the lowest types, passage to the simple quotient and transport between realizations are proved in Lean.
+Use normalized induction from limits of discrete series, induction in stages at exponent zero and the decomposition for a singular odd real root. For the unitary principal series at zero, assume that every lowest compact type of each simple constituent is lowest in the induced module. These assertions give generation by the lowest compact types in the closed chamber. The elementary intertwiners, their normalization and the passage to the simple quotient are proved in Lean.
 
 ## X4 · Finite-dimensional analysis
 <!-- 14, 26–80 | | external -->

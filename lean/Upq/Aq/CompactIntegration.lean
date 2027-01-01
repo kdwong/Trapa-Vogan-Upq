@@ -1,3 +1,4 @@
+import Upq.ComplexCharacter
 import Upq.Aq.WeightMultiplicity
 import Upq.PermuteTypes
 import Upq.Aq.LowerExtraction
@@ -126,14 +127,10 @@ theorem rotation {a : Fin q → ℤ} (ha : a ≠ 0) :
     ∃ g : Domain q, (∏ j, (g j : ℂ) ^ a j) = -1 := by
   obtain ⟨i,hi⟩ := Function.ne_iff.mp ha
   change a i ≠ 0 at hi
-  let z := Circle.exp (Real.pi / a i)
+  obtain ⟨z,hz⟩ := power_neg_one hi
   refine ⟨fun j ↦ if j = i then z else 1,?_⟩
   rw [prod_eq_single_of_mem i (mem_univ _)]
-  · have hn : (a i:ℝ) ≠ 0 := by exact_mod_cast hi
-    simp only [ite_true,← Circle.coe_zpow]
-    dsimp only [z]
-    rw [← Circle.exp_zsmul,zsmul_eq_mul,mul_div_cancel₀ _ hn,
-      Circle.coe_exp,Complex.exp_pi_mul_I]
+  · simpa only [ite_true] using hz
   intro j _ hj
   simp only [if_neg hj,Circle.coe_one,one_zpow]
 

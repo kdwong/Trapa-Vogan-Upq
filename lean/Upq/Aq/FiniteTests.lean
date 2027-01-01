@@ -1,4 +1,4 @@
-import Upq.Aq.BlockWitness
+import Upq.Aq.ThetaClassification
 
 /-! # A finite set of compact tests at a fixed integral infinitesimal character -/
 

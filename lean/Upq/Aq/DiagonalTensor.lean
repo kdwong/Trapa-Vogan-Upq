@@ -1,4 +1,4 @@
-import Upq.Aq.RealStandard
+import Upq.Aq.RealInduced
 
 /-! # The diagonal tensor action on the inducing and compact modules -/
 
@@ -6,7 +6,7 @@ noncomputable section
 open ClassicalFPP CategoryTheory Finset Equiv
 open scoped Classical TensorProduct
 namespace Upq.Aq.Pf.Isotropic
-open Angular CompactWeights WeylTensor
+open Angular
 variable {p q h : ℕ} {G : UnitaryPair p q} {σ : Perm (Fin q)}
   {x : AllSlots q h → ℤ} {T : Representations.{0} G.pair}
 

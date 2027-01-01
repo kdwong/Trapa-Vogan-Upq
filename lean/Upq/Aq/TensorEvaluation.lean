@@ -1,5 +1,5 @@
 import Upq.Aq.DiagonalTensor
-import Upq.Aq.RealInduced
+import Upq.Aq.ExteriorAction
 
 /-! # Tensor adjunction for evaluation on the compact subgroup -/
 
@@ -7,7 +7,7 @@ noncomputable section
 open ClassicalFPP CategoryTheory Finset Equiv
 open scoped Classical TensorProduct
 namespace Upq.Aq.Pf.Isotropic
-open Angular CompactWeights WeylTensor
+open Angular WeylTensor
 variable {p q h : ℕ} {G : UnitaryPair p q} {σ : Perm (Fin q)}
   {x : AllSlots q h → ℤ} {T : Representations.{0} G.pair}
 

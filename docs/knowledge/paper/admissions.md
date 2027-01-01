@@ -1,42 +1,52 @@
 # Assumptions and references
 
-The 12 entries below cover 13 project axioms. The [dependency table](dependence.md#which-assumptions-are-used)
-records which assumptions each theorem uses. The [justifications](Justification.md) give the precise hypotheses and explain how the cited results apply.
+The eleven entries below group the seventeen external assumptions used in the proofs.
+The [dependency table](dependence.md#which-assumptions-are-used) gives the assumptions for each result.
+The [justifications](Justification.md) distinguish the published theorems from the additional hypotheses of each application.
 
-| Result | Project axioms used |
+| Result | External assumptions |
 | --- | ---: |
-| [Theorem 1.1](../../../lean/Upq/Main.lean) | 6 |
-| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), each of its eight forms | 12 |
-| [Corollary 1.4](../../../lean/Upq.lean) | 13 |
+| [Theorem 1.1](../../../lean/Upq/Main.lean) | 9 |
+| [Theorem 1.3](../../../lean/Upq/Aq/Main.lean), in each of its eight forms | 16 |
+| [Corollary 1.4](../../../lean/Upq.lean) | 17 |
 
-The two theorems share five assumptions. The [counts](../../../lean/verification/dependencies.txt)
-exclude the logical axioms `propext`, `Classical.choice` and `Quot.sound`.
+The two theorems share eight assumptions. The [counts](../../../lean/verification/dependencies.txt) exclude the three logical axioms of Lean.
 
-## Contents
+Throughout, let $`G=U(p,q)`$, $`K=U(p)\times U(q)`$ and $`N=p+q`$, with $`p,q\geq0`$.
+Write $`\mathfrak g=\mathfrak k\oplus\mathfrak p`$ for the complexified Cartan decomposition.
+Put $`\rho_n=((n-1)/2,(n-3)/2,\ldots,(1-n)/2)`$, with $`\rho_0`$ empty.
+All parabolic inductions are normalized.
 
-- [The algebraic pair](#the-algebraic-pair)
-- [Ordinary theta correspondence](#ordinary-theta-correspondence)
-- [Normalized real parabolic induction](#normalized-real-parabolic-induction)
-- [Cohomological induction](#cohomological-induction)
-- [Langlands parameters and block recovery](#langlands-parameters-and-block-recovery)
-- [Euler classes and compact multiplicities](#euler-classes-and-compact-multiplicities)
+## I. The Harish–Chandra pair and principal series
 
-## The algebraic pair
+For $`p\geq q`$ put $`h=p-q`$. Let $`MAN_0`$ be a minimal parabolic subgroup
+with Levi subgroup $`(\mathbb C^\times)^q\times U(h)`$.
+For $`\gamma\in\mathbb Z^q`$, $`\nu\in\mathbb R^q`$ and the irreducible $`U(h)`$-module
+$`V_\kappa`$ of highest weight $`\kappa`$, write
+
+$$
+ I(\gamma,\nu;\kappa)=
+ \mathrm{Ind}_{MAN_0}^{G}
+ \left(\prod_{i=1}^{q}
+ \left(\frac{z_i}{|z_i|}\right)^{\gamma_i}|z_i|^{2\nu_i}
+ \boxtimes V_\kappa\right),\qquad
+ I(\gamma,\nu)=I(\gamma,\nu;0).
+$$
+
+Here $`z_i`$ acts on the $`i`$th successive isotropic line. The closed positive Weyl chamber
+is given by $`\nu_1\geq\cdots\geq\nu_q\geq0`$. A [lowest $`K`$-type](../../../lean/Upq/Statement.lean#L106)
+minimizes $`\|\mu+2\rho_K\|^2`$ among the occurring highest weights $`\mu`$, where $`\rho_K=(\rho_p,\rho_q)`$.
 
 ### 1. The Harish–Chandra pair of $`U(p,q)`$
 
 **Statement.** For all $`p,q\geq0`$, the group $`U(p,q)`$ admits the algebraic Harish–Chandra pair
-
 $$
-(\mathfrak g,K_{\mathbb C})=
-\bigl(\mathfrak{gl}_{p+q}(\mathbb C),\mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)\bigr).
+ \left(\mathfrak{gl}_{p+q}(\mathbb C),
+       \mathrm{GL}_p(\mathbb C)\times\mathrm{GL}_q(\mathbb C)\right).
 $$
-The maximal compact subgroup $`K=U(p)\times U(q)`$ acts by block-diagonal conjugation.
-Its real points separate regular functions on $`K_{\mathbb C}`$. The irreducible
-$`K`$-types are parametrized by pairs of dominant integral weights
-$$
-(\mu_1\geq\cdots\geq\mu_p\mid\mu_{p+1}\geq\cdots\geq\mu_{p+q}).
-$$
+The compact Lie algebra embeds block diagonally, and the complexified compact group $`K_{\mathbb C}`$ acts by conjugation.
+For $`J=\mathrm{diag}(I_p,-I_q)`$ the real structures are $`X\mapsto-JX^*J`$ and $`k\mapsto(k^*)^{-1}`$.
+The subgroup $`K`$ is Zariski dense in $`K_{\mathbb C}`$. Its irreducible types are parametrized by pairs of dominant integral weights.
 
 **References.**
 
@@ -46,140 +56,187 @@ $$
 
 **Lean.** [External assumption](../../../lean/Upq/StandardPair.lean#L9 "Upq.External.standardPair") · [Printed type](../../../lean/verification/axiom-statements.txt#L1) · [Justification](Justification.md#algebraic-hypotheses)
 
-## Ordinary theta correspondence
-
-### 2. The oscillator representation and the invariant Hermitian form
-
-**Statement.** Let $`X`$ be an irreducible Hermitian Harish–Chandra module for $`U(p,q)`$,
-where $`p,q>0`$, with integral infinitesimal character $`\Lambda`$. Suppose its
-invariant Hermitian form is positive definite on a specified lowest $`K`$-type
-of multiplicity one. Fix $`a,b\in\mathbb Z`$.
-
-For all $`r,s\geq p+q`$ with $`r-s=a-b`$, there exist compatible
-[oscillator realizations](Justification.md#oscillator-hypotheses) for
-$`U(p,q)\times U(r,s)`$ with the following properties.
-
-1. For the types obtained from joint harmonics, the highest weight spaces of minimum polynomial degree decompose orthogonally according to the compact tensor product multiplicities, with the source form conjugated.
-2. Evaluation maps these spaces onto the corresponding highest weight spaces of the Harish–Chandra module $`T`$ of the lift.
-3. Every irreducible quotient of $`T`$ contains the types corresponding to the source types of minimum degree relative to $`(a,b)`$. Its infinitesimal character, up to permutation, is
-
-   $$
-   \left(\Lambda-\tfrac{a+b}{2},\rho_{r+s-p-q}\right)+\tfrac{q-p}{2},
-   $$
-
-   where scalar shifts act on every coordinate and $`\rho_k=((k-1)/2,\ldots,(1-k)/2)`$ with successive difference $`-1`$ and $`\rho_0`$ empty.
-4. Passing from $`(r,s)`$ to $`(r+1,s+1)`$ preserves polynomial degree. On the embedded vectors the Cartan integrand acquires the factor $`\prod_{i=1}^{\min(p,q)}\cosh(t_i)^{-2}`$.
-5. A single Cartan measure and a bound $`N`$ suffice for all $`r+s\geq N`$. The integral converges absolutely and gives the real part of an invariant Hermitian form which annihilates the infinitesimal relations and descends to $`T`$.
-
-**References.**
-
-- G. B. Folland, [*Harmonic Analysis in Phase Space*](https://press.princeton.edu/books/ebook/9781400882427/harmonic-analysis-in-phase-space-pdf), Annals of Mathematics Studies **122**, Princeton University Press (1989), Chapter 4.
-- H. Y. Loke and J.-J. Ma, [*Invariants and K-spectrums of Local Theta Lifts*](https://arxiv.org/pdf/1302.1031#page=7), Compositio Mathematica **151** (2015), 179–206, §1 and Proposition 2.1, (7)–(9).
-- A. Paul, [*First Occurrence for the Dual Pairs U(p,q), U(r,s)*](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/067CC33C0E6A7CA220B464E50B7A65AA/S0008414X0000729Xa.pdf/first-occurrence-for-the-dual-pairs-up-q-ur-s.pdf), Canadian Journal of Mathematics **51** (1999), 636–657, Lemma 2.5 and Theorems 2.2(2) and 2.11.
-- J. Bernstein and B. Krötz, [*Smooth Fréchet Globalizations of Harish-Chandra Modules*](https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bern-Kroetz-2014.pdf#page=45), Israel Journal of Mathematics **199** (2014), 45–111, Theorem 10.6 and §10.4.
-- B. Sun and C.-B. Zhu, [*Theta Correspondence and the Orbit Method*](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/08/ICM2022-Sun-and-Zhu.pdf), Proceedings of the International Congress of Mathematicians 2022, vol. **4**, EMS Press (2023), 3062–3078, Definition 2.2 and (2.1)–(2.3).
-- C. Weedbrook, S. Pirandola, R. García-Patrón, N. J. Cerf, T. C. Ralph, J. H. Shapiro and S. Lloyd, [*Gaussian Quantum Information*](https://arxiv.org/pdf/1110.3234#page=8), Reviews of Modern Physics **84** (2012), 621–669, (40)–(41).
-- H. He, [*Functions on Symmetric Spaces and Oscillator Representation*](https://www.math.lsu.edu/~hongyu/pub/fun_thetaf.pdf), Journal of Functional Analysis **244** (2007), 536–564, (1) and the Cartan determinant calculation on p. 11 of the linked manuscript.
-
-**Lean.** [External assumption](../../../lean/Upq/OscillatorResults.lean#L191 "Upq.External.ordinaryFock") · [Printed type](../../../lean/verification/axiom-statements.txt#L2) · [Justification](Justification.md#oscillator-hypotheses)
-
-## Normalized real parabolic induction
-
-Let $`p\geq n\geq0`$ be integers. In $`\mathbb C^{p+n}`$ with the standard Hermitian form of signature $`(p,n)`$, pair each negative
-coordinate vector $`b_i`$ with a distinct positive coordinate vector $`a_i`$.
-Put $`x_i=(a_i+b_i)/\sqrt2`$ and $`y_i=(a_i-b_i)/\sqrt2`$.
-A permutation $`\sigma`$ of $`0,\ldots,n-1`$ determines the following nested isotropic subspaces
-
-$$
-0=F_0\subset F_1\subset\cdots\subset F_n,\qquad
-F_j=\mathrm{span}_{\mathbb C}\{x_{\sigma(k)}:0\leq k<j\}.
-$$
-
-Thus $`F_j`$ has dimension $`j`$ and the form vanishes on $`F_j\times F_j`$.
-Let $`P_\sigma`$ be the subgroup of $`U(p,n)`$ preserving every $`F_j`$.
-
-For $`g\in P_\sigma`$ let $`z_{\sigma(j)}(g)`$ denote its scalar action on the line
-$`F_{j+1}/F_j`$. Given angular weights $`\gamma\in\mathbb Z^n`$ and real exponents
-$`\nu\in\mathbb R^n`$, write $`I_\sigma(\gamma,\nu)`$ for the Harish–Chandra module
-of the normalized principal series induced from the character
-
-$$
-\chi_{\gamma,\nu}(g)=\prod_{i=0}^{n-1}
-\left(\frac{z_i(g)}{|z_i(g)|}\right)^{\gamma_i}|z_i(g)|^{2\nu_i}.
-$$
-
-Write $`I(\gamma,\nu)=I_\sigma(\gamma,\nu)`$ for this normalized principal series, with the coordinates ordered by $`\sigma`$. The closed positive Weyl chamber is given by $`\nu_{\sigma(0)}\geq\cdots\geq\nu_{\sigma(n-1)}\geq0`$ for $`n>0`$, with no restriction for $`n=0`$. A [lowest $`K`$-type](../../../lean/Upq/Statement.lean#L106) minimizes $`\|\mu+2\rho_K\|^2`$ among the occurring highest weights $`\mu`$, where $`\rho_K=(\rho_p,\rho_n)`$.
-
-### 3. The compact picture and elementary intertwining operators
-
-**Statement.** For each $`\gamma`$, the normalized principal series $`I_\sigma(\gamma,\nu)`$
-for all orders $`\sigma`$ and all real exponents $`\nu`$ admit a common compact
-realization as Harish–Chandra modules. Evaluation at the identity satisfies compact Frobenius reciprocity
-and satisfies the differentiated transformation law for $`\chi_{\gamma,\nu}\delta_{P_\sigma}^{1/2}`$,
-where $`\delta_{P_\sigma}`$ is the parabolic modulus. The compact integral pairs
-the representations with exponents $`\nu`$ and $`-\nu`$.
-
-There are intertwining operators for changing the sign of a nonnegative last
-exponent and interchanging adjacent exponents in weakly decreasing order.
-Their restrictions to the compact types satisfy the
-[rank-one formulas](Justification.md#principal-series-hypotheses), including the limiting formulas at singular parameters.
-
-**References.**
-
-- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf), Progress in Mathematics **15**, Birkhäuser (1981), Propositions 4.1.12 and 4.1.18, (4.1.13)–(4.1.15).
-- A. W. Knapp and E. M. Stein, [*Intertwining Operators for Semisimple Groups, II*](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf), Inventiones Mathematicae **60** (1980), 9–84, Theorems 4.2(iii) and 6.6, (6.3), (6.6) and Proposition 7.1(i), (iii)–(iv).
-- R. Howe and E.-C. Tan, [*Homogeneous Functions on Light Cones: The Infinitesimal Structure of Some Degenerate Principal Series Representations*](https://arxiv.org/pdf/math/9301214#page=37), Bulletin of the American Mathematical Society **28** (1993), 1–74, §4, Lemma 4.1.
-- P. Garrett, [*Intertwinings among Principal Series of SL₂(C)*](https://www-users.cse.umn.edu/~garrett/m/v/intertwinings_SL2C.pdf), University of Minnesota notes (2014), §2.
-
-**Lean.** [External assumption](../../../lean/Upq/FlagIntertwiners.lean#L156 "Upq.External.compactModel") · [Printed type](../../../lean/verification/axiom-statements.txt#L14) · [Justification](Justification.md#principal-series-hypotheses)
-
-### 4. Lowest compact types of standard modules
+### 2. Lowest $`K`$-types of principal series
 
 **Statement.** Suppose that the inducing parameters are in the closed positive Weyl chamber. Every irreducible quotient of $`I(\gamma,\nu)`$ contains a lowest $`K`$-type of $`I(\gamma,\nu)`$.
 
+The proof uses the following two assumptions.
+
+(a) For $`0\leq r\leq\min(p,q)`$ put $`G_r=U(p-r,q-r)`$. There is a family of normalized inductions
+from $`(\mathbb C^\times)^r\times G_r`$ with angular weights $`\gamma_i`$, radial powers $`2\nu_i`$
+and a residual module in a class of nonzero limits of discrete series of $`G_r`$, allowing discrete series.
+Choose the parabolic so that the exponent is weakly dominant.
+
+- These inductions are additive in the inducing module and have finite length. Their restrictions to $`K`$ are independent of $`\nu`$.
+  For $`r=q\leq p`$ and trivial residual type they realize $`I(\gamma,\nu)`$ in every [order of type L](Justification.md#principal-series-hypotheses).
+- If $`\nu_i\ne0`$ whenever $`\gamma_i-(p+q-2r)`$ is odd, the irreducible quotient is unique up to isomorphism and contains every lowest $`K`$-type of the induced module.
+- If $`\nu_i=0`$, the $`i`$th character may be induced first with the residual module to $`G_{r-1}`$.
+  When $`\gamma_i-(p+q-2r)`$ is odd, this inner induction is a direct sum of one or two nonzero limits of discrete series.
+
+(b) Let $`X`$ be an irreducible constituent of $`I(\gamma,0)`$. Every lowest $`K`$-type of $`X`$ is a lowest $`K`$-type of $`I(\gamma,0)`$.
+
 **References.**
 
-- J. Adams, M. van Leeuwen, P. E. Trapa and D. A. Vogan, Jr., [*Unitary Representations of Real Reductive Groups*](https://math.mit.edu/~dav/hermitianFormsSMF.pdf), Astérisque **417** (2020), Theorem 6.1, Definition 6.3, Proposition 6.6(2) and Theorem 9.2.
-- A. W. Knapp, [*Representation Theory of Semisimple Groups: An Overview Based on Examples*](https://press.princeton.edu/books/paperback/9780691090894/representation-theory-of-semisimple-groups), Princeton Mathematical Series **36**, Princeton University Press (1986), Theorem 15.9.
-- A. Afgoustidis, [*On the Analogy between Real Reductive Groups and Cartan Motion Groups: The Mackey–Higson Bijection*](https://arxiv.org/pdf/1510.02650#page=10), Cambridge Journal of Mathematics **9** (2021), 551–575, proof of Lemma 4.2.
-- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf), Progress in Mathematics **15**, Birkhäuser (1981), Proposition 4.1.18.
+- J. Adams, M. van Leeuwen, P. E. Trapa and D. A. Vogan, Jr., [*Unitary Representations of Real Reductive Groups*](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32), Astérisque **417** (2020), Theorem 6.1, Definitions 6.3 and 6.5, (6.4), Proposition 6.6(1)–(4), (9.1d), Theorem 9.2, (9.3e) and the [identity after Theorem 21.2](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=149), pp. 32–36, 51–52, 149.
+- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=78), Progress in Mathematics **15**, Birkhäuser (1981), Definition 4.1.3, Lemma 4.1.5, Proposition 4.1.12 and (4.1.13)–(4.1.15), pp. 138–145, and Definition 5.4.18, p. 296.
+- A. W. Knapp, [*Representation Theory of Semisimple Groups: An Overview Based on Examples*](https://press.princeton.edu/books/paperback/9780691090894/representation-theory-of-semisimple-groups), Princeton Mathematical Series **36**, Princeton University Press (1986), Theorem 15.9, as cited in the proof of Afgoustidis’s Lemma 4.2.
+- A. Afgoustidis, [*On the Analogy between Real Reductive Groups and Cartan Motion Groups: The Mackey–Higson Bijection*](https://arxiv.org/pdf/1510.02650#page=10), Cambridge Journal of Mathematics **9** (2021), 551–575, proof of Lemma 4.2, p. 566 (p. 10 of the linked version).
 
-**Lean.** [External assumption](../../../lean/Upq/ParabolicParameters.lean#L14 "Upq.External.standardGeneration") · [Printed type](../../../lean/verification/axiom-statements.txt#L16) · [Justification](Justification.md#quotients-on-chamber-walls)
+**Lean.** [Assumption (a) – Induction](../../../lean/Upq/WeakStandards.lean#L55 "Upq.External.weakStandards") · [Printed type](../../../lean/verification/axiom-statements.txt#L2) · [Assumption (b) – Unitary constituents](../../../lean/Upq/WallTypes.lean#L16 "Upq.External.unitaryLowest") · [Printed type](../../../lean/verification/axiom-statements.txt#L3) · [Proof of the quotient theorem](../../../lean/Upq/ParabolicParameters.lean#L10 "Upq.UnitaryPair.Flag.quotient_lowest") · [Justification](Justification.md#principal-series-hypotheses)
 
-## Cohomological induction
+### 3. Weyl group invariance of induced characters
 
-For a block parabolic $`P`$ with nilradical $`\mathfrak u`$, put
-$`S_P=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$. Write $`\mathcal R_P^j`$
-for [normalized right cohomological induction](Justification.md#normalization-and-the-three-ranges)
-with the twist $`\det\mathfrak u`$. Write $`\rho(\mathfrak u)`$ for half the sum of the roots in $`\mathfrak u`$. Concentration means vanishing in every degree
-$`j\ne S_P`$.
+**Statement.** (a) On the quasisplit Levi subgroup of a [standard parameter](Justification.md#existence-of-the-parameters), the principal series obtained by reversing the continuous inducing parameters and keeping the compact character fixed have the same irreducible composition factors, with the same multiplicities.
 
-### 5. Unitarity in the weakly fair range
+(b) Let $`p\geq q`$, $`\gamma\in\mathbb Z^q`$ and $`\nu\in\mathbb R^q`$. For every irreducible residual representation $`V_\kappa`$ the same conclusion holds for $`I(\gamma,\nu;\kappa)`$ and $`I(\gamma,-\nu;\kappa)`$.
 
-**Statement.** Let $`P`$ be $`\theta`$-stable and let $`\mathbb C_\lambda`$ be a unitary
-determinant character of its Levi subgroup. Suppose that
+**References.**
+
+- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=78), Progress in Mathematics **15**, Birkhäuser (1981), Theorem 4.1.4, p. 139.
+
+**Lean.** [Assumption (a) – Quasisplit Levi](../../../lean/Upq/Aq/ChangeChamber.lean#L24 "Upq.Aq.External.principalComparison") · [Printed type](../../../lean/verification/axiom-statements.txt#L7) · [Assumption (b) – Minimal parabolic](../../../lean/Upq/Aq/StandardRealization.lean#L26 "Upq.Aq.External.realComparison") · [Printed type](../../../lean/verification/axiom-statements.txt#L15) · [Justification](Justification.md#weyl-group-invariance)
+
+## II. Classification of irreducible Harish–Chandra modules
+
+Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be a $`\theta`$-stable block parabolic with Levi subgroup $`L`$.
+Put $`S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$ and let $`\rho(\mathfrak u)`$ be half the sum of the roots in $`\mathfrak u`$.
+Write $`\mathcal R_{\mathfrak q}^j`$ for [normalized right cohomological induction](Justification.md#normalization-of-cohomological-induction)
+with the twist $`\det\mathfrak u`$.
+
+For a [standard parameter](Justification.md#existence-of-the-parameters) $`D`$ with quasisplit Levi subgroup $`L`$,
+let $`I_L^-(D)`$ denote its principal series in the closed negative chamber. Write
+$`A^-(D)=\mathcal R_{\mathfrak q}^S I_L^-(D)`$ for the full standard module.
+The [block description](Justification.md#the-block-labels) records the compact parameter $`c`$
+of each factor and one exponent $`t\geq0`$ for each pair of isotropic lines.
+The corresponding infinitesimal character has entries $`c+t,c-t`$ on a pair and $`c`$ on an unpaired axis.
+
+### 4. Langlands classification
+
+**Statement.** (a) Every irreducible Harish–Chandra module $`X`$ of $`U(p,q)`$ with real infinitesimal character
+embeds into a standard module $`A^-(D)`$. One may choose a [fine compact type](Justification.md#existence-of-the-parameters)
+of the Levi subgroup whose highest weight, translated by $`2\rho(\mathfrak u\cap\mathfrak p)`$,
+is dominant and occurs in $`X`$.
+
+(b) Let $`D,E`$ be block parameters [designating](Justification.md#the-block-labels)
+irreducible Harish–Chandra modules $`X,Y`$ of the same group. Then $`X\simeq Y`$ if and only if both conditions hold.
+
+1. The inducing characters $`z\mapsto(z/|z|)^{2c}|z|^{2t}`$ with $`t>0`$ agree up to permutation.
+2. After the corresponding pairs are deleted, the residual parameters have the same signature and determine the same lowest compact type. Pairs with $`t=0`$ are retained.
+
+**References.**
+
+- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=214), Progress in Mathematics **15**, Birkhäuser (1981), Definitions 4.3.5, 4.3.8–9, Theorem 4.3.16, Corollaries 5.4.9 and 5.4.13, Definitions 6.5.1–2, Lemma 6.5.4 and Theorem 6.5.12(a)–(b).
+- J. Adams, M. van Leeuwen, P. E. Trapa and D. A. Vogan, Jr., [*Unitary Representations of Real Reductive Groups*](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=32), Astérisque **417** (2020), Theorem 6.1 and Proposition 6.6(3)–(5).
+- D. A. Vogan, Jr., [*Branching to a Maximal Compact Subgroup*](https://math.mit.edu/~dav/khatHOWE2.pdf#page=3), in *Harmonic Analysis, Group Representations, Automorphic Forms and Invariant Theory*, Lecture Notes Series, Institute for Mathematical Sciences, National University of Singapore **12**, World Scientific (2007), 321–401, Theorem 1.2.
+- K. D. Wong and H. Zhang, [*The Unitary Dual of U(n,2)*](https://arxiv.org/pdf/2401.15660v3), International Mathematics Research Notices **2024**, no. 14 (2024), 10678–10707, Definitions 2.1–2.2 and 2.5, Example 2.4 and §2.2, Method I and the paragraph preceding Example 2.6.
+- K. D. Wong, [*On Some Conjectures of the Unitary Dual of U(p,q)*](https://arxiv.org/pdf/2210.08684v3#page=14), Advances in Mathematics **442** (2024), 109584, end of Example 4.9, p. 14 of the linked version.
+
+**Lean.** [Assumption (a) – Existence](../../../lean/Upq/Aq/ThetaClassification.lean#L20 "Upq.Aq.External.thetaClassification") · [Printed type](../../../lean/verification/axiom-statements.txt#L23) · [Assumption (b) – Uniqueness](../../../lean/Upq/Aq/RestoreLabels.lean#L23 "Upq.Aq.External.parameterUniqueness") · [Printed type](../../../lean/verification/axiom-statements.txt#L34) · [Existence in block coordinates](../../../lean/Upq/Aq/ThetaClassification.lean#L58 "Upq.Aq.External.classification") · [Uniqueness in block coordinates](../../../lean/Upq/Aq/RestoreLabels.lean#L30 "Upq.Aq.External.langlands") · [Justification](Justification.md#existence-of-the-parameters)
+
+### 5. Equivalence of standard representations
+
+**Statement.** Suppose that $`p\geq q`$ and that $`D`$ is a standard parameter with maximally split Cartan subgroup.
+Identify the paired axes with the $`q`$ pairs of isotropic lines and the remaining axes with the compact factor $`U(h)`$,
+where $`h=p-q`$. Suppose that the negative standard parameter has differential
 $$
-\langle\lambda+\rho(\mathfrak u),\alpha^\vee\rangle\geq0
-\qquad(\alpha\in\Delta(\mathfrak u)).
+ \left(\left(\frac{\gamma_i}{2}+\nu_i,\frac{\gamma_i}{2}-\nu_i\right)_{i=1}^q,
+             \kappa+\rho_h\right)
 $$
-Then $`\mathcal R_P^{S_P}(\mathbb C_\lambda)`$ is either zero or unitarizable.
+in these coordinates, and that the parabolic order and the two half-sum shifts agree on the
+[common refinement](Justification.md#real-induction-from-the-block-parameters).
+Then there is an isomorphism of Harish–Chandra modules
+$$
+ A^-(D)\simeq I(\gamma,\nu;\kappa).
+$$
+
+In the submodule order a pair of content $`c`$ and exponent $`t`$ gives $`\gamma_i=2c`$ and $`\nu_i=-t`$.
+The unpaired contents, in decreasing order, give $`\kappa+\rho_h`$.
+
+**References.**
+
+- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=217), Progress in Mathematics **15**, Birkhäuser (1981), Corollary 6.3.10 and Proposition 6.6.2(a)–(c), pp. 355, 410–412.
+- J. Adams, M. van Leeuwen, P. E. Trapa and D. A. Vogan, Jr., [*Unitary Representations of Real Reductive Groups*](https://math.mit.edu/~dav/hermitianFormsSMF.pdf#page=51), Astérisque **417** (2020), (9.1d), Theorem 9.2, (9.3a)–(9.3i) and Theorem 9.4, pp. 51–54.
+- A. W. Knapp and D. A. Vogan, Jr., [*Cohomological Induction and Unitary Representations*](https://doi.org/10.1515/9781400883936), Princeton Mathematical Series **45**, Princeton University Press (1995), Chapter XI, Theorem 11.129, pp. 708–710.
+- K. D. Wong and H. Zhang, [*The Unitary Dual of U(n,2)*](https://arxiv.org/pdf/2401.15660v3), International Mathematics Research Notices **2024**, no. 14 (2024), 10678–10707, §2.2, Method II, for the characters of the complex factors.
+
+**Lean.** [External assumption](../../../lean/Upq/Aq/StandardRealization.lean#L19 "Upq.Aq.External.transferOfStandards") · [Printed type](../../../lean/verification/axiom-statements.txt#L42) · [Inducing characters and compact factor](../../../lean/Upq/Aq/MethodII.lean#L21 "Upq.Aq.External.realInduction") · [Trivial residual type](../../../lean/Upq/Aq/MethodII.lean#L49 "Upq.Aq.External.methodII") · [Justification](Justification.md#real-induction-from-the-block-parameters)
+
+## III. Cohomological induction
+
+### 6. Finite length and induction in stages
+
+**Statement.** (a) For every irreducible Harish–Chandra module $`Z`$ of $`L`$ and every $`j\geq0`$,
+the module $`\mathcal R_{\mathfrak q}^j(Z)`$ has a finite composition series with irreducible Harish–Chandra factors.
+
+(b) Let $`\mathfrak q\subseteq\mathfrak q'`$ be $`\theta`$-stable parabolics with Levi subgroups
+$`L\subseteq L'=\prod_i L'_i`$, obtained by grouping consecutive factors of $`L`$.
+Let $`D`$ be a standard parameter for $`\mathfrak q`$.
+Suppose that the inner standard parameters $`D_i`$ retain the ordered signatures, determinant weights
+and split differentials of the corresponding factors. Thus the compact parameters in each group
+are shifted by $`-\rho(\mathfrak u')`$, where $`\mathfrak u'`$ is the nilradical of $`\mathfrak q'`$.
+Suppose that the compact degrees satisfy $`S=S'+\sum_i S_i`$, with $`S'`$ the outer degree and $`S_i`$ the inner degrees.
+
+For any realizations of the inner standard modules, their exterior tensor product admits a realization
+as a module for $`L'`$ such that
+$$
+ \mathcal R_{\mathfrak q'}^{S'}\left(\boxtimes_i A^-(D_i)\right)\simeq A^-(D).
+$$
+
+**References.**
+
+- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=189), Progress in Mathematics **15**, Birkhäuser (1981), Proposition 6.3.6, Corollary 6.3.10, Lemma 6.3.33(b) and equation (6.5.10) in the proof of Theorem 6.5.9, pp. 350–355, 371–372, 401.
+- K. D. Wong and H. Zhang, [*The Unitary Dual of U(n,2)*](https://arxiv.org/pdf/2401.15660v3), International Mathematics Research Notices **2024**, no. 14 (2024), 10678–10707, §2.3, (6)–(7), for the partition of the blocks.
+
+**Lean.** [Assumption (a) – Finite length](../../../lean/Upq/Aq/ChangeChamber.lean#L31 "Upq.Aq.External.finiteCohomology") · [Printed type](../../../lean/verification/axiom-statements.txt#L51) · [Assumption (b) – Induction in stages](../../../lean/Upq/Aq/StandardStages.lean#L19 "Upq.Aq.External.standardStages") · [Printed type](../../../lean/verification/axiom-statements.txt#L55) · [Induction of constituents](../../../lean/Upq/Aq/InductionByStages.lean#L18 "Upq.Aq.External.inductionOfConstituents") · [Three factors](../../../lean/Upq/Aq/Recovery.lean#L29 "Upq.Aq.External.separatedPartition") · [Justification](Justification.md#finite-length-and-induction-in-stages)
+
+### 7. The weakly good and good ranges
+
+**Statement.** (a) Let $`Z`$ be a finite-length module for the Levi subgroup with real infinitesimal character $`\Lambda_Z`$. Suppose that
+$$
+ \langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle\geq0
+ \qquad(\alpha\in\Delta(\mathfrak u)).
+$$
+Then $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$.
+
+(b) Let $`Z`$ be an irreducible Harish–Chandra module for the Levi subgroup.
+Suppose that $`\Lambda_Z+\rho(\mathfrak u)\in\rho_N+\mathbb Z^N`$ and
+$$
+ \langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle>0
+ \qquad(\alpha\in\Delta(\mathfrak u)).
+$$
+Then $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$, and $`\mathcal R_{\mathfrak q}^S(Z)`$
+is a nonzero irreducible Harish–Chandra module.
+If $`Z`$ is unitarizable, so is $`\mathcal R_{\mathfrak q}^S(Z)`$.
+
+**References.**
+
+- A. W. Knapp and D. A. Vogan, Jr., [*Cohomological Induction and Unitary Representations*](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf), Princeton Mathematical Series **45**, Princeton University Press (1995), Definition 0.49 and Theorems 0.46(b), 0.50(a), (b), (c′) and 0.51(b).
+
+**Lean.** [Assumption (a) – Weakly good range](../../../lean/Upq/Aq/OuterRange.lean#L20 "Upq.Aq.External.weaklyGoodVanishing") · [Printed type](../../../lean/verification/axiom-statements.txt#L67) · [Assumption (b) – Good range](../../../lean/Upq/Aq/RangeTheorems.lean#L21 "Upq.Aq.External.good_range") · [Printed type](../../../lean/verification/axiom-statements.txt#L70) · [Justification](Justification.md#good-and-weakly-good-ranges)
+
+### 8. Unitarity in the weakly fair range
+
+**Statement.** Let $`\mathbb C_\lambda`$ be a unitary determinant character of $`L`$. Suppose that
+$$
+ \langle\lambda+\rho(\mathfrak u),\alpha^\vee\rangle\geq0
+ \qquad(\alpha\in\Delta(\mathfrak u)).
+$$
+Then $`\mathcal R_{\mathfrak q}^S(\mathbb C_\lambda)`$ is either zero or unitarizable.
 
 **References.**
 
 - A. W. Knapp and D. A. Vogan, Jr., [*Cohomological Induction and Unitary Representations*](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf), Princeton Mathematical Series **45**, Princeton University Press (1995), Definition 0.52 and Theorems 0.53(b) and 0.54.
 
-**Lean.** [External assumption](../../../lean/Upq/Aq/WeaklyFair.lean#L126 "Upq.Aq.External.weaklyFair") · [Printed type](../../../lean/verification/axiom-statements.txt#L22) · [Justification](Justification.md#normalization-and-the-three-ranges)
+**Lean.** [External assumption](../../../lean/Upq/Aq/WeaklyFair.lean#L126 "Upq.Aq.External.weaklyFair") · [Printed type](../../../lean/verification/axiom-statements.txt#L82) · [Justification](Justification.md#weakly-fair-range)
 
-### 6. Irreducibility in the mediocre range
+### 9. Irreducibility in the mediocre range
 
-**Statement.** Let $`P`$ be a block parabolic with Levi subgroup
-$`\prod_i U(p_i,q_i)`$. Put $`n_i=p_i+q_i`$ and
-$`Z=\boxtimes_i\det^{\lambda_i}`$ with $`\lambda_i\in\mathbb Z`$.
+**Statement.** Let $`L=\prod_{i=1}^k U(p_i,q_i)`$, $`n_i=p_i+q_i>0`$ and $`Z=\boxtimes_i\det^{\lambda_i}`$, with $`\lambda_i\in\mathbb Z`$.
 Suppose that for every $`i<j`$,
 $$
-\lambda_i-\lambda_j\geq-\max(n_i,n_j)-\sum_{i<k<j}n_k.
+ \lambda_i-\lambda_j\geq-\max(n_i,n_j)-\sum_{i<r<j}n_r.
 $$
-Then $`\mathcal R_P^j(Z)=0`$ for $`j\ne S_P`$, and $`\mathcal R_P^{S_P}(Z)`$
+Then $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$, and $`\mathcal R_{\mathfrak q}^S(Z)`$
 is either zero or an irreducible Harish–Chandra module.
 
 **References.**
@@ -187,176 +244,83 @@ is either zero or an irreducible Harish–Chandra module.
 - P. E. Trapa, [*Annihilators and Associated Varieties of A_q(λ) Modules for U(p,q)*](https://www.math.utah.edu/~ptrapa/newestaql.pdf), Compositio Mathematica **129** (2001), 1–45, Theorem 3.1(b)(i), (iv), Definition 3.4 and Lemma 3.5(c).
 - A. W. Knapp and D. A. Vogan, Jr., [*Cohomological Induction and Unitary Representations*](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf), Princeton Mathematical Series **45**, Princeton University Press (1995), Proposition 0.43(b) and Theorems 0.44(b) and 0.46(b).
 
-**Lean.** [External assumption](../../../lean/Upq/Aq/Transitivity.lean#L40 "Upq.Aq.External.trapa") · [Printed type](../../../lean/verification/axiom-statements.txt#L28) · [Justification](Justification.md#normalization-and-the-three-ranges)
+**Lean.** [External assumption](../../../lean/Upq/Aq/Transitivity.lean#L40 "Upq.Aq.External.trapa") · [Printed type](../../../lean/verification/axiom-statements.txt#L88) · [Justification](Justification.md#mediocre-range)
 
-### 7. The good-range theorem
+## IV. Generalized Blattner formula
 
-**Statement.** Let $`P`$ be $`\theta`$-stable and let $`Z`$ be an irreducible Harish–Chandra
-module for its Levi subgroup. Suppose that $`\Lambda_Z+\rho(\mathfrak u)`$
-has coordinates in $`\mathbb Z+(1-p-q)/2`$, where $`\Lambda_Z`$ represents
-the infinitesimal character of $`Z`$, and that
-$$
-\langle\Lambda_Z+\rho(\mathfrak u),\alpha^\vee\rangle>0
-\qquad(\alpha\in\Delta(\mathfrak u)).
-$$
-Then $`\mathcal R_P^j(Z)=0`$ for $`j\ne S_P`$ and $`\mathcal R_P^{S_P}(Z)`$
-is a nonzero irreducible Harish–Chandra module. If $`Z`$ is unitarizable,
-so is $`\mathcal R_P^{S_P}(Z)`$.
+Put $`K_L=K\cap L`$, $`U_c=\mathfrak u\cap\mathfrak k`$ and $`U_n=\mathfrak u\cap\mathfrak p`$.
+For an irreducible $`K`$-type $`F`$, let $`[Y:F]_K`$ denote its multiplicity in $`Y`$.
+Write $`\bigwedge_{-1}V=\sum_j(-1)^j\bigwedge^j V`$ and let $`\langle\ ,\ \rangle_{K_L}`$
+denote the inner product of compact characters, extended by additivity.
 
-**References.**
+### 10. Multiplicities and the Euler characteristic
 
-- A. W. Knapp and D. A. Vogan, Jr., [*Cohomological Induction and Unitary Representations*](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf), Princeton Mathematical Series **45**, Princeton University Press (1995), Definition 0.49 and Theorems 0.46(b), 0.50(a), (b), (c′) and 0.51(b).
-
-**Lean.** [External assumption](../../../lean/Upq/Aq/RangeTheorems.lean#L21 "Upq.Aq.External.good_range") · [Printed type](../../../lean/verification/axiom-statements.txt#L37) · [Justification](Justification.md#normalization-and-the-three-ranges)
-
-## Langlands parameters and block recovery
-
-A [block datum](Justification.md#the-block-labels) specifies row sizes, contents,
-shapes, orientations and exponents. A valid multiset of blocks
-[labels](../../../lean/Upq/Aq/Parameters.lean#L27) a module if its prescribed compact type
-is a lowest type and the module is a subquotient of the prescribed
-middle-degree induction from the block principal series.
-
-### 8. Classification of irreducible Harish-Chandra modules with real infinitesimal character
-
-#### (a) Existence
-
-**Statement.** Every irreducible Harish–Chandra module $`X`$ for $`U(p,q)`$ with real
-infinitesimal character admits a combinatorial $`\theta`$-stable datum $`D`$.
-The prescribed $`K`$-type of $`D`$ is a lowest $`K`$-type of $`X`$, and $`X`$ occurs
-as a subquotient of the cohomological induction associated with $`D`$.
-
-The infinitesimal character of $`X`$ is obtained, up to permutation, by assigning
-$`c+t,c-t`$ to each pair of content $`c`$ and exponent $`t`$, and $`c`$ to each
-unpaired position of content $`c`$.
-
-**References.**
-
-- K. D. Wong and H. Zhang, [*The Unitary Dual of U(n,2)*](https://arxiv.org/pdf/2401.15660v3), International Mathematics Research Notices **2024**, no. 14 (2024), 10678–10707, Definitions 2.1–2.2 and 2.5, Theorem 2.3, Example 2.4 and §2.2, Method I.
-- A. W. Knapp and D. A. Vogan, Jr., [*Cohomological Induction and Unitary Representations*](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf), Princeton Mathematical Series **45**, Princeton University Press (1995), Proposition 0.48.
-
-**Lean.** [External assumption](../../../lean/Upq/Aq/BlockWitness.lean#L76 "Upq.Aq.External.classification") · [Printed type](../../../lean/verification/axiom-statements.txt#L49) · [Justification](Justification.md#the-block-labels)
-
-#### (b) Uniqueness
-
-**Statement.** Let $`D,E`$ label irreducible Harish–Chandra modules $`X,Y`$ for the same group.
-Then $`X\simeq Y`$ if and only if the following two conditions hold.
-
-1. The multisets of pairs $`(2c,t)`$ of doubled content and strictly positive exponent coincide.
-2. After deleting one position in each row for every such pair, the remaining multisets of blocks coincide, including their row sizes, contents, shapes and orientations. Empty blocks are discarded and zero exponents are retained.
-
-**References.**
-
-- J. Adams, M. van Leeuwen, P. E. Trapa and D. A. Vogan, Jr., [*Unitary Representations of Real Reductive Groups*](https://math.mit.edu/~dav/hermitianFormsSMF.pdf), Astérisque **417** (2020), Theorem 6.1.
-- K. D. Wong and H. Zhang, [*The Unitary Dual of U(n,2)*](https://arxiv.org/pdf/2401.15660v3), International Mathematics Research Notices **2024**, no. 14 (2024), 10678–10707, Theorem 2.3 and §§2.1–2.2, Method II.
-- K. D. Wong, [*On Some Conjectures of the Unitary Dual of U(p,q)*](https://arxiv.org/pdf/2210.08684v3#page=14), arXiv:2210.08684v3 (2024), Example 4.9, p. 14 of the linked version.
-
-**Lean.** [External assumption](../../../lean/Upq/Aq/RestoreLabels.lean#L67 "Upq.Aq.External.langlands") · [Printed type](../../../lean/verification/axiom-statements.txt#L73) · [Justification](Justification.md#orientation-and-the-two-multisets)
-
-### 9. Real induction from the block parameters
-
-**Statement.** Let $`D`$ label an irreducible Harish–Chandra module $`X`$ for
-$`U(p,q)`$, where $`p=q+h`$. Suppose $`D`$ has no parallelograms, every
-lower position is paired, and the unpaired upper contents form $`\rho_h`$.
-Let $`(\gamma_i,\nu_i)`$ enumerate the pairs
-$`(2c,t)`$ of doubled content and exponent, with $`\gamma`$ weakly decreasing,
-$`\nu_i\ge0`$ and $`\nu\circ\sigma`$ weakly decreasing. Then $`X`$ is a
-subquotient of every realization of [the principal series](#3-the-compact-picture-and-elementary-intertwining-operators)
-$`I_\sigma(\gamma,\nu)`$, including every order among equal exponents.
-
-**References.**
-
-- K. D. Wong and H. Zhang, [*The Unitary Dual of U(n,2)*](https://arxiv.org/pdf/2401.15660v3), International Mathematics Research Notices **2024**, no. 14 (2024), 10678–10707, §2.1, Method II, steps (i) and (iii), and §2.2 immediately before Example 2.6.
-
-**Lean.** [External assumption](../../../lean/Upq/Aq/LargeFlag.lean#L21 "Upq.Aq.External.methodII") · [Printed type](../../../lean/verification/axiom-statements.txt#L58) · [Justification](Justification.md#the-block-labels)
-
-### 10. Cohomological induction from three consecutive groups of blocks
-
-**Statement.** Let $`N=p+q>0`$ and $`m,M`$ be positive integers. Let $`D`$ label an
-irreducible Harish–Chandra module $`X`$ for $`U(p,q)`$. Suppose its signed
-coordinates form $`L+(1-N)/2`$ for a multiset of integers
-$`L`$ satisfying $`-M<x<M+N-1`$ for every $`x\in L`$. Take labels for
-$`\det^M`$ and $`\det^{-M}`$ on the two outer $`U(m)`$ factors.
-Add $`N+m`$ and $`-(N+m)`$, respectively, to their doubled contents.
-Assume the three resulting parts, with $`D`$ in the middle, form a valid
-datum with strictly decreasing contents between parts. If the normalized right induction of
-$`\det^M\boxtimes X\boxtimes\det^{-M}`$ to $`U(p,q+2m)`$ in middle degree
-is irreducible, it has a simple Harish–Chandra subquotient with this full
-datum, including the exponents and residual orientations.
-
-**References.**
-
-- S. A. Salamanca-Riba and D. A. Vogan, Jr., [*On the Classification of Unitary Representations of Reductive Lie Groups*](https://math.mit.edu/~dav/unitAMrev.pdf), Annals of Mathematics **148** (1998), 1067–1133, (2.3a)–(2.3h), Proposition 2.8 and Theorems 2.9 and 2.13(a)–(b).
-- A. W. Knapp and D. A. Vogan, Jr., [*Cohomological Induction and Unitary Representations*](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf), Princeton Mathematical Series **45**, Princeton University Press (1995), Theorem 0.46(b), Proposition 0.48 and Theorem 0.50(a)–(b).
-- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf), Progress in Mathematics **15**, Birkhäuser (1981), Proposition 6.3.6.
-- K. D. Wong and H. Zhang, [*The Unitary Dual of U(n,2)*](https://arxiv.org/pdf/2401.15660v3), International Mathematics Research Notices **2024**, no. 14 (2024), 10678–10707, §2.3, (6)–(8), for the block notation.
-
-**Lean.** [External assumption](../../../lean/Upq/Aq/Recovery.lean#L25 "Upq.Aq.External.separatedPartition") · [Printed type](../../../lean/verification/axiom-statements.txt#L80) · [Justification](Justification.md#restoring-the-three-parts)
-
-## Euler classes and compact multiplicities
-
-Write $`[A]`$ for the class of a finite-length module, with composition
-multiplicities, and $`K_L=K\cap L`$ for the compact Levi subgroup. Put
-$`U_c=\mathfrak u\cap\mathfrak k`$ and $`U_n=\mathfrak u\cap\mathfrak p`$.
-The [centered Euler class](../../../lean/Upq/Aq/CenteredClass.lean#L95) is the finite sum
-$`\mathcal E_P(Z)=\sum_j(-1)^{j+S_P}[\mathcal R_P^jZ]`$.
-For finite-dimensional $`Z`$, its [existence](../../../lean/Upq/Aq/EulerFinite.lean)
-and [independence of the realization of the inducing character](../../../lean/Upq/Aq/EulerValues.lean)
-follow in Lean from entry 8.
-
-### 11. The generalized Blattner formula
-
-**Statement.** Suppose that $`\mathcal R_P^j(Z)=0`$ for $`j\ne S_P`$ and that
-$`Y=\mathcal R_P^{S_P}(Z)`$ is Harish–Chandra. Suppose that $`Z`$ is a determinant
-character on all but at most one Levi factor, on which a Harish–Chandra
-module is allowed. Write $`U_n`$ as a nonempty sum of the rectangular
-spaces $`A\otimes B^*`$ between opposite compact rows in distinct blocks,
-with $`A`$ earlier than $`B`$. Each nonzero rectangle occurs once, and each
-row outside the exceptional factor meets at most one rectangle.
-
-For every irreducible $`K`$-type $`F`$,
+**Statement.** (a) Let $`Z`$ be a Harish–Chandra module for $`L`$, a determinant character on all but at most one Levi factor.
+Write $`U_n`$ as a nonempty sum of distinct rectangular spaces $`A\otimes B^*`$ between opposite compact rows in distinct blocks, with $`A`$ earlier than $`B`$.
+Each nonzero rectangle occurs once. Zero-dimensional rectangles are allowed. Each row outside the exceptional factor meets at most one rectangle.
+Suppose that $`\mathcal R_{\mathfrak q}^j(Z)=0`$ for $`j\ne S`$ and that $`Y=\mathcal R_{\mathfrak q}^S(Z)`$ is Harish–Chandra.
+Then, for every irreducible $`K`$-type $`F`$,
 $$
 \begin{aligned}
-[Y:F]_K
-&=\Big\langle F|_{K_L}\otimes\bigwedge\nolimits_{-1}U_c^*,\\
-&\qquad Z|_{K_L}\otimes\det U_n\otimes\mathrm{Sym}(U_n)\Big\rangle_{K_L}.
+ [Y:F]_K
+  ={}&\Big\langle F|_{K_L}\otimes\bigwedge\nolimits_{-1}U_c^*,\\
+     &\qquad Z|_{K_L}\otimes\det U_n\otimes\mathrm{Sym}(U_n)\Big\rangle_{K_L}.
 \end{aligned}
 $$
-Here $`\bigwedge_{-1}V=\sum_j(-1)^j\bigwedge^j V`$ and the pairing is the
-inner product of compact characters, extended by additivity.
+
+(b) Let $`Z`$ be a finite-dimensional Levi module with an integral diagonal eigenbasis. Put
+$$
+ \mathcal E_{\mathfrak q}(Z)=\sum_j(-1)^{j+S}[\mathcal R_{\mathfrak q}^j(Z)].
+$$
+Choose positive compact roots compatible with the block order. Write $`\Delta(U_n)`$ for the weights of $`U_n`$
+and $`[e^0]`$ for the constant term. Then, for every irreducible $`K`$-type $`F`$,
+$$
+\begin{aligned}
+ |W_{K_L}|\,[\mathcal E_{\mathfrak q}(Z):F]_K
+  ={}&[e^0]\,\mathrm{ch}(Z)\mathrm{ch}(F^*)\\
+     &\cdot\prod_{\alpha\in\Delta_K^+}(1-e^\alpha)
+       \prod_{\alpha\in\Delta_{K_L}^+}(1-e^{-\alpha})\\
+     &\cdot\prod_{\beta\in\Delta(U_n)}\sum_{m\geq1} e^{m\beta}.
+\end{aligned}
+$$
+The coordinates of $`\mathrm{ch}(Z)`$ may be assigned to the two compact rows in any order preserving block labels and row sizes.
 
 **References.**
 
-- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf), Progress in Mathematics **15**, Birkhäuser (1981), Theorem 6.3.12, pp. 357–358.
+- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf#page=190), Progress in Mathematics **15**, Birkhäuser (1981), Corollary 5.4.16, p. 295, Theorem 6.3.12 and (6.3.13), pp. 357–358.
+- B. Conrad and A. Landesman, [*Math 210C. Compact Lie Groups*](https://math.stanford.edu/~conrad/210CPage/handouts/lie_groups_notes.pdf#page=66), Stanford University lecture notes (2018), Theorem 15.3, p. 66.
 
-**Lean.** [External assumption](../../../lean/Upq/Aq/CompactEuler.lean#L447 "Upq.Aq.External.blattner") · [Printed type](../../../lean/verification/axiom-statements.txt#L100) · [Justification](Justification.md#compact-multiplicity-pairing)
+**Lean.** [Assumption (a) – Multiplicity](../../../lean/Upq/Aq/CompactEuler.lean#L447 "Upq.Aq.External.blattner") · [Printed type](../../../lean/verification/axiom-statements.txt#L97) · [Assumption (b) – Euler characteristic](../../../lean/Upq/Aq/CompactTests.lean#L116 "Upq.Aq.Pf.External.finiteBlattner") · [Printed type](../../../lean/verification/axiom-statements.txt#L116) · [Justification](Justification.md#euler-classes-and-finite-characters)
 
-### 12. Blattner formula for finite-dimensional inducing modules
+## V. Theta correspondence
 
-**Statement.** Let $`Z`$ be a finite-dimensional Levi module and
-$`F`$ a simple compact type. Write $`(r_i,s_i)`$ for the block signatures.
-Choose compatible orders on the two compact rows, increasing in block
-index, and write $`\Delta_K^+`$ and $`\Delta_{K_L}^+`$ for the resulting
-positive compact roots. Write $`\Phi_n`$ for the weights of $`U_n`$.
-Writing $`[e^0]`$ for the constant term, we have
+### 11. The polynomial oscillator representation and theta correspondence
+
+**Statement.** Let $`p,q>0`$, and let $`X`$ be an irreducible Hermitian Harish–Chandra module for $`U(p,q)`$
+with infinitesimal character $`\Lambda_X\in\rho_N+\mathbb Z^N`$.
+Suppose that the invariant form is positive definite on a specified lowest $`K`$-type of multiplicity one.
+
+1. The [Cartan integration formula](Justification.md#cartan-integration) defines a Haar measure on $`U(p,q)`$.
+2. The module $`X`$ admits a globalization of moderate growth to which its invariant Hermitian form extends continuously.
+3. For all $`a,b\in\mathbb Z`$ and $`r,s\geq N`$ satisfying $`r-s=a-b`$, the dual pair $`U(p,q)\times U(r,s)`$
+   admits a polynomial oscillator representation $`\mathcal P`$ with the [commuting infinitesimal actions](Justification.md#oscillator-hypotheses)
+   and vacuum weights $`(a^p,b^q)`$ and $`(0^r,(q-p)^s)`$. Superscripts denote repetition.
+4. For every irreducible Harish–Chandra quotient $`Y`$ of the algebraic theta lift
+   $`(\overline X\otimes\mathcal P)_{\mathfrak g}`$, the infinitesimal characters satisfy
 
 $$
- \begin{aligned}
- |W_{K_L}|\,[\mathcal E_P(Z):F]_K
-  ={}&[e^0]\ \mathrm{ch}(Z)\,\mathrm{ch}(F^*)
-     \prod_{\alpha\in\Delta_K^+}(1-e^\alpha)\\
-   &\quad{}\cdot\prod_{\alpha\in\Delta_{K_L}^+}(1-e^{-\alpha})
-     \prod_{\beta\in\Phi_n}\sum_{k\geq1} e^{k\beta}.
- \end{aligned}
+ \Lambda_Y-\frac{q-p}{2}\mathbf 1
+ \ \sim\
+ \left(\Lambda_X-\frac{a+b}{2}\mathbf 1,\ \rho_{r+s-N}\right),
 $$
 
-Here $`|W_{K_L}|=\prod_i r_i!s_i!`$. The character of $`Z`$ is taken in any
-diagonal eigenbasis. Its coordinates may be assigned to the two rows
-in any order preserving the block labels and the prescribed row sizes.
+where $`\sim`$ denotes equality up to permutation and the subscript $`\mathfrak g`$ denotes coinvariants for the diagonal action.
 
 **References.**
 
-- D. A. Vogan, Jr., [*Representations of Real Reductive Lie Groups*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-green-book.pdf), Progress in Mathematics **15**, Birkhäuser (1981), Theorem 6.3.12 and (6.3.13), pp. 357–358.
-- B. Conrad and A. Landesman, [*Math 210C. Compact Lie Groups*](https://math.stanford.edu/~conrad/210CPage/handouts/lie_groups_notes.pdf), Stanford University lecture notes (2018), Theorem 15.3.
+- A. W. Knapp, [*Lie Groups Beyond an Introduction*](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=477), 2nd ed., Progress in Mathematics **140**, Birkhäuser (2002), Theorem 7.39, pp. 459–460, and Proposition 8.19, p. 529.
+- J. Bernstein and B. Krötz, [*Smooth Fréchet Globalizations of Harish-Chandra Modules*](https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bern-Kroetz-2014.pdf#page=45), Israel Journal of Mathematics **199** (2014), 45–111, §2.3.1, Lemmas 2.10 and 5.3, Theorem 10.6 and §10.4.
+- J. Funke and E. Hofmann, [*The Construction of Green Currents and Singular Theta Lifts for Unitary Groups*](https://arxiv.org/pdf/1903.00262v2#page=38), Transactions of the American Mathematical Society **374** (2021), 2909–2947, Appendix B, (B.1) and Lemmas B.1–B.2.
+- A. Paul, [*First Occurrence for the Dual Pairs U(p,q), U(r,s)*](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/067CC33C0E6A7CA220B464E50B7A65AA/S0008414X0000729Xa.pdf/first-occurrence-for-the-dual-pairs-up-q-ur-s.pdf), Canadian Journal of Mathematics **51** (1999), 636–657, §1, Lemma 2.5 and Theorem 2.11 (Przebinda), pp. 636, 640–642.
 
-**Lean.** [External assumption](../../../lean/Upq/Aq/CompactTests.lean#L116 "Upq.Aq.Pf.External.finiteBlattner") · [Printed type](../../../lean/verification/axiom-statements.txt#L119) · [Justification](Justification.md#the-compact-formula)
+**Lean.** [External assumption](../../../lean/Upq/OrdinaryOscillator.lean#L53 "Upq.External.polynomialOscillator") · [Printed type](../../../lean/verification/axiom-statements.txt#L117) · [Convergence and pairing](../../../lean/Upq/OrdinaryOscillator.lean#L59 "Upq.External.ordinaryFock") · [Justification](Justification.md#oscillator-representations)

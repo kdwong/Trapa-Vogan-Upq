@@ -132,15 +132,23 @@ theorem projection : Q.projection (parabolic Q z) = LieSubalgebra.inclusion Q.bo
 
 def value (μ : UnitaryWeight p q) := ∑ i, μ.matrixEntry i * (t) i
 
+def Scalar (Z : Representations.{0} Q.leviPair) :=
+  ∀ v, Z.action (LieSubalgebra.inclusion Q.borel_le (borel Q z)) v =
+    Q.inducingDifferential (borel Q z) • v
+
+theorem scalar {Z : Representations.{0} Q.leviPair} (hZ : Q.IsPrincipalSeries Z) :
+    Scalar Q z Z :=
+  principal_scalar Q z hZ _ (Rows.diag_matrix G _)
+
 theorem inflated (hd : d.IsValid) {Z : Representations.{0} Q.leviPair}
-    {U : Representations.{0} Q.parabolicPair} (hZ : Q.IsPrincipalSeries Z) (hU : Q.IsNormalizedInflation Z U)
+    {U : Representations.{0} Q.parabolicPair} (hZ : Scalar Q z Z) (hU : Q.IsNormalizedInflation Z U)
     (u : U.V) : U.action (parabolic Q z) u =
       (d.compactSum (t) + value z d.lowestWeight) • u := by
   obtain ⟨e,h,_⟩ := hU
   obtain ⟨v,rfl⟩ := e.surjective u
   have hb : G.coords.lie (borel Q z).val = diagonal (t) := Rows.diag_matrix G _
   have hp : G.coords.lie (parabolic Q z).val = diagonal (t) := hb
-  rw [h,projection,principal_scalar Q z hZ _ hb,differential Q z hd _ hb,
+  rw [h,projection,hZ,differential Q z hd _ hb,
     Q.radical_trace_entries,hp,← add_smul,map_smul,value,d.lowest_diagonal_identity hd]
   simp only [diagonal_apply_eq]
 

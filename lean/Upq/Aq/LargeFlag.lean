@@ -2,6 +2,7 @@ import Upq.Aq.GeneratedQuotient
 import Upq.Aq.Recovery
 import Upq.Aq.Simple
 import Upq.Realization
+import Upq.Aq.MethodII
 
 /-! # The real principal series at large upper rank -/
 
@@ -13,20 +14,6 @@ open Angular
 variable {p q h : ℕ} {L : Multiset ℤ} {r d : ℤ}
   {G : UnitaryPair p q} {X : Representations.{0} G.pair}
   {D : Blocks} {T : Rows} {A : Order q}
-
-/-- Method II of Wong–Zhang, §2.2, for blocks without parallelograms.
-There are no residual lower entries, and the residual compact entries
-are twice ρ_h. Thus the compact representation on the remaining axes
-is trivial. Only occurrence as a subquotient is used here. -/
-axiom External.methodII (hc : X.IsHarishChandra) (hi : X.IsIrreducible)
-    (hd : D.Labels G X) (hp : p = q+h)
-    (h₁ : D.singles = Blocks.steps h) (h₂ : D.negatives = 0)
-    (hn : ∀ b ∈ D, ¬ b.IsParallelogram)
-    {γ : Angular.Weight q} {ν : Fin q → ℝ} {σ : Equiv.Perm (Fin q)}
-    (he : characters γ ν = D.paired) (ha : Antitone γ)
-    (hv : ∀ i, 0 ≤ ν i) (hs : Antitone (ν ∘ σ))
-    {M : Representations.{0} G.pair} (F : G.Flag M γ ν σ) :
-    X.IsSubquotient M
 
 structure LargeFlag (G : UnitaryPair p q) (X : Representations.{0} G.pair) (A : Order q)
     (r : ℤ) where

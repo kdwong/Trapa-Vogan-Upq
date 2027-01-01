@@ -6,7 +6,7 @@ noncomputable section
 open ClassicalFPP CategoryTheory Finset Equiv
 open scoped Classical TensorProduct
 namespace Upq.Aq.Pf.Isotropic
-open Angular CompactWeights WeylTensor
+open Angular
 variable {p q h : ℕ} {G : UnitaryPair p q} {σ : Perm (Fin q)}
   {x : AllSlots q h → ℤ} {T : Representations.{0} G.pair}
 
@@ -50,9 +50,9 @@ private theorem stable {A : M.V →ₗ[ℂ] N.V}
   rw [commute ha hij]
   exact S.add_mem (Submodule.subset_span ⟨_,_,rfl⟩) (Submodule.subset_span ⟨_,_,rfl⟩)
 
-theorem equivariant {f : V →ₗ[ℂ] U} (hf : Fibre.Map σ D R f)
+theorem equivariant_of_covariant {g : M.V →ₗ[ℂ] U} (hg : Fibre.Map σ (a.units G M) R g)
     {A : M.V →ₗ[ℂ] N.V} (ha : Compact.Intertwines (G.units M) (G.units N) A)
-    (he : J.ev.comp A = f.comp H.ev) : M.Intertwines N A := by
+    (he : J.ev.comp A = g) : M.Intertwines N A := by
   apply CompactProduct.intertwines G
   intro z v
   apply sub_eq_zero.mp
@@ -66,8 +66,20 @@ theorem equivariant {f : V →ₗ[ℂ] U} (hf : Fibre.Map σ D R f)
     exact (congrArg J.ev (sub_eq_zero.mpr h)).trans (map_zero _)
   intro i j hij
   change J.ev (A (a.units G M i j w) - a.units G N i j (A w)) = 0
-  have h (u : M.V) : J.ev (A u) = f (H.ev u) := DFunLike.congr_fun he _
-  rw [map_sub,h,H.covariant i j hij,hf i j hij,J.covariant i j hij,h,sub_self]
+  have h (u : M.V) : J.ev (A u) = g u := DFunLike.congr_fun he _
+  rw [map_sub,h,hg i j hij,J.covariant i j hij,h,sub_self]
+
+theorem map_of_covariant {g : M.V →ₗ[ℂ] U} (hg : Fibre.Map σ (a.units G M) R g) :
+    ∃ φ : M ⟶ N, J.ev.comp (linearMap φ) = g := by
+  obtain ⟨A,⟨ha,he⟩,_⟩ := J.lift (G.differential_decomposition M).1 _ (levi_of_covariant hg)
+  exact ⟨ofMap A (J.equivariant_of_covariant hg ha he),he⟩
+
+theorem equivariant {f : V →ₗ[ℂ] U} (hf : Fibre.Map σ D R f)
+    {A : M.V →ₗ[ℂ] N.V} (ha : Compact.Intertwines (G.units M) (G.units N) A)
+    (he : J.ev.comp A = f.comp H.ev) : M.Intertwines N A := by
+  refine J.equivariant_of_covariant (g := f.comp H.ev) ?_ ha he
+  intro i j hij v
+  rw [LinearMap.comp_apply,LinearMap.comp_apply,H.covariant i j hij,hf i j hij]
 
 theorem map {f : V →ₗ[ℂ] U} (hf : Fibre.Map σ D R f) :
     ∃ φ : M ⟶ N, J.ev.comp (linearMap φ) = f.comp H.ev := by

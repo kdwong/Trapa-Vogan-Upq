@@ -50,9 +50,9 @@ For a character of exponents $`e_i`$, the restored infinitesimal character of th
 ## X · Classical representation theory
 <!-- 82–118 | A | external -->
 
-For cohomological induction use weakly fair unitarity, concentration and irreducibility in the good range, Trapa’s theorem in the mediocre range, and Vogan’s generalized Blattner formula. The classification for real infinitesimal character supplies the block parameters, their induction descriptions and the identification of the designated Langlands parameters.
+For cohomological induction use finite length, vanishing in the weakly good range, the good-range theorem, unitarity in the weakly fair range, Trapa’s theorem in the mediocre range and the two forms of the generalized Blattner formula. Induction in stages for full standard modules and identification of the Langlands parameters of the designated constituent are external hypotheses. The proof below identifies the constituent in induction from separated blocks.
 
-Theorems 1.1 and 1.3 share the standard algebraic pair, the compact picture of the principal series, generation by lowest compact types, the block classification and real induction from the block parameters.
+Both principal theorems use the standard algebraic pair, normalized real inductions, lowest compact types at exponent zero, the two Weyl group comparisons, the standard submodule theorem, the equivalence of the two realizations of a standard module and finite length of cohomological induction.
 
 ## M · Compact cohomology and inequalities for occurring types
 <!-- 83–86, 87–89, 115–117 | U | internal -->
@@ -224,7 +224,9 @@ a contradiction since $`a=p`$. Both outer families are therefore entirely lower.
 
 **Lemma.** Let $`X,V`$ be irreducible Harish–Chandra modules for $`U(p,q)`$ with the same shifted integral infinitesimal character, recorded by $`L`$. Suppose $`J_M(X)`$ and $`J_M(V)`$ are irreducible and isomorphic for one positive integer $`M`$ satisfying $`-M<l<M+N-1`$ for all $`l\in L`$. Then $`X\simeq V`$.
 
-**Proof.** Choose real block parameters for each module. The compact determinant characters have explicit one-row parameters. The separation inequalities imply that their restored blocks occur entirely before and after the middle blocks. The partition theorem of Wong–Zhang gives the designated constituent as a subquotient of the enlarged induction. Irreducibility identifies it with the whole induction.
+**Proof.** Choose real block parameters for each module. The compact determinant characters have explicit one-row parameters. The separation inequalities imply that their restored blocks occur entirely before and after the middle blocks. For the three successive groups of sizes $`m,N,m`$ the corrections to the doubled contents are $`N+m,0,-(N+m)`$. The local standard parameters keep the split differentials and determinant weights. The compact degrees add. By induction in stages for the full standard modules, their product induces to the full ambient standard module.
+
+Each local constituent is a subquotient of the corresponding negative standard module. The separation inequalities put their product and its subquotients in the weakly good range. Vanishing outside the middle degree and the long exact sequence therefore preserve the subquotient in that degree. The relative cochains give occurrence of the shifted compact type. Choose a simple factor containing it. The compact norm bound makes this a lowest type, and the change of chamber recovers the prescribed label with all its continuous exponents and orientations. Irreducibility of the enlarged induction identifies it with this factor.
 
 Record the multiset of positive real exponents with their compact characters and the tempered parameter left after removing those entries. Equality of the enlarged Langlands parameters gives equality in each of these two multisets. Cancel the common exterior data. Langlands uniqueness for the original pair gives $`X\simeq V`$. $`\square`$
 

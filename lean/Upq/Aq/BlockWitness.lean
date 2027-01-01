@@ -70,17 +70,6 @@ section
 open Blocks Central ClassicalFPP.SectionFour
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The real infinitesimal character classification, Wong–Zhang §2.2,
-Method I. This uses the lowest compact type and the inducing
-coordinates of the actual designated constituent. -/
-axiom External.classification (hc : X.IsHarishChandra) (hi : X.IsIrreducible)
-    (hs : ∃ Λ, G.coords.HasMatrixInfinitesimalCharacter X Λ) :
-    ∃ (d : UnitaryBlockDatum p q) (hd : d.IsValid),
-      G.Lowest X ⟨d.lowestWeight,hd.2.2.2.2.2.2⟩ ∧
-      (∃ Λ, (List.ofFn Λ).Perm d.signedCoordinateList ∧
-        G.coords.HasMatrixInfinitesimalCharacter X Λ) ∧
-    G.coords.InInducedSeries d X
-
 theorem Blocks.coordinates (hi : Nontrivial X.V) (hs : Spectrum G X L)
     {Λ : Fin (p+q) → ℝ} (h : (List.ofFn Λ).Perm d.signedCoordinateList)
     (hΛ : G.coords.HasMatrixInfinitesimalCharacter X Λ) :
@@ -89,12 +78,6 @@ theorem Blocks.coordinates (hi : Nontrivial X.V) (hs : Spectrum G X L)
   rw [Coordinates,unordered,Multiset.coe_bind,Multiset.map_coe,List.map_ofFn,Multiset.coe_eq_coe]
   exact h.symm.trans ((G.coords.character_iff_permutation X _ _ hf).mp hΛ)
 
-theorem External.labels (hc : X.IsHarishChandra) (hi : X.IsIrreducible)
-    (hs : Spectrum G X L) :
-    ∃ D : Blocks, D.Labels G X ∧ D.Coordinates (p+q) L := by
-  have ⟨f,_,hf⟩ := hs
-  obtain ⟨d,hd,hμ,⟨Λ,hΛ,h⟩,hQ⟩ := External.classification hc hi ⟨_,hf⟩
-  exact ⟨unordered d,⟨valid hd,d,hd,rfl,⟨_,rfl,hμ⟩,hQ⟩,coordinates hi.1 hs hΛ h⟩
 end
 
 end Upq.Aq

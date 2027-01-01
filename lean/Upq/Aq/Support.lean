@@ -26,21 +26,26 @@ local notation "𝓜" => UnitaryMatrixLie p q
 
 variable (σ : Equiv.Perm (Fin p)) (τ : Equiv.Perm (Fin q))
 
-theorem conjugate (t : 𝓘 → ℂ) :
-    atPoint (permutation G σ τ).ofConv (pair G).adjoint (diag G t) =
-      diag G (t ∘ reorder σ τ) := by
-  apply Subtype.ext
-  apply G.coords.lie.toLinearEquiv.injective
+theorem conjugate_matrix (x : 𝔨) :
+    G.coords.lie (atPoint (permutation G σ τ).ofConv (pair G).adjoint x).val =
+      (G.coords.lie x.val).submatrix (reorder σ τ) (reorder σ τ) := by
   have he (k : 𝒜 →ₐ[ℂ] ℂ) (x : 𝔨) :
       (atPoint k (pair G).adjoint x).val = atPoint k G.pair.adjoint x.val :=
     letI := (pair G).adjoint
     letI := G.pair.adjoint
     (atPoint_natural k (compactLie G).incl.toLinearMap (adj G) x).symm
-  change G.coords.lie (atPoint (permutation G σ τ).ofConv (pair G).adjoint (diag G t)).val = G.coords.lie (diag G _).val
-  rw [he,MatrixPair.adjoint,diag_matrix,diag_matrix,permutation_inverse,permutation_matrix,
-    permutation_matrix]
-  rw [show reorder σ⁻¹ τ⁻¹ = (reorder σ τ).symm from rfl,Equiv.Perm.permMatrix,
+  rw [he,MatrixPair.adjoint,permutation_inverse,permutation_matrix,permutation_matrix,
+    show reorder σ⁻¹ τ⁻¹ = (reorder σ τ).symm from rfl,Equiv.Perm.permMatrix,
     Equiv.Perm.permMatrix,PEquiv.toMatrix_toPEquiv_mul,PEquiv.mul_toMatrix_toPEquiv]
+  rfl
+
+theorem conjugate (t : 𝓘 → ℂ) :
+    atPoint (permutation G σ τ).ofConv (pair G).adjoint (diag G t) =
+      diag G (t ∘ reorder σ τ) := by
+  apply Subtype.ext
+  apply G.coords.lie.toLinearEquiv.injective
+  change G.coords.lie (atPoint (permutation G σ τ).ofConv (pair G).adjoint (diag G t)).val = G.coords.lie (diag G _).val
+  rw [conjugate_matrix,diag_matrix,diag_matrix]
   exact Matrix.submatrix_diagonal t (reorder σ τ) (reorder σ τ).injective
 
 theorem conjugate_back (t : 𝓘 → ℂ) :

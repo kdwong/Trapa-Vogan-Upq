@@ -26,16 +26,6 @@ def inflate (b : Pos q → ℤ) (L : Space h) : Units q h L.V
 abbrev standard (p : ℕ) (σ : Perm (Fin q)) (x : AllSlots q h → ℤ) :=
   inflate (paired (raw p σ x)) (residualSpace p x)
 
-def Map (σ : Perm (Fin q)) (D : Units q h V) (E : Units q h U) (f : V →ₗ[ℂ] U) : Prop :=
-  ∀ i j, level σ i ≤ level σ j → ∀ v, f (D i j v) = E i j (f v)
-
-structure OnLevi (D : Units q h V) (E : Units q h U) (f : V →ₗ[ℂ] U) : Prop where
-  lines : ∀ i v, f (D (.inl i) (.inl i) v) = E (.inl i) (.inl i) (f v)
-  remaining : ∀ i j v, f (D (rest i) (rest j) v) = E (rest i) (rest j) (f v)
-
-theorem Map.levi {f : V →ₗ[ℂ] U} (hf : Map σ D E f) : OnLevi D E f :=
-  ⟨fun _ ↦ hf _ _ le_rfl,fun i j ↦ hf (rest i) (rest j) le_rfl⟩
-
 theorem Map.kernel {f : V →ₗ[ℂ] U} (hf : Map σ D E f) : Stable σ D (LinearMap.ker f) := by
   intro i j hij v hv
   rw [LinearMap.mem_ker,hf _ _ hij,LinearMap.mem_ker.mp hv,map_zero]

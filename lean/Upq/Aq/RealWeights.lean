@@ -16,16 +16,6 @@ factors. Only the residual compact coordinates can be permuted. -/
 def blocks {q h : ℕ} : AllSlots q h → Option (Fin q ⊕ Fin q) :=
   Sum.elim some (fun _ ↦ none)
 
-abbrev pos (i : Fin q) : AllSlots q h := .inl (.inl i)
-abbrev neg (i : Fin q) : AllSlots q h := .inl (.inr i)
-abbrev rest (i : Fin h) : AllSlots q h := .inr i
-
-/-- The ordered isotropic lines, the residual space, and the opposite
-lines in reverse order. The residual space occupies a single level. -/
-def level (σ : Perm (Fin q)) : AllSlots q h → ℤ
-  | .inl (.inl i) => (σ.symm i).val
-  | .inl (.inr i) => 2*(q:ℤ) - (σ.symm i).val
-  | .inr _ => q
 
 /-- The shift from the eigenvalues in the evaluation fibre to the
 restored coordinates of the infinitesimal character. -/

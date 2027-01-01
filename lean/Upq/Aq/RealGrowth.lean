@@ -1,6 +1,8 @@
 import Upq.Aq.FibreSupport
 import Upq.Aq.RealTensor
 import Upq.Aq.RealPermutation
+import Upq.Aq.RealDifferential
+import Upq.Aq.MetricOrthogonal
 
 /-! # Construction of all integral principal series by exterior tensor products -/
 

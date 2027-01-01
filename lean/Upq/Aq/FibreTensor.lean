@@ -1,4 +1,5 @@
 import Upq.Aq.DiagonalTensor
+import Upq.Aq.RealStandard
 import Upq.Aq.IsotropicBasis
 
 /-! # Integral weights for a tensor product restricted to the inducing parabolic -/

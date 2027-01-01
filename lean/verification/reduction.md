@@ -1,6 +1,6 @@
 # The proofs of Theorems 1.1 and 1.3 after the change of foundations
 
-This historical comparison ends with [the reference review](https://github.com/kdwong/Trapa-Vogan-Upq/tree/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/verification). All counts and references to the current proofs below refer to that revision. Fifteen further assumptions have since been proved. See the [updated catalogue](../../docs/knowledge/paper/admissions.md) and [verification report](README.md).
+This historical comparison ends with [the reference review](https://github.com/kdwong/Trapa-Vogan-Upq/tree/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/verification). All counts and references to the current proofs below refer to that revision. See the [updated catalogue](../../docs/knowledge/paper/admissions.md) and [verification report](README.md).
 
 ## Mathematical scope
 
@@ -80,11 +80,11 @@ The following table separates the body of each indicated proof from all theorem 
 
 | Proof | Body on 26 December | Body now | File proofs on 26 December | File proofs now |
 | --- | ---: | ---: | ---: | ---: |
-| [`CompactProduct.connected`](../Upq/Aq/CompactProduct.lean#L29) | 17 | 37 | 128 | 58 |
+| [`CompactProduct.connected`](https://github.com/kdwong/Trapa-Vogan-Upq/blob/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/Upq/Aq/CompactProduct.lean#L29) | 17 | 37 | 128 | 58 |
 | [`CompactTangent.compactLevi_full`](../Upq/Aq/CompactTangent.lean#L114) | 8 | 1 | 144 | 29 |
 | [`Section.lift_exists`](../Upq/Aq/Section.lean#L45) | 1 | 21 | 84 | 38 |
 | [`Concentration.vanish`](../Upq/Aq/Concentration.lean#L174) | 10 | 4 | 111 | 65 |
-| [`OneDegree.matching`](../Upq/Aq/OneDegree.lean#L28) | 43 | 21 | 144 | 52 |
+| [`OneDegree.matching`](https://github.com/kdwong/Trapa-Vogan-Upq/blob/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/Upq/Aq/OneDegree.lean#L28) | 43 | 21 | 144 | 52 |
 | [`InvariantComplex.cohomology`](../Upq/Aq/InvariantComplex.lean#L61) | 39 | 29 | 107 | 51 |
 | [`MiddleCharacter.harishChandra`](../Upq/Aq/MiddleCharacter.lean#L49) | 20 | 2 | 160 | 47 |
 | [`GeneratedQuotient.lowest_range`](../Upq/Aq/GeneratedQuotient.lean#L155) | 27 | 10 | 146 | 111 |
@@ -92,7 +92,7 @@ The following table separates the body of each indicated proof from all theorem 
 | [`PositiveSpectrum.positive_of_regular`](../Upq/PositiveSpectrum.lean#L30) | 22 | 5 | 43 | 26 |
 | [`EnvelopingDensity.envelopingDensity`](../Upq/EnvelopingDensity.lean#L21) | 24 | 11 | 46 | 11 |
 | [`NormalizedCenter.coinduction`](../Upq/Aq/NormalizedCenter.lean#L41) | 47 | 34 | 132 | 68 |
-| [`BlockWitness.Blocks.coordinates`](../Upq/Aq/BlockWitness.lean#L84) | 11 | 4 | 87 | 44 |
+| [`BlockWitness.Blocks.coordinates`](https://github.com/kdwong/Trapa-Vogan-Upq/blob/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/Upq/Aq/BlockWitness.lean#L84) | 11 | 4 | 87 | 44 |
 | [`Simultaneous.same`](../Upq/Aq/Simultaneous.lean#L31) | 13 | 6 | 80 | 53 |
 | [`ExtremalVectors.Simple.face`](../Upq/ExtremalVectors.lean#L24) | 22 | 8 | 36 | 22 |
 | [`HeadFace.Simple.headFace`](../Upq/HeadFace.lean#L36) | 22 | 8 | 45 | 23 |
@@ -139,18 +139,18 @@ The following applications occur in the proofs themselves. Each link gives the l
 | --- | --- | --- |
 | [Compact action on a Lie subalgebra](../Upq/Aq/Parabolic.lean#L41) | FPP | `connected_subpair` |
 | [Tangent space of the compact Levi](../Upq/Aq/CompactTangent.lean#L79) | FPP | `mem_tangentRange_iff_annihilates_generators` |
-| [Connectedness of a block centralizer](../Upq/Aq/CompactProduct.lean#L61) | FPP | `finiteSemisimpleCentralizerConnected` |
+| [Connectedness of a block centralizer](https://github.com/kdwong/Trapa-Vogan-Upq/blob/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/Upq/Aq/CompactProduct.lean#L61) | FPP | `finiteSemisimpleCentralizerConnected` |
 | [Kernel of the Levi projection](../Upq/Aq/RootCount.lean#L44) | FPP | `relative_kernel_iff` |
 | [Section of evaluation](../Upq/Aq/Section.lean#L58) | FPP | `exists_levi_counit` |
 | [Vanishing outside the selected grade](../Upq/Aq/Concentration.lean#L172) | FPP | `vanishing_below` |
-| [Compact relative cochains](../Upq/Aq/CompactCochain.lean#L134) | FPP | `compact_embedding` |
+| [Compact relative cochains](https://github.com/kdwong/Trapa-Vogan-Upq/blob/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/Upq/Aq/CompactCochain.lean#L138) | FPP | `compact_embedding` |
 | [Admissibility of the induced module](../Upq/Aq/UpperMultiplicity.lean#L132) | FPP | `induced_admissible` |
 | [Multiplicity one](../Upq/Aq/GeneratedQuotient.lean#L163) | FPP | `compactHom_of_multiplicity_one` |
 | [Uniqueness of the infinitesimal character](../Upq/Aq/SpectrumUnique.lean#L46) | FPP | `character_iff_permutation` |
-| [Dominance and partial sums](../Upq/Aq/WeightMultiplicity.lean#L26) | FPP | `weighted_sum_nonneg` |
+| [Dominance and partial sums](https://github.com/kdwong/Trapa-Vogan-Upq/blob/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/Upq/Aq/WeightMultiplicity.lean#L26) | FPP | `weighted_sum_nonneg` |
 | [Diagonal action on a root vector](../Upq/Aq/RootGrading.lean#L108) | ABPTV | `matrixDiagonal_lie_single` |
 | [Vanishing of the bracket with the row sign matrix](../Upq/Word.lean#L54) | ABPTV | `matrixDiagonal_lie_single` |
-| [Intertwining the twisted action](../Upq/Aq/ScalarTwist.lean#L207) | ABPTV | `intertwines_of_generators` |
+| [Intertwining the twisted action](https://github.com/kdwong/Trapa-Vogan-Upq/blob/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/Upq/Aq/ScalarTwist.lean#L207) | ABPTV | `intertwines_of_generators` |
 | [Existence of a maximal proper submodule](../Upq/SimpleQuotient.lean#L56) | ABPTV | `joint_noetherian` |
 | [Irreducibility of the quotient](../Upq/SimpleQuotient.lean#L68) | ABPTV | `irreducible_of_coatom` |
 | [Harish–Chandra property of a simple quotient](../Upq/SimpleQuotient.lean#L76) | FPP | `harishChandra_of_simple_subquotient` |
@@ -160,7 +160,7 @@ The following applications occur in the proofs themselves. Each link gives the l
 | [Invariant representatives for the upper adjoint action](../Upq/UpperIrreducible.lean#L58) | FPP | `lie_stable_complement` |
 | [Scalar endomorphisms](../Upq/EnvelopingDensity.lean#L30) | FPP | `envelopingEnd_scalar_of_finite_multiplicity` |
 | [Integral orientation step of a block](../Upq/Aq/BlockWitness.lean#L45) | FPP | `unitaryOrientationStep_cast` |
-| [Compact lifting](../Upq/GeneralCompact.lean#L41) | FPP | `exists_colinear_generalized_inverse` |
+| [Compact lifting](https://github.com/kdwong/Trapa-Vogan-Upq/blob/341f7f86e0c22de9004c3c2cdc5ce5e0bb10a7a6/lean/Upq/GeneralCompact.lean#L41) | FPP | `exists_colinear_generalized_inverse` |
 | [Positivity from the spectrum](../Upq/PositiveSpectrum.lean#L31) | ABPTV | `isPositive_of_nonnegative_eigenvalues` |
 
 ### Arguments in the revised proofs

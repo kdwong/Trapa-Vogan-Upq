@@ -73,26 +73,35 @@ theorem central_map (H : Q.levi) (he : G.coords.lie H.val = diagonal (t))
       simp only [LinearMap.sub_apply,LinearMap.smul_apply,LinearMap.id_apply,map_sub,map_smul,
         Z.atPoint_action,fixed Q z H he]
 
-theorem principal_scalar {Z : Representations.{0} Q.leviPair} (hZ : Q.IsPrincipalSeries Z)
-    (H : Q.borel) (he : G.coords.lie H.val = diagonal (t)) (v : Z.V) :
-    Z.action (LieSubalgebra.inclusion Q.borel_le H) v = Q.inducingDifferential H • v := by
-  obtain ⟨L,N,j,hL,hN,hj⟩ := hZ
+theorem principal_scalar_of {Z : Representations.{0} Q.leviPair}
+    {L : Representations.{0} Q.borelPair} {N : Representations.{0} Q.splitLeviPair}
+    {j : Z.V →ₗ[ℂ] N.V} (hN : IsCoinduced (LieSubalgebra.inclusion Q.borel_le) L N)
+    (hj : IsZuckerman Q.cartanRestriction.toCoalgHom.toLinearMap N Z j)
+    (H : Q.borel) (he : G.coords.lie H.val = diagonal (t)) (c : ℂ)
+    (hL : ∀ w, L.action H w = c • w) (v : Z.V) :
+    Z.action (LieSubalgebra.inclusion Q.borel_le H) v = c • v := by
   obtain ⟨b,hb⟩ := hN.separating
   let X := LieSubalgebra.inclusion Q.borel_le H
-  let F := Z.action X - Q.inducingDifferential H • LinearMap.id
+  let F := Z.action X - c • LinearMap.id
   have hF : Z.Intertwines Z F := central_map Q z X he Z _
   have hi := (restrictCompact_intertwines_iff Q.splitCompactRestriction Z N j).mpr hj.1
   have hzero : j.comp F = 0 := by
     apply hb.2 _ _ (intertwines_comp hi (restrictCompact_map Q.splitCompactRestriction hF))
     intro w
     change Z.V at w
-    change b (j (Z.action X w - Q.inducingDifferential H • w)) = 0
+    change b (j (Z.action X w - c • w)) = 0
     rw [map_sub,map_smul,map_sub,map_smul,sub_eq_zero]
     have ht : j (Z.action X w) = N.action (LieSubalgebra.inclusion Q.borel_le H) (j w) :=
       hj.1.1 X w
-    rw [ht,hb.1.1,hL.2.1]
-    rfl
+    rw [ht,hb.1.1,hL]
   have hf := hj.map_ext hF (intertwines_zero Z Z) (hzero.trans (LinearMap.comp_zero j).symm)
   exact sub_eq_zero.mp (LinearMap.congr_fun hf v)
 
+theorem principal_scalar {Z : Representations.{0} Q.leviPair} (hZ : Q.IsPrincipalSeries Z)
+    (H : Q.borel) (he : G.coords.lie H.val = diagonal (t)) (v : Z.V) :
+    Z.action (LieSubalgebra.inclusion Q.borel_le H) v = Q.inducingDifferential H • v := by
+  obtain ⟨L,N,j,hL,hN,hj⟩ := hZ
+  exact principal_scalar_of Q z hN hj H he _ (hL.2.1 H) v
+
 end Upq.Aq.BlockInduction
+end

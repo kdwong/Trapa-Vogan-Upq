@@ -1,4 +1,7 @@
-import Upq.Aq.BlockWitness
+import Upq.Aq.ThetaClassification
+import Upq.Aq.LineSpectrum
+import Upq.Aq.DesignatedType
+import Upq.Aq.LanglandsEquivalence
 import Upq.Aq.OuterLabels
 import Upq.Aq.CompactMerge
 import Upq.Aq.Cyclic
@@ -12,62 +15,26 @@ open scoped Classical
 namespace Upq.Aq
 variable {p q m n : ℕ} {G : UnitaryPair p q} {H : UnitaryPair p (q+2*m)}
   {X V : Representations.{0} G.pair} {Y : Representations.{0} H.pair}
-  {M : ℤ} {L : Multiset ℤ} {D E : Blocks} {d : UnitaryBlockDatum p q}
+  {M : ℤ} {L : Multiset ℤ} {D E : Blocks} {d e : UnitaryBlockDatum p q}
 
-namespace Blocks
+/-- Ordinary Langlands uniqueness in the real-infinitesimal-character
+case. The strictly positive GL(1,ℂ) characters are taken up to permutation.
+The residual tempered factor is labelled by its lowest compact type. -/
+axiom External.parameterUniqueness (hc : X.IsHarishChandra) (hi : X.IsIrreducible)
+    (hc' : V.IsHarishChandra) (hi' : V.IsIrreducible)
+    (hd : Blocks.Designated d G X) (he : Blocks.Designated e G V) :
+    Nonempty (X ≅ V) ↔ Blocks.LanglandsEquivalent d e
 
-/-- The positive real exponents on the complex one-dimensional factors,
-paired with their integral angular parameters. -/
-def expanding (b : UnitaryBlock) : Multiset (ℤ × ℝ) :=
-  (univ.filter fun i ↦ 0 < b.exponent i).val.map fun i ↦ (b.twiceContent,b.exponent i)
-
-def remainder (b : UnitaryBlock) : UnitaryBlock :=
-  ⟨b.topSize - (expanding b).card, b.bottomSize - (expanding b).card,
-    b.twiceContent, b.shape, fun _ ↦ 0⟩
-
-/-- Deleting one position in each row for every positive exponent
-leaves a tempered parameter. A block of size zero is omitted. -/
-def temperedPart (b : UnitaryBlock) : Blocks :=
-  if 0 < (remainder b).topSize + (remainder b).bottomSize then {remainder b} else 0
-
-def positive (D : Blocks) := D.bind expanding
-def tempered (D : Blocks) := D.bind temperedPart
-
-theorem remainder_sizes (b : UnitaryBlock) :
-    (remainder b).topSize + (expanding b).card = b.topSize ∧
-    (remainder b).bottomSize + (expanding b).card = b.bottomSize := by
-  have h : (expanding b).card ≤ min b.topSize b.bottomSize := by
-    rw [expanding,Multiset.card_map,Finset.card_val]
-    exact (card_le_univ _).trans (Fintype.card_fin _).le
-  simp only [remainder]
-  omega
-
-theorem tempered_valid {b c : UnitaryBlock} (hb : b.IsValid) (hc : c ∈ temperedPart b) :
-    c.IsValid ∧ c.twiceContent = b.twiceContent ∧ c.shape = b.shape ∧ ∀ i, c.exponent i = 0 := by
-  rw [temperedPart] at hc
-  split at hc
-  · rename_i h
-    obtain rfl := Multiset.mem_singleton.mp hc
-    refine ⟨⟨h,?_,fun _ _ _ ↦ le_rfl,fun _ ↦ le_rfl⟩,rfl,rfl,fun _ ↦ rfl⟩
-    have hs := remainder_sizes b
-    have he := hb.2.1
-    cases e : b.shape <;> simp only [show (remainder b).shape = b.shape from rfl,e] at he ⊢ <;> omega
-  exact False.elim (Multiset.notMem_zero _ hc)
-
-theorem cancel_common (A : Blocks)
-    (h : (A + D).positive = (A + E).positive ∧ (A + D).tempered = (A + E).tempered) :
-    D.positive = E.positive ∧ D.tempered = E.tempered := by
-  simpa only [positive,tempered,Multiset.add_bind,add_right_inj] using h
-
-end Blocks
-
-/-- Langlands uniqueness, using the real positive characters of the
-complex one-dimensional factors and the tempered parameter of the
-residual unitary group (Wong–Zhang, Theorem 2.3 and §2.2, Method II). -/
-axiom External.langlands (hc : X.IsHarishChandra) (hi : X.IsIrreducible)
+/-- Description by the strictly positive characters and the residual
+tempered datum. Zero exponents remain in the second multiset. -/
+theorem External.langlands (hc : X.IsHarishChandra) (hi : X.IsIrreducible)
     (hc' : V.IsHarishChandra) (hi' : V.IsIrreducible)
     (hd : D.Labels G X) (he : E.Labels G V) :
-    Nonempty (X ≅ V) ↔ D.positive = E.positive ∧ D.tempered = E.tempered
+    Nonempty (X ≅ V) ↔ D.positive = E.positive ∧ D.tempered = E.tempered := by
+  obtain ⟨d,h,rfl⟩ := Blocks.labels_iff.mp hd
+  obtain ⟨e,h',rfl⟩ := Blocks.labels_iff.mp he
+  exact (External.parameterUniqueness hc hi hc' hi' h h').trans
+    (Blocks.langlands_iff h.choose h'.choose)
 
 namespace Blocks
 
@@ -107,24 +74,17 @@ theorem det_labels_eq (hD : D.Valid 0 m) (hs : D.Coordinates (0+m) (string M m))
   rw [Multiset.bind_congr h₁,Multiset.bind_singleton,Multiset.map_id] at he
   exact he.trans (Multiset.map_congr rfl (fun t _ ↦ h₂ t))
 
+theorem determinant_module (K : UnitaryPair 0 m) (_hm : 0 < 0+m) (k : ℤ) :
+    (DetPower.line K k).IsHarishChandra ∧ (detLabels m k).Labels K (DetPower.line K k) := by
+  have hc := DetPower.line_hc K k
+  have hs : Spectrum K (DetPower.line K k) (string k m) := by
+    simpa only [zero_add] using DetPower.line_spectrum K k
+  obtain ⟨D,hD,hS⟩ := External.labels hc (DetPower.line_irreducible K k) hs
+  exact ⟨hc,det_labels_eq hD.1 hS ▸ hD⟩
+
 theorem determinant_labels (K : UnitaryPair 0 m) (hm : 0 < 0+m) (k : ℤ) :
-    (detLabels m k).Labels K (DetPower.line K k) := by
-  let J := [outside 0 m hm k]
-  have hs : Signature J 0 m := ⟨rfl,rfl⟩
-  have ha : Admissible J := List.pairwise_singleton _ _
-  have he : ∀ i, exponent J i = k := by
-    intro i
-    have h : i = ⟨0,by simp [J]⟩ := Subsingleton.elim (α := Fin 1) _ _
-    rw [h]
-    simp [J,exponent,outside]
-  have hx : Induces K J (DetPower.line K k) :=
-    (DetPower.compact_line (.inl rfl) hs ha he).mpr ⟨Iso.refl _⟩
-  have hi := DetPower.line_irreducible K k
-  have hc := (External.mediocre hs ha hx hi.1).1
-  have hl : entries J = string k m := by
-    simp [J,outside,Column.entries,Column.size,string]
-  obtain ⟨D,hD,hS⟩ := External.labels hc hi (hl ▸ hx.spectrum : Spectrum K _ (string k m))
-  rwa [← det_labels_eq hD.1 hS]
+    (detLabels m k).Labels K (DetPower.line K k) :=
+  (determinant_module K hm k).2
 
 /-! ## Restoring the contents of a three-part partition -/
 

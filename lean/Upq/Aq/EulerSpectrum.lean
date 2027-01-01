@@ -1,3 +1,4 @@
+import Upq.Aq.SeriesSupport
 import Upq.Aq.CyclicFactor
 import Upq.Aq.ExteriorTensor
 
@@ -10,13 +11,6 @@ namespace Upq.Aq.Pf
 open Representations
 attribute [local instance 100] LieRing.ofAssociativeRing
 variable {p q : ℕ} {G : UnitaryPair p q} {M : Representations.{0} G.pair}
-
-theorem single_iso {U V : SimpleObject G} (h : singletonClass G U = singletonClass G V) :
-    Nonempty (U.val ≅ V.val) := by
-  have he : (Quot.mk _ U : Class G) = Quot.mk _ V :=
-    Finsupp.single_left_injective (one_ne_zero : (1:ℤ) ≠ 0) h
-  exact Quotient.exact (s := Setoid.comap Subtype.val
-    (CategoryTheory.isIsomorphicSetoid (Representations.{0} G.pair))) (a := U) (b := V) he
 
 theorem supported_of_spectrum {A : Virtual G} {L : Multiset ℤ}
     (hs : Series G M A) (h : Spectrum G M L) : Supported A L := by

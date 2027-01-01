@@ -111,19 +111,26 @@ fun {p q} G X =>
 'Upq.UnitaryPair.unitary_of_no_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Datum.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Datum.double_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Datum.segment_choice' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
+'Upq.Datum.segment_choice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Datum.contribution_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Datum.lifted_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.liftCharacter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Fock.SeeSaw.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.ThetaFamily.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.ThetaFamily.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Datum.lift_negative' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.ordinaryFock]
+'Upq.Datum.lift_negative' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.polynomialOscillator]
 'Upq.Datum.reduce' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.ordinaryFock,
- Upq.Aq.External.classification]
+ Upq.External.polynomialOscillator,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 Upq.Datum.reduce (D : Upq.Datum) (μ : D.Weight) (bad : D.Bad μ) : Upq.Datum.Reduced
 def Upq.Datum.Reduced : Prop :=
 ∃ Z, Z.InRange ∧ ∃ ν, Z.UpperFixed ν ∧ Z.CompactTests ∧ Z.G.NegativeAt Z.X Z.H ν
@@ -144,10 +151,13 @@ Upq.Hermitian.intersection {V : Type} [NormedAddCommGroup V] [InnerProductSpace 
 'Upq.Datum.compact_realization' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
 Upq.Datum.compact_realization (D : Upq.Datum) (hz : D.InRange) :
   ∃ L,
     (D.CompactTests → Upq.Angular.Opposition.tests L) ∧
@@ -155,19 +165,22 @@ Upq.Datum.compact_realization (D : Upq.Datum) (hz : D.InRange) :
 'Upq.Angular.Opposition.criterion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.criterion (delete : Upq.Angular.Opposition.oneSigns.DeleteTests) (D : Upq.Angular.Rows) :
   Upq.Angular.Opposition.tests D → Upq.Angular.Opposition.positive D
 'Upq.of_list_criterion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.ordinaryFock,
- Upq.External.standardGeneration,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
+ Upq.External.polynomialOscillator,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
 Upq.of_list_criterion
   (lists : ∀ (R : Upq.Angular.Rows), Upq.Angular.Opposition.tests R → Upq.Angular.Opposition.positive R) {p q : ℕ}
   (G : Upq.UnitaryPair p q) : G.Theorem11
@@ -188,22 +201,22 @@ Upq.auxiliary_exchange {p n : ℕ} {V : Type} [AddCommGroup V] [_root_.Module �
 'Upq.Angular.Order.hermitian' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.polynomial_adjoint' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.Realization.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Angular.Order.endpoint_of_singular' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Order.endpoint_of_singular {n : ℕ} {A : Upq.Angular.Order n} {R : Upq.Angular.Rows}
   {L : Upq.Angular.Space n} {z : ℝ} (ha : A.Presents R) (hl : L.Rational) (h : ¬A.Regular L z) :
   ∃ r ∈ R, z = ↑r.u ∨ z = ↑r.v
@@ -225,25 +238,25 @@ Upq.UnitaryPair.upper_irreducible {p n : ℕ} (G : Upq.UnitaryPair p n) (T : Cla
 'Upq.Angular.Order.everywhere_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Order.everywhere_iff {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {t : ℝ} (ha : A.Presents D) :
   A.Everywhere t ↔ A.CoversHighest t
 'Upq.Angular.Opposition.upper_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.upper_bound {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).UpperBound
 'Upq.Angular.Opposition.upper_point' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.upper_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).UpperPoint
 'Upq.Angular.Opposition.tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -252,9 +265,9 @@ Upq.Angular.Opposition.tests_iff {D : Upq.Angular.Rows} :
 'Upq.Angular.Opposition.first_residue_nonnegative' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.first_residue_nonnegative {n : ℕ} {L : Upq.Angular.Space n} {δ : Upq.Angular.Weight n}
   {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {b : ℤ} {t : ℝ} (ht : Upq.Angular.Opposition.tests D)
   (ha : A.Presents D) (hb : Upq.Angular.AtMost b D) (hd : Upq.Angular.Subtract A.γ δ) (hl : L.Simple δ)
@@ -269,8 +282,8 @@ Upq.Angular.Opposition.first_residue_nonnegative {n : ℕ} {L : Upq.Angular.Spac
 'Upq.Angular.Order.scalar_order' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.weakStandards]
 Upq.Angular.Order.scalar_order {n : ℕ} {L : Upq.Angular.Space n} {A : Upq.Angular.Order n} {w : L.Bundle} {z : ℝ}
   (ha : Antitone A.γ) (hl : L.Rational) (hw : w ∈ L.defining.weight A.γ)
   (hk : ∀ (i j : Fin n), i < j → (L.defining.E i j) w = 0) (hz : A.Off z) {y : L.Bundle} (hy : (A.P L z) y = w) :
@@ -278,9 +291,9 @@ Upq.Angular.Order.scalar_order {n : ℕ} {L : Upq.Angular.Space n} {A : Upq.Angu
 'Upq.Angular.Opposition.lemma_7_2' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.lemma_7_2 {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {s b : ℤ}
   (ht : Upq.Angular.Opposition.tests D) (ha : A.Presents D) (hb : Upq.Angular.AtMost b D) (hc : b + 1 < 2 * s) :
   (∀ (j : Fin n),
@@ -293,24 +306,24 @@ Upq.Angular.Opposition.lemma_7_2 {n : ℕ} {A : Upq.Angular.Order n} {D : Upq.An
 'Upq.Angular.Opposition.poles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.poles {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} : (Upq.Angular.Opposition.signs mixed).Poles
 'Upq.Angular.Opposition.equal_counts' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.equal_counts {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).EqualCounts
 'Upq.Angular.Opposition.lower_counts' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.lower_counts {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).LowerCounts
 'Upq.Angular.Order.cyclic_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -320,9 +333,9 @@ Upq.Angular.Order.cyclic_weight {n : ℕ} {L : Upq.Angular.Space n} {A : Upq.Ang
 'Upq.Angular.Order.endpoint_moments' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Order.endpoint_moments {n : ℕ} {L : Upq.Angular.Space n} {M : Upq.Angular.Space (n + 1)}
   {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {x : Upq.Angular.Row} {k : Fin (n + 1)} {R : Upq.Angular.Rows}
   (F : L.HeadFace M x.γ) (hl : L.Rational) (hm : M.Rational) {p q : L.Bundle} (hs : (A.prepend x k).Presents R)
@@ -333,24 +346,24 @@ Upq.Angular.Order.endpoint_moments {n : ℕ} {L : Upq.Angular.Space n} {M : Upq.
 'Upq.Angular.Opposition.remove_portion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.remove_portion {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).RemovePortion
 'Upq.Angular.Opposition.below_point' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.below_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).BelowPoint
 'Upq.Angular.Order.compressed_inverse' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.weakStandards]
 Upq.Angular.Order.compressed_inverse {n : ℕ} {L : Upq.Angular.Space n} {M : Upq.Angular.Space (n + 1)}
   {A : Upq.Angular.Order n} {x : Upq.Angular.Row} {k : Fin (n + 1)} {R : Upq.Angular.Rows} (F : L.HeadFace M x.γ)
   (hl : L.Rational) (hm : M.Rational) {p q : L.Bundle} (hs : (A.prepend x k).Presents R)
@@ -363,43 +376,43 @@ Upq.Angular.Order.compressed_inverse {n : ℕ} {L : Upq.Angular.Space n} {M : Up
 'Upq.Angular.Opposition.restore_tests' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.restore_tests {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).RestoreTests
 'Upq.Angular.Opposition.outside' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.outside {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).Outside
 'Upq.Angular.Order.fused_volume' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.adjugate_positive' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.Drop.nonnegative_after' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Opposition.drop_list' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.drop_list {D : Upq.Angular.Rows} {r s : ℤ}
   (hp : Upq.Angular.Opposition.positive (Upq.Angular.pair r s ::ₘ D))
   (hb : Upq.Angular.Opposition.polynomial (Upq.Angular.dual (Upq.Angular.pair r s ::ₘ D)) (-s))
@@ -408,46 +421,46 @@ Upq.Angular.Opposition.drop_list {D : Upq.Angular.Rows} {r s : ℤ}
 'Upq.Angular.Opposition.step_both' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.extreme_iff {D : Upq.Angular.Rows} {x y : Upq.Angular.Row} (he : Upq.Angular.Extreme x D)
   (hv : y.v = x.v) (hu : x.u ≤ y.u) :
   Upq.Angular.Opposition.positive (x ::ₘ D) ↔ Upq.Angular.Opposition.positive (y ::ₘ D)
 'Upq.Angular.Opposition.extreme_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Opposition.delete_extreme' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.delete_extreme {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).DeleteExtreme
 'Upq.Angular.Order.first_adjoining' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Opposition.first_insert' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.first_insert {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).FirstInsert
 'Upq.Angular.Opposition.insert_necessary' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.insert_necessary {D : Upq.Angular.Rows} {x : Upq.Angular.Row} (he : Upq.Angular.Extreme x D)
   (hp : Upq.Angular.Opposition.positive D) (hq : Upq.Angular.Opposition.positive (x ::ₘ D)) :
   Upq.Angular.Opposition.polynomial D (x.v + 1)
@@ -456,15 +469,15 @@ Upq.Angular.Opposition.insert_necessary {D : Upq.Angular.Rows} {x : Upq.Angular.
 'Upq.Angular.Order.position_exchange' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.lemma74' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Order.lemma74 {n d : ℕ} {A : Upq.Angular.Order n} {L : Upq.Angular.Space n} {D : Upq.Angular.Rows} {a : ℤ}
   {ε : ℝ} (ha : A.Presents D) (hl : L.Rational) (hp : Upq.Angular.Opposition.positive D)
   (hb : Upq.Angular.Opposition.polynomial D a) (he : ε = 1 ∨ ε = -1) {x : (L.power d).V}
@@ -473,16 +486,16 @@ Upq.Angular.Order.lemma74 {n d : ℕ} {A : Upq.Angular.Order n} {L : Upq.Angular
 'Upq.Angular.Order.fused_symmetry' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Space.HeadFace.sym_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Angular.Order.double_passage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Order.double_passage {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L : Upq.Angular.Space n} {a c b : ℤ}
   {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} (ha : A.Presents D) (hb : ∀ (i : Fin n), A.γ i ≤ a + c)
   (hu : ∀ (i : Fin n), A.upperEnd i ≤ a) (hl : L.Rational) (hm : M.Rational) (F : L.HeadMap M b) (hf : b = a + (c + ↑d))
@@ -493,33 +506,33 @@ Upq.Angular.Order.double_passage {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L 
 'Upq.Angular.Order.inserted_form' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Opposition.strict_insertion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.strict_insertion : Upq.Angular.Opposition.StrictInsertion
 'Upq.Angular.Order.SplitAt.second' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.singular_passage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.singular_radical' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Order.singular_radical {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {L : Upq.Angular.Space n} {b : ℤ}
   {A : Upq.Angular.Order n} {D : Upq.Angular.Rows} {x : Upq.Angular.Row} {k : Fin (n + 1)} (ha : A.Presents D)
   (hh : ∀ (i : Fin n), A.γ i ≤ x.γ) (hp : (A.prepend x k).Presents (x ::ₘ D)) (hl : L.Rational) (hm : M.Rational)
@@ -533,38 +546,38 @@ Upq.Angular.Order.singular_radical {n d : ℕ} {M : Upq.Angular.Space (n + 1)} {
 'Upq.Angular.Order.tail_radical' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Opposition.lower_point' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.lower_point {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).LowerPoint
 'Upq.Angular.Opposition.reinsert' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.reinsert {mixed : Upq.Angular.Rows → ℤ → ℤ → ℕ → Prop} :
   (Upq.Angular.Opposition.signs mixed).Reinsert
 'Upq.Angular.Order.co_as_bend' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Angular.Order.mixed_exchange' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Opposition.direct_mixed' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.direct_mixed {D R : Upq.Angular.Rows} {g : ℕ} {a b w : ℤ}
   (hd : D = Upq.Angular.portion b a g + R) (hw : w < a + ↑g) (ho : a + w - 1 ≤ b)
   (hp : Upq.Angular.Opposition.polynomial D a) (hr : Upq.Angular.Opposition.positive R)
@@ -582,47 +595,47 @@ Upq.Angular.SignPredicates.criterion_of_conflict {S : Upq.Angular.SignPredicates
 'Upq.Angular.Order.mixed_estimate' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.last_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Angular.Order.last_solve' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.last_intertwining' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.last_cover' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Order.last_degree_zero' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 'Upq.Angular.Opposition.last_row' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.last_row : Upq.Angular.Opposition.oneSigns.LastRow
 'Upq.Angular.Opposition.delete_first' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.JointFace.direct_preimage {n a b : ℕ} {S : Upq.Angular.Sides n a b} {L : Upq.Angular.Space a}
   {N : Upq.Angular.Space b} {M : Upq.Angular.Space (n + 1)} {t : ℤ} {A : Upq.Angular.Order n} {x : Upq.Angular.Row}
   {w : M.V} (F : Upq.Angular.JointFace S L N M x.γ) (hm : M.Rational) (ht : ∑ i, (S.L A).γ i = t + 1)
@@ -631,51 +644,54 @@ Upq.Angular.JointFace.direct_preimage {n a b : ℕ} {S : Upq.Angular.Sides n a b
 'Upq.Angular.JointFace.lower_nonnegative' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.crossing_test {n : ℕ} {A : Upq.Angular.Order n} {x : Upq.Angular.Row} {D R : Upq.Angular.Rows}
   {U : Upq.Angular.Space n} (h : Upq.Angular.Opposition.LowerCut A x D R) {p q : Fin n} (hp : x.γ ≤ A.γ p)
   (hq : A.γ q < x.γ) (hu : U.Simple (A.γ + Upq.Angular.box p - Upq.Angular.box q)) : A.Nonnegative U
 'Upq.Angular.Opposition.crossing_test' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.delete_tests : Upq.Angular.Opposition.oneSigns.DeleteTests
 'Upq.Angular.Opposition.delete_tests' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.Opposition.delete_endpoint {D : Upq.Angular.Rows} {x : Upq.Angular.Row}
   (he : ((∀ y ∈ D, y.u ≤ x.u) ∧ ∀ y ∈ D, y.u = x.u → y.γ ≤ x.γ) ∨ (∀ y ∈ D, x.v ≤ y.v) ∧ ∀ y ∈ D, y.v = x.v → x.γ ≤ y.γ)
   (ht : Upq.Angular.Opposition.tests (x ::ₘ D)) : Upq.Angular.Opposition.tests D
 'Upq.Angular.Opposition.delete_endpoint' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Angular.list_criterion (D : Upq.Angular.Rows) : Upq.Angular.Opposition.tests D → Upq.Angular.Opposition.positive D
 'Upq.Angular.list_criterion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.External.standardPair]
+ Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
 Upq.Datum.upper_fixed_positive (D : Upq.Datum) (hz : D.InRange) (ht : D.CompactTests) (ν : D.Weight)
   (hν : D.UpperFixed ν) : D.G.PositiveAt D.X D.H ν
 'Upq.Datum.upper_fixed_positive' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
 def Upq.UnitaryPair.Theorem11 : {p q : ℕ} → Upq.UnitaryPair p q → Prop :=
 fun {p q} G =>
   ∀ (Y : ClassicalFPP.Representations G.pair),
@@ -693,22 +709,28 @@ Upq.theorem11 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representa
 'Upq.theorem11' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.ordinaryFock,
- Upq.External.standardGeneration,
+ Upq.External.polynomialOscillator,
  Upq.External.standardPair,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
 Upq.first_signatures {p q : ℕ} (G : Upq.UnitaryPair p q) : G.Theorem11
 'Upq.first_signatures' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.ordinaryFock,
- Upq.External.standardGeneration,
+ Upq.External.polynomialOscillator,
  Upq.External.standardPair,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
 def Upq.Aq.Induces : {p q : ℕ} →
   (G : Upq.UnitaryPair p q) → Upq.Aq.Columns → ClassicalFPP.Representations G.pair → Prop :=
 fun {p q} G J X => ∃ P Z, P.character Z ∧ Nonempty (X ≅ (P.N.rightInductionFunctor ⋯ P.N.degree).obj Z)
@@ -908,30 +930,39 @@ Upq.Aq.UpperExtension.coefficients {p q m : ℕ} {G : Upq.UnitaryPair p q} {H : 
 'Upq.Aq.upper_list' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
 'Upq.Aq.Exchange.same' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa]
 'Upq.Aq.Fusion.same' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa]
 'Upq.Aq.Pf.Least.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.TensorLaw.step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -950,53 +981,67 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
 'Upq.Aq.Pf.testFormula' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.Aq.External.classification,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification,
  Upq.Aq.External.trapa,
  Upq.Aq.Pf.External.finiteBlattner]
 'Upq.Aq.Pf.criterion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.Pf.External.finiteBlattner]
 'Upq.Aq.Pf.Criterion.theorem13' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
- Upq.Aq.External.weaklyFair]
+ Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing]
 'Upq.Aq.recover' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Upq.External.standardPair,
- Upq.Aq.External.classification,
- Upq.Aq.External.langlands,
- Upq.Aq.External.separatedPartition,
- Upq.Aq.External.trapa]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.weaklyGoodVanishing]
 'Upq.Aq.reduction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Upq.External.standardPair,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
  Upq.Aq.External.trapa,
- Upq.Aq.External.weaklyFair]
+ Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing]
 'Upq.Aq.Parabolic.theta_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Parabolic.opposite_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Parabolic.shifted_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1035,11 +1080,14 @@ Upq.Aq.Pf.TorusFormula.matchings {p q : ℕ} {G : Upq.UnitaryPair p q} {I : Upq.
 'Upq.Aq.upper_factor' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
 'Upq.Aq.Relative.ProductCoordinates.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Relative.ProductCoordinates.harishChandra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Relative.ProductCoordinates.restrict_real' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1078,8 +1126,9 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Aq.Blocks.determinant_labels' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification,
- Upq.Aq.External.trapa]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Aq.Blocks.partition_data' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Blocks.cancel_common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Invariant.schur_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1089,27 +1138,40 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Datum.block_inequalities' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.UnitaryPair.Flag.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.UnitaryPair.Flag.lowest_quotients' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.standardGeneration]
-'Upq.Aq.External.labels' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
+'Upq.Aq.External.labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Aq.Blocks.Labels.extend' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Upq.External.standardPair,
- Upq.Aq.External.classification,
- Upq.Aq.External.separatedPartition,
- Upq.Aq.External.trapa]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.weaklyGoodVanishing]
 'Upq.Aq.large_flag' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
 'Upq.Aq.Rectangular.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.CompactCharacter.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Refine.dual_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1147,42 +1209,67 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Aq.Exchange.step' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification,
  Upq.Aq.External.trapa]
 'Upq.Aq.Pf.finite_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.tensor_series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.WeylTensor.exteriorOperation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Aq.Pf.finite_tests' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
-'Upq.Aq.Pf.spectral_length' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
+'Upq.Aq.Pf.finite_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
+'Upq.Aq.Pf.spectral_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Aq.Pf.WeylTensor.induction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.WeylTensor.euler_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.WeylTensor.finite_euler' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Aq.Pf.WeylTensor.Constituents.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Matching.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.WeylTensor.FiniteInduction.invariant' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Aq.Pf.WeylTensor.FiniteInduction.expansion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Aq.Pf.WeylTensor.FiniteInduction.operation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Aq.Pf.External.cohomologicalEuler' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification]
-'Upq.Aq.Pf.Isotropic.Realized.all' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
+'Upq.Aq.Pf.Isotropic.Realized.all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.weakStandards]
 'Upq.Aq.Pf.External.principalSeries' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel]
+ Upq.External.weakStandards]
 'Upq.Aq.Pf.Isotropic.Induced.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Isotropic.Induced.series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Isotropic.Induced.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1196,7 +1283,9 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Aq.Pf.External.compactCharacter' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification,
  Upq.Aq.Pf.External.finiteBlattner]
 'Upq.Aq.Pf.Refine.FiniteBlattner.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Refine.rootPartition_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1208,21 +1297,287 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Aq.Pf.formulas' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.Aq.External.classification,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification,
  Upq.Aq.External.trapa,
  Upq.Aq.Pf.External.finiteBlattner]
 'Upq.CompactCharacter.levi_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Upq.Datum.lowest_unique' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.Aq.External.classification]
+'Upq.Datum.lowest_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
 'Upq.Datum.principal_series' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
- Upq.Aq.External.classification,
- Upq.Aq.External.methodII]
-'Upq.External.adjacentFlags' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
-'Upq.External.flag' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.compactModel]
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards]
+'Upq.External.adjacentFlags' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.weakStandards]
+'Upq.Aq.Blocks.Inner.contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Inner.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.residual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.trivial_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.Induced.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.average_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.Induced.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.Induced.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.Induced.family_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.Induced.picture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.compactModel' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.weakStandards]
+'Upq.Oscillator.Gaussian.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Gaussian.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Gaussian.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Gaussian.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.estimate_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.extend_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Coordinates.Bargmann.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.upper_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.graph_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.kernel_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.Lift.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.correction_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.correction_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.complexCharacter_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.split_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.compact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Lowest.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Residual.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.characters_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.langlands_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.langlands_orientations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.Fibre.complex_characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.Fibre.differential_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.FactorEvaluation.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Multiplicity.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Multiplicity.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Contains.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.WeakStandards.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.hc_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.hc_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.InitialLines.exists_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.InitialLines.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.InitialLines.step_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.InitialLines.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.InitialLines.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.InitialLines.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.InitialLines.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Gaussian.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Coordinates.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.principal_induction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.weakStandards]
+'Upq.External.minimalInduction' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.weakStandards]
+'Upq.Oscillator.Grid.adjoint_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.harmonic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.source_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Realization.generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.DetPower.line_hc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.DetPower.entry_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.DetPower.line_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.determinant_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.uniform_seminorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Globalization.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Globalization.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.kernel_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.continuous_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.correction_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.continuous_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.symmetry_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.col_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Tensor.product_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Tensor.product_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.bargmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.determinant_module' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
+'Upq.UnitaryPair.generated_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.admissible_of_highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Actions.eval_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Actions.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Actions.howe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Actions.finite_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.generatesSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Realization.harishChandra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.det_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.Tangent.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.Covariant.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.SmoothAt.derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Grid.vac_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Joint.Polynomial.infinitesimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.rotations_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.probability_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.hyperbolic_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.cartan_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.cartan_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.continuous_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.preserve_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.polar_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Cartan.ofPolarMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.RealCoroot.root' depends on axioms: [propext]
+'Upq.RealCoroot.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.RealCoroot.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.RealCoroot.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Decomposition.induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.WeakStandards.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.WeakStandards.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.WeakStandards.langlands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.WeakStandards.schmid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.Flag.quotient_lowest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
+'Upq.Aq.Vogan.Data.Standard.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.selects_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.negative_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.restrict_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Principal.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.BlockInduction.inflation_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.BlockInduction.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Composition.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.EulerClass.subquotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.subquotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.BlockInduction.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison]
+'Upq.Aq.External.classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.thetaClassification]
+'Upq.Aq.Vogan.Data.Standard.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.same_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.match_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.trace_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.fine_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.Full.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.derived_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.exact_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.subquotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Series.in_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.degree_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Operators.tensor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.tensor_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.tensor_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.Product.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.WeaklyGood.subquotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.refined_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.adjusted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.adjusted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.inner_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.adjusted_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.refined_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Matches.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.finite_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison]
+'Upq.Aq.Vogan.Data.Standard.real_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.transferOfStandards]
+'Upq.Aq.External.realInduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.transferOfStandards]
+'Upq.Aq.Blocks.Factors.good_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison]
+'Upq.Aq.Blocks.Factors.induce_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.weaklyGoodVanishing]
+'Upq.Aq.Blocks.Factors.select' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.weaklyGoodVanishing]
+'Upq.Aq.External.inductionOfConstituents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.weaklyGoodVanishing]
+'Upq.Aq.BlockInduction.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Row.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.series_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.central_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Principal.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.series_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Standard.negative_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Cartan.quasisplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.CompactRows.Fine.characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.Extends.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Vogan.Data.CompactRows.Fine.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Highest.of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Highest.intertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Highest.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.in_highest_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.compactVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.compact_plus_noncompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.grading_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.central_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Parabolic.triangular_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Rows.reordered_highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.Shifted.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.OrderedShift.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Factors.Shifted.occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.flag' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.weakStandards]
 'Upq.UnitaryPair.Flag.lowest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.CompactWeights.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Laurent.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1241,6 +1596,68 @@ fun {A} {g} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P} [P
 'Upq.Aq.Pf.Refine.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Refine.compact_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Pf.Refine.TraceFormula.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Transposition.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Angular.Cone.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Picture.CompactModel.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Picture.CompactModel.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Tensor.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Tensor.annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.tensorPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Actions.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Actions.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Actions.seeSaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Actions.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Central.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Coordinates.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Coordinates.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Coordinates.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.Coordinates.Factors.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Oscillator.Stage.ColumnsExtension.Lift.added' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.External.ordinaryFock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.polynomialOscillator]
+'Upq.Aq.Blocks.three_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.parameter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.External.separatedPartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.weaklyGoodVanishing]
+'Upq.Aq.External.langlands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.parameterUniqueness]
+'Upq.Aq.External.methodII' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.transferOfStandards]
+'Upq.External.standardGeneration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards]
+'Upq.WeakStandards.survives' depends on axioms: [propext, Classical.choice, Quot.sound, Upq.External.unitaryLowest]
+'Upq.Aq.Blocks.Valid.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.Restricts.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.ordered_parameter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Blocks.split_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.Pf.Isotropic.Chamber.typeL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.Flag.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.UnitaryPair.Flag.ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upq.Aq.External.consecutiveInduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Upq.Aq.External.finiteCohomology,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.weaklyGoodVanishing]
 'Upq.Aq.Cauchy.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Cauchy.unit_types' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Upq.Aq.Cauchy.window_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1280,33 +1697,41 @@ Upq.theorem13 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representa
 'Upq.theorem13' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]
 Upq.weakly_fair_characters {p q : ℕ} (G : Upq.UnitaryPair p q) : G.Theorem13
 'Upq.weakly_fair_characters' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]
 Upq.theorem13_explicit {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
   (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
@@ -1317,17 +1742,21 @@ Upq.theorem13_explicit {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.R
 'Upq.theorem13_explicit' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]
 Upq.theorem13_degree {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
   (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
@@ -1338,17 +1767,21 @@ Upq.theorem13_degree {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Rep
 'Upq.theorem13_degree' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]
 Upq.theorem13_roots {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
   (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
@@ -1363,17 +1796,21 @@ Upq.theorem13_roots {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Repr
 'Upq.theorem13_roots' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]
 Upq.theorem13_characters {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
   (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) :
@@ -1386,17 +1823,21 @@ Upq.theorem13_characters {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP
 'Upq.theorem13_characters' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]
 Upq.theorem13_spectrum {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair)
   (hc : X.IsHarishChandra) (hirr : X.IsIrreducible) {L : Multiset ℤ} (hs : Upq.Aq.Spectrum G X L) :
@@ -1405,17 +1846,21 @@ Upq.theorem13_spectrum {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.R
 'Upq.theorem13_spectrum' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]
 Upq.theorem13_image {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair) :
   X.IsHarishChandra ∧ X.IsIrreducible ∧ G.IntegralCharacter X ∧ X.IsUnitarizable G.context.conjugation ↔
@@ -1423,17 +1868,21 @@ Upq.theorem13_image {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Repr
 'Upq.theorem13_image' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.standardGeneration,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]
 Upq.corollary14 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Representations G.pair) (hc : X.IsHarishChandra)
   (hirr : X.IsIrreducible) (hint : G.IntegralCharacter X) (H : G.Form X) (τ : Upq.Dominant p q) (hlow : G.Lowest X τ)
@@ -1442,16 +1891,20 @@ Upq.corollary14 {p q : ℕ} (G : Upq.UnitaryPair p q) (X : ClassicalFPP.Represen
 'Upq.corollary14' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Upq.External.compactModel,
- Upq.External.ordinaryFock,
- Upq.External.standardGeneration,
+ Upq.External.polynomialOscillator,
  Upq.External.standardPair,
+ Upq.External.unitaryLowest,
+ Upq.External.weakStandards,
  Upq.Aq.External.blattner,
- Upq.Aq.External.classification,
+ Upq.Aq.External.finiteCohomology,
  Upq.Aq.External.good_range,
- Upq.Aq.External.langlands,
- Upq.Aq.External.methodII,
- Upq.Aq.External.separatedPartition,
+ Upq.Aq.External.parameterUniqueness,
+ Upq.Aq.External.principalComparison,
+ Upq.Aq.External.realComparison,
+ Upq.Aq.External.standardStages,
+ Upq.Aq.External.thetaClassification,
+ Upq.Aq.External.transferOfStandards,
  Upq.Aq.External.trapa,
  Upq.Aq.External.weaklyFair,
+ Upq.Aq.External.weaklyGoodVanishing,
  Upq.Aq.Pf.External.finiteBlattner]

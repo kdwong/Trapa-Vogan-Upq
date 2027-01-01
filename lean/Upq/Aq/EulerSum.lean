@@ -9,23 +9,6 @@ namespace Upq.Aq.Pf
 open Representations
 variable {p q : ℕ} {G : UnitaryPair p q} {I : Columns}
 
-theorem EulerClass.sum {D : ℕ → Representations.{0} G.pair} {d : ℕ} {A : Virtual G}
-    (h : EulerClass G D d A) :
-    ∃ t ≥ d, ∃ B : ℕ → Virtual G, (∀ j, Series G (D j) (B j)) ∧
-      (∀ j > t, Subsingleton (D j).V) ∧
-      ∀ n ≥ t, A = ∑ j ∈ range (n+1), (-1:ℤ)^(j+d) • B j := by
-  obtain ⟨t,ht,B,hB,hz,rfl⟩ := h
-  refine ⟨t,ht,B,hB,hz,fun n hn ↦ sum_subset (range_mono (by omega)) ?_⟩
-  intro j _ hj
-  rw [(hB j).trivial (hz j (by rw [mem_range] at hj; omega)),smul_zero]
-
-theorem EulerClass.unique {D : ℕ → Representations.{0} G.pair} {d : ℕ} {A B : Virtual G}
-    (h : EulerClass G D d A) (k : EulerClass G D d B) : A = B := by
-  obtain ⟨m,_,X,hX,_,hx⟩ := h.sum
-  obtain ⟨n,_,Y,hY,_,hy⟩ := k.sum
-  rw [hx (max m n) (le_max_left _ _),hy (max m n) (le_max_right _ _),
-    show X = Y from funext fun j ↦ (hX j).unique (hY j)]
-
 namespace WeylTensor
 variable (P : Parabolic G I)
 variable {A g : Type} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]

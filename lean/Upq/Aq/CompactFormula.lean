@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.Perm.Finite
 import Upq.Aq.Virtual
+import Upq.Aq.RealAxes
 
 /-! # Weyl alternation for an arbitrary ordered Levi
 
@@ -65,8 +66,6 @@ def TorusFormula (G : UnitaryPair p q) (P : Laurent q) (H : Weyl q)
         ∃ ε : ℂ, (ε = 1 ∨ ε = -1) ∧ ∀ E : Multiset ℤ, E.card = q →
           leviSum R v P H k f d b E =
             ε * (sizeWeyl I : ℂ) * (mult G L E (C I k f) : ℂ)
-
-abbrev AllSlots (q h : ℕ) := Pos q ⊕ Fin h
 
 def joinSlots (q h : ℕ) : Index q h ⊕ Fin q ≃ AllSlots q h :=
   ((sumAssoc _ _ _).trans ((Equiv.refl _).sumCongr (sumComm _ _))).trans

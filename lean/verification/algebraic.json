@@ -1280,6 +1280,8 @@
     "ClassicalFPP.SectionFourTransfer": "9baa6ffc3b43e141f6e5da515730d79633b61d9741f1abc4ad551d9f07ed5e9b",
     "ClassicalFPP.SectionFourTrivialEnvelopingIntertwiner": "01baaa053c1379318ff4b40ddf01852848ce27c0f10b64e0888417150478c76a",
     "ClassicalFPP.SectionFourUnfolding": "7d1af69c2b6a49e8c197f44402fee0e6d13f8d67c5b3e022993972282c0cd171",
+    "ClassicalFPP.SectionFourUnitaryBlockContent": "f23c59b6d2662ada3e914adcd9215ed080765afa810e644860dc1f2609b3206e",
+    "ClassicalFPP.SectionFourUnitaryBlockProgressionContent": "6cdea67cb04201e4c65f7d228b98862ccfa74746985a9e5460d493455ee0cdc2",
     "ClassicalFPP.SectionFourUnitaryBlockSites": "5ecba3ccbb6d544c8fbed99a1db558e1337e614204dfac49f556e4d33b2095c1",
     "ClassicalFPP.SectionFourUnitaryCartanCoordinates": "69660e571d65e8222dc0a66edcce66a4e266b99a0b14c5ef113a6b05aa3497ac",
     "ClassicalFPP.SectionFourUnitaryCartanDeterminant": "bd905089a499ce9702aeddbdc1324b269c2eb8ea8459f4f56a8e0afd32055924",
@@ -1668,6 +1670,7 @@
     "LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorCommonEigenvector": "7701f76ea61a2d91523967a3a5bef1873af29fdb7fb62ec68be577819af4c67d",
     "LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorGroupDecomposition": "f2cb2b30c387b7c4abbe9074307d6ac8961798ddc2504220afc9affb6bfa048e",
     "LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorGroupIrreducibility": "d7a066b0ffa27f03c94919738407b02e23bda42829112e96f3a50f7833f1fcf7",
+    "LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.PiTensorProductIrreducibility": "7d8ebfaa4cedacb8d5241f0beb0c92f3730e1689bf290dbd34d0fdcc63964b8c",
     "LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.Tensor": "6166545726ddcd576ca1f5bc1e2f66bdcdc8228b9e30a8010794ae8bd2d1b498",
     "LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.TensorProductIrreducibility": "37042090f2ac1282ee78fcd6079d80dc42d14a083776be4c6c2c244f54580596",
     "LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.TensorProductUnitarity": "d2305983b50ad43819ebd4141021a63b1120bece63531a7092904cf8301c3921",
@@ -2028,6 +2031,6 @@
   },
   "toolchain": "leanprover/lean4:v4.33.0",
   "manifest": "cea0474fd296d818434ab47a006d1815bc592a9559aac839281e5a6c0119bde2",
-  "audit": "3ab01f63073865e224de6ac49691784ba09e9b24fb82ef1edd9ecf2f60b6ca11",
-  "root": "f34981331778261e1df9783a18d340a4ff967668ca9a09ab4277ba2711591485"
+  "audit": "7038ac7c70eda745ad87590bee6885caa22eb48dcdab14998fccf7220af4b348",
+  "root": "c12f7dad1f847851c151bc373963d6ad8eea89ad69c62c2e696a6d7da150a7cd"
 }
